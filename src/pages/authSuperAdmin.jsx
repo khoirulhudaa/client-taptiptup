@@ -463,7 +463,7 @@ const ForgotPasswordPage = ({
 
     setLoading(true);
     try {
-      const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/forgot-password', {
+      const res = await axios.post('https://server-taptiptup.web.id/api/auth/forgot-password', {
         email: sanitizeInput(emailReset)
       });
       
@@ -487,7 +487,7 @@ const ForgotPasswordPage = ({
     setError('');
     
     try {
-      const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/verify-security-pin', {
+      const res = await axios.post('https://server-taptiptup.web.id/api/auth/verify-security-pin', {
         email: sanitizeInput(emailReset),
         securityPin: pin
       });
@@ -633,7 +633,7 @@ const VerifyPinPage = ({ T, notify, closeNotif, navigate, email }) => {
     
     setLoading(true);
     try {
-      const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/verify-pin', {
+      const res = await axios.post('https://server-taptiptup.web.id/api/auth/verify-pin', {
         email, pin
       });
       notify('Verifikasi Berhasil!', res.data.message, 'success');
@@ -650,7 +650,7 @@ const VerifyPinPage = ({ T, notify, closeNotif, navigate, email }) => {
     if (countdown > 0) return;
     setResendLoading(true);
     try {
-      const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/resend-pin', { email });
+      const res = await axios.post('https://server-taptiptup.web.id/api/auth/resend-pin', { email });
       notify('PIN Baru Dikirim!', res.data.message, 'success');
       setCountdown(300);
     } catch (err) {
@@ -804,7 +804,7 @@ const ResetPasswordPage = ({ T, notify, closeNotif, navigate, emailProp, tokenPr
     setLoading(true);
 
     try {
-      const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/reset-password', {
+      const res = await axios.post('https://server-taptiptup.web.id/api/auth/reset-password', {
         email: sanitizeInput(email),
         token: sanitizeInput(token),
         newPassword: formData.password
@@ -905,8 +905,7 @@ const ResetPasswordPage = ({ T, notify, closeNotif, navigate, emailProp, tokenPr
           <button 
             type="submit" 
             disabled={loading}
-            className="submit-btn"
-            className="flex justify-center items-center text-center"
+            className="submit-btn flex justify-center items-center text-center"
             style={{ 
               width: '100%', padding: '16px 0', borderRadius: 0, fontWeight: 900, fontSize: 14, 
               border: 'none', cursor: 'pointer', 
@@ -1032,7 +1031,7 @@ const AuthSuperAdmin = () => {
             securityPin: sanitizedData.securityPin  
           };
       
-      const res = await axios.post(`https://server-ttt-production.up.railway.app${endpoint}`, payload);
+      const res = await axios.post(`https://server-taptiptup.web.id${endpoint}`, payload);
       
       if (isLogin) {
         // Login success - SIMPAN TOKEN DENGAN AMAN
@@ -1085,7 +1084,7 @@ const AuthSuperAdmin = () => {
   //   }
     
   //   try {
-  //     const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/forgot-password', { 
+  //     const res = await axios.post('https://server-taptiptup.web.id/api/auth/forgot-password', { 
   //       email: sanitizedEmail 
   //     });
   //     return { success: true, message: res.data.message };
@@ -1106,7 +1105,7 @@ const AuthSuperAdmin = () => {
   //   }
     
   //   try {
-  //     const res = await axios.post('https://server-ttt-production.up.railway.app/api/auth/reset-password', {
+  //     const res = await axios.post('https://server-taptiptup.web.id/api/auth/reset-password', {
   //       email: sanitizedEmail,
   //       token: sanitizedToken,
   //       newPassword: newPassword // Password jangan disanitasi
