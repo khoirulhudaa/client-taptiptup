@@ -1,0 +1,35 @@
+name: Deploy Frontend
+on:
+  push:
+    branches: [main]
+concurrency: deploy-frontend
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Buat .env dan build
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: |
+          printf '%s\n' "$ENV_FILE" > .env
+          npm run build
+
+      - name: Siapkan SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Upload
+        run: |
+          rsync -rltz --delete --exclude .user.ini --exclude .well-known \
+            dist/ root@${{ secrets.VPS_HOST }}:/www/wwwroot/taptiptup/dist/
