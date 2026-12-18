@@ -3,7 +3,7 @@ import { showSessionExpiredModal } from './sessionModal';
 
 const api = axios.create({
   // baseURL: 'https://server-ttt-production.up.railway.app' || import.meta.env.VITE_API_URL,
-  baseURL: 'https://server-taptiptup.web.id' || import.meta.env.VITE_API_URL,
+  baseURL: 'https://server-taptiptup.web.id'
 });
 
 api.interceptors.request.use((config) => {

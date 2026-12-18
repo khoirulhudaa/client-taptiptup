@@ -34,8 +34,8 @@ import MaintenanceScreen from '../components/MaintenanceScreen';
 const isProduction = true;
 
 const MIDTRANS_CLIENT_KEY = isProduction
-  ? import.meta.env.VITE_MIDTRANS_CLIENT_KEY
-  : import.meta.env.VITE_DEV_MIDTRANS_CLIENT_KEY;
+  ? 'Mid-client-cZ27QYXLEKK7gd1r'
+  : 'SB-Mid-client-CP-95tPWv7KkWvF6';
 
 const SNAP_URL = isProduction
   ? 'https://app.midtrans.com/snap/snap.js'
