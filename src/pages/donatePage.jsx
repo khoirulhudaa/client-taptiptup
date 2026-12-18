@@ -651,6 +651,7 @@ const DonatePage = () => {
 
         // Hanya tampilkan kalau memang ada polling aktif dengan opsi
         const p = pollRes.data;
+        console.log('[poll]', { cleanUsername, raw: p, url: `${BASE_URL}/api/polls/active/${cleanUsername}` });
         setPoll(p && p._id && Array.isArray(p.options) && p.options.length > 0 ? p : null);
 
         // Hitung totalPaid untuk milestone progress
