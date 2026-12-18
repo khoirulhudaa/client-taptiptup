@@ -641,7 +641,7 @@ const DonatePage = () => {
         const [profileRes, milRes, pollRes] = await Promise.all([
           axios.get(`${BASE_URL}/api/overlay/public/${cleanUsername}`),
           axios.get(`${BASE_URL}/api/milestones/public/${cleanUsername}`).catch(() => ({ data: [] })),
-          axios.get(`${BASE_URL}/api/polls/active/${cleanUsername}`).catch(() => ({ data: null })),
+          axios.get(`${BASE_URL}/api/polls/active/${cleanUsername}`, { params: { _t: Date.now() } })
         ]);
         console.log('cleanUsername', cleanUsername)
         console.log('ENDPOINT', `${BASE_URL}/api/polls/active/${cleanUsername}`)
