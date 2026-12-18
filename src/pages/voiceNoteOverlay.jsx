@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { io } from 'socket.io-client';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
+import * as Ably from 'ably';
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -108,166 +108,195 @@ const VoiceNoteOverlay = () => {
     setIsPlaying(false);
   }, []);
 
-  // ==================== SOCKET ====================
+  // ==================== HANDLER VOICE DONATION ====================
+  // Dipisah dari useEffect supaya hook useCallback ada di level atas komponen
+  const handleVoiceDonation = useCallback((data) => {
+    console.log('[VoiceNote] 🎙️ New Voice Donation Diterima!', data.donorName, 'Rp', data.amount);
+
+    if (configRef.current?.overlayEnabled === false) return;
+
+    if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
+    if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+    stopAudioProgress();
+
+    const absoluteVoiceUrl = data.voiceUrl?.startsWith('http')
+      ? data.voiceUrl
+      : data.voiceUrl ? `${BASE_URL}${data.voiceUrl}` : null;
+
+    const donationData = {
+      ...data,
+      voiceUrl: absoluteVoiceUrl,
+      receivedAt: data.receivedAt || new Date().toISOString(),
+    };
+
+    setAlert(donationData);
+    setProgress(100);
+    setAudioProgress(0);
+    setIsPlaying(false);
+
+    const INTRO_DELAY = 1000;
+    const FALLBACK_DURATION = (() => {
+      const cfg = configRef.current;
+      if (!cfg) return 10000;
+      const base = Number(cfg.voiceBaseDuration) || 10;
+      const perAmt = Number(cfg.voiceExtraPerAmount) || 10000;
+      const extra = Number(cfg.voiceExtraDuration) || 5;
+      const extras = perAmt > 0 ? Math.floor((data.amount || 0) / perAmt) : 0;
+      return Math.min(300000, (base + extras * extra) * 1000);
+    })();
+
+    const startCountdownAndDismiss = (audioDurationMs) => {
+      audioDurationMsRef.current = audioDurationMs;
+      const TOTAL_DURATION = INTRO_DELAY + audioDurationMs;
+
+      dismissTimerRef.current = setTimeout(() => {
+        setAlert(null);
+        setProgress(100);
+        setAudioProgress(0);
+        setIsPlaying(false);
+        stopAudioProgress();
+        if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.src = '';
+        }
+      }, TOTAL_DURATION);
+    };
+
+    if (!absoluteVoiceUrl || !audioRef.current) {
+      startCountdownAndDismiss(FALLBACK_DURATION);
+      return;
+    }
+
+    const audio = audioRef.current;
+    audio.src = absoluteVoiceUrl;
+    audio.load();
+
+    let countdownStarted = false;
+
+    const onMeta = () => {
+      const rawDuration = audio.duration;
+      const knownDuration = isFinite(rawDuration) && rawDuration > 0
+        ? Math.min(rawDuration, 300)
+        : null;
+
+      if (knownDuration && !countdownStarted) {
+        countdownStarted = true;
+        startCountdownAndDismiss(knownDuration * 1000);
+      }
+    };
+
+    const metaTimeout = setTimeout(() => {
+      if (!countdownStarted) {
+        countdownStarted = true;
+        startCountdownAndDismiss(60 * 1000);
+      }
+    }, 2000);
+
+    audio.onloadedmetadata = () => {
+      clearTimeout(metaTimeout);
+      onMeta();
+    };
+
+    audio.onplay = () => {
+      setIsPlaying(true);
+      startAudioProgress();
+
+      if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
+      const startTime = Date.now();
+      const duration = isFinite(audio.duration) && audio.duration > 0
+        ? audio.duration * 1000
+        : audioDurationMsRef.current;
+
+      progressIntervalRef.current = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 100 - (elapsed / duration) * 100);
+        setProgress(remaining);
+        if (remaining <= 0) clearInterval(progressIntervalRef.current);
+      }, 50);
+    };
+
+    audio.onended = () => {
+      stopAudioProgress();
+      setIsPlaying(false);
+      if (!countdownStarted) {
+        countdownStarted = true;
+        startCountdownAndDismiss(0);
+      }
+    };
+
+    audio.onerror = () => {
+      clearTimeout(metaTimeout);
+      stopAudioProgress();
+      setIsPlaying(false);
+      if (!countdownStarted) startCountdownAndDismiss(FALLBACK_DURATION);
+    };
+
+    setTimeout(() => {
+      audio.play().catch(() => setIsPlaying(false));
+    }, INTRO_DELAY);
+  }, [startAudioProgress, stopAudioProgress]);
+
+  // ==================== ABLY (ganti Socket.IO) ====================
   useEffect(() => {
     if (!token) return;
 
-    const socket = io(BASE_URL, {
-      reconnection: true,
-      reconnectionAttempts: Infinity,
-      reconnectionDelay: 1500,
-      timeout: 10000,
-    });
+    let ably;
+    let voiceChannel;
+    let mainChannel;
+    let cancelled = false;
 
-    socket.emit('join-room', `${token}-voice`);
+    async function init() {
+      const voiceChannelName = `${token}-voice`;
 
-    socket.on('reconnect', () => {
-      console.log('[VoiceNote] 🔄 Reconnected');
-      socket.emit('join-room', `${token}-voice`);
-      loadActiveConfig('reconnect');
-    });
-
-    socket.on('new-voice-donation', (data) => {
-      console.log('[VoiceNote] 🎙️ New Voice Donation Diterima!', data.donorName, 'Rp', data.amount);
-
-      if (configRef.current?.overlayEnabled === false) return;
-
-      if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
-      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
-      stopAudioProgress();
-
-      const absoluteVoiceUrl = data.voiceUrl?.startsWith('http')
-        ? data.voiceUrl
-        : data.voiceUrl ? `${BASE_URL}${data.voiceUrl}` : null;
-
-      const donationData = {
-        ...data,
-        voiceUrl: absoluteVoiceUrl,
-        receivedAt: data.receivedAt || new Date().toISOString(),
-      };
-
-      setAlert(donationData);
-      setProgress(100);
-      setAudioProgress(0);
-      setIsPlaying(false);
-
-      const INTRO_DELAY = 1000;
-      const FALLBACK_DURATION = (() => {
-        const cfg = configRef.current;
-        if (!cfg) return 10000;
-        const base = Number(cfg.voiceBaseDuration) || 10;
-        const perAmt = Number(cfg.voiceExtraPerAmount) || 10000;
-        const extra = Number(cfg.voiceExtraDuration) || 5;
-        const extras = perAmt > 0 ? Math.floor((data.amount || 0) / perAmt) : 0;
-        return Math.min(300000, (base + extras * extra) * 1000);
-      })();
-
-      const startCountdownAndDismiss = (audioDurationMs) => {
-        audioDurationMsRef.current = audioDurationMs;
-        const TOTAL_DURATION = INTRO_DELAY + audioDurationMs;
-
-        dismissTimerRef.current = setTimeout(() => {
-          setAlert(null);
-          setProgress(100);
-          setAudioProgress(0);
-          setIsPlaying(false);
-          stopAudioProgress();
-          if (audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current.src = '';
-          }
-        }, TOTAL_DURATION);
-      };
-
-      if (!absoluteVoiceUrl || !audioRef.current) {
-        startCountdownAndDismiss(FALLBACK_DURATION);
-        return;
+      // Ambil alert yang sempat terlewat (sama seperti MediaShare)
+      try {
+        const res = await fetch(
+          `${BASE_URL}/api/overlay/pending-queue/${voiceChannelName}?events=new-voice-donation`
+        );
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data.items) && data.items.length > 0) {
+          handleVoiceDonation(data.items[data.items.length - 1].data); // ambil yang terbaru saja
+        }
+      } catch (err) {
+        console.error('[VoiceNote] Gagal ambil pending-queue:', err);
       }
 
-      const audio = audioRef.current;
-      audio.src = absoluteVoiceUrl;
-      audio.load();
+      if (cancelled) return;
 
-      let countdownStarted = false;
+      ably = new Ably.Realtime({ authUrl: `${BASE_URL}/api/overlay/ably-token?token=${token}` });
+      voiceChannel = ably.channels.get(voiceChannelName);
+      mainChannel = ably.channels.get(token);
 
-      const onMeta = () => {
-        const rawDuration = audio.duration;
-        const knownDuration = isFinite(rawDuration) && rawDuration > 0
-          ? Math.min(rawDuration, 300)
-          : null;
+      voiceChannel.subscribe('new-voice-donation', (message) => {
+        handleVoiceDonation(message.data);
+      });
 
-        if (knownDuration && !countdownStarted) {
-          countdownStarted = true;
-          startCountdownAndDismiss(knownDuration * 1000);
-        }
-      };
+      mainChannel.subscribe('settings-updated', () => {
+        console.log('[VoiceNote] Settings updated → reloading...');
+        loadActiveConfig('realtime');
+      });
 
-      const metaTimeout = setTimeout(() => {
-        if (!countdownStarted) {
-          countdownStarted = true;
-          startCountdownAndDismiss(60 * 1000);
-        }
-      }, 2000);
+      ably.connection.on('connected', () => {
+        console.log('[VoiceNote] ✅ Ably connected');
+        loadActiveConfig('reconnect');
+      });
+    }
 
-      audio.onloadedmetadata = () => {
-        clearTimeout(metaTimeout);
-        onMeta();
-      };
-
-      audio.onplay = () => {
-        setIsPlaying(true);
-        startAudioProgress();
-
-        if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
-        const startTime = Date.now();
-        const duration = isFinite(audio.duration) && audio.duration > 0
-          ? audio.duration * 1000
-          : audioDurationMsRef.current;
-
-        progressIntervalRef.current = setInterval(() => {
-          const elapsed = Date.now() - startTime;
-          const remaining = Math.max(0, 100 - (elapsed / duration) * 100);
-          setProgress(remaining);
-          if (remaining <= 0) clearInterval(progressIntervalRef.current);
-        }, 50);
-      };
-
-      audio.onended = () => {
-        stopAudioProgress();
-        setIsPlaying(false);
-        if (!countdownStarted) {
-          countdownStarted = true;
-          startCountdownAndDismiss(0);
-        }
-      };
-
-      audio.onerror = () => {
-        clearTimeout(metaTimeout);
-        stopAudioProgress();
-        setIsPlaying(false);
-        if (!countdownStarted) startCountdownAndDismiss(FALLBACK_DURATION);
-      };
-
-      setTimeout(() => {
-        audio.play().catch(() => setIsPlaying(false));
-      }, INTRO_DELAY);
-    });
-
-    socket.on('settings-updated', () => {
-      console.log('[VoiceNote] Settings updated → reloading...');
-      loadActiveConfig('socket');
-    });
+    init();
 
     const polling = setInterval(() => loadActiveConfig('polling'), 2000);
 
     return () => {
-      socket.disconnect();
+      cancelled = true;
+      voiceChannel?.unsubscribe();
+      mainChannel?.unsubscribe();
+      ably?.close();
       clearInterval(polling);
       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
       if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
       if (audioProgressRef.current) clearInterval(audioProgressRef.current);
     };
-  }, [token, loadActiveConfig, startAudioProgress, stopAudioProgress]);
+  }, [token, loadActiveConfig, handleVoiceDonation]);
 
   if (!config) return null;
   if (config.overlayEnabled === false) {
@@ -348,7 +377,7 @@ const VoiceNoteOverlay = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <div style={{
                         width: 44, height: 44, borderRadius: 14,
-                        background: hl + '22', 
+                        background: hl + '22',
                         border: `1px solid ${hl}40`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0,
                       }}>
@@ -460,7 +489,7 @@ const VoiceNoteOverlay = () => {
                   <div style={{ padding: '10px 12px', position: 'relative', zIndex: 2 }}>
                     <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 8 }}>
                       <div style={{
-                        width: 40, height: 40, 
+                        width: 40, height: 40,
                         border: `1px solid ${hl}40`, flexShrink: 0,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: 20, background: hl + '12', borderRadius: 14

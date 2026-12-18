@@ -4,7 +4,7 @@
 // import { motion, AnimatePresence } from 'framer-motion';
 // import { Music, ListMusic } from 'lucide-react';
 
-// const SERVER_URL = 'https://server-taptiptup.vercel.app';
+// const SERVER_URL = 'https://server-taptiptup.web.id';
 
 // const formatTime = (s) => {
 //   if (!s || isNaN(s)) return '0:00';
@@ -502,7 +502,7 @@ import { ListMusic, Music } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-const SERVER_URL = 'https://server-taptiptup.vercel.app';
+const SERVER_URL = 'https://server-taptiptup.web.id';
 
 const formatTime = (s) => {
   if (!s || isNaN(s)) return '0:00';
