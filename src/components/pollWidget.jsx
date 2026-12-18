@@ -5,7 +5,8 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { io } from 'socket.io-client';
+// import { io } from 'socket.io-client';
+import * as Ably from 'ably'
 import axios from 'axios';
 
 const BASE_URL = import.meta.env.VITE_API_URL;
@@ -40,22 +41,52 @@ const PollWidget = () => {
   }, [token]);
 
   // Real-time socket
+  // useEffect(() => {
+  //   if (!token) return;
+  //   const socket = io(BASE_URL);
+  //   socket.emit('join-room', token);
+  //   socket.on('poll-updated', (data) => {
+  //     if (data.status === 'active') {
+  //       setPoll(prev => {
+  //         if (!prev || prev._id !== data._id) setAnimKey(k => k + 1);
+  //         return data;
+  //       });
+  //     } else {
+  //       // Poll ditutup
+  //       setPoll(null);
+  //     }
+  //   });
+  //   return () => socket.disconnect();
+  // }, [token]);
+
   useEffect(() => {
     if (!token) return;
-    const socket = io(BASE_URL);
-    socket.emit('join-room', token);
-    socket.on('poll-updated', (data) => {
-      if (data.status === 'active') {
+
+    const ably = new Ably.Realtime({
+      authUrl: `${BASE_URL}/api/overlay/ably-token?token=${token}`,
+    });
+    const channel = ably.channels.get(token);
+
+    channel.subscribe('poll-updated', (message) => {
+      const data = message.data;
+      if (data?.status === 'active') {
         setPoll(prev => {
           if (!prev || prev._id !== data._id) setAnimKey(k => k + 1);
           return data;
         });
       } else {
-        // Poll ditutup
+        // Poll dinonaktifkan / ditutup
         setPoll(null);
       }
     });
-    return () => socket.disconnect();
+
+    // Sinkron ulang setelah koneksi (re)connect supaya tidak ketinggalan perubahan
+    ably.connection.on('connected', () => fetchPoll());
+
+    return () => {
+      channel.unsubscribe();
+      ably.close();
+    };
   }, [token]);
 
   if (!poll) return (

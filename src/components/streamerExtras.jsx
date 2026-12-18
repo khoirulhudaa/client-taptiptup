@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
+import * as Ably from 'ably';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
@@ -28,7 +29,8 @@ import { Miles1, Miles2 } from './milestoneWidget';
 
 const fetchMyPolls  = async () => (await axios.get(`${BASE_URL}/api/polls`, { headers: authHeader() })).data;
 const createPoll    = async (d) => (await axios.post(`${BASE_URL}/api/polls`, d, { headers: authHeader() })).data;
-const closePoll     = async (id) => (await axios.post(`${BASE_URL}/api/polls/${id}/close`, {}, { headers: authHeader() })).data;
+// const closePoll     = async (id) => 
+const setPollStatus = async ({ id, status }) => (await axios.patch(`${BASE_URL}/api/polls/${id}/status`, { status }, { headers: authHeader() })).data;
 const deletePoll    = async (id) => (await axios.delete(`${BASE_URL}/api/polls/${id}`, { headers: authHeader() })).data;
 
 const fetchSubathon   = async () => (await axios.get(`${BASE_URL}/api/subathon`, { headers: authHeader() })).data;
@@ -119,6 +121,25 @@ const PollManagerSkeleton = () => (
   </div>
 );
 
+const PollSwitch = ({ checked, onChange, disabled }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    onClick={onChange}
+    disabled={disabled}
+    className={`relative inline-flex h-7 w-14 flex-shrink-0 items-center rounded-xl transition-colors duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+      checked ? 'bg-green-500' : 'bg-slate-300 dark:bg-slate-600'
+    }`}
+  >
+    <span
+      className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${
+        checked ? 'translate-x-8' : 'translate-x-1'
+      }`}
+    />
+  </button>
+);
+
 export const PollManager = ({ overlayToken, username }) => {
   const queryClient = useQueryClient();
   const [newQuestion, setNewQuestion] = useState('');
@@ -135,16 +156,29 @@ export const PollManager = ({ overlayToken, username }) => {
     refetchInterval: 10000,
   });
 
+  // Realtime lewat Ably (server menerbitkan 'poll-updated' ke channel overlayToken)
   useEffect(() => {
     if (!overlayToken) return;
-    const socket = io(BASE_URL);
-    socket.emit('join-room', overlayToken);
-    socket.on('poll-updated', (poll) => {
-      setLivePolls(prev => ({ ...prev, [poll._id]: poll }));
+
+    const ably = new Ably.Realtime({
+      authUrl: `${BASE_URL}/api/overlay/ably-token?token=${overlayToken}`,
+    });
+    const channel = ably.channels.get(overlayToken);
+
+    channel.subscribe('poll-updated', (message) => {
+      const poll = message.data;
+      // Payload "ditutup" hanya berisi { _id, status } tanpa opsi — jangan timpa data lengkap
+      if (poll?._id && Array.isArray(poll.options)) {
+        setLivePolls(prev => ({ ...prev, [poll._id]: poll }));
+      }
       queryClient.invalidateQueries({ queryKey: ['myPolls'] });
     });
-    return () => socket.disconnect();
-  }, [overlayToken]);
+
+    return () => {
+      channel.unsubscribe();
+      ably.close();
+    };
+  }, [overlayToken, queryClient]);
 
   const createMutation = useMutation({
     mutationFn: createPoll,
@@ -157,9 +191,11 @@ export const PollManager = ({ overlayToken, username }) => {
     onError: (e) => alert(e.response?.data?.message || 'Gagal membuat poll'),
   });
 
-  const closeMutation = useMutation({
-    mutationFn: closePoll,
+  // ON/OFF poll: status 'active' atau 'closed'
+  const statusMutation = useMutation({
+    mutationFn: setPollStatus,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['myPolls'] }),
+    onError: (e) => alert(e.response?.data?.message || 'Gagal mengubah status poll'),
   });
 
   const deleteMutation = useMutation({
@@ -181,6 +217,17 @@ export const PollManager = ({ overlayToken, username }) => {
   const activePoll = polls.find(p => p.status === 'active');
   const closedPolls = polls.filter(p => p.status === 'closed');
 
+  // Matikan poll yang sedang aktif
+  const handleDeactivate = (poll) => {
+    statusMutation.mutate({ id: poll._id, status: 'closed' });
+  };
+
+  // Hidupkan poll lama (poll aktif lain otomatis dimatikan oleh server)
+  const handleActivate = (poll) => {
+    if (activePoll && !window.confirm('Poll yang sedang aktif akan dinonaktifkan. Lanjutkan?')) return;
+    statusMutation.mutate({ id: poll._id, status: 'active' });
+  };
+
   const getPollData = (poll) => livePolls[poll._id] || poll;
   const getTotalVotes = (poll) => (getPollData(poll).options || []).reduce((s, o) => s + (o.votes || 0), 0);
   const getPercent = (votes, total) => total === 0 ? 0 : Math.round((votes / total) * 100);
@@ -193,19 +240,24 @@ export const PollManager = ({ overlayToken, username }) => {
       {activePoll ? (
         <div className="mt-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 md:py-4 border-b border-slate-100 dark:border-slate-800 bg-green-50 dark:bg-green-950/30">
-            <div className="flex w-full justify-between gap-3">
-              <button
-                onClick={() => closeMutation.mutate(activePoll._id)}
-                disabled={closeMutation.isPending}
-                className="cursor-pointer active:scale-[0.99] px-4 py-3 hover:bg-slate-600/20 border border-slate-200/20 text-white rounded-xl font-black text-xs transition-all disabled:opacity-60">
-                Tutup Poll
-              </button>
-              <button
-                onClick={() => { if (window.confirm('Hapus poll ini?')) deleteMutation.mutate(activePoll._id); }}
-                className="relative top-[-1px] cursor-pointer active:scale-[0.99] text-red-400 hover:bg-red-200 dark:hover:bg-red-950/60 rounded-xl transition-all">
-                <Trash2 size={24} />
-              </button>
+            <div className="flex items-center gap-3">
+              <PollSwitch
+                checked
+                onChange={() => handleDeactivate(activePoll)}
+                disabled={statusMutation.isPending}
+              />
+              <div>
+                <p className="font-black text-sm text-green-700 dark:text-green-400">Poll Aktif</p>
+                <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                  Tampil di halaman donasi dan widget OBS
+                </p>
+              </div>
             </div>
+            <button
+              onClick={() => { if (window.confirm('Hapus poll ini?')) deleteMutation.mutate(activePoll._id); }}
+              className="cursor-pointer active:scale-[0.99] p-1 text-red-400 hover:bg-red-200 dark:hover:bg-red-950/60 rounded-xl transition-all">
+              <Trash2 size={24} />
+            </button>
           </div>
 
           <div className="p-5 space-y-3">
@@ -239,7 +291,9 @@ export const PollManager = ({ overlayToken, username }) => {
         <div className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center">
           <p className="text-3xl mb-2">🗳️</p>
           <p className="font-black text-slate-500 dark:text-slate-400 text-sm">Tidak ada poll aktif</p>
-          <p className="text-xs text-slate-400 dark:text-slate-400 font-medium mt-1">Buat poll baru agar donor bisa ikut voting</p>
+          <p className="text-xs text-slate-400 dark:text-slate-400 font-medium mt-1">
+            Buat poll baru, atau hidupkan poll dari riwayat di bawah
+          </p>
         </div>
       )}
 
@@ -274,7 +328,7 @@ export const PollManager = ({ overlayToken, username }) => {
 
             {activePoll && (
               <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-400">
-                ⚠️ Membuat poll baru akan menutup poll yang sedang aktif secara otomatis.
+                ⚠️ Membuat poll baru akan menonaktifkan poll yang sedang aktif secara otomatis.
               </div>
             )}
 
@@ -365,27 +419,27 @@ export const PollManager = ({ overlayToken, username }) => {
         </div>
       )}
 
-      {overlayToken && (
+      {/* Link vote untuk donor — memakai username dari props (sebelumnya tertulis 'USERNAME') */}
+      {overlayToken && username && (
         <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
-          <div>
+          <div className="min-w-0">
             <p className="text-[10px] font-black text-blue-400 dark:text-blue-500 uppercase tracking-widest mb-1">
               Link Vote untuk Donor
             </p>
             <input
               readOnly
-              value={`${window.location.origin}/poll/${/* username dari props atau context */ 'USERNAME'}`}
-              className="flex-1 bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none truncate"
-              />
+              value={`${window.location.origin}/poll/${username}`}
+              className="w-full bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none truncate"
+            />
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 flex-shrink-0">
             <button
               onClick={() => {
-                const pollUrl = `${window.location.origin}/poll/USERNAME`;
-                navigator.clipboard.writeText(pollUrl);
+                navigator.clipboard.writeText(`${window.location.origin}/poll/${username}`);
                 setPollCopied2(true);
                 setTimeout(() => setPollCopied2(false), 2000);
-                }}
-                className={`
+              }}
+              className={`
                text-slate-900 dark:text-white 
                 -translate-y-[3px] translate-x-[-3px]
                 [box-shadow:4px_6px_0_#f1f5f9]
@@ -403,9 +457,8 @@ export const PollManager = ({ overlayToken, username }) => {
           </div>
         </div>
       )}
-      
 
-      {/* Riwayat Poll */}
+      {/* Riwayat Poll (poll nonaktif — bisa dihidupkan lagi) */}
       {closedPolls.length > 0 && (
         <div className="space-y-3">
           <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest px-1">Riwayat Poll ({closedPolls.length})</p>
@@ -424,7 +477,12 @@ export const PollManager = ({ overlayToken, username }) => {
                   )}
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-xl text-[10px] font-black">Closed</span>
+                  <span className="hidden md:inline text-[10px] font-black text-slate-400 dark:text-slate-400">Nonaktif</span>
+                  <PollSwitch
+                    checked={false}
+                    onChange={() => handleActivate(poll)}
+                    disabled={statusMutation.isPending}
+                  />
                   <button onClick={() => { if (window.confirm('Hapus poll ini?')) deleteMutation.mutate(poll._id); }}
                     className="cursor-pointer p-3 text-red-400 hover:text-red-600 transition-colors">
                     <Trash2 size={13} />
