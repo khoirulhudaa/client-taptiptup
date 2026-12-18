@@ -2125,7 +2125,7 @@ const SupporterPage = () => {
   // Hitung total yang harus dibayar donor
   const donorTotalAmount = useMemo(() => {
     if (!form.amount) return 0;
-    const percentFee = Math.round(form.amount * 0.025);
+    const percentFee = Math.round(form.amount * 0.035);
     return feeBearer === 'donor' ? form.amount + percentFee : form.amount;
   }, [form.amount, feeBearer]);
 
