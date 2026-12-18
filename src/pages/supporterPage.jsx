@@ -31,7 +31,7 @@ import MaintenanceScreen from '../components/MaintenanceScreen';
 // ============================================================
 // DETEKSI ENVIRONMENT
 // ============================================================
-const isProduction = import.meta.env.VITE_NODE_ENV === 'production';
+const isProduction = true;
 
 const MIDTRANS_CLIENT_KEY = isProduction
   ? import.meta.env.VITE_MIDTRANS_CLIENT_KEY
@@ -2619,7 +2619,7 @@ const SupporterPage = () => {
                   )}
 
                   {/* Media Trigger Info */}
-                  {sortedTriggers.length > 0 && (
+                  {/* {sortedTriggers.length > 0 && (
                     <div className="mt-3 gap-1.5 flex items-center">
                       {sortedTriggers.map((t, i) => {
                         const reached = form.amount >= t.minAmount;
@@ -2639,7 +2639,7 @@ const SupporterPage = () => {
                         );
                       })}
                     </div>
-                  )}
+                  )} */}
                 </div>
               </>
             )}
