@@ -643,6 +643,8 @@ const DonatePage = () => {
           axios.get(`${BASE_URL}/api/milestones/public/${cleanUsername}`).catch(() => ({ data: [] })),
           axios.get(`${BASE_URL}/api/polls/active/${cleanUsername}`).catch(() => ({ data: null })),
         ]);
+        console.log('cleanUsername', cleanUsername)
+        console.log('ENDPOINT', `${BASE_URL}/api/polls/active/${cleanUsername}`)
         setStreamer(profileRes.data);
         setOverlay(profileRes.data?.overlaySetting || profileRes.data?.OverlaySetting);
         setMilestones(milRes.data || []);
