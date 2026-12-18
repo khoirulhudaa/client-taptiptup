@@ -665,6 +665,17 @@ const DonatePage = () => {
     load();
   }, [username]);
 
+  useEffect(() => {
+    const cleanUsername = username.replace(/^@+/, '');
+    const id = setInterval(async () => {
+      try {
+        const { data: p } = await axios.get(`${BASE_URL}/api/polls/active/${cleanUsername}`);
+        setPoll(p && p._id && Array.isArray(p.options) && p.options.length > 0 ? p : null);
+      } catch {}
+    }, 15000);
+    return () => clearInterval(id);
+  }, [username]);
+
   // Auto-fill jika sudah login
   useEffect(() => {
     if (!isLoggedIn) return;
