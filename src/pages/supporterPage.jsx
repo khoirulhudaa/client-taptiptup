@@ -18,6 +18,7 @@ import {
   Moon, Sun,
   User,
   Video, X,
+  Vote,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -99,10 +100,10 @@ const getYouTubeEmbedUrl = (url) => {
   try {
     const urlObj = new URL(url);
 
-    // /live/ID  ← TAMBAH INI
+    // /live/ID
     const liveMatch = urlObj.pathname.match(/\/live\/([a-zA-Z0-9_-]+)/);
     if (liveMatch) {
-      // ✅ Live — tanpa start, tanpa loop
+      // Live — tanpa start, tanpa loop
       return `https://www.youtube.com/embed/${liveMatch[1]}?autoplay=1&mute=1`;
     }
 
@@ -1642,7 +1643,7 @@ const DonationItemPicker = ({ items = [], selectedItem, onSelect, mode = 'both' 
               −
             </button>
 
-            {/* ← Ganti span jadi input */}
+            {/* Input jumlah */}
             <input
               type="text"
               inputMode="numeric"
@@ -1677,6 +1678,60 @@ const DonationItemPicker = ({ items = [], selectedItem, onSelect, mode = 'both' 
     </div>
   );
 };
+
+// ============================================================
+// POLL VOTE SECTION (BARU)
+// ============================================================
+const PollVoteSection = ({ poll, selectedId, onSelect, minVoteAmount, amount }) => (
+  <div className="space-y-2">
+    <label className="block text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-1">
+      Voting (opsional) 🗳️
+    </label>
+    <div className="p-4 rounded-xl border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/60 dark:bg-indigo-900/20 space-y-3">
+      <div className="flex items-start gap-2">
+        <Vote size={16} className="text-indigo-500 flex-shrink-0 mt-0.5" />
+        <p className="font-black text-sm leading-snug text-slate-800 dark:text-white">{poll.question}</p>
+      </div>
+
+      <div className="space-y-2">
+        {poll.options.map((opt) => {
+          const active = selectedId === opt._id;
+          return (
+            <button
+              key={opt._id}
+              type="button"
+              onClick={() => onSelect(active ? null : opt._id)}
+              className={`w-full text-left px-4 py-3 rounded-xl border font-bold text-sm transition-all flex items-center gap-3 cursor-pointer active:scale-[0.99] ${
+                active
+                  ? 'border-indigo-600 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300'
+                  : 'border-slate-200 dark:border-slate-500/50 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-300'
+              }`}
+            >
+              <span className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${
+                active ? 'border-indigo-600 bg-indigo-600' : 'border-slate-300'
+              }`}>
+                {active && <span className="w-1.5 h-1.5 rounded-full bg-white block" />}
+              </span>
+              {opt.text}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="text-[11px] font-medium text-indigo-700/80 dark:text-indigo-300/80">
+        {selectedId
+          ? `Dukunganmu dihitung sebagai suara (min. Rp ${Number(minVoteAmount).toLocaleString('id-ID')}). Klik pilihan lagi untuk batal.`
+          : 'Tidak wajib. Lewati saja kalau hanya ingin mendukung.'}
+      </p>
+
+      {selectedId && amount > 0 && amount < minVoteAmount && (
+        <p className="text-[11px] font-bold text-red-500">
+          ⚠️ Nominal belum mencapai Rp {Number(minVoteAmount).toLocaleString('id-ID')} untuk ikut voting
+        </p>
+      )}
+    </div>
+  </div>
+);
 
 const GifRecommendation = ({ message, onSelect }) => {
   const [gifs, setGifs] = useState([]);
@@ -1837,6 +1892,10 @@ const SupporterPage = () => {
   const [activeTab, setActiveTab] = useState('alert'); 
   const [selectedDonationItem, setSelectedDonationItem] = useState(null);
 
+  // ── Poll (voting opsional) ─────────────────────────────────
+  const [poll, setPoll] = useState(null);
+  const [pollOptionId, setPollOptionId] = useState(null);
+
   // ── Tab state ──────────────────────────────────────────────
 
   const [form, setForm] = useState({
@@ -1937,10 +1996,6 @@ const SupporterPage = () => {
     return () => clearTimeout(timeout);
   }, [mediaUrl]);
 
-  // if (maintenance?.supporter) return (
-  //   <MaintenanceScreen title="Halaman dukungan - maintenance" subtitle="Sementara kamu tidak bisa mengirim dukungan. Coba lagi beberapa saat lagi." />
-  // );
-
   const handleAuthSuccess = async (data) => {
     const newPayload = getPayload();
     setAuthPayload(newPayload);
@@ -1977,6 +2032,28 @@ const SupporterPage = () => {
         console.log('res._id', res.data._id)
       })
       .catch(() => alert('Streamer tidak ditemukan'));
+  }, [username]);
+
+  // Fetch poll aktif + refresh tiap 15 detik
+  useEffect(() => {
+    if (!username) return;
+    const cleanUsername = username.replace(/^@+/, '');
+
+    const fetchPoll = async () => {
+      try {
+        const { data: p } = await axios.get(`${BASE_URL}/api/polls/active/${cleanUsername}`);
+        const valid = p && p._id && Array.isArray(p.options) && p.options.length > 0 ? p : null;
+        setPoll(valid);
+        // reset pilihan kalau poll berganti / opsi sudah tidak ada
+        setPollOptionId((prev) => (valid && valid.options.some((o) => o._id === prev) ? prev : null));
+      } catch {
+        setPoll(null);
+      }
+    };
+
+    fetchPoll();
+    const id = setInterval(fetchPoll, 15000);
+    return () => clearInterval(id);
   }, [username]);
 
   // Fetch profil jika sudah login
@@ -2021,9 +2098,8 @@ const SupporterPage = () => {
     }
   }, [streamer]);
 
- // ✅ BENAR
   useEffect(() => {
-    if (!streamer?._id) return;  // ← ganti id → _id
+    if (!streamer?._id) return;
     const checkIp = async () => {
       try {
         const res = await fetch('https://api.ipify.org?format=json');
@@ -2044,7 +2120,7 @@ const SupporterPage = () => {
       }
     };
     checkIp();
-  }, [streamer?._id]);  // ← ganti id → _id
+  }, [streamer?._id]);
 
   // Hitung total yang harus dibayar donor
   const donorTotalAmount = useMemo(() => {
@@ -2082,6 +2158,12 @@ const SupporterPage = () => {
       return alert(`Minimal dukungan Rp ${minDonate.toLocaleString('id-ID')}`);
     if (form.amount > maxDonate)
       return alert(`Maksimal dukungan Rp ${maxDonate.toLocaleString('id-ID')}`);
+
+    // Validasi nominal minimal untuk ikut voting
+    const voteMin = overlaySetting?.minVoteAmount || minDonate;
+    if (poll && pollOptionId && form.amount < voteMin)
+      return alert(`Minimal Rp ${voteMin.toLocaleString('id-ID')} untuk ikut voting. Naikkan nominal atau batalkan pilihan voting.`);
+
     if (!form.message.trim() && activeTab !== 'voice' && activeTab !== 'song')
         return alert('Pesan dukungan tidak boleh kosong');
     if (!streamer?._id) return alert('Data streamer belum siap.');
@@ -2124,7 +2206,6 @@ const SupporterPage = () => {
         songData:     activeTab === 'song' ? songData : null,
         donorGifChoice: form.amount >= 50000 ? donorGifChoice : null,
         isMediaShare: isMediaShareTab,
-        songData: activeTab === 'song' ? songData : null,
         startTime: hasMedia && isYouTubeUrl(mediaUrl) && !/youtube\.com\/live\//i.test(mediaUrl)
           ? startTime
           : 0,
@@ -2136,6 +2217,10 @@ const SupporterPage = () => {
           price: selectedDonationItem.price,
           quantity: selectedDonationItem.quantity || 1 
         } : null,
+        // Voting opsional: hanya dikirim kalau donatur memilih opsi
+        pollVote: poll && pollOptionId
+          ? { pollId: poll._id, optionId: pollOptionId }
+          : null,
       };
 
       const res = await axios.post(`${BASE_URL}/api/midtrans/create-invoice`, payload);
@@ -2160,14 +2245,14 @@ const SupporterPage = () => {
     } catch (err) {
       console.error(err);
 
-      // ── BARU: Handle IP Blocked ────────────────────────────────────────────
+      // Handle IP Blocked
       if (err.response?.status === 403 && err.response?.data?.message === 'IP_BLOCKED') {
-        setIpBlocked(true); // ← trigger modal/state khusus
+        setIpBlocked(true);
         return;
       }
 
       const msg = err.response?.data?.message || 'Gagal membuat invoice.';
-      alert(msg);  // Donor akan lihat: "Video tidak dapat ditampilkan: Video dibatasi usia (18+)"
+      alert(msg);
     } finally {
       setLoading(false);
     }
@@ -2192,13 +2277,12 @@ const SupporterPage = () => {
   const showDonationItems = donationItemsMode !== 'amount_only' && donationItems.length > 0;
   const minDonate  = overlaySetting?.minDonate  || 1000;
   const maxDonate  = overlaySetting?.maxDonate  || 10000000;
+  // Minimal nominal agar dukungan dihitung sebagai suara (fallback ke minDonate)
+  const minVoteAmount = overlaySetting?.minVoteAmount || minDonate;
 
   if (maintenance?.supporter) return (
     <MaintenanceScreen title="Halaman dukungan - maintenance" subtitle="Sementara kamu tidak bisa mengirim dukungan. Coba lagi beberapa saat lagi." />
   );
-
-  // const donationItems     = overlaySetting?.donationItems     || [];
-  // const donationItemsMode = overlaySetting?.donationItemsEnabled ?? false;
 
   const quickAmounts = (
     streamer?.overlaySetting?.quickAmounts ||
@@ -2219,16 +2303,18 @@ const SupporterPage = () => {
   // ── Validasi tombol submit ─────────────────────────────────
   const isSubmitDisabled = (() => {
     if (loading) return true;
-    if (ytChecking) return true;          // ← tambah
-    if (ytBlockedReason) return true;     // ← tambah
+    if (ytChecking) return true;
+    if (ytBlockedReason) return true;
     if (!form.amount || form.amount < minDonate) return true;
     if (!form.message.trim() && activeTab !== 'voice' && activeTab !== 'song') return true;
 
-    // ⬅️ TAMBAHKAN INI - Validasi nama & email kalau belum login
+    // Validasi nama kalau belum login
     if (!isLoggedIn && !form.isAnonymous) {
       if (!form.donorName?.trim()) return true;
-      // if (!form.email?.trim()) return true;
     }
+
+    // Voting dipilih tapi nominal belum cukup
+    if (poll && pollOptionId && form.amount < minVoteAmount) return true;
 
     if (activeTab === 'song' && !songData) return true;
 
@@ -2246,10 +2332,12 @@ const SupporterPage = () => {
 
   // ── Hint teks kenapa tombol disabled ──────────────────────
   const submitHint = (() => {
-    if (ytChecking) return 'Mengecek video YouTube...';           // ← tambah
-    if (ytBlockedReason) return `Video diblokir: ${ytBlockedReason}`; // ← tambah
+    if (ytChecking) return 'Mengecek video YouTube...';
+    if (ytBlockedReason) return `Video diblokir: ${ytBlockedReason}`;
     if (!form.amount || form.amount < minDonate)
       return `Masukkan nominal min. Rp ${Number(minDonate).toLocaleString('id-ID')}`;
+    if (poll && pollOptionId && form.amount < minVoteAmount)
+      return `Nominal min. Rp ${Number(minVoteAmount).toLocaleString('id-ID')} untuk ikut voting`;
     if (!form.message.trim() && activeTab !== 'voice' && activeTab !== 'song')
         return 'Pesan dukungan tidak boleh kosong';
     if (activeTab === 'mediashare') {
@@ -2265,8 +2353,6 @@ const SupporterPage = () => {
       if (!songData)
         return 'Pilih lagu SoundCloud dulu';
     }
-    if (activeTab === 'song' && !songData)
-      return 'Pilih lagu SoundCloud dulu';
     if (activeTab === 'voice' && !form.voiceUrl?.trim())
       return 'Rekam atau upload voice message dulu';
     return null;
@@ -2695,7 +2781,6 @@ const SupporterPage = () => {
                     </div>
                   ) : !eligibleTrigger ? (
                     <div className="flex items-center gap-3 px-3.5 py-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
-                      {/* <span className="text-2xl flex-shrink-0">🔒</span> */}
                       <div>
                         <p className="text-xs font-black text-amber-700 dark:text-amber-400">Nominal belum cukup untuk Media Share</p>
                         <p className="text-[11px] text-amber-500 font-medium mt-0.5">Dukungan minimal Rp {Number(minMedia).toLocaleString('id-ID')} untuk mengirim media</p>
@@ -2765,6 +2850,17 @@ const SupporterPage = () => {
               )}
             </AnimatePresence>
 
+            {/* Voting opsional (poll aktif) */}
+            {poll && (
+              <PollVoteSection
+                poll={poll}
+                selectedId={pollOptionId}
+                onSelect={setPollOptionId}
+                minVoteAmount={minVoteAmount}
+                amount={form.amount}
+              />
+            )}
+
             {/* Login prompt */}
             <AnimatePresence>
               {!isLoggedIn && (
@@ -2808,13 +2904,14 @@ const SupporterPage = () => {
                   {activeTab === 'alert' && '🔔 '}
                   {activeTab === 'mediashare' && '🎬 '}
                   {activeTab === 'voice' && '🎙️ '}
+                  {poll && pollOptionId ? '🗳️ Vote + ' : ''}
                   {submitButtonText}
                 </>
               )}
             </motion.button>
           </motion.div>
 
-        </div>{/* end kolom kiri */}
+        </div>{/* end kolom tengah */}
 
          <div className="mt-8 mb-5 md:hidden flex items-center gap-2">
           <div className="flex-1 h-px bg-slate-100 dark:bg-slate-800" />
