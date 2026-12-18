@@ -1685,7 +1685,7 @@ const DonationItemPicker = ({ items = [], selectedItem, onSelect, mode = 'both' 
 const PollVoteSection = ({ poll, selectedId, onSelect, minVoteAmount, amount }) => (
   <div className="space-y-2">
     <label className="block text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-1">
-      Voting (opsional) 🗳️
+      Voting (opsional)
     </label>
     <div className="p-4 rounded-xl border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/60 dark:bg-indigo-900/20 space-y-3">
       <div className="flex items-start gap-2">
