@@ -2746,7 +2746,7 @@ const SupporterPage = () => {
             {/* Tab Content */}
             <AnimatePresence mode="wait">
               {activeTab === 'alert' && (
-                <motion.div key="tab-alert" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
+                <motion.div className='mb-3' key="tab-alert" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
                   {publicSounds.length > 0 && form.amount >= minDonate ? (
                     <QuickAudioSection publicSounds={publicSounds} selectedSound={form.soundUrl} onSoundChange={(url) => setForm({ ...form, soundUrl: url })} amount={form.amount} />
                   ) : form.amount > 0 && form.amount < minDonate ? (
