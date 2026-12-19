@@ -1,6 +1,6 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { Copy, CheckCircle2, Download, QrCode, Save, RotateCcw } from 'lucide-react';
+import { CheckCircle2, Copy, Download, QrCode, RotateCcw, Save } from 'lucide-react';
 import QRCode from 'qrcode';
+import { useCallback, useEffect, useState } from 'react';
 
 const DEFAULT_QR_CONFIG = {
   darkColor: '#000000',
@@ -296,7 +296,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
     }
   }, [username]);
 
-  const donateUrl = `https://taptiptup.vercel.app/donate/${username}`;
+  const donateUrl = `https://taptiptup.web.id/donate/${username}`;
   const widgetUrl = `${window.location.origin}/widget/${overlayToken}/qrcode`;
 
   const upd = (key, val) => setCfg(prev => ({ ...prev, [key]: val }));

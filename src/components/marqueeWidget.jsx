@@ -23,7 +23,7 @@ const MarqueeWidget = () => {
   const posRef   = useRef(0);
   const lastRef  = useRef(null);
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const API_URL = 'https://server-taptiptup.web.id';
 
   const fetchData = async () => {
     try {

@@ -50,7 +50,7 @@ const QrCodeWidget = () => {
     })
       .then(res => {
         const uname = res.data?.username || '';
-        setDonateUrl(`https://taptiptup.vercel.app/donate/${uname}`);
+        setDonateUrl(`https://taptiptup.web.id/donate/${uname}`);
       })
       .catch(() => console.error('Failed to fetch qrcode data'));
   }, [token]);

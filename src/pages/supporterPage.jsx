@@ -1683,7 +1683,7 @@ const DonationItemPicker = ({ items = [], selectedItem, onSelect, mode = 'both' 
 // POLL VOTE SECTION (BARU)
 // ============================================================
 const PollVoteSection = ({ poll, selectedId, onSelect, minVoteAmount, amount }) => (
-  <div className="space-y-2">
+  <div className="space-y-2 mb-3">
     <label className="block text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-1">
       Voting (opsional)
     </label>

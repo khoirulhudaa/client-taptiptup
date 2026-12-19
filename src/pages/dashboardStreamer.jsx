@@ -5561,10 +5561,10 @@ const handleChangePin = async () => {
                         <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">💝</div>
                         <div className='flex-1 min-w-0'>
                           <label className="block text-[10px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">MY DONATE URL</label>
-                          <input readOnly value={`https://taptiptup.vercel.app/donate/${user.username}`} aria-label="URL halaman dukungan" className="w-[86%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden truncate" />
+                          <input readOnly value={`https://taptiptup.web.id/donate/${user.username}`} aria-label="URL halaman dukungan" className="w-[86%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden truncate" />
                         </div>
                         <div className="flex gap-3">
-                          <button onClick={() => copyToClipboard(`https://taptiptup.vercel.app/donate/${user.username}`)} className="
+                          <button onClick={() => copyToClipboard(`https://taptiptup.web.id/donate/${user.username}`)} className="
                           text-slate-900 dark:text-white 
                           -translate-y-[3px] translate-x-[-3px]
                           [box-shadow:4px_6px_0_#f1f5f9]

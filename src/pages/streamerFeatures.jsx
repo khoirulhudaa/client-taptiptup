@@ -626,7 +626,7 @@ const LeaderboardPanel = ({ settings, onChange }) => {
 const QRCodePanel = ({ settings, onChange }) => {
   const [qrUrl, setQrUrl] = useState("");
   const username = settings.username || "streamer";
-  const donateUrl = `https://taptiptup.vercel.app/donate/${username}`;
+  const donateUrl = `https://taptiptup.web.id/donate/${username}`;
 
   useEffect(() => {
     const encoded = encodeURIComponent(settings.qrCustomUrl || donateUrl);
