@@ -2811,8 +2811,8 @@ const SupporterPage = () => {
                         </p>
                         <ul className="space-y-1.5">
                           {[
-                            { icon: '🔞', text: 'Konten dewasa yang belum dibatasi usia oleh YouTube' },
-                            { icon: '🩸', text: 'Konten kekerasan / gore yang tidak dibatasi YouTube' },
+                            { icon: '🔞', text: 'Konten dewasa yang dibatasi usia oleh YouTube' },
+                            { icon: '🩸', text: 'Konten kekerasan / gore yang dibatasi YouTube' },
                             { icon: '🚫', text: 'Video yang di blokir oleh negara' },
                           ].map(({ icon, text }) => (
                             <li key={text} className="flex items-start gap-2 text-[11px] font-bold text-amber-700 dark:text-amber-400">
@@ -2912,14 +2912,6 @@ const SupporterPage = () => {
           </motion.div>
 
         </div>{/* end kolom tengah */}
-
-         <div className="mt-8 mb-5 md:hidden flex items-center gap-2">
-          <div className="flex-1 h-px bg-slate-100 dark:bg-slate-800" />
-          <span className="text-[11px] font-black text-slate-300 dark:text-slate-500 uppercase tracking-widest">
-            Informasi lainnya
-          </span>
-          <div className="flex-1 h-px bg-slate-100 dark:bg-slate-800" />
-        </div>
 
         {/* KOLOM KANAN */}
         {overlaySetting?.showLeaderboardOnDonate && (
