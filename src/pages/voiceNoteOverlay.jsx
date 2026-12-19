@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import * as Ably from 'ably';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 
 const formatRp = (n) => {
   if (n >= 1000000) return `${(n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1)}jt`;

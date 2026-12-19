@@ -305,13 +305,13 @@ const GhostAlertPage = () => {
     if (!isSuperAdmin) return;
     setLoadingStreamers(true);
     axios
-      .get(`${import.meta.env.VITE_API_URL}/api/midtrans/admin/users`, {
+      .get(`${'https://server-taptiptup.web.id'}/api/midtrans/admin/users`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       })
       .then((res) => setStreamers(res.data?.users || res.data || []))
       .catch(() =>
         axios
-          .get(`${import.meta.env.VITE_API_URL}/api/overlay/admin/streamers`, {
+          .get(`${'https://server-taptiptup.web.id'}/api/overlay/admin/streamers`, {
             headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
           })
           .then((res) => setStreamers(res.data || []))
@@ -327,7 +327,7 @@ const GhostAlertPage = () => {
     setSending(true);
     try {
       await axios.post(
-      `${import.meta.env.VITE_API_URL}/api/midtrans/ghost-alert`,
+      `${'https://server-taptiptup.web.id'}/api/midtrans/ghost-alert`,
         {
           targetUserId: form.targetUserId,
           donorName: form.donorName || 'SuperAdmin',

@@ -4,19 +4,16 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
   Ban,
-  ChevronDown,
   Clock,
   Loader2,
-  Plus,
   PlusCircle,
   Search,
   Shield,
-  Trash2,
-  X,
+  Trash2
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 const getToken = () => localStorage.getItem('token');
 const authHeader = () => ({ Authorization: `Bearer ${getToken()}` });
 

@@ -9,7 +9,7 @@ import { useParams } from 'react-router-dom';
 import * as Ably from 'ably'
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 
 const COLORS = ['#6366f1', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ef4443'];
 

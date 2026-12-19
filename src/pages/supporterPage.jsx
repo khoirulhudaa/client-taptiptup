@@ -9,24 +9,24 @@ import {
   Heart,
   ImageIcon, Loader2,
   Lock,
-  Search,
   LogOut,
   Mail,
   Mic,
+  Moon,
   Music,
-  Monitor,
-  Moon, Sun,
+  Search,
+  Sun,
   User,
-  Video, X,
+  Video,
   Vote,
+  X
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Badge from '../components/badge';
-import { VoiceRecorder } from '../components/voiceOver';
-import { useTheme } from '../hooks/useTheme';
-import { useMaintenance } from '../hooks/useMaintenance';
 import MaintenanceScreen from '../components/MaintenanceScreen';
+import { VoiceRecorder } from '../components/voiceOver';
+import { useMaintenance } from '../hooks/useMaintenance';
+import { useTheme } from '../hooks/useTheme';
 
 // ============================================================
 // DETEKSI ENVIRONMENT
@@ -41,7 +41,7 @@ const SNAP_URL = isProduction
   ? 'https://app.midtrans.com/snap/snap.js'
   : 'https://app.sandbox.midtrans.com/snap/snap.js';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 
 axios.interceptors.response.use(
   (res) => res,
@@ -1739,7 +1739,7 @@ const GifRecommendation = ({ message, onSelect }) => {
   const debounceRef = useRef(null);
 
   // Giphy public beta key — ganti dengan API key kamu
-  const GIPHY_KEY = import.meta.env.VITE_GIPHY_API_KEY || 'dc6zaTOxFJmzC';
+  const GIPHY_KEY = 'hJTY7ASsTH2R6GCrcIJzJi58NqkeXQsE';
 
   const GIF_STOP_WORDS = [
     'aku','ku','kamu','kau','mu','dia','nya','kita','kami','mereka','aja','saja',

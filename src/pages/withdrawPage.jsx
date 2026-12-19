@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import TwoFactorSetup from './twofactorSetup';
 import { v4 as uuidv4 } from 'uuid';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
 
 const fetchProfile = async () => (await axios.get(`${BASE_URL}/api/overlay/settings`, { headers: authHeader() })).data;

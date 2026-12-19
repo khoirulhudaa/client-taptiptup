@@ -61,7 +61,7 @@ export default function SuggestionForm({ C }) {
         return;
       }
 
-      const res = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/suggestions`, {
+      const res = await fetch(`${'https://server-taptiptup.web.id' || ""}/api/suggestions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

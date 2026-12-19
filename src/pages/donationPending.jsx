@@ -38,11 +38,8 @@ const DonationPending = () => {
     }
 
     const script = document.createElement('script');
-    script.src =
-      import.meta.env.VITE_NODE_ENV === 'production'
-        ? 'https://app.midtrans.com/snap/snap.js'
-        : 'https://app.sandbox.midtrans.com/snap/snap.js';
-    script.setAttribute('data-client-key', import.meta.env.VITE_MIDTRANS_CLIENT_KEY);
+    script.src = 'https://app.midtrans.com/snap/snap.js';
+    script.setAttribute('data-client-key', 'Mid-client-cZ27QYXLEKK7gd1r');
     script.onload = () => setSnapReady(true);
     document.head.appendChild(script);
   }, []);
@@ -53,7 +50,7 @@ const DonationPending = () => {
 
     const checkStatus = async () => {
       try {
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/midtrans/status/${orderId}`);
+        const res = await fetch(`${'https://server-taptiptup.web.id'}/api/midtrans/status/${orderId}`);
         const data = await res.json();
         if (data.transaction_status === 'settlement') {
           localStorage.removeItem('midtrans_pending_order_id');
@@ -281,7 +278,7 @@ const DonationPending = () => {
                     if (!orderId) return showModal('error', 'Order ID tidak ditemukan', 'Coba refresh halaman atau buat dukungan baru');
                     setChecking(true);
                     try {
-                      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/midtrans/status/${orderId}`);
+                      const res = await fetch(`${'https://server-taptiptup.web.id'}/api/midtrans/status/${orderId}`);
                       const data = await res.json();
                       if (data.transaction_status === 'settlement') {
                         localStorage.removeItem('midtrans_pending_order_id');

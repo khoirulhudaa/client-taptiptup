@@ -20,7 +20,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
 import { Subath1, Subath2 } from './subathonWidget';
 import { Miles1, Miles2 } from './milestoneWidget';

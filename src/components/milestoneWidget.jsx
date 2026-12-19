@@ -4,7 +4,7 @@
 // import axios from 'axios';
 // import { Target } from 'lucide-react';
 
-// const BASE_URL = import.meta.env.VITE_API_URL;
+// const BASE_URL = 'https://server-taptiptup.web.id';
 // const BASE_WIDTH = 600; // lebar desain asli
 
 // // ── Miles 1 (default) ──────────────────────────────────────
@@ -227,7 +227,7 @@ import * as Ably from 'ably';
 import axios from 'axios';
 import { Target } from 'lucide-react';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 const BASE_WIDTH = 600;
 
 export const Miles1 = ({ displayList, totalDonation, color, bgcolor, textcolor, width = 600 }) => {

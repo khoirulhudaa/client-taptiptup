@@ -5,17 +5,15 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 
-const isProduction = import.meta.env.VITE_NODE_ENV === 'production';
+const isProduction = true;
 
-const MIDTRANS_CLIENT_KEY = isProduction
-  ? import.meta.env.VITE_MIDTRANS_CLIENT_KEY
-  : import.meta.env.VITE_DEV_MIDTRANS_CLIENT_KEY;
+const MIDTRANS_CLIENT_KEY = 'Mid-client-cZ27QYXLEKK7gd1r';
 
 const SNAP_URL = isProduction
   ? 'https://app.midtrans.com/snap/snap.js'
   : 'https://app.sandbox.midtrans.com/snap/snap.js';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = 'https://server-taptiptup.web.id';
 
 const getToken   = () => localStorage.getItem('token');
 const getPayload = () => {
