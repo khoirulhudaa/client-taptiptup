@@ -707,7 +707,7 @@ function Marquee({ C }) {
 
 const PLATFORMS = [
   { name: "Saweria",    feeDonate: 5.0,  feeWd: 5000,  feeWdLabel: "Rp 5.000", feeMaintenance: "Rp. 10.000",  winner: true },
-  { name: "TapTipTup", feeDonate: 3.0,  feeWd: 3500,  feeWdLabel: "Rp 4.000" },
+  { name: "TapTipTup", feeDonate: 3.5,  feeWd: 4000,  feeWdLabel: "Rp 4.000" },
   { name: "Sociabuzz",  feeDonate: 5.0,  feeWd: 4500,  feeWdLabel: "Rp 4.500", winner: true },
   // { name: "TipTap",  feeDonate: 3.0,  feeWd: 6.500,  feeWdLabel: "Rp 6.500" },
 ];
@@ -825,7 +825,7 @@ function OverlayCustom({ C }) {
                 style={{
                   // padding: "36px 28px",
                   // borderRight: i < ITEMS.length - 1 ? "1px solid rgba(255,255,255,0.1)" : "none",
-                  background: i % 2 === 0 ? "#0d2b45" : "#0d2b45",
+                  background: "#0d2b45",
                   position: "relative",
                   borderRadius: 14,
                   // borderRight: !isLast ? `1px solid ${C.line}` : "none",

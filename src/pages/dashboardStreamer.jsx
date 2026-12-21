@@ -2069,16 +2069,12 @@ const MediaTriggersEditor = ({ triggers, onChange, saveSettingsMutation, setting
             <button onClick={() => remove(i)} className="cursor-pointer active:scale-[0.99] text-red-400 hover:text-red-600 transition-colors p-1"><Trash2 size={15} /></button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {[['Label', 'label', t.label, 'text', 'contoh: Sultan Alert'], ['Min-Nominal', 'minAmount', t.minAmount, 'number', '']].map(([lbl, key, val, type, ph]) => (
-              <InputField
-                key={key}
-                label={lbl}
-                type={type}
-                value={val}
-                placeholder={ph}
-                onChange={v => update(i, key, type === 'number' ? Number(v) : v)}
-              />
-            ))}
+            <InputField
+              label="Label"
+              value={t.label}
+              placeholder="contoh: Sultan Alert"
+              onChange={v => update(i, 'label', v)}
+            />
           </div>
           <div className="grid grid-cols-3 gap-3">
             {mediaTypeOptions.map(opt => (
@@ -5430,16 +5426,46 @@ const handleChangePin = async () => {
                     {/* <IconPresetPicker value={settings.customIcon} onChange={v => upd('customIcon', v)} /> */}
 
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
-                        {[
-                          { key: 'primaryColor',   label: 'Background',  fallback: '#2e2f42' },
-                          { key: 'highlightColor', label: 'Nominal', fallback: '#ffffff' },
-                          { key: 'textColor',      label: 'Teks',        fallback: '#ffffff' },
-                        ].map(({ key, label, fallback }) => (
-                          <ColorInput key={key} id={`color-${key}`} label={label} value={settings[key] || fallback} onChange={v => upd(key, v)} />
-                        ))}
-                        <ColorInput id="color-borderColor" label="Warna Border" value={settings.borderColor || '#ffffff26'} onChange={v => upd('borderColor', v)} allowAlpha={true} />
-                        <ColorInput id="color-progressBarColor" label="Progress" value={settings.progressBarColor || '#39ff14'} onChange={v => upd('progressBarColor', v)} />
-                      </div>
+  {[
+    { key: 'primaryColor',   label: 'Background', fallback: '#2e2f42' },
+    { key: 'highlightColor', label: 'Nominal',    fallback: '#ffffff' },
+    { key: 'textColor',      label: 'Teks',       fallback: '#ffffff' },
+  ].map(({ key, label, fallback }) => (
+    <ColorInput key={key} id={`color-${key}`} label={label} value={settings[key] || fallback} onChange={v => upd(key, v)} />
+  ))}
+
+  <ColorInput id="color-borderColor" label="Warna Border" value={settings.borderColor || '#ffffff26'} onChange={v => upd('borderColor', v)} allowAlpha={true} />
+  <ColorInput id="color-progressBarColor" label="Progress" value={settings.progressBarColor || '#39ff14'} onChange={v => upd('progressBarColor', v)} />
+
+  {/* Preset Warna Siap Pakai: di sebelah Progress */}
+<div className="flex flex-col gap-3 min-w-0">
+  <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+    Preset Warna Siap Pakai
+  </label>
+  <div className="flex h-11 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {ALERT_PRESETS.map(preset => (
+      <button
+        key={preset.id}
+        type="button"
+        onClick={() => {
+          upd('primaryColor',   preset.primaryColor);
+          upd('highlightColor', preset.highlightColor);
+          upd('textColor',      preset.textColor);
+          upd('borderColor',    preset.borderColor);
+        }}
+        className="h-11 flex-1 shrink-0 min-w-max px-3 rounded-xl border-2 cursor-pointer transition-all hover:brightness-125 active:scale-[0.98] uppercase text-[11px] font-semibold whitespace-nowrap"
+        style={{
+          borderColor: preset.highlightColor + '60',
+          background: preset.primaryColor,
+          color: preset.highlightColor,
+        }}
+      >
+        {preset.name}
+      </button>
+    ))}
+  </div>
+</div>
+</div>
                        <div className='w-full px-1'>
                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
                           className="
@@ -5478,9 +5504,28 @@ const handleChangePin = async () => {
                     
                     <div id="tour-min-max-dukungan" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-xl backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                         <SectionHeader icon={<BadgeDollarSign size={20} />} title={`Nominal Dukungan`} color="bg-red-600" />
-                        <div className='grid grid-cols-1 md:space-y-0 md:grid-cols-2 gap-3'>
-                          <InputField label="Minimal" type="number" value={settings.minDonate} onChange={v => upd('minDonate', v)} />
-                          <InputField label="Maksimal" type="number" value={settings.maxDonate} onChange={v => upd('maxDonate', v)} />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          <InputField label="Nominal Alert" value={settings.minDonate} onChange={v => upd('minDonate', v)} />
+
+                          <InputField label="Nominal Song" value={settings.songRequestMinAmount} onChange={v => upd('songRequestMinAmount', v)} placeholder="10.000" />
+
+                          {(settings.mediaTriggers?.length
+                            ? settings.mediaTriggers
+                            : [{ minAmount: '', mediaType: 'both', label: '' }]
+                          ).map((trigger, i, list) => (
+                            <InputField
+                              key={i}
+                              label={list.length > 1 ? `Nominal Media ${i + 1}` : 'Nominal Media'}
+                              value={trigger.minAmount}
+                              placeholder="50.000"
+                              onChange={v => {
+                                if (!settings.mediaTriggers?.length && v === '') return;
+                                upd('mediaTriggers', list.map((t, idx) => idx === i ? { ...t, minAmount: Number(v) } : t));
+                              }}
+                            />
+                          ))}
+
+                          <InputField label="Nominal Maksimal" value={settings.maxDonate} onChange={v => upd('maxDonate', v)} />
                         </div>
                          <div className='w-full px-1'>
                           <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
@@ -5581,37 +5626,39 @@ const handleChangePin = async () => {
                             </button>
                         </div>
                       </div>
-                      {[
-                        { label: 'URL ALERT - ALL SLOT', emoji: '🔔', url: user.overlayUrl },
-                        { label: 'URL MEDIASHARE - OBS',      emoji: '🎬', url: `${window.location.origin}/overlay/${user.overlayToken}/mediashare` },
-                        { label: 'URL VOICE NOTE - OBS',      emoji: '🎙️', url: `${window.location.origin}/overlay/${user.overlayToken}/voice` },
-                        { label: 'URL COMBINED', emoji: '🧩', url: `${window.location.origin}/overlay/${user.overlayToken}/combined` }
-                      ].map(({ label, emoji, url }) => (
-                        <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-4 px-3 rounded-xl  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
-                          <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">{emoji}</div>
-                          <div className='flex-1 min-w-0 relative top-[3px]'>
-                            <label className="block text-[10px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">{label}</label>
-                            <input readOnly value={url} aria-label={`URL ${label}`} className="w-[90%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis" />
+                      <div className="!mt-[21px] grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                        {[
+                          { label: 'URL ALERT - ALL SLOT', emoji: '🔔', url: user.overlayUrl },
+                          { label: 'URL MEDIASHARE - OBS',      emoji: '🎬', url: `${window.location.origin}/overlay/${user.overlayToken}/mediashare` },
+                          { label: 'URL VOICE NOTE - OBS',      emoji: '🎙️', url: `${window.location.origin}/overlay/${user.overlayToken}/voice` },
+                          { label: 'URL COMBINED', emoji: '🧩', url: `${window.location.origin}/overlay/${user.overlayToken}/combined` }
+                        ].map(({ label, emoji, url }) => (
+                          <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-4 px-3 rounded-xl  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
+                            <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">{emoji}</div>
+                            <div className='flex-1 min-w-0 relative top-[3px]'>
+                              <label className="block text-[10px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">{label}</label>
+                              <input readOnly value={url} aria-label={`URL ${label}`} className="w-[90%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis" />
+                            </div>
+                            <div className="flex gap-3">
+                              <button onClick={() => copyToClipboard(url)} className="
+                              text-slate-900 dark:text-white 
+                                -translate-y-[3px] translate-x-[-3px]
+                                [box-shadow:4px_6px_0_#f1f5f9]
+                                dark:[box-shadow:4px_4px_0_#99a3b1]
+                                hover:translate-y-0 hover:translate-x-0
+                                border border-slate-300
+                                hover:[box-shadow:0_0_0_#f1f5f9]
+                                dark:hover:[box-shadow:0_0_0_#94a3b8]
+                                active:translate-y-[2px] active:translate-x-[2px]
+                                active:[box-shadow:none]
+                                active:bg-slate-300 dark:active:bg-slate-800
+                              cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl  transition-all flex-shrink-0">
+                                <Copy size={15} />
+                              </button>
+                            </div>
                           </div>
-                          <div className="flex gap-3">
-                            <button onClick={() => copyToClipboard(url)} className="
-                             text-slate-900 dark:text-white 
-                              -translate-y-[3px] translate-x-[-3px]
-                              [box-shadow:4px_6px_0_#f1f5f9]
-                              dark:[box-shadow:4px_4px_0_#99a3b1]
-                              hover:translate-y-0 hover:translate-x-0
-                              border border-slate-300
-                              hover:[box-shadow:0_0_0_#f1f5f9]
-                              dark:hover:[box-shadow:0_0_0_#94a3b8]
-                              active:translate-y-[2px] active:translate-x-[2px]
-                              active:[box-shadow:none]
-                              active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl  transition-all flex-shrink-0">
-                              <Copy size={15} />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
 
                     {/* GANTI OVERLAY TOKEN */}
@@ -5854,14 +5901,14 @@ const handleChangePin = async () => {
                     </div>
 
                     <div className='bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3'>
-                      <InputField
+                      {/* <InputField
                         label="Min. Nominal"
                         type="number"
                         placeholder="10.000"
                         value={settings.songRequestMinAmount}
                         onChange={v => upd('songRequestMinAmount', v === '' ? '' : Number(v))}
-                      />
-                      <div className='mt-5'>
+                      /> */}
+                      <div>
                         <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block mb-2">
                           Volume Player ({settings.songRequestVolume ?? 80}%)
                         </label>
