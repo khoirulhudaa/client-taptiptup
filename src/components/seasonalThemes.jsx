@@ -1,5 +1,5 @@
 // src/components/seasonalThemes.jsx
-// Tema musiman: Natal & Tahun Baru
+// Tema musiman: Natal, Tahun Baru & Idul Fitri
 
 const THEMES = {
   christmas: {
@@ -22,6 +22,14 @@ const THEMES = {
     edge: 'linear-gradient(135deg, #a78bfa, rgba(255,255,255,.12) 35%, rgba(255,255,255,.08) 65%, #f472b6)',
     accent: '#f9a8d4',
     bar: 'linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #fbbf24)',
+  },
+  eid: {
+    icon: '🕌',
+    base: '#0a3d31',
+    glow: ['rgba(16,185,129,.45)', 'rgba(251,191,36,.3)'],
+    edge: 'linear-gradient(135deg, #fbbf24, rgba(255,255,255,.15) 35%, rgba(255,255,255,.1) 65%, #fde047)',
+    accent: '#fde047',
+    bar: 'linear-gradient(90deg, #84cc16, #fde047, #fbbf24)',
   },
 };
 
@@ -262,6 +270,55 @@ const Fireworks = () => (
   </div>
 );
 
+// ketupat: tali, anyaman belah ketupat, dan dua pita (titik gantung di 0,0)
+const Ketupat = ({ x, y, string = 6, size = 1 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <line x1="0" y1="0" x2="0" y2={string} stroke="#fde68a" strokeWidth="1" />
+    <g transform={`translate(0 ${string}) scale(${size})`}>
+      <g transform="translate(0 11) rotate(45)">
+        <rect x="-8" y="-8" width="16" height="16" rx="1.5" fill="#84cc16" stroke="#fde047" strokeWidth="1.2" />
+        <path d="M-2.7 -8 V8 M2.7 -8 V8 M-8 -2.7 H8 M-8 2.7 H8" stroke="#ecfccb" strokeWidth="1" />
+      </g>
+      <path d="M0 22 L-4 31 M0 22 L4 31" stroke="#bef264" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  </g>
+);
+
+const LAMPS = ['#fde047', '#fb7185', '#67e8f9'];
+
+// tali lampu kerlap-kerlip + ketupat berayun
+const EidGarland = () => (
+  <svg width="100%" height="46" viewBox="0 0 460 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true"
+    style={{ display: 'block', position: 'relative', marginBottom: -6 }}>
+    <path d="M0 4 Q57.5 22 115 4 Q172.5 22 230 4 Q287.5 22 345 4 Q402.5 22 460 4" fill="none" stroke="#fde68a" strokeWidth="1.2" />
+    {Array.from({ length: 19 }, (_, i) => {
+      const x = 14 + i * 24;
+      const color = LAMPS[i % LAMPS.length];
+      return (
+        <circle key={x} cx={x} cy={wireY(x) + 4} r="3.5" fill={color}
+          style={{ filter: `drop-shadow(0 0 5px ${color})`, animation: `st-blink 1s ease-in-out ${(i % 3) * 0.33}s infinite` }} />
+      );
+    })}
+    {[115, 230, 345].map((x, i) => (
+      <g key={x} style={{ transformOrigin: `${x}px 4px`, animation: `st-swing ${2.6 + i * 0.4}s ease-in-out ${-i * 0.6}s infinite` }}>
+        <Ketupat x={x} y={4} string={6} size={0.95} />
+      </g>
+    ))}
+  </svg>
+);
+
+// pengganti topi di pojok kiri atas: bulan sabit dan bintang
+const Crescent = () => (
+  <svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true" style={{
+    position: 'absolute', top: 0, left: 0, zIndex: 3, pointerEvents: 'none',
+    transform: 'rotate(-12deg)', filter: 'drop-shadow(0 0 6px rgba(253,224,71,.7))',
+  }}>
+    <path d="M28 4 A20 20 0 1 0 43 34 A16 16 0 1 1 28 4 Z" fill="#fbbf24" stroke="#fff7d6" strokeWidth="1.5" />
+    <path d="M35 12 l2.2 4.8 5.2 .6 -3.9 3.5 1.1 5.1 -4.6 -2.6 -4.6 2.6 1.1 -5.1 -3.9 -3.5 5.2 -.6z" fill="#fff7d6"
+      style={{ animation: 'st-blink 1.2s ease-in-out infinite' }} />
+  </svg>
+);
+
 export const SeasonalAlertCard = ({
   theme,
   donorName,
@@ -274,11 +331,12 @@ export const SeasonalAlertCard = ({
   const t = THEMES[theme];
   if (!t) return null;
   const isXmas = theme === 'christmas';
+  const isEid = theme === 'eid';
 
   return (
     // pembungkus memberi ruang untuk topi di pojok kiri atas
     <div style={{ position: 'relative', width: '100%', minWidth: 320, boxSizing: 'border-box', paddingTop: 22, paddingLeft: 10 }}>
-    {isXmas ? <SantaHat /> : <PartyHat />}
+    {isXmas ? <SantaHat /> : isEid ? <Crescent /> : <PartyHat />}
     <div style={{
       boxSizing: 'border-box', padding: t.edgeWidth || 1.5, borderRadius: 22,
       background: t.edge, color: '#fff', textAlign: 'left',
@@ -287,9 +345,9 @@ export const SeasonalAlertCard = ({
       <style>{KEYFRAMES}</style>
       <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 20.5, background: t.base }}>
         <Glow colors={t.glow} />
-        {isXmas ? <Snow /> : <><Sparkles /><Fireworks /><Confetti /></>}
+        {isXmas ? <Snow /> : isEid ? <Sparkles /> : <><Sparkles /><Fireworks /><Confetti /></>}
 
-        {isXmas ? <Garland /> : <PartyGarland />}
+        {isXmas ? <Garland /> : isEid ? <EidGarland /> : <PartyGarland />}
 
         {media && (
           <div style={{ position: 'relative', padding: 8, paddingBottom: 0 }}>

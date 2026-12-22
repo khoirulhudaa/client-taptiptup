@@ -158,7 +158,7 @@ const renderIconPreview = (customIcon, size = 20) => {
 
 import { SeasonalAlertCard, isSeasonalTheme } from '../components/seasonalThemes';
 
-const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru' };
+const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru', eid: '🌙 Idul Fitri' };
 
 // penanda tema yang sedang dipakai: centang di pojok kanan atas
 const ActiveMark = () => (
@@ -177,7 +177,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
   const timerRef = useRef(null);
   const donorIdxRef = useRef(0);
   // tab awal: kalau tema aktif musiman (Natal / Tahun Baru), langsung buka tab itu
-  const [previewMode, setPreviewMode] = useState(() => (SEASONAL_TABS[settings.theme] ? settings.theme : 'alert')); // 'alert' | 'media' | 'christmas' | 'newYear'
+  const [previewMode, setPreviewMode] = useState(() => (SEASONAL_TABS[settings.theme] ? settings.theme : 'alert')); // 'alert' | 'media' | 'christmas' | 'newYear' | 'eid'
   const [mediaUrl, setMediaUrl] = useState('https://picsum.photos/400/300');
 
   const MEDIA_PRESETS = [
@@ -441,7 +441,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
   const theme = settings.theme || 'modern';
   // const dur   = currentDonor ? getDuration(settings, currentDonor.amount) : 5;
 
-  // tab yang berisi tema aktif: Natal/Tahun Baru -> tab itu; tema biasa -> Alert OBS & Media share
+  // tab yang berisi tema aktif: Natal/Tahun Baru/Idul Fitri -> tab itu; tema biasa -> Alert OBS & Media share
   const tabInUse = (id) => (SEASONAL_TABS[settings.theme] ? id === settings.theme : id === 'alert' || id === 'media');
 
   const handleFullScreen = () => { testFullScreen(); setIsFullscreen(!isFullscreen); };
@@ -907,7 +907,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {/* Tab switcher */}
       <div className="flex gap-2.5">
         {/* Tab switcher */}
-        <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
           {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
             ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
               <button key={tab.id} onClick={() => {
