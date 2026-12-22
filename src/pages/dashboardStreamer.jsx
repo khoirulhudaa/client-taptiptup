@@ -2068,7 +2068,7 @@ const MediaTriggersEditor = ({ triggers, onChange, saveSettingsMutation, setting
             <span className="font-black text-slate-700 dark:text-slate-200 text-sm">{t.label || `Media Alert ${i + 1}`}</span>
             <button onClick={() => remove(i)} className="cursor-pointer active:scale-[0.99] text-red-400 hover:text-red-600 transition-colors p-1"><Trash2 size={15} /></button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3">
             <InputField
               label="Label"
               value={t.label}
@@ -5661,6 +5661,9 @@ const handleChangePin = async () => {
                       </div>
                     </div>
 
+                    {/* Filter kata */}
+                    <BannedWordsEditor saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
+
                     {/* GANTI OVERLAY TOKEN */}
                     <div id="tour-ganti-token" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                       <SectionHeader icon={<Link size={18} />} title="Ganti Overlay Token" color="bg-violet-500" />
@@ -5847,9 +5850,6 @@ const handleChangePin = async () => {
                     api={api}
                     activeSlot={activeSlot}
                   />
-
-                  {/* Filter kata */}
-                  <BannedWordsEditor saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
                 </motion.div>
               )}
 
