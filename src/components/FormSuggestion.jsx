@@ -148,27 +148,28 @@ export default function SuggestionForm() {
 }
 
 const CSS = `
-.ttxf{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:clamp(90px,10vw,140px) 6vw;background:#000;color:#fff;border-top:1px solid #27272a;font-family:'Space Grotesk',sans-serif}
+.ttxf{display:flex;flex-direction:column;align-items:center;gap:48px;padding:clamp(90px,10vw,140px) 6vw;background:#000;color:#fff;text-align:center;border-top:1px solid #27272a;font-family:'Space Grotesk',sans-serif}
+.ttxf>div{width:100%;max-width:100vw}
 .ttxf small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a1a1aa}
 .ttxf h2{font-size:clamp(34px,6vw,76px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:14px 0 24px}
 .ttxf h3{font-size:clamp(22px,2.6vw,32px);font-weight:500;margin:0 0 10px}
 .ttxf p{color:#a1a1aa;line-height:1.7;margin:0}
 .ttxf form{display:flex;flex-direction:column}
 .ttxf-label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a1a1aa;margin-bottom:12px}
-.ttxf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.ttxf-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px}
 .ttxf-chips button{padding:9px 16px;background:transparent;border:1px solid #3f3f46;color:#a1a1aa;font:500 13px 'Space Grotesk',sans-serif;cursor:pointer;transition:.2s}
 .ttxf-chips button:hover{color:#fff;border-color:#fff}
 .ttxf-chips button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#000}
-.ttxf input,.ttxf textarea{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #3f3f46;border-radius:0;padding:0 0 14px;margin-bottom:36px;color:#fff;font:300 18px 'Space Grotesk',sans-serif;outline:none;transition:border-color .2s}
+.ttxf input,.ttxf textarea{width:100%;box-sizing:border-box;background:#09090b;border:1px solid #3f3f46;border-radius:10px;padding:14px 16px;margin-bottom:24px;color:#fff;font:300 16px 'Space Grotesk',sans-serif;text-align:left;outline:none;transition:border-color .2s}
 .ttxf textarea{resize:vertical}
 .ttxf input::placeholder,.ttxf textarea::placeholder{color:#52525b}
 .ttxf input:focus,.ttxf textarea:focus{border-color:#a5f3fc}
 .ttxf button:focus-visible{outline:2px solid #a5f3fc;outline-offset:2px}
-.ttxf-btn{align-self:flex-start;padding:14px 30px;background:#fff;color:#000;border:1px solid #fff;font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.ttxf-btn{align-self:center;padding:14px 30px;background:#fff;color:#000;border:1px solid #fff;font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s}
 .ttxf-btn:hover:not(:disabled){background:transparent;color:#fff}
 .ttxf-btn:disabled{opacity:.5;cursor:not-allowed}
-.ttxf-error{margin-bottom:24px;padding:12px 16px;border-left:2px solid #f87171;color:#f87171;font-size:13px}
+.ttxf-error{margin-bottom:24px;padding:12px 16px;border:1px solid #7f1d1d;border-radius:10px;color:#f87171;font-size:13px}
 .ttxf-done{border-top:1px solid #27272a;padding-top:32px}
 .ttxf-done .ttxf-btn{margin-top:32px}
-@media(max-width:768px){.ttxf{grid-template-columns:1fr;gap:56px}}
+@media(max-width:768px){.ttxf{gap:40px}}
 `;

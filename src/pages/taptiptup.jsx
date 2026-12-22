@@ -5643,7 +5643,7 @@ function OverlayCustomizer({ C }) {
         />
       </div>
  
-      <div className="md:w-[83vw] w-[90vw]" style={{ position: "relative", zIndex: 10, margin: "0 auto" }}>
+      <div className="md:w-[88vw] w-[90vw]" style={{ position: "relative", zIndex: 10, margin: "0 auto" }}>
 
         <Reveal style={{ textAlign: "center", marginBottom: 48 }}>
           <Kicker C={C}>Kustomisasi Overlay</Kicker>
@@ -6088,7 +6088,7 @@ html{scroll-behavior:smooth}
 .ttx h1{font-size:clamp(52px,12vw,180px);font-weight:500;letter-spacing:-.05em;line-height:1;margin:0}
 .ttx-hero p{font-size:clamp(15px,2vw,22px);color:#d4d4d8;margin:18px 0 32px}
 .ttx-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.ttx-section{max-width:94vw;margin:0 auto;padding:clamp(90px,14vw,30px) 6vw}
+.ttx-section{max-width:100vw;margin:0 auto;padding:clamp(90px,14vw,30px) 6vw}
 .ttx-center{text-align:center}
 .ttx h2{font-size:clamp(34px,6vw,76px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:14px 0 56px}
 .ttx h3{font-size:clamp(22px,2.6vw,32px);font-weight:500;margin:0 0 10px}
@@ -6103,7 +6103,7 @@ html{scroll-behavior:smooth}
 .ttx-card span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 .ttx-us{background:#fff;color:#000}
 .ttx-note{margin:24px 0 0;color:#a1a1aa;font-size:13px;line-height:1.7}
-.ttx-modes,.ttx-features{display:grid;gap:16px;max-width:94vw;margin:0 auto}
+.ttx-modes,.ttx-features{display:grid;gap:16px;max-width:100vw;margin:0 auto}
 .ttx-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ttx-features{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ttx-modes>*,.ttx-features>*{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid #27272a;border-radius:14px}
@@ -6112,7 +6112,7 @@ html{scroll-behavior:smooth}
 .ttx-mode p,.ttx-feature p{color:#a1a1aa;line-height:1.7;margin:0;max-width:34ch}
 .ttx-feature{padding:40px 24px;gap:14px}
 .ttx-feature h3{font-size:22px;margin:0}
-.ttx-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:94vw;margin:40px auto 0}
+.ttx-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:100vw;margin:40px auto 0}
 .ttx-tags span{border:1px solid #3f3f46;padding:8px 14px;font-size:12px;color:#a1a1aa}
 .ttx-cta{border-top:1px solid #27272a}
 .ttx-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:32px 6vw;border-top:1px solid #27272a;font-size:12px;color:#71717a}
