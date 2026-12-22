@@ -1451,34 +1451,34 @@ const SHARE_TEMPLATES = {
   1: {
     label: "Alert Dukungan Real-Time",
     ig: [
-      { platform: "Instagram Caption", text: `🎮 Streamer Indo, dengerin dulu!\n\nTired of potongan Dukungan gede?\nTapTipTup cuma ambil 3.5% — sisanya buat kamu! 💸\n\n✅ Alert OBS real-time\n✅ QRIS + Transfer langsung\n✅ Sound kustom per tier\n✅ Gratis selamanya (plan basic)\n\nCoba sekarang di taptiptup.com 🔗\n\n#Streamer #StreamingIndonesia #TapTipTup` },
-      { platform: "Instagram Story", text: `Hei streamer! 👋\n\nDukungan kamu dipotong berapa?\n5%? 10%?\n\nTapTipTup: cuma 3.5% ✨\nAlert langsung di OBS-mu!\n\nLink di bio → taptiptup.com` }
+      { platform: "Instagram Caption", text: `🎮 Streamer Indo, dengerin dulu!\n\nTired of potongan Dukungan gede?\nTapTipTup cuma ambil 3.5% — sisanya buat kamu! 💸\n\n✅ Alert OBS real-time\n✅ QRIS + Transfer langsung\n✅ Sound kustom per tier\n✅ Gratis selamanya (plan basic)\n\nCoba sekarang di taptiptup.web.id 🔗\n\n#Streamer #StreamingIndonesia #TapTipTup` },
+      { platform: "Instagram Story", text: `Hei streamer! 👋\n\nDukungan kamu dipotong berapa?\n5%? 10%?\n\nTapTipTup: cuma 3.5% ✨\nAlert langsung di OBS-mu!\n\nLink di bio → taptiptup.web.id` }
     ],
     desktop: [
-      { platform: "Twitter / X", text: `Streamer Indonesia, ini buat kalian 🧵\n\nTapTipTup = platform Dukungan lokal dengan potongan TERKECIL. Cuma 3.5%.\n\n✅ Alert OBS real-time\n✅ Sound custom per tier\n✅ QRIS & transfer bank\n✅ Gratis untuk mulai\n\nCoba gratis → taptiptup.com` },
-      { platform: "Facebook / Komunitas", text: `Para streamer, pernah ngerasa rugi kena potongan Dukungan gede?\n\nSaya baru cobain TapTipTup — potongannya cuma 3.5%! Setup OBS-nya juga gampang, kurang dari 5 menit udah live.\n\nCoba gratis di taptiptup.com 🚀` }
+      { platform: "Twitter / X", text: `Streamer Indonesia, ini buat kalian 🧵\n\nTapTipTup = platform Dukungan lokal dengan potongan TERKECIL. Cuma 3.5%.\n\n✅ Alert OBS real-time\n✅ Sound custom per tier\n✅ QRIS & transfer bank\n✅ Gratis untuk mulai\n\nCoba gratis → taptiptup.web.id` },
+      { platform: "Facebook / Komunitas", text: `Para streamer, pernah ngerasa rugi kena potongan Dukungan gede?\n\nSaya baru cobain TapTipTup — potongannya cuma 3.5%! Setup OBS-nya juga gampang, kurang dari 5 menit udah live.\n\nCoba gratis di taptiptup.web.id 🚀` }
     ]
   },
   2: {
     label: "Dashboard & Fitur Lengkap",
     ig: [
-      { platform: "Instagram Caption", text: `Level up stream kamu dengan TapTipTup! 🚀\n\nBukan cuma terima Dukungan —\nDashboard lengkap buat manage semuanya:\n📊 Riwayat Dukungan real-time\n🏆 Leaderboard top donor\n🎯 Milestone & goal tracker\n🗳️ Poll langsung dari penonton\n\nGratis untuk mulai. Pro mulai 49rb/bulan.\n\ntaptiptup.com ✨\n\n#ContentCreator #StreamerIndonesia #TapTipTup` },
-      { platform: "Instagram Story", text: `Dashboard Dukungan streamer terlengkap 📊\n\n→ Real-time analytics\n→ Top donor leaderboard\n→ Poll & subathon timer\n→ Setup OBS < 5 menit\n\nGratis di taptiptup.com 🔥` }
+      { platform: "Instagram Caption", text: `Level up stream kamu dengan TapTipTup! 🚀\n\nBukan cuma terima Dukungan —\nDashboard lengkap buat manage semuanya:\n📊 Riwayat Dukungan real-time\n🏆 Leaderboard top donor\n🎯 Milestone & goal tracker\n🗳️ Poll langsung dari penonton\n\nGratis untuk mulai. Pro mulai 49rb/bulan.\n\ntaptiptup.web.id ✨\n\n#ContentCreator #StreamerIndonesia #TapTipTup` },
+      { platform: "Instagram Story", text: `Dashboard Dukungan streamer terlengkap 📊\n\n→ Real-time analytics\n→ Top donor leaderboard\n→ Poll & subathon timer\n→ Setup OBS < 5 menit\n\nGratis di taptiptup.web.id 🔥` }
     ],
     desktop: [
-      { platform: "Twitter / X", text: `Nggak nyangka ada platform Dukungan streamer lokal sekeren ini.\n\nTapTipTup punya:\n📊 Dashboard analytics real-time\n🏆 Leaderboard gamifikasi donor\n🎯 Milestone tracker di OBS\n🗳️ Live poll & subathon timer\n🖼️ Media alert dari donor\n\nDan setupnya literally 5 menit.\nGratis untuk mulai → taptiptup.com` },
-      { platform: "Facebook / Komunitas", text: `Sharing pengalaman pakai TapTipTup buat stream:\n\nFitur favoritku? Leaderboard donor langsung muncul di OBS. Penonton jadi kompetitif sendiri, malah bikin Dukungan naik! 😂\n\nPlus ada poll live yang bisa divotin penonton real-time, dan milestone goal yang keliatan progressnya.\n\ntaptiptup.com` }
+      { platform: "Twitter / X", text: `Nggak nyangka ada platform Dukungan streamer lokal sekeren ini.\n\nTapTipTup punya:\n📊 Dashboard analytics real-time\n🏆 Leaderboard gamifikasi donor\n🎯 Milestone tracker di OBS\n🗳️ Live poll & subathon timer\n🖼️ Media alert dari donor\n\nDan setupnya literally 5 menit.\nGratis untuk mulai → taptiptup.web.id` },
+      { platform: "Facebook / Komunitas", text: `Sharing pengalaman pakai TapTipTup buat stream:\n\nFitur favoritku? Leaderboard donor langsung muncul di OBS. Penonton jadi kompetitif sendiri, malah bikin Dukungan naik! 😂\n\nPlus ada poll live yang bisa divotin penonton real-time, dan milestone goal yang keliatan progressnya.\n\ntaptiptup.web.id` }
     ]
   },
   3: {
     label: "Community & Streamer Network",
     ig: [
-      { platform: "Instagram Caption", text: `Gabung komunitas streamer Indonesia bareng TapTipTup! 👥\n\nBukan cuma Dukungan —\nkamu bisa discover & follow sesama streamer,\nbangun network, dan collab bareng!\n\nMulai gratis, tanpa kartu kredit.\nLink di bio → taptiptup.com\n\nTag temen streamer kamu di sini! 👇\n\n#StreamerIndonesia #KomunitasStreamer #TapTipTup` },
-      { platform: "Instagram Story", text: `Streamer Indonesia berkembang bareng! 🤝\n\nTapTipTup punya fitur:\n✅ Temukan sesama streamer\n✅ Bangun network kolaborasi\n✅ Dukungan dengan potongan 3.5% aja\n\nTag temen streamer kamu!\ntaptiptup.com` }
+      { platform: "Instagram Caption", text: `Gabung komunitas streamer Indonesia bareng TapTipTup! 👥\n\nBukan cuma Dukungan —\nkamu bisa discover & follow sesama streamer,\nbangun network, dan collab bareng!\n\nMulai gratis, tanpa kartu kredit.\nLink di bio → taptiptup.web.id\n\nTag temen streamer kamu di sini! 👇\n\n#StreamerIndonesia #KomunitasStreamer #TapTipTup` },
+      { platform: "Instagram Story", text: `Streamer Indonesia berkembang bareng! 🤝\n\nTapTipTup punya fitur:\n✅ Temukan sesama streamer\n✅ Bangun network kolaborasi\n✅ Dukungan dengan potongan 3.5% aja\n\nTag temen streamer kamu!\ntaptiptup.web.id` }
     ],
     desktop: [
-      { platform: "Twitter / X", text: `Shoutout buat semua streamer Indonesia 🇮🇩\n\nKalian deserve platform Dukungan yang:\n✅ Buatan lokal, paham kebutuhan kita\n✅ Potongan kecil (cuma 3.5%)\n✅ Ada komunitas sesama streamer\n✅ Setup OBS gampang & cepat\n\nTapTipTup hadir buat itu semua.\nGratis untuk mulai → taptiptup.com\n\nRT kalau bermanfaat! 🙏` },
-      { platform: "Facebook / Komunitas", text: `Buat semua streamer di grup ini —\n\nKalau kalian cari platform Dukungan yang:\n• Buatan Indonesia (paham ekosistem kita)\n• Potongan paling kecil (3.5%)\n• Ada fitur komunitas streamer\n• Setup simpel dan cepat\n\nTapTipTup jawabannya. Saya udah coba dan rekomendasinya 10/10 untuk streamer lokal.\n\nCoba gratis sekarang di taptiptup.com 🙏` }
+      { platform: "Twitter / X", text: `Shoutout buat semua streamer Indonesia 🇮🇩\n\nKalian deserve platform Dukungan yang:\n✅ Buatan lokal, paham kebutuhan kita\n✅ Potongan kecil (cuma 3.5%)\n✅ Ada komunitas sesama streamer\n✅ Setup OBS gampang & cepat\n\nTapTipTup hadir buat itu semua.\nGratis untuk mulai → taptiptup.web.id\n\nRT kalau bermanfaat! 🙏` },
+      { platform: "Facebook / Komunitas", text: `Buat semua streamer di grup ini —\n\nKalau kalian cari platform Dukungan yang:\n• Buatan Indonesia (paham ekosistem kita)\n• Potongan paling kecil (3.5%)\n• Ada fitur komunitas streamer\n• Setup simpel dan cepat\n\nTapTipTup jawabannya. Saya udah coba dan rekomendasinya 10/10 untuk streamer lokal.\n\nCoba gratis sekarang di taptiptup.web.id 🙏` }
     ]
   },
 };
@@ -2507,7 +2507,7 @@ export default function TapTipTup() {
           justifyContent: "space-center", alignItems: "center"
         }}>
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "white", letterSpacing: "0.06em" }}>
-            2026 TAPTIPTUP.COM — ALL RIGHTS RESERVED
+            2026 taptiptup.web.id — All Rights Reserved
           </span>
         </div>
         
