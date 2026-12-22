@@ -1,29 +1,30 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
 import * as Ably from 'ably';
+import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
+  Medal,
+  Pause,
+  Play,
   Plus,
   RotateCcw,
   Save,
-  Pause,
-  Play,
-  Trash2,
-  Trophy,
-  X,
-  Vote,
-  Milestone,
-  Medal,
   Target,
+  Trash2,
+  Vote,
+  X
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
+import { LEADERBOARD_THEMES, LeaderboardCard } from './leaderboardCard';
+import { Miles1, Miles2 } from './milestoneWidget';
+import { Subath1, Subath2 } from './subathonWidget';
 
 const BASE_URL = 'https://server-taptiptup.web.id';
 const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
-import { Subath1, Subath2 } from './subathonWidget';
-import { Miles1, Miles2 } from './milestoneWidget';
+const fetchProfile = async () => (await axios.get(`${BASE_URL}/api/overlay/settings`, { headers: authHeader() })).data;
+const saveSettings = async (s) => (await axios.put(`${BASE_URL}/api/overlay/settings`, s, { headers: authHeader() })).data;
 
 // ─── API Calls ────────────────────────────────────────────────────────────────
 
@@ -61,9 +62,6 @@ const pauseSubathon = async () => {
 const resetSubathon   = async () => (await axios.post(`${BASE_URL}/api/subathon/reset`, {}, { headers: authHeader() })).data;
 const addTimeSubathon = async (s) => (await axios.post(`${BASE_URL}/api/subathon/add-time`, { seconds: s }, { headers: authHeader() })).data;
 
-const fetchProfile  = async () => (await axios.get(`${BASE_URL}/api/overlay/settings`, { headers: authHeader() })).data;
-const saveSettings  = async (s) => (await axios.put(`${BASE_URL}/api/overlay/settings`, s, { headers: authHeader() })).data;
-
 const fetchMilestones = async () => (await axios.get(`${BASE_URL}/api/milestones`, { headers: authHeader() })).data;
 const saveMilestones  = async (d) => (await axios.put(`${BASE_URL}/api/milestones`, { milestones: d }, { headers: authHeader() })).data;
 
@@ -92,18 +90,23 @@ const InputField = ({ label, ...props }) => (
   </div>
 );
 
-const TextareaField = ({ label, className = '', inputClassName = '', onChange, ...props }) => (
-  <div className={`w-full flex pl-[1.5px] items-start bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
-    <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
-      {label}
-    </div>
-    <textarea
-      className={`flex-1 bg-transparent p-3 pl-3 outline-none font-bold text-sm text-slate-900 dark:text-slate-100 resize-y ${inputClassName}`}
-      {...props}
-      onChange={e => onChange?.(e.target.value)}
-    />
-  </div>
-);
+const PREVIEW_DONORS = [
+  { name: 'Sultan Ganteng', totalAmount: 500000, count: 12 },
+  { name: 'Budi Gacor', totalAmount: 250000, count: 7 },
+  { name: 'Anonymous', totalAmount: 100000, count: 3 },
+];
+
+const PERIODS = [
+  { id: 'alltime', label: '⏳ Semua Waktu' },
+  { id: 'today', label: '📅 Hari Ini' },
+];
+
+const BOX = 'bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5';
+const LABEL = 'text-[10px] font-black text-slate-400 uppercase tracking-widest';
+const choice = (active) =>
+  `cursor-pointer py-3 px-2 rounded-xl border-2 text-xs font-black text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] ${
+    active ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40' : 'border-slate-300 dark:border-slate-700'
+  }`;
 
 // ─── PollManager ─────────────────────────────────────────────────────────────
 
@@ -1112,11 +1115,12 @@ export const SubathonManager = ({ overlayToken }) => {
 
 // ─── LeaderboardSettings ──────────────────────────────────────────────────────
 
-export const LeaderboardSettings = ({ overlayToken, settings }) => {
+export const LeaderboardSettings = ({ overlayToken }) => {
   const queryClient = useQueryClient();
   const [local, setLocal] = useState(null);
+  const [lbTheme, setLbTheme] = useState('default');
   const [saved, setSaved] = useState(false);
-  const [lbCopied, setLbCopied] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const { data, isLoading } = useQuery({ queryKey: ['profile'], queryFn: fetchProfile });
 
@@ -1127,7 +1131,7 @@ export const LeaderboardSettings = ({ overlayToken, settings }) => {
         leaderboardShowAmount: s.leaderboardShowAmount !== false,
         leaderboardLimit: s.leaderboardLimit || 10,
         leaderboardPeriod: s.leaderboardPeriod || 'alltime',
-        leaderboardTitle: s.leaderboardTitle || '',   // ← tambahin ini
+        leaderboardTitle: s.leaderboardTitle || '',
       });
     }
   }, [data]);
@@ -1142,217 +1146,112 @@ export const LeaderboardSettings = ({ overlayToken, settings }) => {
     onError: (e) => alert(e.response?.data?.message || 'Gagal simpan'),
   });
 
-  const upd = (k, v) => setLocal(s => ({ ...s, [k]: v }));
+  const upd = (k, v) => setLocal((s) => ({ ...s, [k]: v }));
 
-  if (isLoading || !local) return (
-    <div className="space-y-5 animate-pulse">
-      <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-          <div className="h-5 w-32 bg-slate-200 dark:bg-slate-700 rounded" />
-        </div>
+  if (isLoading || !local) {
+    return (
+      <div className="space-y-5 animate-pulse">
+        {[20, 64, 48].map((h) => (
+          <div key={h} className="bg-slate-200 dark:bg-slate-800 rounded-xl" style={{ height: h * 4 }} />
+        ))}
       </div>
-      <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-4 md:p-6">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-5 h-5 bg-slate-200 dark:bg-slate-700 rounded" />
-          <div className="h-4 w-40 bg-slate-200 dark:bg-slate-700 rounded" />
-        </div>
-        <div className="space-y-2">
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className="flex items-center gap-3 bg-white dark:bg-slate-800 rounded-xl px-4 py-3.5">
-              <div className="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-xl flex-shrink-0" />
-              <div className="flex-1 h-4 bg-slate-200 dark:bg-slate-700 rounded" />
-              <div className="h-4 w-20 bg-slate-200 dark:bg-slate-700 rounded" />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
-        <div className="h-4 w-36 bg-slate-200 dark:bg-slate-700 rounded" />
-        <div className="grid md:grid-cols-2 gap-3">
-          <div className="h-16 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-          <div className="h-16 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-        </div>
-        <div className="h-4 w-full bg-slate-200 dark:bg-slate-700 rounded" />
-        <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-        <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-      </div>
-    </div>
-  );
+    );
+  }
+
+  const lbUrl = `${window.location.origin}/widget/${overlayToken}/leaderboard${lbTheme === 'default' ? '' : `?theme=${lbTheme}`}`;
+
+  const copy = () => {
+    navigator.clipboard.writeText(lbUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
     <div className="space-y-5">
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
-        <div className="relative flex items-start justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="bg-blue-600 p-3 rounded-xl text-white shadow-lg">
-                  <Medal size={20} className='relative md:top-[1px] left-[0.4px]' />
-              </div>
-              <div>
-                  <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                      Leaderboard
-                  </h3>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="flex items-center gap-3">
+        <div className="bg-blue-600 p-3 rounded-xl text-white"><Medal size={20} /></div>
+        <h3 className="text-xl font-black text-slate-800 dark:text-slate-100">Leaderboard</h3>
       </div>
-      <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-4 md:p-6">
-        <div className="flex items-center gap-3 mb-5">
-          <Trophy size={20} className="text-amber-400" />
-          <span className="font-black text-slate-900 dark:text-slate-100 text-sm md:capitalize uppercase">Preview Leaderboard</span>
-        </div>
-        <div className="space-y-2">
-          {[
-            { rank: 1, name: 'Sultan Ganteng', amount: 500000, count: 12 },
-            { rank: 2, name: 'Budi Gacor',     amount: 250000, count: 7  },
-            { rank: 3, name: 'Anonymous',       amount: 100000, count: 3  },
-          ].slice(0, Math.min(local.leaderboardLimit, 3)).map((d, i) => (
-            <div key={i} className="flex items-center gap-3 bg-white dark:bg-slate-800 rounded-xl px-2 md:px-4 py-3.5">
-              <span className="text-lg w-8 text-center">{['🥇','🥈','🥉'][i]}</span>
-              <span className="flex-1 text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{d.name}</span>
-              {local.leaderboardShowAmount && (
-                <span className="font-black text-slate-900 dark:text-slate-100 text-sm">Rp {d.amount.toLocaleString('id-ID')}</span>
-              )}
-              <span className="text-slate-500 dark:text-slate-400 text-xs font-medium">{d.count}x</span>
-            </div>
+
+      <div className={BOX}>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          {Object.entries(LEADERBOARD_THEMES).map(([id, t]) => (
+            <button key={id} type="button" onClick={() => setLbTheme(id)} className="flex flex-col gap-2 text-left cursor-pointer min-w-0">
+              <span className={LABEL}>{t.label}</span>
+              <div className={`relative flex-1 w-full flex justify-center items-stretch rounded-xl px-3 pt-8 pb-7 border-2 ${lbTheme === id ? 'border-blue-500' : 'border-slate-300 dark:border-slate-700'}`}>
+                {lbTheme === id && <CheckCircle2 size={18} className="absolute top-2 right-2 text-emerald-500" />}
+                <LeaderboardCard
+                  theme={id}
+                  title={local.leaderboardTitle}
+                  showAmount={local.leaderboardShowAmount}
+                  donors={PREVIEW_DONORS}
+                />
+              </div>
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
-        <InputField
-            label="Judul"
-            type="text"
-            value={local.leaderboardTitle || ''}              // ← ganti dari settings ke local
-            onChange={(v) => upd('leaderboardTitle', v)}       // ← pakai helper upd yang udah ada
+      <div className={BOX}>
+        <label className="block space-y-2">
+          <span className={LABEL}>Judul</span>
+          <input
+            value={local.leaderboardTitle}
+            onChange={(e) => upd('leaderboardTitle', e.target.value)}
             placeholder="Leaderboard Donatur"
+            className="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 outline-none font-bold text-sm text-slate-900 dark:text-slate-100"
           />
-      </div>
-
-      {/* Pengaturan */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+        </label>
 
         <div className="space-y-2">
-          <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Periode Leaderboard</label>
-          <div className="grid md:grid-cols-2 gap-3.5 pt-1">
-            {[
-              { id: 'alltime', label: '⏳ Semua Waktu', desc: 'Total dukungan sejak awal' },
-              { id: 'today',   label: '📅 Hari Ini',    desc: 'Dukungan hari ini saja' },
-            ].map(p => (
-              <button key={p.id} onClick={() => upd('leaderboardPeriod', p.id)}
-                className={`
-                    text-slate-900 dark:text-white 
-                  -translate-y-[3px] translate-x-[-3px]
-                  [box-shadow:4px_6px_0_#f1f5f9]
-                    dark:[box-shadow:4px_4px_0_#99a3b1]
-                    hover:translate-y-0 hover:translate-x-00
-                    border border-slate-300
-                    hover:[box-shadow:0_0_0_#f1f5f9]
-                    dark:hover:[box-shadow:0_0_0_#94a3b8]
-                    active:translate-y-[2px] active:translate-x-[2px]
-                    active:[box-shadow:none]
-                    active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] p-4 rounded-xl border-2 text-left font-black text-xs transition-all ${
-                  local.leaderboardPeriod === p.id
-                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
-                    : 'border-slate-100 dark:border-slate-300 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-300'
-                }`}>
-                {p.label}<br/>
-                <span className="font-medium text-[10px] text-slate-400 dark:text-slate-400">{p.desc}</span>
+          <span className={LABEL}>Periode</span>
+          <div className="grid grid-cols-2 gap-3">
+            {PERIODS.map((p) => (
+              <button key={p.id} type="button" onClick={() => upd('leaderboardPeriod', p.id)} className={choice(local.leaderboardPeriod === p.id)}>
+                {p.label}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Jumlah Donatur Ditampilkan</label>
-            <span className="font-black text-blue-600 dark:text-blue-400 text-sm">Top {local.leaderboardLimit}</span>
-          </div>
+        <label className="block space-y-2">
+          <span className={LABEL}>Jumlah donatur: Top {local.leaderboardLimit}</span>
           <input
-            type="range" min={3} max={20} step={1} value={local.leaderboardLimit}
-            onChange={e => upd('leaderboardLimit', Number(e.target.value))}
+            type="range" min={3} max={20} value={local.leaderboardLimit}
+            onChange={(e) => upd('leaderboardLimit', Number(e.target.value))}
             className="w-full accent-blue-600"
           />
-          <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-400 font-bold">
-            <span>Top 3</span><span>Top 10</span><span>Top 20</span>
-          </div>
-        </div>
+        </label>
 
-        <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
-          <div>
-            <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Tampilkan Nominal Dukungan</p>
-            <p className="text-[11px] md:flex hidden text-slate-400 dark:text-slate-400 font-medium mt-0.5">Sembunyikan jika tidak ingin nominal terlihat publik</p>
-          </div>
-          <button
-            onClick={() => upd('leaderboardShowAmount', !local.leaderboardShowAmount)}
-            className={`relative inline-flex h-7 w-14 items-center rounded-xl transition-colors duration-300 cursor-pointer ${local.leaderboardShowAmount ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
-            <span className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${local.leaderboardShowAmount ? 'translate-x-8' : 'translate-x-1'}`} />
-          </button>
-        </div>
-
-        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900 rounded-xl p-4 text-xs text-amber-700 dark:text-amber-400 font-medium">
-          💡 Pengaturan ini memengaruhi widget OBS
-        </div>
+        <label className="flex items-center justify-between cursor-pointer">
+          <span className="font-black text-sm text-slate-700 dark:text-slate-200">Tampilkan nominal dukungan</span>
+          <input
+            type="checkbox" checked={local.leaderboardShowAmount}
+            onChange={(e) => upd('leaderboardShowAmount', e.target.checked)}
+            className="w-5 h-5 accent-blue-600"
+          />
+        </label>
 
         {overlayToken && (
-          <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-            <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-2">Widget URL untuk OBS (420×300px)</p>
+          <div className="space-y-2">
+            <span className={LABEL}>URL widget OBS</span>
             <div className="flex gap-3">
-              <input
-                readOnly
-                value={`${window.location.origin}/widget/${overlayToken}/leaderboard`}
-                className="flex-1 bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none truncate"
-              />
-              <button
-                onClick={() => {
-                  navigator.clipboard.writeText(`${window.location.origin}/widget/${overlayToken}/leaderboard`);
-                  setLbCopied(true);
-                  setTimeout(() => setLbCopied(false), 500);
-                }}
-                className={`
-                     text-slate-900 dark:text-white 
-                    -translate-y-[3px] translate-x-[-3px]
-                    [box-shadow:4px_6px_0_#f1f5f9]
-                      dark:[box-shadow:4px_4px_0_#99a3b1]
-                      hover:translate-y-0 hover:translate-x-00
-                      border border-slate-300
-                      hover:[box-shadow:0_0_0_#f1f5f9]
-                      dark:hover:[box-shadow:0_0_0_#94a3b8]
-                      active:translate-y-[2px] active:translate-x-[2px]
-                      active:[box-shadow:none]
-                      active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 ${
-                  lbCopied ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'
-                }`}>
-                {lbCopied ? <><CheckCircle2 size={12} /> Tersalin!</> : 'Salin'}
+              <input readOnly value={lbUrl} className="flex-1 bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none truncate" />
+              <button type="button" onClick={copy} className={`cursor-pointer px-4 py-3 rounded-xl text-xs font-black text-white ${copied ? 'bg-green-500' : 'bg-blue-600'}`}>
+                {copied ? 'Tersalin!' : 'Salin'}
               </button>
             </div>
           </div>
         )}
 
         <button
+          type="button"
           onClick={() => saveMutation.mutate(local)}
           disabled={saveMutation.isPending}
-          className={`
-             text-slate-900 dark:text-white 
-            -translate-y-[3px] translate-x-[-3px]
-            [box-shadow:4px_6px_0_#f1f5f9]
-            dark:[box-shadow:4px_4px_0_#99a3b1]
-            hover:translate-y-0 hover:translate-x-0
-            border border-slate-300
-            hover:[box-shadow:0_0_0_#f1f5f9]
-            dark:hover:[box-shadow:0_0_0_#94a3b8]
-            active:translate-y-[2px] active:translate-x-[2px]
-            active:[box-shadow:none]
-          active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] w-full py-3 md:py-4 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-3 ${
-            saved ? 'bg-green-500 text-white' : 'bg-slate-900 dark:bg-slate-600 hover:dark:bg-slate-700 dark:hover:text-white'
-          } disabled:opacity-70`}>
-          {saved ? <><CheckCircle2 size={16} /> Tersimpan!</> : saveMutation.isPending ? 'Menyimpan...' : <><Save size={16} /> Simpan Pengaturan Leaderboard</>}
+          className={`cursor-pointer w-full py-3 rounded-xl font-black text-sm text-white flex items-center justify-center gap-3 disabled:opacity-70 ${saved ? 'bg-green-500' : 'bg-blue-600 hover:bg-blue-700'}`}
+        >
+          {saved ? <CheckCircle2 size={16} /> : <Save size={16} />}
+          {saved ? 'Tersimpan!' : saveMutation.isPending ? 'Menyimpan...' : 'Simpan Pengaturan Leaderboard'}
         </button>
       </div>
     </div>
