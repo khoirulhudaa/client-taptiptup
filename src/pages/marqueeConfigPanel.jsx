@@ -167,7 +167,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
             </h3>
           </div>
         </div>
-        <div className="grid md:grid-cols-1 gap-3">
+        <div className="grid md:grid-cols-2 gap-3">
           {[
             { val: 'top',    label: '🏆 Top Donor',       desc: 'Berdasarkan total dukungan terbesar' },
             { val: 'recent', label: '⚡ Dukungan Terbaru',   desc: 'Dukungan yang baru masuk' },
@@ -187,7 +187,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                cursor-pointer text-left p-4 rounded-xl border-2 transition-all active:scale-[0.99] space-y-1 ${
+                cursor-pointer text-left p-4 py-3 rounded-xl border-2 transition-all active:scale-[0.99] space-y-1 ${
                 cfg.mode === m.val
                   ? 'bg-blue-600 border-blue-600 text-white'
                   : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-600 hover:border-blue-300'
