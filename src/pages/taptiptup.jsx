@@ -10769,7 +10769,8 @@ function Hero() {
 
   return (
     <section ref={ref} id="top" className="ttx-hero">
-      <motion.img className="ttx-hero-media" style={{ scale }} src="/gold.gif" alt="" />
+      {/* <motion.img className="ttx-hero-media" style={{ scale }} src="/gold.gif" alt="" /> */}
+      <TwinkleDots />
       <div className="ttx-shade" />
       <motion.div style={{ opacity }} className="ttx-hero-content">
         <h1>TapTipTup</h1>
