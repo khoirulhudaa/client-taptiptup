@@ -1,8 +1,9 @@
+import * as Ably from 'ably';
+import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import * as Ably from 'ably';
-import axios from 'axios';
+import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
 
 const API_URL = 'https://server-taptiptup.web.id';
 
@@ -300,6 +301,19 @@ const MediaShareOverlay = () => {
       );
     })();
 
+    if (isSeasonalTheme(theme)) {
+      return (
+        <SeasonalAlertCard
+          theme={theme}
+          donorName={alert.donorName}
+          amount={renderAmountOrItem(alert, hl)}
+          message={alert.message}
+          progress={progress}
+          media={mediaBlock}
+        />
+      );
+    }
+
     if (theme === 'modern') {
       return (
         <div style={{ position: 'relative', overflow: 'hidden' }}>
@@ -428,6 +442,7 @@ const MediaShareOverlay = () => {
               boxShadow: theme === 'gifCard' ? 'none' : '0 16px 40px rgba(0,0,0,0.55)',
               overflow: theme === 'gifCard' ? 'visible' : 'hidden',
               fontFamily: "'Inter', sans-serif",
+              ...(isSeasonalTheme(theme) ? SEASONAL_WRAPPER_STYLE : {}),
             }}
           >
             {renderInner()}

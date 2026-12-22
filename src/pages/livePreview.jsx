@@ -156,6 +156,10 @@ const renderIconPreview = (customIcon, size = 20) => {
   return customIcon;
 };
 
+import { SeasonalAlertCard, isSeasonalTheme } from '../components/seasonalThemes';
+
+const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru' };
+
 export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPreviewModeChange, autoPreviewTick, onTogglePreview, onThemeChange }) => {
   const [showAlert, setShowAlert] = useState(false);
   const [animKey, setAnimKey] = useState(0);
@@ -220,6 +224,18 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     );
 
     const theme = themeOverride || settings.theme || 'modern';
+    if (isSeasonalTheme(theme)) {
+      return (
+        <SeasonalAlertCard
+          theme={theme}
+          donorName={currentDonor.name}
+          amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
+          message={currentDonor.msg}
+          progress={60}
+          media={<MediaBlock />}
+        />
+      );
+    }
     const wrapperBase = {
       backgroundColor: bg, color: fg,
       maxWidth: `${settings.maxWidth || 380}px`,
@@ -797,6 +813,18 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
   );
 
  const activeTheme = themeOverride || settings.theme || 'modern';
+ if (isSeasonalTheme(activeTheme)) {
+   return (
+     <SeasonalAlertCard
+       theme={activeTheme}
+       donorName={currentDonor.name}
+       amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
+       message={currentDonor.msg}
+       progress={60}
+       timestamp={settings.showTimestamp !== false ? new Date().toLocaleTimeString('id-ID', { hour12: false }) : null}
+     />
+   );
+ }
  const innerMap = { modern: modernInner, smooth: smoothInner, gifCard: gifCardInner };
 
   return (
@@ -858,11 +886,16 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {/* Tab switcher */}
       <div className="flex gap-2.5">
         {/* Tab switcher */}
-        <div className="flex-1 flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-[3px] rounded-xl">
-          {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' }].map(tab => (
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-800 p-[3px] rounded-xl">
+          {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
+            ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
               <button key={tab.id} onClick={() => {
                 setPreviewMode(tab.id);
-                onPreviewModeChange?.(tab.id);
+                if (SEASONAL_TABS[tab.id]) {
+                  if (!currentDonor) triggerDemo();
+                } else {
+                  onPreviewModeChange?.(tab.id);
+                }
               }}
               className={`cursor-pointer flex-1 py-3 text-xs font-black rounded-md transition-all ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
@@ -871,7 +904,38 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         </div>
       </div>
 
-     <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-3">
+     {SEASONAL_TABS[previewMode] && currentDonor && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
+          {[
+            { id: 'alert', label: 'Alert OBS', render: renderAlert },
+            { id: 'media', label: 'Media share', render: renderMediaAlert },
+          ].map(({ id, label, render }) => {
+            const isActive = settings.theme === previewMode;
+            return (
+              <button
+                type="button"
+                key={id}
+                onClick={() => onThemeChange?.(previewMode)}
+                className="flex flex-col gap-1.5 cursor-pointer text-left"
+              >
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
+                <div
+                  className={`flex-1 w-full rounded-xl p-4 flex items-center justify-center min-h-[410px] shadow-xl transition-all border ${isActive ? 'border-slate-300' : 'border-slate-600'}`}
+                  style={{
+                    background: isActive
+                      ? 'linear-gradient(155deg, #3b82f6 0%, #2563eb 60%, #1d4ed8 100%)'
+                      : 'linear-gradient(155deg,#1a1a2e 0%,#0d0d1a 60%,#12121f 100%)',
+                  }}
+                >
+                  <div style={{ width: '100%', maxWidth: 380, pointerEvents: 'none', zoom: id === 'media' ? 0.75 : 1 }}>{render(previewMode)}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+     <div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} grid-cols-1 md:grid-cols-3 gap-3.5 mt-3`}>
         {['modern', 'smooth', 'gifCard'].map((themeName) => {
           const isActive = (settings.theme || 'modern') === themeName;
           return (
