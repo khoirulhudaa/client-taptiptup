@@ -160,6 +160,15 @@ import { SeasonalAlertCard, isSeasonalTheme } from '../components/seasonalThemes
 
 const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru' };
 
+// penanda tema yang sedang dipakai: centang di pojok kanan atas
+const ActiveMark = () => (
+  <>
+    <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
+      <Check size={14} strokeWidth={3} />
+    </span>
+  </>
+);
+
 export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPreviewModeChange, autoPreviewTick, onTogglePreview, onThemeChange }) => {
   const [showAlert, setShowAlert] = useState(false);
   const [animKey, setAnimKey] = useState(0);
@@ -167,7 +176,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
   const [isFullscreen, setIsFullscreen] = useState(false);
   const timerRef = useRef(null);
   const donorIdxRef = useRef(0);
-  const [previewMode, setPreviewMode] = useState('alert'); // 'alert' | 'media'
+  // tab awal: kalau tema aktif musiman (Natal / Tahun Baru), langsung buka tab itu
+  const [previewMode, setPreviewMode] = useState(() => (SEASONAL_TABS[settings.theme] ? settings.theme : 'alert')); // 'alert' | 'media' | 'christmas' | 'newYear'
   const [mediaUrl, setMediaUrl] = useState('https://picsum.photos/400/300');
 
   const MEDIA_PRESETS = [
@@ -397,6 +407,14 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPreviewTick]);
 
+  // tema aktif berubah jadi musiman (termasuk saat settings baru selesai dimuat) -> tab ikut pindah
+  useEffect(() => {
+    if (!SEASONAL_TABS[settings.theme]) return;
+    setPreviewMode(settings.theme);
+    if (!currentDonor) triggerDemo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings.theme]);
+
   // useEffect(() => () => timerRef.current && clearTimeout(timerRef.current), []);
 
   const posMap = {
@@ -422,6 +440,9 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
   const maxW  = settings.maxWidth || 280;
   const theme = settings.theme || 'modern';
   // const dur   = currentDonor ? getDuration(settings, currentDonor.amount) : 5;
+
+  // tab yang berisi tema aktif: Natal/Tahun Baru -> tab itu; tema biasa -> Alert OBS & Media share
+  const tabInUse = (id) => (SEASONAL_TABS[settings.theme] ? id === settings.theme : id === 'alert' || id === 'media');
 
   const handleFullScreen = () => { testFullScreen(); setIsFullscreen(!isFullscreen); };
   
@@ -886,7 +907,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {/* Tab switcher */}
       <div className="flex gap-2.5">
         {/* Tab switcher */}
-        <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-800 p-[3px] rounded-xl">
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
           {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
             ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
               <button key={tab.id} onClick={() => {
@@ -897,7 +918,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                   onPreviewModeChange?.(tab.id);
                 }
               }}
-              className={`cursor-pointer flex-1 py-3 text-xs font-black rounded-md transition-all ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
+              className={`cursor-pointer flex-1 py-3 text-xs font-black rounded-md border transition-all ${tabInUse(tab.id) ? 'border-blue-500' : previewMode === tab.id ? 'border-slate-400/70 dark:border-slate-500/80' : 'border-slate-300/80 dark:border-slate-600/50 hover:border-slate-400 dark:hover:border-slate-500'} ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
             </button>
           ))}
@@ -920,14 +941,13 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
               >
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
                 <div
-                  className={`flex-1 w-full rounded-xl p-4 flex items-center justify-center min-h-[410px] shadow-xl transition-all border ${isActive ? 'border-slate-300' : 'border-slate-600'}`}
+                  className={`relative flex-1 w-full rounded-xl p-4 flex items-center justify-center min-h-[410px] shadow-xl transition-all border ${isActive ? 'border-slate-300' : 'border-slate-600'}`}
                   style={{
-                    background: isActive
-                      ? 'linear-gradient(155deg, #3b82f6 0%, #2563eb 60%, #1d4ed8 100%)'
-                      : 'linear-gradient(155deg,#1a1a2e 0%,#0d0d1a 60%,#12121f 100%)',
+                    background: 'linear-gradient(155deg,#1a1a2e 0%,#0d0d1a 60%,#12121f 100%)',
                   }}
                 >
-                  <div style={{ width: '100%', maxWidth: 380, pointerEvents: 'none', zoom: id === 'media' ? 0.75 : 1 }}>{render(previewMode)}</div>
+                  {isActive && <ActiveMark />}
+                  <div className={id === 'media' ? '[&>*]:!w-full [&>*]:!max-w-none' : ''} style={{ width: '100%', maxWidth: id === 'media' ? 440 : 380, pointerEvents: 'none' }}>{render(previewMode)}</div>
                 </div>
               </button>
             );
@@ -952,11 +972,10 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
             <div
                 className="absolute inset-0"
                 style={{
-                  background: isActive
-                    ? 'linear-gradient(155deg, #3b82f6 0%, #2563eb 60%, #1d4ed8 100%)'
-                    : 'linear-gradient(155deg,#1a1a2e 0%,#0d0d1a 60%,#12121f 100%)',
+                  background: 'linear-gradient(155deg,#1a1a2e 0%,#0d0d1a 60%,#12121f 100%)',
                 }}
               />
+              {isActive && <ActiveMark />}
               <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-4">
                 {showAlert && previewMode === 'alert' && (
                   <div style={{ width: '100%', transform: 'scale(0.9)', transformOrigin: 'center' }}>
