@@ -143,6 +143,8 @@ const toggleFollowApi   = async (userId) => (await api.post(`/api/follows/${user
 const fetchPublicProfile = async (username) => (await api.get(`/api/overlay/public/${username}`)).data;
 const APP_URL = window.location.origin;
 
+const LOGIN_POSTERS = ['/poster.png', '/poster2.png'];
+
 const SOUND_PRESETS = [
   { label: 'Ding 🔔',     url: 'https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3' },
   { label: 'Cash 💰',     url: 'https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3' },
@@ -4097,6 +4099,7 @@ export const DashboardStreamer = () => {
   const [showBalance, setShowBalance]     = useState(false);
   const [width, height] = useWindowSize();
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [posterIndex, setPosterIndex] = useState(0);
   const [showModeToast, setShowModeToast] = useState(false);
   const [modeToastLabel, setModeToastLabel] = useState('');
   const [autoPreviewTick, setAutoPreviewTick] = useState(0);
@@ -4146,6 +4149,24 @@ export const DashboardStreamer = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' }); // atau 'smooth'
   }, [activeTab]);
+
+  // Tutup poster sekarang: lanjut ke berikutnya, atau tutup modal kalau sudah habis
+  const handleClosePoster = () => {
+    if (posterIndex < LOGIN_POSTERS.length - 1) {
+      setPosterIndex(posterIndex + 1);
+    } else {
+      setShowLoginModal(false);
+    }
+  };
+
+  // Preload supaya poster kedua langsung tampil
+  useEffect(() => {
+    if (!showLoginModal) return;
+    LOGIN_POSTERS.forEach((src) => {
+      const img = new window.Image(); // pakai window.Image, karena `Image` bentrok dengan icon lucide
+      img.src = src;
+    });
+  }, [showLoginModal]);
   
   const UpgradeConfetti = () => {
   useEffect(() => {
@@ -6737,41 +6758,43 @@ const handleChangePin = async () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 backdrop-blur-md"
-              onClick={() => setShowLoginModal(false)}
+              onClick={handleClosePoster}
             >
-              <motion.div
-                initial={{ scale: 0.88, opacity: 0, y: 24 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.88, opacity: 0, y: 24 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                onClick={e => e.stopPropagation()}
-                className="relative max-w-3xl bg-slate-700 p-3 w-full mx-4 rounded-xl overflow-hidden shadow-2xl border border-white/10"
-              >
-                <img
-                  src="/poster.png"
-                  alt="poster"
-                  className="w-full rounded-xl  h-auto block"
-                />
-                <button
-                  onClick={() => setShowLoginModal(false)}
-                  className="
-                     text-slate-900 dark:text-white 
-                    -translate-y-[3px] translate-x-[-3px]
-                    [box-shadow:4px_6px_0_#f1f5f9]
-                    dark:[box-shadow:4px_4px_0_#99a3b1]
-                    hover:translate-y-0 hover:translate-x-0
-                    border border-slate-300
-                    hover:[box-shadow:0_0_0_#f1f5f9]
-                    dark:hover:[box-shadow:0_0_0_#94a3b8]
-                    active:translate-y-[2px] active:translate-x-[2px]
-                    active:[box-shadow:none]
-                  active:bg-slate-300 dark:active:bg-slate-800
-                  absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-red-600 hover:bg-black/70 text-white rounded-xl transition-all cursor-pointer"
-                  aria-label="Tutup"
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={posterIndex}
+                  initial={{ scale: 0.88, opacity: 0, y: 24 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.88, opacity: 0, y: -24 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative max-w-3xl bg-slate-700 p-3 w-full mx-4 rounded-xl overflow-hidden shadow-2xl border border-white/10"
                 >
-                  ✕
-                </button>
-              </motion.div>
+                  <img
+                    src={LOGIN_POSTERS[posterIndex]}
+                    alt={`poster ${posterIndex + 1}`}
+                    className="w-full max-h-[80vh] object-contain rounded-xl block"
+                  />
+
+                  <button
+                    onClick={handleClosePoster}
+                    className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white rounded-xl border border-slate-300 transition-all cursor-pointer active:scale-95"
+                    aria-label={posterIndex < LOGIN_POSTERS.length - 1 ? 'Poster berikutnya' : 'Tutup'}
+                  >
+                    ✕
+                  </button>
+
+                  {/* Indikator 1/2 */}
+                  <div className="flex justify-center gap-2 pt-3">
+                    {LOGIN_POSTERS.map((src, i) => (
+                      <span
+                        key={src}
+                        className={`h-2 rounded-full transition-all ${i === posterIndex ? 'w-6 bg-white' : 'w-2 bg-white/30'}`}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </motion.div>
           )}
         </AnimatePresence>

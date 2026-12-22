@@ -1170,70 +1170,15 @@
                 pointerEvents: 'none',
               }} />
 
-              {/* Icon */}
-              <motion.div
-                initial={{ scale: 0, rotate: -20 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 20, delay: 0.1 }}
-                style={{
-                  width: 80, height: 80,
-                  margin: '0 0 24px',
-                  background: 'rgba(239,68,68,0.15)',
-                  border: '1.5px solid rgba(239,68,68,0.4)',
-                  borderRadius: 20,
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                }}
-              >
-                <ShieldCheck size={36} style={{ color: '#ef4444' }} />
-              </motion.div>
-
               {/* Title */}
               <h3 
-                className='md:!mb-[10px] !mb-[20px] !text-[11px] md:!text-[22px] !tracking-[0.1em] md:!tracking-[-0.01em] !font-[800] md:!font-[900] !uppercase md:!normal-case'
+                className='md:!mb-[10px] text-center mx-auto !mb-[20px] !text-[11px] md:!text-[22px] !tracking-[0.1em] md:!tracking-[-0.01em] !font-[800] md:!font-[900] !uppercase md:!normal-case'
                 style={{
                   color: '#ffffff',
                 }}
               >
                 Aktivitas Terlarang
               </h3>
-
-              {/* Subtitle */}
-              <p 
-              className='md:!w-[70%] !w-[100%] md:!text-[14px] !text-[10px] !py-[10px] md:!py-[20px] '
-              style={{
-                color: 'rgba(255,255,255,0.55)',
-                lineHeight: 1.6,
-                // textAlign: 'center', 
-                // margin: '10px auto 28px auto'
-              }}>
-                Tindakan yang kamu lakukan tidak diizinkan di halaman ini.
-                Semua aktivitas dicatat dan dipantau.
-              </p>
-
-              {/* Warning pills — aktivitas */}
-              <div 
-                className='w-full grid !grid-cols-2 md:!grid-cols-5'
-                style={{
-                  gap: 8, 
-                  marginBottom: 20,
-                }}>
-                  {['Screenshot', 'Copy & Paste', 'Klik Kanan', 'DevTools', 'Windows Key'].map(label => (
-                    <span 
-                    className='w-full'
-                    key={label} style={{
-                      padding: '12px 14px',
-                      background: 'rgba(239,68,68,0.12)',
-                      border: '1px solid rgba(239,68,68,0.25)',
-                      borderRadius: 10,
-                      fontSize: 12, fontWeight: 700,
-                      color: '#fca5a5',
-                    }}>
-                      {label}
-                    </span>
-                  ))}
-                </div>
 
                 {/* Divider */}
                 <div style={{ height: 1, background: 'rgba(255,255,255,0.07)', marginBottom: 20 }} />
@@ -1389,61 +1334,22 @@
       };
 
       const blockKeyboard = (e) => {
+        // Semua kombinasi Ctrl diizinkan
+        if (e.ctrlKey) return;
+
         const blockedKeys = ['PrintScreen', 'Meta', 'OS', 'Super'];
-
-        // Ctrl+A dan seleksi mouse DIIZINKAN
-        // Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+S, Ctrl+P, Ctrl+U DIBLOKIR
-        const blockedCtrlCombos = ['c','v','x','s','p','u'];
-
-        const blockedCombos = [
-          // Ctrl combo — kecuali Ctrl+A
-          e.ctrlKey && blockedCtrlCombos.includes(e.key.toLowerCase()),
-
-          // Semua Meta/Win/Cmd combo
-          e.metaKey,
-
-          // DevTools
-          e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase()),
-          e.key === 'F12',
-
-          // Screenshot shortcuts
-          e.metaKey && e.shiftKey && e.key.toLowerCase() === 's',
-          e.metaKey && e.shiftKey && e.key.toLowerCase() === 'r',
-          e.metaKey && e.key.toLowerCase() === 'g',
-          e.metaKey && e.altKey && e.key.toLowerCase() === 'r',
-          e.metaKey && e.code === 'PrintScreen',
-          e.altKey && e.code === 'PrintScreen',
-          e.ctrlKey && e.code === 'PrintScreen',
-          e.shiftKey && e.code === 'PrintScreen',
-          e.metaKey && e.shiftKey && ['3','4','5'].includes(e.key),
-          e.metaKey && e.ctrlKey && e.shiftKey && ['3','4'].includes(e.key),
-        ];
-
         const blockedChars = ['<', '>', '&', ';', '='];
-        if (blockedChars.includes(e.key)) {
-          e.preventDefault();
-          setShowSecurityModal(true);
-          return;
-        }
 
         if (
-          blockedKeys.includes(e.code) ||
+          blockedChars.includes(e.key) ||
           blockedKeys.includes(e.key) ||
-          blockedCombos.some(Boolean)
+          blockedKeys.includes(e.code) ||
+          e.metaKey ||
+          e.key === 'F12'
         ) {
           e.preventDefault();
           setShowSecurityModal(true);
         }
-      };
-
-      const blockPaste = (e) => {
-        e.preventDefault();
-        setShowSecurityModal(true);
-      };
-
-      const blockCopy = (e) => {
-        e.preventDefault();
-        setShowSecurityModal(true);
       };
 
       const blockDrag = (e) => {
@@ -1453,17 +1359,11 @@
 
       document.addEventListener('contextmenu', blockContextMenu);
       document.addEventListener('keydown', blockKeyboard);
-      document.addEventListener('paste', blockPaste);
-      document.addEventListener('copy', blockCopy);
-      document.addEventListener('cut', blockCopy);
       document.addEventListener('dragstart', blockDrag);
 
       return () => {
         document.removeEventListener('contextmenu', blockContextMenu);
         document.removeEventListener('keydown', blockKeyboard);
-        document.removeEventListener('paste', blockPaste);
-        document.removeEventListener('copy', blockCopy);
-        document.removeEventListener('cut', blockCopy);
         document.removeEventListener('dragstart', blockDrag);
       };
     }, []);
