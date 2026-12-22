@@ -1,114 +1,96 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AnimatePresence, motion } from 'framer-motion';
-import StoreManager from './storeManager';           // buat file baru
-import StoreWidget from '../components/storeWidget'; // widget OBS
-import DonationItemsEditor from '../components/donationItems'; // widget OBS
-import confetti from 'canvas-confetti';
 import { useWindowSize } from '@react-hook/window-size';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import confetti from 'canvas-confetti';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
-  Calendar,
+  BadgeDollarSign,
+  Box,
   Check,
   CheckCircle2,
+  ChevronDown,
   Copy,
-  ExternalLink,
-  Send,
   Eye,
   EyeOff,
-  Globe,
   Grid,
   HeadphonesIcon,
   Heart,
   Image,
-  Search,
   ImageIcon,
+  Link,
+  Link2,
   List,
   Loader2,
   Menu,
-  DollarSign,
-  MessageSquare,
   Mic,
+  Monitor,
   Moon,
   Music,
+  Palette,
   PanelLeft,
   Pause,
   Play,
   Plus,
   RefreshCw,
-  ReplyAll,
   Save,
+  Search,
+  Send,
   Settings,
   ShieldCheck,
   Sun,
   Timer,
   Trash2,
   TrendingUp,
-  Trophy,
   Upload,
   User,
   Users,
+  Users2,
   Verified,
   Video,
-  Maximize2, 
-  MonitorPlay,
-  Vote,
   X,
-  Zap,
-  ChevronDown,
-  Link,
-  CopyIcon,
-  CopyCheck,
-  Users2,
-  Monitor,
-  Link2,
-  ChevronLeft,
-  ChevronRight,
-  BadgeDollarSign,
-  Palette,
-  Box,
-  Clock,
+  Zap
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import toast from 'react-hot-toast';
+import { useSearchParams } from 'react-router-dom';
 import { io } from 'socket.io-client';
+import AudioManager from '../components/AudioManager';
+import Badge from '../components/badge';
+import DonationItemsEditor from '../components/donationItems'; // widget OBS
+import InboxBell, { InboxPage } from '../components/inboxBell';
+import MaintenanceScreen from '../components/MaintenanceScreen';
+import { MediaShareControl } from '../components/mediaShareController';
+import OBSConnectPanel from '../components/obsInject';
+import OnboardingTour from '../components/onboardingTour';
+import LoadingOverlay from '../components/overlayLoading';
 import Sidebar from '../components/sidebar';
 import { LeaderboardSettings, MilestonesManager, PollManager, SubathonManager } from '../components/streamerExtras';
 import { TopNavbar } from '../components/topNavbar';
+import { ALERT_PRESETS } from '../constants/alertPresets';
+import { useMaintenance } from '../hooks/useMaintenance';
 import { useTheme } from '../hooks/useTheme';
 import api from '../lib/axiosInstance';
-import GhostAlertPage from './ghotAlert';
-import { ContactPage } from './support';
-import { WithdrawPage } from './withdrawPage';
-import MyDonationsHistory from './MyDonationsHistory';
-import { useSearchParams } from 'react-router-dom';
-import Badge from '../components/badge';
-import React from 'react';
-import AudioManager from '../components/AudioManager';
-import toast from 'react-hot-toast';
-import { MediaShareControl } from '../components/mediaShareController';
-import { FeeConfigPage } from './feeConfig';
-import { WhatsAppPage } from './whatsappPage';
-import { SuggestionsAdmin } from './suggestionAdmin';
-import { ALERT_PRESETS } from '../constants/alertPresets';
-import CustomerServiceWidget from '../components/customerWidget';
-import DashboardSuperPage from './dashboardSuperPage';
-import InboxBell, { InboxPage } from '../components/inboxBell';
 import AdminAnnouncementsPage from './adminannouncements';
-import MaintenancePage from './maintenancePage';
-import { useMaintenance } from '../hooks/useMaintenance';
-import MaintenanceScreen from '../components/MaintenanceScreen';
-import VoiceSettingsPage from './voiceSetting';
-import DonationTerminal from './DonationTerminal';
-import OnboardingTour from '../components/onboardingTour';
-import LoadingOverlay from '../components/overlayLoading';
-import StreamerManagerPage from './streamerManager';
-import MarqueeConfigPanel from './marqueeConfigPanel';
-import OBSConnectPanel from '../components/obsInject';
-import { VideoTutorialSection } from './videoTutorial';
+import DashboardSuperPage from './dashboardSuperPage';
 import DonatePageConfig from './donateConfig';
-import { createPortal } from 'react-dom';
-import QrConfigPage from './qrConfig';
-import { YouTubeLivePreview2 } from './livePreview';
+import DonationTerminal from './DonationTerminal';
+import { FeeConfigPage } from './feeConfig';
+import GhostAlertPage from './ghotAlert';
 import IpBlacklistPage from './ipBlack';
+import { YouTubeLivePreview2 } from './livePreview';
+import MaintenancePage from './maintenancePage';
+import MarqueeConfigPanel from './marqueeConfigPanel';
+import MyDonationsHistory from './MyDonationsHistory';
+import QrConfigPage from './qrConfig';
+import StoreManager from './storeManager'; // buat file baru
+import StreamerManagerPage from './streamerManager';
+import { SuggestionsAdmin } from './suggestionAdmin';
+import { ContactPage } from './support';
+import { VideoTutorialSection } from './videoTutorial';
+import VoiceSettingsPage from './voiceSetting';
+import { WhatsAppPage } from './whatsappPage';
+import { WithdrawPage } from './withdrawPage';
 
 // ─── API ──────────────────────────────────────────────────────────────────────
 const fetchBadges = async () => (await api.get('/api/midtrans/badges')).data;

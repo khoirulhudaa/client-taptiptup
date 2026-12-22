@@ -586,7 +586,7 @@
             </button>
           </form>
 
-          <p className='mt-3 md:mt-6 font-bold uppercase' style={{ textAlign:'left', color: T.heading, fontSize:14 }}>
+          <p className='mt-3 md:mt-6 font-bold uppercase' style={{ textAlign:'left', color: T.heading, fontSize:12 }}>
             {isLogin ? 'Belum punya akun ?' : 'Sudah punya akun ?'}{' '}
             <button onClick={() => setIsLogin(!isLogin)}
               style={{ 

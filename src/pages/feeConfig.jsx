@@ -1,8 +1,8 @@
 // feeConfigPage.jsx
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { motion, AnimatePresence } from 'framer-motion';
-import { BadgeDollarSignIcon, CheckCircle2, Disc, DollarSign, Info, Save, Settings2, ShieldCheck, Users, Wallet } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { BadgeDollarSignIcon, Users, Wallet } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import api from '../lib/axiosInstance';
 
 const fetchFeeConfig = async () => (await api.get('/api/overlay/settings')).data;
@@ -44,7 +44,7 @@ const FeeSimulator = ({ feeBearer }) => {
     ? amt 
     : amt - percentFee;
 
-  const PRESETS = [10000, 50000, 100000, 500000, 1000000];
+  const PRESETS = [20000, 50000, 100000, 500000];
 
   return (
     <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 rounded-xl p-5 space-y-4">
@@ -53,7 +53,7 @@ const FeeSimulator = ({ feeBearer }) => {
       </p>
 
       {/* Preset buttons */}
-      <div className="w-full grid grid-cols-5 md:grid-cols-5 gap-3.5">
+      <div className="w-full grid grid-cols-4 md:grid-cols-4 gap-3.5">
         {PRESETS.map(v => (
           <button
             key={v}
