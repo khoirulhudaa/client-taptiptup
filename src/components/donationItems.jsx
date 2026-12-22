@@ -259,16 +259,16 @@ const MODE_OPTIONS = [
     icon: '🔀',
   },
   {
-    value: 'items_only',
-    label: 'Gift Item',
-    desc: 'Donor hanya bisa pilih item',
-    icon: '🎁',
-  },
-  {
     value: 'amount_only',
     label: 'Nominal',
     desc: 'Donor hanya bisa pilih nominal',
     icon: '💸',
+  },
+  {
+    value: 'items_only',
+    label: 'Gift Item',
+    desc: 'Donor hanya bisa pilih item',
+    icon: '🎁',
   },
 ];
 
