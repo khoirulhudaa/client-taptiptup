@@ -162,21 +162,21 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
       ]
     },
     {
+      groupLabel: 'Interaksi',
+      items: [
+        { id: 'poll',        label: 'Polling',   icon: <Vote size={20} /> },
+        { id: 'subathon',    label: 'Subathon',  icon: <Timer size={20} /> },
+        { id: 'milestones',  label: 'Target',    icon: <TrendingUp size={20} /> },
+        { id: 'leaderboard', label: 'Peringkat', icon: <Trophy size={20} /> },
+        { id: 'inbox',       label: 'Pesan',     icon: <Mail size={20} /> },
+      ]
+    },
+    {
       groupLabel: 'Keuangan',
       items: [
         { id: 'wallet',      label: 'Pencairan', icon: <Wallet size={20} /> },
         { id: 'history',     label: 'Riwayat',   icon: <History size={20} /> },
         { id: 'ipBlacklist', label: 'IP Blokir', icon: <Shield size={20} /> },
-      ]
-    },
-    {
-      groupLabel: 'Interaksi',
-      items: [
-        { id: 'inbox',       label: 'Pesan',     icon: <Mail size={20} /> },
-        { id: 'poll',        label: 'Polling',   icon: <Vote size={20} /> },
-        { id: 'subathon',    label: 'Subathon',  icon: <Timer size={20} /> },
-        { id: 'milestones',  label: 'Target',    icon: <TrendingUp size={20} /> },
-        { id: 'leaderboard', label: 'Peringkat', icon: <Trophy size={20} /> },
       ]
     },
     {

@@ -2381,11 +2381,11 @@ const SupporterPage = () => {
 
       {/* Background GIF layer */}
       <div className="absolute inset-0 md:flex hidden pointer-events-none overflow-hidden">
-        <img
+        {/* <img
           src="/gold2.gif"
           alt=""
           className="w-full h-full object-cover opacity-[0.04] dark:opacity-[0.035]"
-        />
+        /> */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-50/60 to-blue-50 dark:via-slate-900/60 dark:to-slate-900" />
       </div>
 

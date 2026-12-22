@@ -5553,47 +5553,6 @@ const handleChangePin = async () => {
                          </div>
                     </div>
 
-                    {/* Preset Warna Siap Pakai */}
-                    <div className="md:block hidden md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-xl backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6">
-                      <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-3 uppercase tracking-widest">
-                        Preset Warna Siap Pakai
-                      </label>
-                      <div className="grid grid-cols-3 md:grid-cols-3 gap-3">
-                        {ALERT_PRESETS.map(preset => (
-                          <button
-                            key={preset.id}
-                            onClick={() => {
-                              upd('primaryColor',   preset.primaryColor);
-                              upd('highlightColor', preset.highlightColor);
-                              upd('textColor',      preset.textColor);
-                              upd('borderColor',    preset.borderColor);
-                            }}
-                            className="
-                             text-slate-900 dark:text-white 
-                              -translate-y-[3px] translate-x-[-3px]
-                              [box-shadow:4px_6px_0_#f1f5f9]
-                              dark:[box-shadow:4px_4px_0_#99a3b1]
-                              hover:translate-y-0 hover:translate-x-0
-                              border border-slate-300
-                              hover:[box-shadow:0_0_0_#f1f5f9]
-                              dark:hover:[box-shadow:0_0_0_#94a3b8]
-                              active:translate-y-[2px] active:translate-x-[2px]
-                              active:[box-shadow:none]
-                              active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer active:scale-[0.99] py-3 px-2 rounded-xl  border-2 transition-all text-center md:text-left"
-                            style={{
-                              borderColor: preset.highlightColor + '60',
-                              background: preset.primaryColor,
-                            }}
-                          >
-                            <div className='uppercase text-[12px] md:text-[13px] relative top-[1.2px] md:text-center' style={{ color: preset.highlightColor, fontFamily: "'Inter', sans-serif", fontWeight: 600, marginBottom: 2 }}>
-                              {preset.name}
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
                     {/* Quick Nominal */}
                     <QuickAmountsEditor amounts={settings.quickAmounts || DEFAULT_SETTINGS.quickAmounts} onChange={v => upd('quickAmounts', v)} saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
 
