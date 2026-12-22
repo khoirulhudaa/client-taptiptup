@@ -4349,8 +4349,11 @@ const handleChangePin = async () => {
         const s = res.data.settings || res.data.overlaySetting || {};
         if (s.activeSlot) {
           setObsActiveSlot(s.activeSlot);
+          setActiveSlot(s.activeSlot); // ← tambahkan ini
         }
-      } catch {}
+      } catch (err) {
+        console.error('Gagal ambil slot aktif:', err);
+      }
     };
     loadObsActiveSlot();
   }, []);
