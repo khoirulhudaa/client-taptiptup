@@ -376,7 +376,7 @@ export default function SuggestionForm() {
               ))}
             </div>
 
-            <label className="ttxf-label" htmlFor="saran-judul">Judul *</label>
+            <label className="ttxf-label" htmlFor="saran-judul">Judul <span className="text-red-500">*</span></label>
             <input
               id="saran-judul"
               type="text"
@@ -386,7 +386,7 @@ export default function SuggestionForm() {
               maxLength={200}
             />
 
-            <label className="ttxf-label" htmlFor="saran-pesan">Pesan *</label>
+            <label className="ttxf-label" htmlFor="saran-pesan">Pesan <span className="text-red-500">*</span></label>
             <textarea
               id="saran-pesan"
               value={form.message}

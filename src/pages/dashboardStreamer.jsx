@@ -13324,6 +13324,7 @@ const handleChangePin = async () => {
                   <AdminWithdrawalPage />
                 </motion.div>
               )}
+              
               {activeTab === 'admin' && !isEffectiveAdmin && (
                 <motion.div key="forbidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center py-32 text-slate-400">
                   <p className="text-6xl mb-4">🔒</p>
