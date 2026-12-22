@@ -156,12 +156,12 @@ export const MediaShareControl = ({ overlayToken }) => {
       {/* Stream Deck Shortcuts */}
       <div className="space-y-2">
         <div className="flex items-center gap-1.5 mb-2">
-          <span className="text-xs font-black text-slate-500 block">
+          <span className="text-[12px] font-black text-slate-500 block">
             Stream Deck Shortcuts
           </span>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 grid grid-cols-3 gap-x-2">
           {shortcuts.map(({ label, url, icon }, idx) => {
             const copied = copiedIdx === idx;
             return (

@@ -331,39 +331,108 @@ const QrConfigPage = ({ overlayToken, username }) => {
   };
 
   // Download as PNG
-  const handleDownload = () => {
+   // Download as PNG
+  const handleDownload = async () => {
+    const pad = cfg.padding;
+    const bw = cfg.borderWidth;
+    const box = cfg.size + 20; // kotak terang di belakang QR
+    const width = box + pad * 2 + bw * 2;
+    const height = width + (cfg.showUsername ? 28 : 0);
+
     const canvas = document.createElement('canvas');
-    const size = cfg.size + cfg.padding * 2 + 20;
-    canvas.width = size;
-    canvas.height = size + (cfg.showUsername ? 28 : 0);
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d');
 
-    // bg
-    if (cfg.bgColor !== 'transparent') {
-      ctx.fillStyle = cfg.bgColor;
-    } else {
-      ctx.fillStyle = 'rgba(15,15,25,0.9)';
-    }
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const roundedRect = (x, y, w, h, r) => {
+      const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    };
 
-    // inner QR
-    const inner = document.createElement('canvas');
-    QRCode.toCanvas(inner, donateUrl, {
+    const loadImage = (src) =>
+      new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous'; // penting jika logo dari domain lain
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+
+    // 1. Background card
+    roundedRect(0, 0, width, height, cfg.borderRadius);
+    ctx.fillStyle = cfg.bgColor === 'transparent' ? 'rgba(15,15,25,0.85)' : cfg.bgColor;
+    ctx.fill();
+
+    // 2. Border card
+    if (bw > 0) {
+      roundedRect(bw / 2, bw / 2, width - bw, height - bw, cfg.borderRadius - bw / 2);
+      ctx.lineWidth = bw;
+      ctx.strokeStyle = cfg.borderColor;
+      ctx.stroke();
+    }
+
+    // 3. Kotak terang + QR
+    const boxPos = pad + bw;
+    roundedRect(boxPos, boxPos, box, box, cfg.borderRadius - 6);
+    ctx.fillStyle = cfg.lightColor;
+    ctx.fill();
+
+    const qr = document.createElement('canvas');
+    await QRCode.toCanvas(qr, donateUrl, {
       width: cfg.size,
       margin: 0,
-      errorCorrectionLevel: 'M',
+      errorCorrectionLevel: 'H',
       color: { dark: cfg.darkColor, light: cfg.lightColor },
-    }, () => {
-      const off = cfg.padding + 10;
-      ctx.fillStyle = cfg.lightColor;
-      ctx.roundRect?.(off - 10, off - 10, cfg.size + 20, cfg.size + 20, 8);
-      ctx.fill();
-      ctx.drawImage(inner, off, off);
-      const link = document.createElement('a');
-      link.download = `qrcode-${username}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
     });
+    ctx.drawImage(qr, boxPos + 10, boxPos + 10, cfg.size, cfg.size);
+
+    // 4. Logo di tengah
+    if (cfg.showLogo) {
+      try {
+        const logo = await loadImage(cfg.logoUrl || '/jellyfish.png');
+        const s = cfg.logoSize ?? 36;
+        const x = boxPos + (box - s) / 2;
+        const y = boxPos + (box - s) / 2;
+
+        roundedRect(x, y, s, s, 6);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        roundedRect(x + 1, y + 1, s - 2, s - 2, 5);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#eeeeee';
+        ctx.stroke();
+
+        // meniru objectFit: contain
+        const area = s - 10; // border 2px + padding 3px di tiap sisi
+        const scale = Math.min(area / logo.width, area / logo.height);
+        const w = logo.width * scale;
+        const h = logo.height * scale;
+        ctx.drawImage(logo, x + (s - w) / 2, y + (s - h) / 2, w, h);
+      } catch (err) {
+        console.error('Logo gagal dimuat:', err);
+      }
+    }
+
+    // 5. Teks dukungan
+    if (cfg.showUsername) {
+      ctx.fillStyle = cfg.usernameColor;
+      ctx.font = "700 13px 'Inter', sans-serif";
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Scan untuk dukungan', width / 2, boxPos + box + 20);
+    }
+
+    const link = document.createElement('a');
+    link.download = `qrcode-${username}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   };
 
   if (loading) return <QrConfigSkeleton />;

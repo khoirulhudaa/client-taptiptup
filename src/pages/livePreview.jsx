@@ -821,7 +821,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                   onPreviewModeChange?.(tab.id);
                 }
               }}
-              className={`cursor-pointer flex-1 py-3 text-xs font-black rounded-md border transition-all ${tabInUse(tab.id) ? 'border-blue-500' : previewMode === tab.id ? 'border-slate-400/70 dark:border-slate-500/80' : 'border-slate-300/80 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500'} ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
+              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-md border transition-all ${tabInUse(tab.id) ? 'border-blue-500' : previewMode === tab.id ? 'border-slate-400/70 dark:border-slate-500/80' : 'border-slate-300/80 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500'} ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
             </button>
           ))}
@@ -842,7 +842,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 onClick={() => onThemeChange?.(previewMode)}
                 className="flex flex-col gap-1.5 cursor-pointer text-left"
               >
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
+                <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
                 <div
                   className={`relative flex-1 w-full rounded-xl p-4 flex items-center justify-center min-h-[410px] shadow-xl transition-all border ${isActive ? 'border-slate-300' : 'border-slate-600'}`}
                   style={{

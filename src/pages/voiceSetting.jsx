@@ -2,35 +2,24 @@
     // Tab baru di sidebar — activeTab = 'voiceSettings'
     // Fitur: test kirim voice note (rekam langsung), pengaturan durasi, URL overlay
 
-    import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-    import { AnimatePresence, motion } from 'framer-motion';
-    import {
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
     CheckCircle2,
-    Copy,
-    Mic,
+    Plus,
     RefreshCw,
     Save,
     Timer,
-    Zap,
-    Plus,
-    } from 'lucide-react';
-    import { useCallback, useEffect, useRef, useState } from 'react';
-    import api from '../lib/axiosInstance';
-    import toast from 'react-hot-toast';
-    import { VoiceRecorder } from '../components/voiceOver';
+    Zap
+} from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
+import { VoiceRecorder } from '../components/voiceOver';
+import api from '../lib/axiosInstance';
 
     // ─── Helpers ──────────────────────────────────────────────────────────────────
 
     const APP_URL = window.location.origin;
-
-    const SectionHeader = ({ icon, title, color }) => (
-    <div className="flex items-center gap-4">
-        {icon && (
-        <div className={`${color} p-2 rounded-xl text-white shadow-lg`}>{icon}</div>
-        )}
-        <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">{title}</h3>
-    </div>
-    );
 
     const InputField = ({ label, ...props }) => (
         <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
@@ -71,7 +60,7 @@
             </div>
             <div>
                 <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                    Durasi VN
+                    Durasi Rekam
                 </h3>
             </div>
         </div>
@@ -229,7 +218,7 @@
                     </div>
                     <div>
                         <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                            Testing VN
+                            Testing Rekam
                         </h3>
                     </div>
                 </div>
@@ -289,129 +278,41 @@
                         </motion.div>
                     )}
                 </AnimatePresence>
+
+                <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
+                    <div className='w-[85%]'>
+                    <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
+                        Link OBS Voice
+                    </p>
+                    <input
+                        readOnly
+                        value={`${window.location.origin}/overlay/${user.overlayToken}/voice`}
+                        className="flex-1 w-full bg-transparent font-mono text-xs text-blue-600 dark:text-blue-300 font-bold outline-none truncate max-w-[86%]"
+                        />
+                    </div>
+                    <div className="flex gap-3">
+                    <button
+                        onClick={() => copyToClipboard(`${window.location.origin}/overlay/${user.overlayToken}/mediashare`, 'URL OBS Alert')}
+                        className={`
+                        text-slate-900 dark:text-white 
+                        -translate-y-[3px] translate-x-[-3px]
+                        [box-shadow:4px_6px_0_#f1f5f9]
+                        dark:[box-shadow:4px_4px_0_#99a3b1]
+                        hover:translate-y-0 hover:translate-x-0
+                        border border-slate-300
+                        hover:[box-shadow:0_0_0_#f1f5f9]
+                        dark:hover:[box-shadow:0_0_0_#94a3b8]
+                        active:translate-y-[2px] active:translate-x-[2px]
+                        active:[box-shadow:none]
+                        active:bg-slate-300 dark:active:bg-slate-800
+                        cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
+                        Salin
+                    </button>
+                    </div>
+                </div>
             </div>
         );
     };
-
-    // ─── VoiceOverlayUrls ─────────────────────────────────────────────────────────
-
-    const VoiceOverlayUrls = ({ overlayToken, onCopy }) => {
-    const urls = [
-        {
-        label: 'VOICE NOTE',
-        url: `${APP_URL}/overlay/${overlayToken}/voice`,
-        desc: 'Pasang di OBS sebagai Browser Source, ukuran 400×160px',
-        },
-    ];
-
-    return (
-        <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
-         <div className="!mb-6 flex items-center gap-4">
-            <div className="bg-emerald-500 p-3 rounded-xl text-white shadow-lg">
-                <Mic size={20} />
-            </div>
-            <div>
-                <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                    Overlay VN
-                </h3>
-            </div>
-        </div>
-        {urls.map(({ label, url, desc }) => (
-            <div
-                key={label}
-                className="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700"
-                >
-            <div className="block text-[10px] font-black text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-widest">
-                {label}
-            </div>
-            <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium mb-2">{desc}</p>
-            <div className="flex gap-3 items-center">
-                <input
-                    readOnly
-                    value={url}
-                    onContextMenu={(e) => e.preventDefault()}
-                    onCopy={(e) => e.preventDefault()}
-                    onCut={(e) => e.preventDefault()}
-                    onSelect={(e) => e.target.blur()}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onKeyDown={(e) => e.preventDefault()}  
-                    className="select-none flex-1 bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis"
-                />
-                <button
-                onClick={() => onCopy(url, label)}
-                className="
-                   text-slate-900 dark:text-white 
-                  -translate-y-[3px] translate-x-[-3px]
-                  [box-shadow:4px_6px_0_#f1f5f9]
-                  dark:[box-shadow:4px_4px_0_#99a3b1]
-                  hover:translate-y-0 hover:translate-x-0
-                  border border-slate-300
-                  hover:[box-shadow:0_0_0_#f1f5f9]
-                  dark:hover:[box-shadow:0_0_0_#94a3b8]
-                  active:translate-y-[2px] active:translate-x-[2px]
-                  active:[box-shadow:none]
-                active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.98] p-2 bg-white dark:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-300 flex-shrink-0 hover:bg-slate-50 dark:hover:bg-slate-600 transition-all"
-                >
-                <Copy size={18} />
-                </button>
-            </div>
-            </div>
-        ))}
-        </div>
-    );
-    };
-
-    // ─── VoiceSettingsInfo ────────────────────────────────────────────────────────
-
-    const VoiceSettingsInfo = () => (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
-        <div className="!mb-5.5 flex items-center gap-4">
-            <div className="bg-blue-600 p-3 rounded-xl text-white shadow-lg">
-                <Mic size={20} />
-            </div>
-            <div>
-                <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                    Tentang VN
-                </h3>
-            </div>
-        </div>
-        <div className="gap-4 grid grid-cols-1 md:grid-cols-2">
-        {[
-            {
-            icon: '🎤',
-            title: 'Donatur Rekam Langsung',
-            desc: 'Donatur bisa rekam pesan suara langsung dari halaman dukungan, tanpa perlu app tambahan',
-            },
-            {
-            icon: '📡',
-            title: 'Stream ke OBS Real-time',
-            desc: 'Suara diputar otomatis di overlay OBS kamu segera setelah dukungan dikonfirmasi',
-            },
-            {
-            icon: '⏱️',
-            title: 'Durasi Otomatis',
-            desc: 'Overlay tetap tampil selama audio diputar + buffer kecil, sesuai durasi rekaman donatur',
-            },
-            {
-            icon: '🗑️',
-            title: 'File Temporer 30 Menit',
-            desc: 'File audio disimpan di memory server, otomatis terhapus setelah 30 menit',
-            },
-        ].map(({ icon, title, desc }) => (
-            <div key={title} className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
-            <span className="text-lg flex-shrink-0">{icon}</span>
-            <div>
-                <p className="text-sm font-black text-slate-700 dark:text-slate-200">{title}</p>
-                <p className="text-xs text-slate-400 dark:text-slate-500 font-medium mt-0.5 leading-relaxed">{desc}</p>
-            </div>
-            </div>
-        ))}
-        </div>
-    </div>
-    );
-
-    // ─── MAIN EXPORT ──────────────────────────────────────────────────────────────
 
     const fetchProfile  = async () => (await api.get('/api/overlay/settings')).data;
     const saveSettings  = async (s) => {
@@ -560,7 +461,7 @@
         );
 
     return (
-        <div className="space-y-5 pb-6 w-full">
+        <div className="space-y-5 pb-0 w-full">
         {/* ── Save Toast ── */}
         <AnimatePresence>
             {showToast && (
@@ -575,23 +476,16 @@
             )}
         </AnimatePresence>
 
-        {/* Info card */}
-        <VoiceSettingsInfo />
-
-        {/* URL Overlay */}
-        {user?.overlayToken && (
-            <VoiceOverlayUrls overlayToken={user.overlayToken} onCopy={handleCopy} />
-        )}
-
+        {/* Instant Test */}
+        <InstantTestVoice user={user} localSettings={localSettings} />
+        
         {/* Durasi */}
         <VoiceDurationSettings
             settings={localSettings}
             onChange={upd}
             saveSettingsMutation={saveSettingsMutation}
         />
-
-        {/* Instant Test */}
-        <InstantTestVoice user={user} localSettings={localSettings} />
+        
         </div>
     );
     };

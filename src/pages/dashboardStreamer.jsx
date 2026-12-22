@@ -261,7 +261,7 @@ const InputField = ({ label, ...props }) => {
 
   return (
     <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
-      <div className="w-max px-3 py-3 rounded-lg text-[10px] font-medium text-slate-400 dark:text-slate-100 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
+      <div className="w-max px-3 py-3 rounded-lg text-[11px] font-medium text-slate-400 dark:text-slate-100 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
         {label}
       </div>
       <input
@@ -278,7 +278,7 @@ const InputField = ({ label, ...props }) => {
 
 const TextareaField = ({ label, className = '', inputClassName = '', onChange, ...props }) => (
   <div className={`w-full flex pl-[3px] pt-[3px] items-start bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
-    <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
+    <div className="w-max px-3 py-3 rounded-lg text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
       {label}
     </div>
     <textarea
@@ -875,7 +875,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
 
       <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
         <div className='w-[85%]'>
-          <p className="text-[10px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
+          <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
             Link OBS Alert
           </p>
           <input
@@ -1011,7 +1011,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
 
       <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
         <div className='w-[85%]'>
-          <p className="text-[10px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
+          <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
             Link OBS Mediashare
           </p>
           <input
@@ -1180,7 +1180,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
 
             <div className="md:w-[60%] p-6 md:p-8 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col justify-end space-y-5">
               <div>
-                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Tentang Creator</h4>
+                <h4 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Tentang Creator</h4>
                 <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                   {streamer?.bio || "Creator ini belum menuliskan bio. Mari beri dukungan agar terus berkarya! 🚀"}
                 </p>
@@ -1288,7 +1288,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
     <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
       <SectionHeader icon={<ShieldCheck size={20} />} title="Filter Kata Terlarang" color="bg-red-500" />
       <div className="space-y-3">
-        {/* <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Aksi saat kata terlarang terdeteksi</label> */}
+        {/* <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Aksi saat kata terlarang terdeteksi</label> */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {ACTION_OPTIONS.map(opt => (
             <button key={opt.id}
@@ -1327,7 +1327,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
       </div>
       <div className="border-t border-slate-100 dark:border-slate-800" />
       <div className="space-y-3">
-        {/* <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Daftar kata terlarang</label> */}
+        {/* <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Daftar kata terlarang</label> */}
         <div className="md:flex gap-3 md:space-y-0 space-y-3">
           <InputField
             label="Kata-kata"
@@ -1515,7 +1515,7 @@ const SoundPicker = ({ value, onChange, label = 'Pilih Suara' }) => {
 
   return (
     <div className="space-y-3">
-      {/* {label && <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{label}</label>} */}
+      {/* {label && <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{label}</label>} */}
 
       <div className="flex md:gap-3.5 gap-3">
         {[{ id: 'preset', label: 'Preset' }, { id: 'upload', label: 'Upload MP3' }].map(m => (
@@ -1655,7 +1655,7 @@ const LeaderboardCard = ({ stats }) => {
     <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  pb-1.5 shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
       <div className="px-4 md:px-6 py-5 dark:border-slate-800 flex items-center gap-3">
         <div className="w-9 h-9 bg-amber-500 rounded-xl flex items-center justify-center text-lg">🏆</div>
-        <div><p className="font-black text-slate-800 dark:text-slate-100">Leaderboard Donor</p><p className="text-[10px] text-slate-400 dark:text-slate-400 font-medium">Semua waktu</p></div>
+        <div><p className="font-black text-slate-800 dark:text-slate-100">Leaderboard Donor</p><p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium">Semua waktu</p></div>
       </div>
       <div className="py-0 md:px-2 space-y-3">
         {topDonors.slice(0, 3).map((donor, i) => (
@@ -1666,7 +1666,7 @@ const LeaderboardCard = ({ stats }) => {
             </div>
             <div className="flex-1 min-w-0">
               <p className={`font-black text-sm truncate ${i < 3 ? 'dark:text-white text-black' : 'text-slate-800 dark:text-slate-100'}`}>{donor.name}</p>
-              <p className={`text-[10px] font-medium ${i < 3 ? 'dark:text-white text-black/70' : 'text-slate-400 dark:text-slate-400'}`}>{donor.count}x dukungan</p>
+              <p className={`text-[11px] font-medium ${i < 3 ? 'dark:text-white text-black/70' : 'text-slate-400 dark:text-slate-400'}`}>{donor.count}x dukungan</p>
             </div>
             <p className={`font-black text-sm flex-shrink-0 ${i < 3 ? 'dark:text-white text-black' : 'text-blue-600 dark:text-blue-400'}`}>
               Rp {Number(donor.totalAmount).toLocaleString('id-ID')}
@@ -1763,9 +1763,9 @@ const AdminWithdrawalPage = () => {
         <div className="hidden md:flex items-center justify-between px-4 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
           <div>
             <p className="text-xs font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{statusFilter ? `Request ${statusFilter}` : 'Semua Request'}</p>
-            <p className="text-[10px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">{pagination.total || 0} total</p>
+            <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">{pagination.total || 0} total</p>
           </div>
-          {/* <span className="px-4 py-3 bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl  text-[10px] font-black uppercase tracking-widest">Super Admin Only</span> */}
+          {/* <span className="px-4 py-3 bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl  text-[11px] font-black uppercase tracking-widest">Super Admin Only</span> */}
         </div>
         {isLoading
           ? <div className="flex items-center justify-center py-30 text-slate-400 font-bold gap-3"><div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-xl animate-spin" />Memuat data...</div>
@@ -1775,7 +1775,7 @@ const AdminWithdrawalPage = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left min-w-[900px]">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-slate-400 dark:text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                    <tr className="bg-slate-50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-slate-400 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest">
                       {['Streamer', 'Jumlah', 'Metode', 'No. Rekening', 'Status', 'Waktu', ...(statusFilter === 'PENDING' ? ['Aksi'] : [])].map(h => <th key={h} className="px-6 py-5">{h}</th>)}
                     </tr>
                   </thead>
@@ -1787,7 +1787,7 @@ const AdminWithdrawalPage = () => {
                         <td className="px-6 py-5"><p className="font-bold text-slate-600 dark:text-slate-300 text-sm">{wd.paymentMethod || 'BANK'}</p></td>
                         <td className="px-6 py-5"><p className="font-mono font-bold text-slate-700 dark:text-slate-200 text-sm">{wd.accountNumber}</p></td>
                         <td className="px-6 py-5">
-                          <span className={`inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-[10px] font-black ${wd.status === 'COMPLETED' ? 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400' : wd.status === 'FAILED' ? 'bg-red-100 dark:bg-red-950/40 text-red-500 dark:text-red-400' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'}`}>{wd.status}</span>
+                          <span className={`inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-[11px] font-black ${wd.status === 'COMPLETED' ? 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400' : wd.status === 'FAILED' ? 'bg-red-100 dark:bg-red-950/40 text-red-500 dark:text-red-400' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'}`}>{wd.status}</span>
                         </td>
                         <td className="px-6 py-5"><p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium whitespace-nowrap">{formatDate(wd.createdAt)}</p></td>
                           {statusFilter === 'PENDING' && (
@@ -1923,7 +1923,7 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
                 min={5} max={60}
                 inputClassName="text-center"
               />
-              <p className="text-[10px] text-slate-400 mt-2">
+              <p className="text-[11px] text-slate-400 mt-2">
                 Jika TTS lebih lama, akan mengikuti TTS
               </p>
             </div>
@@ -1951,7 +1951,7 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
                     {/* <label className="text-xs font-black text-slate-400 block mb-1.5">Tambahan tiap Rp</label> */}
                     <div className='md:flex items-center'>
                       <InputField
-                        label="Tiap Rp"
+                        label="Tiap Rupiah"
                         type="number"
                         value={settings.mediaShareExtraPerAmount || ''}
                         onChange={v => onChange('mediaShareExtraPerAmount', v === '' ? '' : Number(v))}
@@ -2836,7 +2836,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 bg-red-500 rounded-xl  animate-pulse" />
               <span className="text-white font-black text-sm tracking-wide">LIVE PREVIEW</span>
-              <span className="px-2 py-0.5 bg-red-600 text-white text-[10px] font-black rounded-xl  tracking-widest">OBS SIMULATION</span>
+              <span className="px-2 py-0.5 bg-red-600 text-white text-[11px] font-black rounded-xl  tracking-widest">OBS SIMULATION</span>
             </div>
             <div className="flex items-center gap-3">
               <button onClick={triggerDemo} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs transition-all">
@@ -2923,7 +2923,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
                 dark:hover:[box-shadow:0_0_0_#94a3b8]
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
-              cursor-pointer flex-1 py-3 text-xs font-black rounded-xl transition-all 
+                cursor-pointer flex-1 py-3 text-xs font-black rounded-xl transition-all 
               ${previewMode === tab.id ? 'bg-white/30 dark:bg-blue-600 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'bg-slate-900 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
             </button>
@@ -3105,7 +3105,7 @@ const HistoryPage = () => {
         ].map((card) => (
           <div key={card.label} className={`${card.color} rounded-xl  p-4 md:p-6 text-white relative overflow-hidden`}>
             {/* <div className="absolute top-3 right-4 text-2xl opacity-20">{card.icon}</div> */}
-            <p className="text-[10px] font-black uppercase tracking-widest opacity-70 mb-1">{card.label}</p>
+            <p className="text-[11px] font-black uppercase tracking-widest opacity-70 mb-1">{card.label}</p>
             <p className="text-xl font-black leading-tight">{card.value}</p>
             <p className="text-xs opacity-70 font-medium mt-1">{card.sub}</p>
           </div>
@@ -3210,7 +3210,7 @@ const HistoryPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                flex items-center gap-1.5 px-3 py-3 rounded-xl cursor-pointer  text-[10px] font-black transition-all border-2 ${showAmounts ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
+                flex items-center gap-1.5 px-3 py-3 rounded-xl cursor-pointer  text-[11px] font-black transition-all border-2 ${showAmounts ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
                 {showAmounts ? <Eye size={12} /> : <EyeOff size={12} />} Nominal
               </button>
               <button onClick={() => setShowEmails(v => !v)}
@@ -3227,7 +3227,7 @@ const HistoryPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                flex items-center gap-1.5 cursor-pointer px-3 py-3 rounded-xl  text-[10px] font-black transition-all border-2 ${showEmails ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
+                flex items-center gap-1.5 cursor-pointer px-3 py-3 rounded-xl  text-[11px] font-black transition-all border-2 ${showEmails ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
                 {showEmails ? <Eye size={12} /> : <EyeOff size={12} />} Email
               </button>
             </div>
@@ -3247,7 +3247,7 @@ const HistoryPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                  px-3 py-3 rounded-xl cursor-pointer  text-[10px] font-black transition-all ${statusFilter === f.val ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200'}`}>
+                  px-3 py-3 rounded-xl cursor-pointer  text-[11px] font-black transition-all ${statusFilter === f.val ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200'}`}>
                   {f.label}
                 </button>
               ))}
@@ -3268,7 +3268,7 @@ const HistoryPage = () => {
               ) : (
                 <table className="w-full text-left min-w-[700px]">
                   <thead>
-                    <tr className="bg-slate-100/50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-slate-400 dark:text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                    <tr className="bg-slate-100/50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-slate-400 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest">
                       <th className="px-4 md:px-8 py-6">Donatur</th>
                       <th className="px-4 md:px-8 py-6">Nominal</th>
                       <th className="px-4 md:px-8 py-6">IP Address</th>
@@ -3310,7 +3310,7 @@ const HistoryPage = () => {
                                   <p className="font-black text-sm text-white">
                                     {getDonationItemDisplay(item).display}
                                   </p>
-                                  <p className="text-[10px] relative left-[-0.2px] text-slate-400 font-medium mt-0.5">
+                                  <p className="text-[11px] relative left-[-0.2px] text-slate-400 font-medium mt-0.5">
                                     {getDonationItemDisplay(item).sub}
                                   </p>
                                 </div>
@@ -3346,11 +3346,11 @@ const HistoryPage = () => {
                               ) : <span className="text-slate-300 text-xs">-</span>}
                             </td>
                             <td className="px-5 md:px-8 py-5">
-                              <span className={`px-3 py-1 rounded-xl  text-[10px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
+                              <span className={`px-3 py-1 rounded-xl  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
                                 {item.status}
                               </span>
                             </td>
-                            <td className="px-5 md:px-8 py-5 text-[10px] text-slate-400 whitespace-nowrap">
+                            <td className="px-5 md:px-8 py-5 text-[11px] text-slate-400 whitespace-nowrap">
                               {formatDate(item.createdAt)}
                             </td>
                           </tr>
@@ -3451,7 +3451,7 @@ const HistoryPage = () => {
           ) : (
               <table className="w-full text-left min-w-[600px]">
                 <thead>
-                  <tr className="bg-slate-100/50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-slate-400 dark:text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                  <tr className="bg-slate-100/50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700 text-slate-400 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest">
                     {['Kepada', 'Jumlah', 'Pesan', 'Status', 'Waktu'].map(h => <th key={h} className="px-5 md:px-8 py-6">{h}</th>)}
                   </tr>
                 </thead>
@@ -3479,7 +3479,7 @@ const HistoryPage = () => {
                                   </p>
                                 )}
                                 {/* selalu tampil qty × nominal per item */}
-                                <p className="text-[10px] text-slate-400 font-medium mt-0.5">
+                                <p className="text-[11px] text-slate-400 font-medium mt-0.5">
                                   {item.donationItem.quantity > 1 ? `${item.donationItem.quantity}× ` : ''}
                                   Rp {Number(item.donationItem.price).toLocaleString('id-ID')}
                                   {item.donationItem.quantity > 1 && (
@@ -3505,9 +3505,9 @@ const HistoryPage = () => {
                         </td>
                         <td className="px-5 md:px-8 py-5 max-w-[250px]"><p className="text-slate-400 dark:text-slate-400 text-sm italic truncate">{item.message || '-'}</p></td>
                         <td className="px-5 md:px-8 py-5">
-                          <span className={`px-3 py-3 rounded-xl  text-[10px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600 dark:bg-green-950/40 dark:text-green-400' : 'bg-amber-100 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400'}`}>{item.status}</span>
+                          <span className={`px-3 py-3 rounded-xl  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600 dark:bg-green-950/40 dark:text-green-400' : 'bg-amber-100 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400'}`}>{item.status}</span>
                         </td>
-                        <td className="px-5 md:px-8 py-5 text-[10px] text-slate-400 dark:text-slate-400">{formatDate(item.createdAt)}</td>
+                        <td className="px-5 md:px-8 py-5 text-[11px] text-slate-400 dark:text-slate-400">{formatDate(item.createdAt)}</td>
                       </tr>
                     ))
                   )}
@@ -3604,14 +3604,14 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-black text-slate-800 dark:text-slate-100 truncate">@{u.username}</p>
-                {/* <p className="text-[10px] text-slate-400 dark:text-slate-400 font-medium truncate">{u.email}</p> */}
+                {/* <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium truncate">{u.email}</p> */}
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5 p-1 h-[44px] bg-slate-50/50 dark:bg-slate-800/50 rounded-xl  border border-slate-100/50 dark:border-slate-700/50">
               <UserBadges userId={u._id} />
             </div>
             {u.followersCount !== undefined && (
-              <p className="text-[10px] text-slate-400 dark:text-slate-400 font-bold">
+              <p className="text-[11px] text-slate-400 dark:text-slate-400 font-bold">
                 <span className="text-blue-600 dark:text-blue-400 font-black">{u.followersCount}</span> followers
               </p>
             )}
@@ -3784,7 +3784,7 @@ const ColorInput = React.memo(({ label, value, onChange, allowAlpha = false, id 
 
   return (
     <div className="flex flex-col gap-3">
-      <label htmlFor={inputId} className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{label}</label>
+      <label htmlFor={inputId} className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{label}</label>
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 flex-shrink-0 rounded-xl  overflow-hidden border border-slate-300 dark:border-slate-600 relative group">
           <input id={`${inputId}-picker`} name={`${inputId}-picker`} type="color" value={pickerHex} onChange={handlePickerChange}
@@ -3799,7 +3799,7 @@ const ColorInput = React.memo(({ label, value, onChange, allowAlpha = false, id 
           aria-label={`${label} hex value`} />
         <div className="flex-1 h-full rounded-xl  border border-slate-200 dark:border-slate-700 cursor-pointer hover:shadow-md hover:border-blue-300 transition-all" style={{ backgroundColor: previewColor }} title={previewColor} aria-hidden="true" />
       </div>
-      {/* <div className="text-[10px] font-mono text-slate-400 dark:text-slate-400 truncate bg-slate-50/50 dark:bg-slate-800/50 px-2 py-3 rounded-xl" aria-live="polite">{previewColor}</div> */}
+      {/* <div className="text-[11px] font-mono text-slate-400 dark:text-slate-400 truncate bg-slate-50/50 dark:bg-slate-800/50 px-2 py-3 rounded-xl" aria-live="polite">{previewColor}</div> */}
     </div>
   );
 });
@@ -3874,7 +3874,7 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
               { label: 'Volume',    key: 'ttsVolume', min: 0.1, max: 1, step: 0.1, fmt: v => Math.round(v*100) + '%' },
             ].map(({ label, key, min, max, step, fmt }) => (
               <div key={key}>
-                {/* <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-2 block">{label}</label> */}
+                {/* <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-2 block">{label}</label> */}
                 <input 
                   type="range" 
                   min={min} 
@@ -3938,14 +3938,14 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
 const PinRow = ({ label, groupKey, refs, pinForm, setPinForm, showPins, setShowPins, handlePinInputChange, handlePinKeyDown }) => (
   <div className="space-y-3 mt-2">
     <div className="flex items-center justify-start gap-3 mb-2.5">
-      <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">
+      <p className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">
         {label}
       </p>
       <p className='relative text-slate-400 top-[-1.2px]'>-</p>
       <button
         type="button"
         onClick={() => setShowPins(prev => ({ ...prev, [groupKey]: !prev[groupKey] }))}
-        className="rounded-xl uppercase cursor-pointer flex items-center gap-1 text-[10px] font-black text-slate-400 hover:text-blue-500 transition-colors"
+        className="rounded-xl uppercase cursor-pointer flex items-center gap-1 text-[11px] font-black text-slate-400 hover:text-blue-500 transition-colors"
       >
         {showPins[groupKey]
           ? <><EyeOff size={11} /> Sembunyikan</>
@@ -3996,7 +3996,7 @@ const IconPresetPicker = ({ value, onChange }) => {
 
   return (
     <div className="relative" ref={pickerRef}>
-      <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest">
+      <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest">
         Icon Alert
       </label>
       <button
@@ -4980,7 +4980,7 @@ const handleChangePin = async () => {
                   : <div className="w-12 h-12 bg-blue-600 rounded-xl  flex items-center justify-center flex-shrink-0">{renderIconPreview(settings.customIcon, 24)}</div>
                 }
                 <div className="flex-1 min-w-0">
-                  <span className={`text-[10px] font-black uppercase tracking-widest ${t.isWithdrawal ? (t.status === 'COMPLETED' ? 'text-green-600 dark:text-green-400' : 'text-red-500') : 'text-blue-600 dark:text-blue-400'}`}>
+                  <span className={`text-[11px] font-black uppercase tracking-widest ${t.isWithdrawal ? (t.status === 'COMPLETED' ? 'text-green-600 dark:text-green-400' : 'text-red-500') : 'text-blue-600 dark:text-blue-400'}`}>
                     {t.isWithdrawal ? (t.status === 'COMPLETED' ? 'Penarikan Berhasil!' : 'Penarikan Gagal') : t.isTestAlert ? '🧪 Test Alert!' : 'Dukungan Masuk!'}
                   </span>
                   <p className="text-slate-700 dark:text-slate-200 text-sm font-medium mt-1">{t.message}</p>
@@ -5253,7 +5253,7 @@ const handleChangePin = async () => {
                             </div>
 
                             {/* Status Badge */}
-                            <div className={`px-3 py-1 text-[10px] font-black rounded-xl  transition-all ${
+                            <div className={`px-3 py-1 text-[11px] font-black rounded-xl  transition-all ${
                               activeSlot === slot 
                                 ? 'bg-white text-slate-900 shadow-inner' 
                                 : 'bg-slate-200 dark:bg-white text-slate-400 dark:text-slate-900 group-hover:bg-slate-100 hover:dark:text-white'
@@ -5374,7 +5374,7 @@ const handleChangePin = async () => {
                       />
 
                       <div className="md:col-span-2 w-full flex flex-col !mt-4 gap-3">
-                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Animasi Masuk</label>
+                        <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Animasi Masuk</label>
                         <select value={settings.animation} aria-label="Pilih animasi masuk overlay" onChange={e => upd('animation', e.target.value)}
                           className="
                           text-slate-900 dark:text-white
@@ -5409,7 +5409,7 @@ const handleChangePin = async () => {
 
                       {/* Preset Warna Siap Pakai: di sebelah Progress */}
                     <div className="flex flex-col gap-3 min-w-0">
-                      <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                         Preset Warna Siap Pakai
                       </label>
                       <div className="flex h-11 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -5534,7 +5534,7 @@ const handleChangePin = async () => {
                       <div className="!mt-[21px] flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-3 py-4 rounded-xl  border border-slate-100/10 mb-3">
                         <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">💝</div>
                         <div className='flex-1 min-w-0'>
-                          <label className="block text-[10px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">MY DONATE URL</label>
+                          <label className="block text-[11px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">MY DONATE URL</label>
                           <input readOnly value={`https://taptiptup.web.id/donate/${user.username}`} aria-label="URL halaman dukungan" className="w-[86%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden truncate" />
                         </div>
                         <div className="flex gap-3">
@@ -5565,7 +5565,7 @@ const handleChangePin = async () => {
                           <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-4 px-3 rounded-xl  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
                             <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">{emoji}</div>
                             <div className='flex-1 min-w-0 relative top-[3px]'>
-                              <label className="block text-[10px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">{label}</label>
+                              <label className="block text-[11px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">{label}</label>
                               <input readOnly value={url} aria-label={`URL ${label}`} className="w-[90%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis" />
                             </div>
                             <div className="flex gap-3">
@@ -5604,7 +5604,7 @@ const handleChangePin = async () => {
                             <Link2 size={20} className="text-white relative left-[-0.2px]" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-[10px] font-black text-slate-400 dark:text-white uppercase tracking-widest mb-0.5">Token Aktif</p>
+                            <p className="text-[11px] font-black text-slate-400 dark:text-white uppercase tracking-widest mb-0.5">Token Aktif</p>
                             <p className="font-mono text-sm text-slate-700 dark:text-blue-400 font-bold truncate">
                               {user.overlayToken || '—'}
                             </p>
@@ -5838,7 +5838,7 @@ const handleChangePin = async () => {
                         onChange={v => upd('songRequestMinAmount', v === '' ? '' : Number(v))}
                       /> */}
                       <div>
-                        <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block mb-2">
+                        <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block mb-2">
                           Volume Player ({settings.songRequestVolume ?? 80}%)
                         </label>
                         <input
@@ -5897,7 +5897,7 @@ const handleChangePin = async () => {
                     <div className='w-full md:px-0 px-4 md:flex items-center gap-3'>
                       <div className="w-full mt-4 flex items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700">
                         <div className="flex-1 min-w-0 relative top-[3px]">
-                          <label className="block text-[10px] font-bold w-max rounded-sm bg-slate-500/30 text-white uppercase tracking-widest">
+                          <label className="block text-[11px] font-bold w-max rounded-sm bg-slate-500/30 text-white uppercase tracking-widest">
                             URL REQ SONG - OBS
                           </label>
                           <input
@@ -5951,7 +5951,7 @@ const handleChangePin = async () => {
                     </div>
 
                     {/* Tombol Skip Lagu Sekarang */}
-                    <div className='w-full md:px-0 px-4'>
+                  <div className='w-full md:px-0 px-4'>
                   <div className="mt-4 md:flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                       <div className="flex-1">
                         <p className="text-[12px] font-bold text-slate-700 dark:text-white">Skip Lagu Sekarang</p>
@@ -6094,7 +6094,7 @@ const handleChangePin = async () => {
                             <h2 className="text-3xl font-black text-white tracking-tighter">@{user.username}</h2> <Verified className='relative top-[3.9px] text-blue-400' />
                           </div>
                         </div>
-                        <div className="w-max px-4 md:flex hidden py-3 relative bg-green-100 relative top-1 text-green-600 rounded-xl text-[10px] font-black uppercase tracking-widest border border-green-200">Verified Creator</div>
+                        <div className="w-max px-4 md:flex hidden py-3 relative bg-green-100 relative top-1 text-green-600 rounded-xl text-[11px] font-black uppercase tracking-widest border border-green-200">Verified Creator</div>
                         <p className="text-slate-200 font-medium text-sm">{user.email}</p>
                       </div>
                     </div>
@@ -6110,7 +6110,7 @@ const handleChangePin = async () => {
                     <SectionHeader icon={<User size={18} />} title="Profil Publik" color="bg-blue-500" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-10">
                       <div className="md:col-span-2">
-                        <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-3 uppercase tracking-widest">Foto Profil</label>
+                        <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-3 uppercase tracking-widest">Foto Profil</label>
                         <div className="flex flex-col sm:flex-row items-start gap-3">
                           <div className="w-20 h-20 rounded-xl  border-2 border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-5xl font-black flex-shrink-0">
                             {profileForm.profilePicture ? (
@@ -6123,7 +6123,7 @@ const handleChangePin = async () => {
                                 <input type="file" accept="image/*" onChange={handleProfilePictureUpload} className="hidden h-20" id="profile-upload" />
                                 <label htmlFor="profile-upload" className="cursor-pointer flex flex-col items-center">
                                   <p className="flex items-center gap-3 mb-1 font-bold text-slate-600 dark:text-slate-300">Klik untuk upload gambar <Image size={16} /></p>
-                                  <p className="text-[10px] text-slate-400">JPG, PNG, WebP (max 3MB)</p>
+                                  <p className="text-[11px] text-slate-400">JPG, PNG, WebP (max 3MB)</p>
                                 </label>
                               </div>
                             </label>
@@ -6132,7 +6132,7 @@ const handleChangePin = async () => {
                       </div>
 
                       <div className="md:col-span-2 mb-1 border-t border-slate-100/10 pt-5 mt-2">
-                        <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest ml-1">Link Halaman Dukungan</label>
+                        <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest ml-1">Link Halaman Dukungan</label>
                         <div className="flex gap-3">
                           <input readOnly value={`${window.location.origin}/donate/${user.username}`}
                             className="flex-1 bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-100 dark:border-blue-900 rounded-xl p-5 font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none" />
@@ -6147,7 +6147,7 @@ const handleChangePin = async () => {
                       <InputField label="Email Address" type="email" value={profileForm.email} onChange={v => setProfileForm(f => ({ ...f, email: v }))} />
 
                       <div className="md:col-span-2">
-                        {/* <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest ml-1 mb-2 block">Bio Singkat</label> */}
+                        {/* <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest ml-1 mb-2 block">Bio Singkat</label> */}
                         <TextareaField
                           label="Bio"
                           value={profileForm.bio}
@@ -6158,7 +6158,7 @@ const handleChangePin = async () => {
                       </div>
 
                       <div className="md:col-span-2 mb-1">
-                        <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest ml-1">Intro Halaman Donate</label>
+                        <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest ml-1">Intro Halaman Donate</label>
                         <InputField
                           label="Intro"
                           type="text"
@@ -6170,7 +6170,7 @@ const handleChangePin = async () => {
                       </div>
 
                       <div className="md:col-span-2">
-                        <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-4 uppercase tracking-widest">Social Media</label>
+                        <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-4 uppercase tracking-widest">Social Media</label>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <InputField label="Instagram" value={profileForm.instagram} placeholder="@username" onChange={v => setProfileForm(f => ({ ...f, instagram: v }))} />
                           <InputField label="Facebook" value={profileForm.facebook} placeholder="facebook.com/username" onChange={v => setProfileForm(f => ({ ...f, facebook: v }))} />
@@ -6206,7 +6206,7 @@ const handleChangePin = async () => {
                   <QrCodeCard username={user.username} />
                   <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
                     <SectionHeader icon={<ShieldCheck size={18} />} title="Ubah PIN Keamanan" color="bg-amber-500" />
-                    {/* <span className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
+                    {/* <span className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
                       PIN digunakan untuk konfirmasi transfer saldo. Pastikan tidak membagikannya ke siapapun.
                     </span> */}
 
@@ -6326,7 +6326,7 @@ const handleChangePin = async () => {
                         {deleteStep === 'idle' && (
                           <div className="space-y-3 pt-1">
                             <div className="space-y-1.5">
-                              <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
+                              <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
                                 Ketik <span className="text-red-400 font-black">HAPUS AKUN SAYA</span> untuk lanjut
                               </label>
                               <InputField
