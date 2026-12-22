@@ -5360,7 +5360,7 @@ const handleChangePin = async () => {
                     </div>
 
                     
-                       <div id="tour-tema-visual" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-xl backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
+                    <div id="tour-tema-visual" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-xl backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                       <SectionHeader icon={<Palette size={20} />} title={`Tema visual`} color="bg-cyan-600" />
                       
                      <YouTubeLivePreview2
@@ -5372,42 +5372,6 @@ const handleChangePin = async () => {
                         autoPreviewTick={autoPreviewTick}
                         onTogglePreview={() => setShowPreviewPanel(v => !v)}
                       />
-
-                      {/* <div className="md:col-span-2 md:mt-0 mt-4">
-                        <label className="block text-[10px] font-black text-slate-400 dark:text-slate-400 mb-4 uppercase tracking-widest">Tema Visual</label>
-                        <div className="grid grid-cols-3 gap-3.5">
-                        {['modern', 'smooth', 'gifCard'].map(t => {
-                          const themeLabels = {
-                            modern:  'Taptip 1',
-                            smooth:  'Taptip 2',
-                            gifCard: 'Pop Card',
-                          };
-
-                          return (
-                            <button key={t} onClick={() => upd('theme', t)}
-                              className={`
-                                 text-slate-900 dark:text-white 
-                               -translate-y-[3px] translate-x-[-3px]
-                                [box-shadow:4px_6px_0_#f1f5f9]
-                                dark:[box-shadow:4px_4px_0_#99a3b1]
-                                hover:translate-y-0 hover:translate-x-0
-                                border border-slate-300
-                                hover:[box-shadow:0_0_0_#f1f5f9]
-                                dark:hover:[box-shadow:0_0_0_#94a3b8]
-                                active:translate-y-[2px] active:translate-x-[2px]
-                                active:[box-shadow:none]
-                                active:bg-slate-300 dark:active:bg-slate-800
-                                cursor-pointer active:scale-[0.99] py-3 md:py-4 text-center md:text-left md:pl-3 rounded-xl border transition-all font-black text-sm capitalize ${
-                                settings.theme === t
-                                  ? 'border-blue-600 bg-blue-50 dark:bg-cyan-600 text-blue-600 dark:text-blue-400 shadow-md'
-                                  : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-400 dark:text-slate-400'
-                              }`}>
-                              {themeLabels[t] || t}
-                            </button>
-                          );
-                        })}
-                        </div>
-                      </div> */}
 
                       <div className="md:col-span-2 w-full flex flex-col !mt-4 gap-3">
                         <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Animasi Masuk</label>
@@ -5431,47 +5395,47 @@ const handleChangePin = async () => {
 
                     {/* <IconPresetPicker value={settings.customIcon} onChange={v => upd('customIcon', v)} /> */}
 
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
-  {[
-    { key: 'primaryColor',   label: 'Background', fallback: '#2e2f42' },
-    { key: 'highlightColor', label: 'Nominal',    fallback: '#ffffff' },
-    { key: 'textColor',      label: 'Teks',       fallback: '#ffffff' },
-  ].map(({ key, label, fallback }) => (
-    <ColorInput key={key} id={`color-${key}`} label={label} value={settings[key] || fallback} onChange={v => upd(key, v)} />
-  ))}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
+                      {[
+                        { key: 'primaryColor',   label: 'Background', fallback: '#2e2f42' },
+                        { key: 'highlightColor', label: 'Nominal',    fallback: '#ffffff' },
+                        { key: 'textColor',      label: 'Teks',       fallback: '#ffffff' },
+                      ].map(({ key, label, fallback }) => (
+                        <ColorInput key={key} id={`color-${key}`} label={label} value={settings[key] || fallback} onChange={v => upd(key, v)} />
+                      ))}
 
-  <ColorInput id="color-borderColor" label="Warna Border" value={settings.borderColor || '#ffffff26'} onChange={v => upd('borderColor', v)} allowAlpha={true} />
-  <ColorInput id="color-progressBarColor" label="Progress" value={settings.progressBarColor || '#39ff14'} onChange={v => upd('progressBarColor', v)} />
+                      <ColorInput id="color-borderColor" label="Warna Border" value={settings.borderColor || '#ffffff26'} onChange={v => upd('borderColor', v)} allowAlpha={true} />
+                      <ColorInput id="color-progressBarColor" label="Progress" value={settings.progressBarColor || '#39ff14'} onChange={v => upd('progressBarColor', v)} />
 
-  {/* Preset Warna Siap Pakai: di sebelah Progress */}
-<div className="flex flex-col gap-3 min-w-0">
-  <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-    Preset Warna Siap Pakai
-  </label>
-  <div className="flex h-11 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    {ALERT_PRESETS.map(preset => (
-      <button
-        key={preset.id}
-        type="button"
-        onClick={() => {
-          upd('primaryColor',   preset.primaryColor);
-          upd('highlightColor', preset.highlightColor);
-          upd('textColor',      preset.textColor);
-          upd('borderColor',    preset.borderColor);
-        }}
-        className="h-11 flex-1 shrink-0 min-w-max px-3 rounded-xl border-2 cursor-pointer transition-all hover:brightness-125 active:scale-[0.98] uppercase text-[11px] font-semibold whitespace-nowrap"
-        style={{
-          borderColor: preset.highlightColor + '60',
-          background: preset.primaryColor,
-          color: preset.highlightColor,
-        }}
-      >
-        {preset.name}
-      </button>
-    ))}
-  </div>
-</div>
-</div>
+                      {/* Preset Warna Siap Pakai: di sebelah Progress */}
+                    <div className="flex flex-col gap-3 min-w-0">
+                      <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                        Preset Warna Siap Pakai
+                      </label>
+                      <div className="flex h-11 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {ALERT_PRESETS.map(preset => (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => {
+                              upd('primaryColor',   preset.primaryColor);
+                              upd('highlightColor', preset.highlightColor);
+                              upd('textColor',      preset.textColor);
+                              upd('borderColor',    preset.borderColor);
+                            }}
+                            className="h-11 flex-1 shrink-0 min-w-max px-3 rounded-xl border-2 cursor-pointer transition-all hover:brightness-125 active:scale-[0.98] uppercase text-[11px] font-semibold whitespace-nowrap"
+                            style={{
+                              borderColor: preset.highlightColor + '60',
+                              background: preset.primaryColor,
+                              color: preset.highlightColor,
+                            }}
+                          >
+                            {preset.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    </div>
                        <div className='w-full px-1'>
                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
                           className="

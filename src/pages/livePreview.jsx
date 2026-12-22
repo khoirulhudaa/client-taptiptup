@@ -1,105 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
-import StoreManager from './storeManager';           // buat file baru
-import StoreWidget from '../components/storeWidget'; // widget OBS
-import DonationItemsEditor from '../components/donationItems'; // widget OBS
-import confetti from 'canvas-confetti';
-import { useWindowSize } from '@react-hook/window-size';
 import {
-  AlertCircle,
-  Calendar,
-  Check,
-  CheckCircle2,
-  Copy,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  Globe,
-  Grid,
-  HeadphonesIcon,
-  Heart,
-  Image,
-  ImageIcon,
-  List,
-  Loader2,
-  Menu,
-  MessageSquare,
-  Mic,
-  Moon,
-  Music,
-  PanelLeft,
-  Pause,
-  Play,
-  Plus,
-  RefreshCw,
-  ReplyAll,
-  Save,
-  Settings,
-  ShieldCheck,
-  Sun,
-  Timer,
-  Trash2,
-  TrendingUp,
-  Trophy,
-  Upload,
-  User,
-  Users,
-  Verified,
-  Video,
-  Maximize2, 
-  MonitorPlay,
-  Vote,
-  X,
-  Zap,
-  ChevronDown,
-  Link,
-  CopyIcon,
-  CopyCheck,
-  Users2,
-  Monitor,
-  Link2,
-  ChevronLeft,
-  ChevronRight
+  Check
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { io } from 'socket.io-client';
-import Sidebar from '../components/sidebar';
-import { LeaderboardSettings, MilestonesManager, PollManager, SubathonManager } from '../components/streamerExtras';
-import { TopNavbar } from '../components/topNavbar';
-import { useTheme } from '../hooks/useTheme';
-import api from '../lib/axiosInstance';
-import GhostAlertPage from './ghotAlert';
-import { ContactPage } from './support';
-import { WithdrawPage } from './withdrawPage';
-import MyDonationsHistory from './MyDonationsHistory';
-import { useSearchParams } from 'react-router-dom';
-import Badge from '../components/badge';
-import React from 'react';
-import AudioManager from '../components/AudioManager';
-import toast from 'react-hot-toast';
-import { MediaShareControl } from '../components/mediaShareController';
-import { FeeConfigPage } from './feeConfig';
-import { WhatsAppPage } from './whatsappPage';
-import { SuggestionsAdmin } from './suggestionAdmin';
-import { ALERT_PRESETS } from '../constants/alertPresets';
-import CustomerServiceWidget from '../components/customerWidget';
-import DashboardSuperPage from './dashboardSuperPage';
-import InboxBell, { InboxPage } from '../components/inboxBell';
-import AdminAnnouncementsPage from './adminannouncements';
-import MaintenancePage from './maintenancePage';
-import { useMaintenance } from '../hooks/useMaintenance';
-import MaintenanceScreen from '../components/MaintenanceScreen';
-import VoiceSettingsPage from './voiceSetting';
-import DonationTerminal from './DonationTerminal';
-import OnboardingTour from '../components/onboardingTour';
-import LoadingOverlay from '../components/overlayLoading';
-import StreamerManagerPage from './streamerManager';
-import MarqueeConfigPanel from './marqueeConfigPanel';
-import OBSConnectPanel from '../components/obsInject';
-import { VideoTutorialSection } from './videoTutorial';
-import DonatePageConfig from './donateConfig';
-import { createPortal } from 'react-dom';
-import QrConfigPage from './qrConfig';
+import { useEffect, useRef, useState } from 'react';
 
 const DEFAULT_SETTINGS = {
   minDonate: 10000,
@@ -907,7 +810,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {/* Tab switcher */}
       <div className="flex gap-2.5">
         {/* Tab switcher */}
-        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-1.5 bg-slate-100 dark:bg-slate-800 p-2 border border-slate-500 rounded-xl">
           {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
             ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
               <button key={tab.id} onClick={() => {
@@ -918,7 +821,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                   onPreviewModeChange?.(tab.id);
                 }
               }}
-              className={`cursor-pointer flex-1 py-3 text-xs font-black rounded-md border transition-all ${tabInUse(tab.id) ? 'border-blue-500' : previewMode === tab.id ? 'border-slate-400/70 dark:border-slate-500/80' : 'border-slate-300/80 dark:border-slate-600/50 hover:border-slate-400 dark:hover:border-slate-500'} ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
+              className={`cursor-pointer flex-1 py-3 text-xs font-black rounded-md border transition-all ${tabInUse(tab.id) ? 'border-blue-500' : previewMode === tab.id ? 'border-slate-400/70 dark:border-slate-500/80' : 'border-slate-300/80 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500'} ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
             </button>
           ))}

@@ -3,6 +3,7 @@ import * as Ably from 'ably';
 import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Check,
   CheckCircle2,
   Medal,
   Pause,
@@ -1180,7 +1181,11 @@ export const LeaderboardSettings = ({ overlayToken }) => {
             <button key={id} type="button" onClick={() => upd('leaderboardTheme', id)} className="flex flex-col gap-2 text-left cursor-pointer min-w-0">
               <span className={LABEL}>{t.label}</span>
               <div className={`relative flex-1 w-full flex justify-center items-stretch rounded-xl px-3 pt-8 pb-7 border-2 ${lbTheme === id ? 'border-blue-500' : 'border-slate-300 dark:border-slate-700'}`}>
-                {local.leaderboardTheme === id && <CheckCircle2 size={18} className="absolute top-2 right-2 text-emerald-500" />}
+                {local.leaderboardTheme === id && (
+                  <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                )}
                 <LeaderboardCard
                   theme={id}
                   title={local.leaderboardTitle}
