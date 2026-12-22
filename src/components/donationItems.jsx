@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Diamond, Flower, Plus, Save, Trash2 } from 'lucide-react';
+import { Flower, Plus, Save, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import toast from 'react-hot-toast';
 
 const EMOJI_PRESETS = [
   { emoji: '☕', label: 'Kopi' },
@@ -52,7 +51,7 @@ const getTierColor = (amount) => {
 // ── InputField with label ──────────────────────────────────────────────────────
 const InputField = ({ label, className = '', inputClassName = '', ...props }) => (
   <div className={`w-full flex pl-[2.7px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
-    <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
+    <div className="w-max px-3 py-3 rounded-lg text-[10px] font-medium text-slate-400 dark:text-slate-100 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
       {label}
     </div>
     <input
@@ -90,7 +89,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
         <div className="flex items-center gap-3">
           {/* Nama item */}
           <InputField
-            label={`Item ${index + 1}`}
+            label={`Nama`}
             type="text"
             value={item.name || ''}
             onChange={(e) => onChange(index, 'name', e.target.value)}
