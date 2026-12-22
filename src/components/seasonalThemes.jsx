@@ -327,7 +327,11 @@ export const SeasonalAlertCard = ({
 
           {message && (
             <div style={{
-              fontSize: 17, lineHeight: 1.5, padding: '10px 14px', borderRadius: 14, maxWidth: 440, overflowWrap: 'anywhere',
+              fontSize: 17, lineHeight: 1.5, padding: '10px 14px', borderRadius: 14, 
+              width: '100%',
+              maxWidth: 'none',
+              boxSizing: 'border-box',
+              overflowWrap: 'anywhere',
               background: t.panel || 'rgba(255,255,255,.07)', color: t.panelText || '#fff', fontWeight: isXmas ? 600 : 400,
               border: '1px solid rgba(255,255,255,.10)',
             }}>

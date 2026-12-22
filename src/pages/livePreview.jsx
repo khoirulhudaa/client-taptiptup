@@ -219,8 +219,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     const dimBorder = `1px solid ${hl}40`;
     const mType = detectMediaType(mediaUrl);
 
-    const MediaBlock = () => (
-      <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', background: '#000', borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
+    const MediaBlock = ({ fixedHeight }) => (
+      <div style={{ width: '100%', ...(fixedHeight ? { height: fixedHeight } : { aspectRatio: '16/9' }), overflow: 'hidden', background: '#000', borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
         {mType === 'youtube' ? (
           <iframe src={getYouTubeEmbedUrl(mediaUrl)} width="100%" height="100%" frameBorder="0"
             allow="autoplay; encrypted-media" allowFullScreen
@@ -242,7 +242,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
           amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
           message={currentDonor.msg}
           progress={60}
-          media={<MediaBlock />}
+          media={<MediaBlock fixedHeight={192} />}
         />
       );
     }
@@ -288,7 +288,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
               </div>
             </div>
             {currentDonor.msg && (
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: 'black', fontWeight: 400, background: 'white', border: `1px solid ${hl}25`, padding: '5px 8px', lineHeight: 1.5, maxWidth: 500, borderRadius: 8 }}>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: 'black', fontWeight: 400, background: 'white', border: `1px solid ${hl}25`, padding: '5px 8px', lineHeight: 1.5, maxWidth: '100%', borderRadius: 8 }}>
                 {currentDonor.msg}
               </div>
             )}
@@ -947,7 +947,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                   }}
                 >
                   {isActive && <ActiveMark />}
-                  <div className={id === 'media' ? '[&>*]:!w-full [&>*]:!max-w-none' : ''} style={{ width: '100%', maxWidth: id === 'media' ? 440 : 380, pointerEvents: 'none' }}>{render(previewMode)}</div>
+                  <div className={id === 'media' ? '[&>*]:!w-full [&>*]:!max-w-none' : ''} style={{ width: '100%', maxWidth: id === 'media' ? 600 : 380, pointerEvents: 'none', zoom: id === 'media' ? 0.75 : 1 }}>{render(previewMode)}</div>
                 </div>
               </button>
             );
