@@ -9,9 +9,9 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 const LeaderboardWidget = () => {
   const { token } = useParams();
   const [searchParams] = useSearchParams();
-  const theme = searchParams.get('theme') || 'default';
   const [donors, setDonors] = useState([]);
   const [settings, setSettings] = useState({ leaderboardShowAmount: true, leaderboardLimit: 10 });
+  const theme = searchParams.get('theme') || settings.leaderboardTheme || 'default';
   const [animKey, setAnimKey] = useState(0);
 
   const fetchData = useCallback(async () => {

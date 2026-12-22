@@ -1131,6 +1131,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
         leaderboardShowAmount: s.leaderboardShowAmount !== false,
         leaderboardLimit: s.leaderboardLimit || 10,
         leaderboardPeriod: s.leaderboardPeriod || 'alltime',
+        leaderboardTheme: s.leaderboardTheme || 'default',
         leaderboardTitle: s.leaderboardTitle || '',
       });
     }
@@ -1158,7 +1159,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
     );
   }
 
-  const lbUrl = `${window.location.origin}/widget/${overlayToken}/leaderboard${lbTheme === 'default' ? '' : `?theme=${lbTheme}`}`;
+  const lbUrl = `${window.location.origin}/widget/${overlayToken}/leaderboard`;
 
   const copy = () => {
     navigator.clipboard.writeText(lbUrl);
@@ -1176,10 +1177,10 @@ export const LeaderboardSettings = ({ overlayToken }) => {
       <div className={BOX}>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           {Object.entries(LEADERBOARD_THEMES).map(([id, t]) => (
-            <button key={id} type="button" onClick={() => setLbTheme(id)} className="flex flex-col gap-2 text-left cursor-pointer min-w-0">
+            <button key={id} type="button" onClick={() => upd('leaderboardTheme', id)} className="flex flex-col gap-2 text-left cursor-pointer min-w-0">
               <span className={LABEL}>{t.label}</span>
               <div className={`relative flex-1 w-full flex justify-center items-stretch rounded-xl px-3 pt-8 pb-7 border-2 ${lbTheme === id ? 'border-blue-500' : 'border-slate-300 dark:border-slate-700'}`}>
-                {lbTheme === id && <CheckCircle2 size={18} className="absolute top-2 right-2 text-emerald-500" />}
+                {local.leaderboardTheme === id && <CheckCircle2 size={18} className="absolute top-2 right-2 text-emerald-500" />}
                 <LeaderboardCard
                   theme={id}
                   title={local.leaderboardTitle}
