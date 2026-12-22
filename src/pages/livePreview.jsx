@@ -203,7 +203,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     return 'image';
   };
 
-  const renderMediaAlert = (themeOverride) => {
+  const renderMediaAlert = (themeOverride, mediaRatio = '16/9') => {
     if (!currentDonor) return null;
     // if (settings.theme === 'gifCard') return null;
     const hl = settings.highlightColor || '#39ff14';
@@ -220,7 +220,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     const mType = detectMediaType(mediaUrl);
 
     const MediaBlock = ({ fixedHeight }) => (
-      <div style={{ width: '100%', ...(fixedHeight ? { height: fixedHeight } : { aspectRatio: '16/9' }), overflow: 'hidden', background: '#000', borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
+      <div style={{ width: '100%', ...(fixedHeight ? { height: fixedHeight } : { aspectRatio: mediaRatio }), overflow: 'hidden', background: '#000', borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
         {mType === 'youtube' ? (
           <iframe src={getYouTubeEmbedUrl(mediaUrl)} width="100%" height="100%" frameBorder="0"
             allow="autoplay; encrypted-media" allowFullScreen
@@ -267,7 +267,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
             overflow: 'visible',
           }}>   
           {/* Media block */}
-          <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', background: '#000', borderBottom: `1px solid ${hl}25`, borderRadius: 18 }}>
+          <div style={{ width: '100%', aspectRatio: mediaRatio, overflow: 'hidden', background: '#000', borderBottom: `1px solid ${hl}25`, borderRadius: 18 }}>
             {mType === 'youtube' ? (
               <iframe src={getYouTubeEmbedUrl(mediaUrl)} width="100%" height="100%" frameBorder="0"
                 allow="autoplay; encrypted-media" allowFullScreen style={{ display: 'block', border: 'none' }} />
@@ -984,13 +984,16 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 )}
                 {showAlert && previewMode === 'media' && (
                   <div
-                     style={{
-                      width: 340,
-                      transform: themeName === 'gifCard' ? 'scale(0.85)' : 'scale(0.8)',
+                    className="[&>*]:!w-full [&>*]:!min-w-0 [&>*]:!max-w-none"
+                    style={{
+                      width: '112.5%', // x scale 0.8 = 90% area di dalam padding
+                      maxWidth: 475,   // tampil maks. 380px
+                      flexShrink: 0,
+                      transform: 'scale(0.8)',
                       transformOrigin: 'center center',
                     }}
                   >
-                    {renderMediaAlert(themeName)}
+                    {renderMediaAlert(themeName, '2/1')}
                   </div>
                 )}
               </div>
