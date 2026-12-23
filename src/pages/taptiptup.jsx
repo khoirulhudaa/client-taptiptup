@@ -1209,4 +1209,16 @@ html{scroll-behavior:smooth}
 .ttx .ttx-actions .ttx-btn:hover{background:#A5F3FC;color:#000;border-color:#A5F3FC}
 .ttx .ttx-actions .ttx-btn:not(.ttx-btn-solid):hover{background:#A5F3FC;color:#000;border-color:#A5F3FC}
 .ttx .ttx-actions .ttx-twinkle{display:none!important}
+
+@media(max-width:900px){
+  .ttx .ttx-cards,
+  .ttx .ttx-features{grid-template-columns:minmax(0,1fr)!important}
+
+  .ttx .ttx-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:48px;padding:10px;background:#27272a;border:1px solid #27272a;border-radius:22px}
+  .ttx .ttx-stats>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;padding:20px 6px;background:#000;border-radius:17px;text-align:center}
+  .ttx .ttx-stats strong{font-size:clamp(20px,6vw,44px);margin:0;white-space:nowrap}
+  .ttx .ttx-stats small{font-size:9px;letter-spacing:.08em;line-height:1.5}
+  .ttx .ttx-stats>:nth-child(2){background:#fff;color:#000}
+  .ttx .ttx-stats>:nth-child(2) small{color:#000}
+}
 `;
