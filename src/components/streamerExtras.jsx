@@ -567,15 +567,26 @@ export const SubathonManager = ({ overlayToken }) => {
   }, [localTimer?.isRunning, localTimer?.mode, localTimer?.maxSeconds]);
 
   // Di useEffect yang fetch timer / terima socket update
-  const syncTimer = (timerData) => {
-    const correctedSeconds = timerData.liveSeconds ?? timerData.currentSeconds ?? 0;
+   const syncTimer = (timerData) => {
+    let correctedSeconds = timerData.liveSeconds;
+
+    // cadangan kalau server belum mengirim liveSeconds
+    if (correctedSeconds == null) {
+      correctedSeconds = timerData.currentSeconds || 0;
+      if (timerData.isRunning && timerData.startedAt) {
+        const elapsed = Math.max(0, Math.floor((Date.now() - new Date(timerData.startedAt).getTime()) / 1000));
+        correctedSeconds = timerData.mode === 'countdown'
+          ? Math.max(0, correctedSeconds - elapsed)
+          : correctedSeconds + elapsed;
+      }
+    }
 
     setLocalTimer(prev => {
       const next = { ...timerData, currentSeconds: correctedSeconds };
       if (dirtyRef.current && prev) CONFIG_KEYS.forEach(k => { next[k] = prev[k]; });
       return next;
     });
-    setDisplaySeconds(correctedSeconds); // ← tambah ini
+    setDisplaySeconds(correctedSeconds);
   };
 
    useEffect(() => {

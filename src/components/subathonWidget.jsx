@@ -95,6 +95,17 @@ export const Subath2 = ({ displaySeconds, isRunning, timerColor, bgColor, labelC
 };
 
 // ── Widget utama ───────────────────────────────────────────
+const remaining = (t) => {
+  if (t.liveSeconds != null) return t.liveSeconds; // dari server baru
+  const base = t.currentSeconds || 0;
+  if (!t.isRunning || !t.startedAt) return base;
+  const elapsed = Math.max(0, Math.floor((Date.now() - new Date(t.startedAt).getTime()) / 1000));
+  if (t.mode === 'countup') {
+    return t.maxSeconds ? Math.min(base + elapsed, t.maxSeconds) : base + elapsed;
+  }
+  return Math.max(0, base - elapsed);
+};
+
 const SubathonWidget = () => {
   const { token } = useParams();
   const [timer, setTimer] = useState(null);
@@ -113,31 +124,11 @@ const SubathonWidget = () => {
     setLabelColor(params.get('labelcolor') || null);
   }, []);
 
-  const applyTimer = (t) => {
-    setTimer(t);
-    setDisplaySeconds(t.liveSeconds ?? t.currentSeconds ?? 0);
-  };
-
   useEffect(() => {
     if (!token) return;
-    const load = () =>
-      axios.get(`${BASE_URL}/api/subathon/public/${token}`)
-        .then(res => applyTimer(res.data))
-        .catch(() => console.error('Gagal memuat timer'));
-    load();
-    const sync = setInterval(load, 30000); // koreksi berkala untuk OBS
-    return () => clearInterval(sync);
-  }, [token]);
-
-  useEffect(() => {
-    if (!token) return;
-    const ably = new Ably.Realtime({ authUrl: `${BASE_URL}/api/overlay/ably-token?token=${token}` });
-    const channel = ably.channels.get(token);
-    channel.subscribe('subathon-updated', (message) => applyTimer(message.data));
-    return () => {
-      channel.unsubscribe();
-      ably.close();
-    };
+    axios.get(`${BASE_URL}/api/subathon/public/${token}`)
+      .then(res => { setTimer(res.data); setDisplaySeconds(remaining(res.data)); })  // ← di sini
+      .catch(() => console.error('Token tidak valid'));
   }, [token]);
 
   useEffect(() => {
@@ -150,6 +141,22 @@ const SubathonWidget = () => {
     return () => clearInterval(intervalRef.current);
   }, [timer?.isRunning, timer?.mode]);
 
+  useEffect(() => {
+    if (!token) return;
+
+    const ably = new Ably.Realtime({ authUrl: `${BASE_URL}/api/overlay/ably-token?token=${token}` });
+    const channel = ably.channels.get(token);
+
+    channel.subscribe('subathon-updated', (message) => {
+      setTimer(message.data);
+      setDisplaySeconds(remaining(message.data));  // ← dan di sini
+    });
+
+    return () => {
+      channel.unsubscribe();
+      ably.close();
+    };
+  }, [token]);
 
   if (!timer) return null;
 
