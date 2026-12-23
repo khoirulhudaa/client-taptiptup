@@ -121,11 +121,11 @@ import api from '../lib/axiosInstance';
         </div>
 
         {/* Preview kalkulasi */}
-        <div className="mt-3 md:bg-slate-50 md:dark:bg-slate-800/70 p-3 md:rounded-xl md:border border-dashed border-slate-200 dark:border-slate-700">
+        <div className="mt-3 md:bg-slate-50 md:dark:bg-slate-800/70 md:p-3 md:rounded-xl md:border border-dashed border-slate-200 dark:border-slate-700">
             <p className="font-black text-xs text-slate-400 dark:text-slate-500 mb-4 uppercase tracking-widest">
             Simulasi Durasi
             </p>
-            <div className="grid grid-cols-1 mb-2 md:grid-cols-5 gap-3 md:justify-between">
+            <div className="grid grid-cols-2 mb-2 md:grid-cols-5 gap-3 md:justify-between">
             {previewDurations.map(({ label, seconds }, index) => (
                 <div 
                     key={label} 

@@ -1,12 +1,9 @@
 // pages/AdminAnnouncements.jsx
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
-  Bell,
   Calendar,
-  CheckCircle2,
-  ChevronDown,
   Clock,
   Eye,
   ImageIcon,
@@ -15,18 +12,15 @@ import {
   Megaphone,
   PenLine,
   Plus,
-  RefreshCw,
   Star,
-  Tag,
   Trash2,
-  Users,
   Wrench,
   X,
-  Zap,
+  Zap
 } from 'lucide-react';
 import { useRef, useState } from 'react';
-import api from '../lib/axiosInstance';
 import toast from 'react-hot-toast';
+import api from '../lib/axiosInstance';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -260,14 +254,13 @@ export const AdminAnnouncementsPage = () => {
   if (typeFilter) params.type = typeFilter;
   if (activeFilter !== '') params.isActive = activeFilter;
 
-  const { data, isLoading, refetch, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['adminAnnouncements', params],
     queryFn: () => fetchAnnouncements(params),
     refetchInterval: 30000,
   });
 
   const announcements = data?.announcements || [];
-  const pagination = data?.pagination || {};
 
   const handleDelete = async () => {
     setDeleting(true);
@@ -297,8 +290,6 @@ export const AdminAnnouncementsPage = () => {
     queryClient.invalidateQueries({ queryKey: ['adminAnnouncements'] });
     closeForm();
   };
-
-  const toggleExpand = (id) => setExpandedId(v => v === id ? null : id);
 
   return (
     <div className="space-y-0 pb-8">

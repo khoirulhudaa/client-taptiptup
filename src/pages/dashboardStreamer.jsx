@@ -846,7 +846,7 @@
 //         </div>
 //       </div>
 
-//       <div className='w-full px-1'>
+//       <div className='w-full md:px-1'>
 //       <button 
 //         onClick={sendTest} 
 //         disabled={isSending || !overlayToken}
@@ -984,7 +984,7 @@
 //         </div>
 //       </div>
 
-//       <div className='w-full px-1'>
+//       <div className='w-full md:px-1'>
 //         <button onClick={sendTestMedia} disabled={isSending || !overlayToken || !formData.mediaUrl}
 //           className="
 //           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -5333,7 +5333,7 @@
 //                         </div>
 //                       </div>
                       
-//                        <div className='w-full px-1'>
+//                        <div className='w-full md:px-1'>
 //                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
 //                           className=" 
 //                           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -5436,7 +5436,7 @@
 //                       </div>
 //                     </div>
 //                     </div>
-//                        <div className='w-full px-1'>
+//                        <div className='w-full md:px-1'>
 //                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
 //                           className="
 //                           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -5497,7 +5497,7 @@
 
 //                           <InputField label="Nominal Maksimal" value={settings.maxDonate} onChange={v => upd('maxDonate', v)} />
 //                         </div>
-//                          <div className='w-full px-1'>
+//                          <div className='w-full md:px-1'>
 //                           <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
 //                             className="
 //                             text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -7063,7 +7063,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
         <SectionHeader icon={<Settings size={20} />} title={`Quick Nominal`} color="bg-red-600" />
         <div className="gap-3 grid grid-cols-1 mt-5 md:grid-cols-2">
         {amounts.map((amt, i) => (
-          <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 p-3 rounded-xl">
+          <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 md:p-3 rounded-xl">
            <InputField
             label={`Nominal ${i + 1}`}
             type="number"
@@ -7604,7 +7604,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
         </div>
       </div>
 
-      <div className='w-full px-1'>
+      <div className='w-full md:px-1'>
       <button 
         onClick={sendTest} 
         disabled={isSending || !overlayToken}
@@ -7742,7 +7742,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
         </div>
       </div>
 
-      <div className='w-full px-1'>
+      <div className='w-full md:px-1'>
         <button onClick={sendTestMedia} disabled={isSending || !overlayToken || !formData.mediaUrl}
           className="
           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -11941,7 +11941,6 @@ const handleChangePin = async () => {
                     <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl space-y-3 p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center justify-between gap-3">
                         <SectionHeader icon={<Settings size={20} />} title="Konfigurasi Utama" color="bg-blue-600" />
-                      
                         {
                           !showPreviewPanel && (
                             <button
@@ -11966,7 +11965,7 @@ const handleChangePin = async () => {
                           )
                         }
                       </div>
-                      <div id="tour-overlay-slot" className="pl-1 md:flex mt-5.5 space-y-3.5 md:space-y-0 items-center gap-3">
+                      <div id="tour-overlay-slot" className="md:pl-1 md:flex mt-5.5 space-y-3.5 md:space-y-0 items-center gap-3">
                         {['A', 'B'].map((slot) => (
                           <button
                             key={slot}
@@ -12097,7 +12096,7 @@ const handleChangePin = async () => {
                         </div>
                       </div>
                       
-                       <div className='w-full px-1'>
+                       <div className='w-full md:px-1'>
                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
                           className=" 
                           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -12200,7 +12199,7 @@ const handleChangePin = async () => {
                       </div>
                     </div>
                     </div>
-                       <div className='w-full px-1'>
+                       <div className='w-full md:px-1'>
                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
                           className="
                           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -12261,7 +12260,7 @@ const handleChangePin = async () => {
 
                           <InputField label="Nominal Maksimal" value={settings.maxDonate} onChange={v => upd('maxDonate', v)} />
                         </div>
-                         <div className='w-full px-1'>
+                         <div className='w-full md:px-1'>
                           <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
                             className="
                             text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20

@@ -12,9 +12,9 @@ import {
   RotateCcw,
   Save,
   Target,
+  Trash,
   Trash2,
-  Vote,
-  X
+  Vote
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
@@ -1213,8 +1213,9 @@ const TierGrid = ({ tiers, onChange }) => {
           <div key={i} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 space-y-3 shadow-sm">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Tier {i + 1}</span>
-              <button type="button" onClick={() => remove(i)} className="cursor-pointer text-red-400 hover:text-red-600" title="Hapus tier">
-                <X size={16} />
+              <button type="button" onClick={() => remove(i)} className="flex items-center cursor-pointer text-red-400 hover:text-red-600" title="Hapus tier">
+                <span className='text-sm text-red-400 relative top-[-0.5px] mr-1'>hapus</span>
+                <Trash size={16} className='text-red-400' />
               </button>
             </div>
 

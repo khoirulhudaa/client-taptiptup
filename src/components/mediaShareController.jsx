@@ -127,7 +127,7 @@ export const MediaShareControl = ({ overlayToken }) => {
         </div>
 
         {/* Preset buttons */}
-        <div className="flex gap-3 md:mt-0 mt-6 justify-between">
+        <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3 md:mt-0 mt-6 justify-between">
           {PRESETS.map(({ label, value }) => (
             <button
               key={value}
@@ -161,7 +161,7 @@ export const MediaShareControl = ({ overlayToken }) => {
           </span>
         </div>
 
-        <div className="space-y-1.5 grid grid-cols-3 gap-x-2">
+        <div className="space-y-1.5 grid grid-cols-1 md:grid-cols-3 gap-x-2">
           {shortcuts.map(({ label, url, icon }, idx) => {
             const copied = copiedIdx === idx;
             return (

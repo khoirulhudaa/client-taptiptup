@@ -5,6 +5,7 @@ import {
   History,
   Layout,
   Mail,
+  LogOut,
   Megaphone,
   MessageSquare,
   Mic,
@@ -263,49 +264,47 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
           ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
-        {/* Logo */}
-        <div className={`flex items-center mb-8 md:mb-11 mt-[-4px] pr-2 ${isCollapsed ? 'md:justify-center px-1' : 'px-2 justify-between md:px-[8.5px] relative top-[1px]'}`}>
-          {isCollapsed && (
-            <a href='/'>
-              <div className="w-11 md:w-full h-11 overflow-hidden md:h-12 bg-blue-600  border border-slate-300/80 shadow-none rounded-lg flex items-center justify-center">
-                <img src="/tttnews.png" alt="icon" className="w-[80%] md:w-[40%]" />
+        {/* Logo + Toggle Mode */}
+        <div className={`flex items-center justify-between gap-3 mb-8 md:mb-11 mt-[-4px] px-2 ${isCollapsed ? 'lg:justify-center lg:px-1' : 'md:px-[8.5px]'}`}>
+          {isCollapsed ? (
+            <a href="/" className="lg:w-full">
+              <div className="w-11 lg:w-full h-11 lg:h-12 overflow-hidden bg-blue-600 border border-slate-300/80 rounded-lg flex items-center justify-center">
+                <img src="/tttnews.png" alt="icon" className="w-[80%] lg:w-[40%]" />
               </div>
             </a>
-          )}
-          {!isCollapsed && (
-            <a href='/'>
-              <div className="flex shadow-none items-center gap-3">
-                <div className="ml-0 mt-[-2px] w-10 h-10 bg-blue-600  border border-slate-300 rounded-lg flex items-center justify-center">
+          ) : (
+            <a href="/">
+              <div className="flex items-center gap-3">
+                <div className="mt-[-2px] w-10 h-10 bg-blue-600 border border-slate-300 rounded-lg flex items-center justify-center">
                   <img src="/tttnews.png" alt="icon" className="w-[88%]" />
                 </div>
-                <h1 className="text-lg ml-0 font-black tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap">TAPTIPTUP</h1>
+                <h1 className="text-lg font-black tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap">TAPTIPTUP</h1>
               </div>
             </a>
           )}
-        </div>
 
-        {/* Toggle Admin/Streamer Mode (Mobile Only) */}
-        {isStreamerSuper && (
-          <div className="lg:hidden mb-4 px-2">
-            <div className='relative text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-white mb-2'>
-              {superMode ? 'Mode Admin' : 'Mode Streamer'}
-            </div>
-            <div className="flex items-center gap-3 rounded-lg">
+          {isStreamerSuper && (
+            <div className="lg:hidden flex items-center gap-2 flex-shrink-0">
+              <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-white">
+                {superMode ? 'Admin' : 'Streamer'}
+              </span>
               <button
+                type="button"
+                role="switch"
+                aria-checked={superMode}
+                aria-label="Ganti mode admin atau streamer"
                 onClick={handleAdminMode}
-                className={`relative cursor-pointer active:scale-[0.99] hover:brightness-95 w-16 h-8 rounded-lg transition-colors duration-200 ease-in-out ${
-                  superMode ? 'bg-blue-600' : 'bg-amber-600'
-                }`}
+                className={`relative cursor-pointer w-16 h-8 rounded-lg transition-colors duration-200 ${superMode ? 'bg-blue-600' : 'bg-amber-600'}`}
               >
                 <motion.div
                   className="absolute top-1 w-7 h-6 bg-white rounded-lg"
-                  animate={{ left: superMode ? '31.7px' : '4px' }}
+                  animate={{ left: superMode ? '32px' : '4px' }}
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />
               </button>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Navigation */}
         <nav className={`${isCollapsed ? 'mt-[-14.5px] md:mt-[-33.5px] relative' : 'mt-0'} md:border-0 border-t border-slate-500/30 pt-5 md:flex-1 space-y-1 px-2`}>
@@ -427,22 +426,22 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
             </motion.button>
           )}
 
-          <button 
-          onClick={() => setIsSidebarOpen(false)}
-          className='
-          text-slate-900 dark:text-white 
-          -translate-y-[3px] translate-x-[-3px]
-          [box-shadow:4px_6px_0_#f1f5f9]
-          dark:[box-shadow:4px_4px_0_#99a3b1]
-          hover:translate-y-0 hover:translate-x-0
-          border border-slate-300
-          hover:[box-shadow:0_0_0_#f1f5f9]
-          dark:hover:[box-shadow:0_0_0_#94a3b8]
-          active:translate-y-[2px] active:translate-x-[2px]
-          active:[box-shadow:none]
-          w-full py-2.5 md:hidden flex items-center rounded-xl text-sm justify-center text-white bg-red-500 font-bold cursor-pointer active:scale-[0.98] hover:bg-red-600'>
-            Tutup
-          </button>
+          <div className="grid grid-cols-2 gap-3 lg:hidden pt-2">
+            <button
+              type="button"
+              onClick={() => setShowLogoutConfirm(true)}
+              className="py-3 flex items-center justify-center gap-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-black cursor-pointer active:scale-[0.98]"
+            >
+              <LogOut size={18} /> Keluar
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(false)}
+              className="py-3 rounded-xl border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 text-sm font-black cursor-pointer active:scale-[0.98]"
+            >
+              Tutup
+            </button>
+          </div>
 
         </nav>
       </aside>

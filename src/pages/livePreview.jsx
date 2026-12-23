@@ -1751,7 +1751,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {/* Tab switcher */}
       <div className="flex gap-2.5">
         {/* Tab switcher */}
-        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-1.5 bg-slate-100 dark:bg-slate-800 p-2 border border-slate-500 rounded-xl">
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-1.5 bg-slate-100 dark:bg-slate-800 p-2 border border-slate-500 rounded-xl">
           {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
             ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
               <button key={tab.id} onClick={() => {

@@ -363,22 +363,26 @@ export const InboxPage = () => {
       </div>
 
       {/* Type filters */}
-      <div className="flex gap-3.5 flex-wrap px-4 md:px-5">
-        <button onClick={() => setTypeFilter('')}
-          className={`
-            -translate-y-[3px] translate-x-[-3px]
-            [box-shadow:4px_6px_0_#f1f5f9]
-            dark:[box-shadow:4px_4px_0_#99a3b1]
-            hover:translate-y-0 hover:translate-x-0
-            border border-slate-300
-            hover:[box-shadow:0_0_0_#f1f5f9]
-            dark:hover:[box-shadow:0_0_0_#94a3b8]
-            active:translate-y-[2px] active:translate-x-[2px]
-            active:[box-shadow:none]
-          active:bg-slate-300 dark:active:bg-slate-800
-          px-3 py-2 rounded-xl text-[11px] font-black border transition-all cursor-pointer active:scale-[0.97] ${!typeFilter ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300'}`}>
-          Semua
-        </button>
+      <div className="flex gap-3.5 flex-wrap md:px-0 px-4.5">
+      <button
+        onClick={() => setTypeFilter('')}
+        className={`
+          -translate-y-[3px] translate-x-[-3px]
+          [box-shadow:4px_6px_0_#f1f5f9]
+          dark:[box-shadow:4px_4px_0_#99a3b1]
+          hover:translate-y-0 hover:translate-x-0
+          hover:[box-shadow:0_0_0_#f1f5f9]
+          dark:hover:[box-shadow:0_0_0_#94a3b8]
+          active:translate-y-[2px] active:translate-x-[2px]
+          active:[box-shadow:none]
+          px-3 py-2 rounded-xl text-[11px] font-black border transition-all cursor-pointer active:scale-[0.97] ${
+            !typeFilter
+              ? 'bg-blue-600 border-blue-600 text-white'
+              : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300'
+          }`}
+      >
+        Semua
+      </button>
         {Object.entries(TYPE_CONFIG).map(([key, cfg]) => (
           <button key={key} onClick={() => setTypeFilter(k => k === key ? '' : key)}
             className={`
