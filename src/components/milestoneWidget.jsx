@@ -15,6 +15,12 @@ export const Miles1 = ({ displayList, totalDonation, color, bgcolor, textcolor, 
     if (color) return `#${color}`;
     return 'linear-gradient(90deg,#6366f1,#8b5cf6)';
   };
+
+  // total mengikuti milestone yang sedang berjalan (sejak tanggalnya)
+  const focus = displayList.find(m => !(m.reached ?? (m.currentAmount || 0) >= m.targetAmount))
+    || displayList[displayList.length - 1];
+  const shownTotal = focus?.currentAmount ?? 0;
+
   return (
     <div style={{ width, fontFamily: "'Inter','Segoe UI',sans-serif" }}>
       <div style={{ transformOrigin: 'top left', transform: `scale(${scale})`, width: BASE_WIDTH }}>
@@ -23,7 +29,7 @@ export const Miles1 = ({ displayList, totalDonation, color, bgcolor, textcolor, 
             <span style={{ fontSize: 23 }}>🎯</span>
             <span style={{ fontSize: 20, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: tc }}>Milestones</span>
             <span style={{ marginLeft: 'auto', fontSize: 22, fontWeight: 800, color: tc }}>
-              Rp {Number(totalDonation).toLocaleString('id-ID')}
+              Rp {Number(shownTotal).toLocaleString('id-ID')}
             </span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -166,7 +172,7 @@ const MilestonesWidget = () => {
   if (!milestones.length) return <div style={{ background: 'transparent' }} />;
 
   const sorted = [...milestones].sort((a, b) => a.targetAmount - b.targetAmount);
-  const activeIdx = sorted.findIndex(m => totalDonation < m.targetAmount);
+  const activeIdx = sorted.findIndex(m => !(m.reached ?? (m.currentAmount || 0) >= m.targetAmount));
   const displayList = activeIdx === -1
     ? sorted.slice(-3)
     : sorted.slice(Math.max(0, activeIdx - 1), activeIdx + 2);

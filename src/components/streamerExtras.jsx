@@ -1316,9 +1316,9 @@ export const MilestonesManager = ({ overlayToken }) => {
     } catch {}
   };
 
-  // Fetch saat list berubah
   useEffect(() => {
     list.forEach(m => fetchPreviewTotal(m.period || 'alltime', m.periodSince));
+    fetchPreviewTotal('alltime');
   }, [list]);
 
   if (isLoading) return (
