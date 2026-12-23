@@ -13,6 +13,7 @@ const LeaderboardWidget = () => {
   const [settings, setSettings] = useState({ leaderboardShowAmount: true, leaderboardLimit: 10 });
   const theme = searchParams.get('theme') || settings.leaderboardTheme || 'default';
   const [animKey, setAnimKey] = useState(0);
+  const [loaded, setLoaded] = useState(false);
 
   const fetchData = useCallback(async () => {
     try {
@@ -21,11 +22,16 @@ const LeaderboardWidget = () => {
       });
       setDonors(res.data.donors || []);
       if (res.data.settings) setSettings(res.data.settings);
+      setLoaded(true);
     } catch (err) {
       console.error('Failed to fetch leaderboard:', err);
-      setDonors([]);
     }
   }, [token]);
+
+  useEffect(() => {
+    const id = setInterval(fetchData, 60000);
+    return () => clearInterval(id);
+  }, [fetchData]);
 
   useEffect(() => {
     if (!token) return;
@@ -50,7 +56,7 @@ const LeaderboardWidget = () => {
     };
   }, [token, fetchData]);
 
-  if (!donors.length) return null;
+  if (!loaded) return null;
 
   return (
     <LeaderboardCard

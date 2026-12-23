@@ -73,6 +73,11 @@ export const LeaderboardCard = ({ donors, title, showAmount = true, theme = 'def
         </div>
 
         <div style={{ position: 'relative', padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {donors.length === 0 && (
+            <p style={{ margin: 0, padding: '20px 10px', textAlign: 'left', fontSize: 15, fontWeight: 600, color: t.sub }}>
+              Belum ada donasi hari ini 🥲
+            </p>
+          )}
           {donors.map((d, i) => (
             <div key={d.name + i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 12, background: t.row, animation: `lbIn .3s ease ${i * 0.05}s both` }}>
               <span style={{ width: 36, textAlign: 'center', fontSize: i < 3 ? 22 : 14, fontWeight: 800, color: t.sub, flexShrink: 0 }}>
