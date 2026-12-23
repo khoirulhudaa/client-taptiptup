@@ -3,6 +3,7 @@ import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { TaptipAlertCard, TAPTIP_WRAPPER_STYLE } from '../components/taptiptupAlertCard';
 import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
 
 const API_BASE = 'https://server-taptiptup.web.id';
@@ -268,6 +269,19 @@ const OverlayAlert = () => {
       );
     }
 
+    if (theme === 'taptip') {
+      return (
+        <TaptipAlertCard
+          donorName={alert.donorName}
+          amount={renderAmountOrItem(alert, '#fff')}
+          message={alert.message}
+          progress={progress}
+          timestamp={showTs && alert.receivedAt ? formatTimestamp(alert.receivedAt) : null}
+          gif={alert.donorGifChoice}
+        />
+      );
+    }
+
     if (theme === 'modern') {
       return (
         <div 
@@ -471,9 +485,10 @@ const OverlayAlert = () => {
               overflow: theme === 'gifCard' ? 'visible' : 'hidden',
               fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
               ...(isSeasonalTheme(theme) ? SEASONAL_WRAPPER_STYLE : {}),
+              ...(theme === 'taptip' ? TAPTIP_WRAPPER_STYLE : {}),
             }}
           >
-            {alert.donorGifChoice && (
+            {alert.donorGifChoice && theme !== 'taptip' && (
               <img
                 src={alert.donorGifChoice}
                 alt=""

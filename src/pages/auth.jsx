@@ -594,6 +594,7 @@ const CSS = `
 
 .ttxa-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:#000c;backdrop-filter:blur(10px)}
 .ttxa-modal{width:100%;max-width:400px;background:#09090b;border:1px solid #3f3f46;padding:36px 32px;text-align:center}
+.ttxa-modal > svg{display:block;margin:0 auto}
 .ttxa-modal h3{font-size:24px;font-weight:500;margin:16px 0 8px}
 .ttxa-modal p{font-size:14px;color:#a1a1aa;line-height:1.7;margin:0 0 24px}
 .ttxa-chars{display:flex;justify-content:center;gap:8px;margin-bottom:24px}

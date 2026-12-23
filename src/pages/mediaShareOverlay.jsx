@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
+import { TaptipAlertCard, TAPTIP_WRAPPER_STYLE } from '../components/taptiptupAlertCard';
 
 const API_URL = 'https://server-taptiptup.web.id';
 
@@ -250,6 +251,7 @@ const MediaShareOverlay = () => {
     const monospace = "'Inter', sans-serif";
     const pixelBorder = `2px solid ${hl}`;
     const dimBorder = `1px solid ${hl}35`;
+    const mediaLine = theme === 'taptip' ? '1px solid #27272a' : pixelBorder;
 
     const scanlineStyle = {
       position: 'absolute', inset: 0,
@@ -262,7 +264,7 @@ const MediaShareOverlay = () => {
 
       if (alert.videoBlocked) {
         return (
-          <div style={{ borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
+          <div style={{ borderBottom: mediaLine, position: 'relative', zIndex: 2 }}>
             <div style={{ width: '100%', height: '270px', aspectRatio: '16/9', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#0a0a0a', gap: 10 }}>
               <span style={{ fontSize: 34 }}>⚠️</span>
               <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 500, color: '#ff4444', letterSpacing: '0.1em', textTransform: 'uppercase', textAlign: 'center', padding: '0 16px' }}>
@@ -307,6 +309,19 @@ const MediaShareOverlay = () => {
           theme={theme}
           donorName={alert.donorName}
           amount={renderAmountOrItem(alert, hl)}
+          message={alert.message}
+          progress={progress}
+          media={mediaBlock}
+        />
+      );
+    }
+
+    if (theme === 'taptip') {
+      return (
+        <TaptipAlertCard
+          compact
+          donorName={alert.donorName}
+          amount={renderAmountOrItem(alert, '#fff')}
           message={alert.message}
           progress={progress}
           media={mediaBlock}
@@ -443,6 +458,7 @@ const MediaShareOverlay = () => {
               overflow: theme === 'gifCard' ? 'visible' : 'hidden',
               fontFamily: "'Inter', sans-serif",
               ...(isSeasonalTheme(theme) ? SEASONAL_WRAPPER_STYLE : {}),
+              ...(theme === 'taptip' ? { ...TAPTIP_WRAPPER_STYLE, width: '100%', maxWidth: '100%' } : {}),
             }}
           >
             {renderInner()}

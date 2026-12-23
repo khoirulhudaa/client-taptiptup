@@ -13,6 +13,7 @@ const renderIconPreview = (customIcon, size = 20) => {
 };
 
 import { SeasonalAlertCard, isSeasonalTheme } from '../components/seasonalThemes';
+import { TaptipAlertCard } from '../components/taptiptupAlertCard';
 
 const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru', eid: '🌙 Idul Fitri' };
 
@@ -93,8 +94,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     const pixelBorder = `2px solid ${hl}`;
     const mType = detectMediaType(mediaUrl);
 
-    const MediaBlock = ({ fixedHeight }) => (
-      <div className={fixedHeight ? undefined : 'pv-media'} style={{ width: '100%', ...(fixedHeight ? { height: fixedHeight } : { aspectRatio: mediaRatio }), overflow: 'hidden', background: '#000', borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
+    const MediaBlock = ({ fixedHeight, line = pixelBorder }) => (
+      <div className={fixedHeight ? undefined : 'pv-media'} style={{ width: '100%', ...(fixedHeight ? { height: fixedHeight } : { aspectRatio: mediaRatio }), overflow: 'hidden', background: '#000', borderBottom: line, position: 'relative', zIndex: 2 }}>
         {mType === 'youtube' ? (
           <iframe src={getYouTubeEmbedUrl(mediaUrl)} width="100%" height="100%" frameBorder="0"
             allow="autoplay; encrypted-media" allowFullScreen
@@ -120,6 +121,20 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         />
       );
     }
+
+    if (theme === 'taptip') {
+      return (
+        <TaptipAlertCard
+          compact
+          donorName={currentDonor.name}
+          amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
+          message={currentDonor.msg}
+          progress={60}
+          media={<MediaBlock line="1px solid #27272a" />}
+        />
+      );
+    }
+
     const wrapperBase = {
       backgroundColor: bg, color: fg,
       maxWidth: `${settings.maxWidth || 380}px`,
@@ -704,6 +719,19 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
      />
    );
  }
+
+ if (activeTheme === 'taptip') {
+    return (
+      <TaptipAlertCard
+        donorName={currentDonor.name}
+        amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
+        message={currentDonor.msg}
+        progress={60}
+        timestamp={settings.showTimestamp !== false ? new Date().toLocaleTimeString('id-ID', { hour12: false }) : null}
+      />
+    );
+  }
+
  const innerMap = { modern: modernInner, smooth: smoothInner, gifCard: gifCardInner };
 
   return (
@@ -746,7 +774,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
             <div className="absolute inset-0 pointer-events-none">
               <AnimatePresence>
                 {showAlert && (
-                  <motion.div key={animKey} initial={animVariants[settings.animation]?.initial || animVariants.bounce.initial} animate={animVariants[settings.animation]?.animate || animVariants.bounce.animate} exit={animVariants[settings.animation]?.exit || animVariants.bounce.exit} style={{ position: 'absolute', ...posMap[settings.overlayPosition || 'bottom-left'], zIndex: 10 }}>
+                  <motion.div key={animKey} initial={animVariants[settings.animation]?.initial || animVariants.bounce.initial} animate={animVariants[settings.animation]?.animate || animVariants.bounce.animate} exit={animVariants[settings.animation]?.exit || animVariants.bounce.exit} style={{ position: 'absolute', ...posMap[settings.overlayPosition || 'bottom-left'], zIndex: 10, width: settings.theme === 'taptip' ? 420 : undefined }}>
                     {renderAlert()}
                   </motion.div>
                 )}
@@ -791,7 +819,10 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       </div>
 
      {SEASONAL_TABS[previewMode] && currentDonor && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
+        <div
+          className="grid w-full gap-3.5 mt-3"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))' }}
+        >
           {[
             { id: 'alert', label: 'Alert OBS', render: renderAlert },
             { id: 'media', label: 'Media share', render: renderMediaAlert },
@@ -819,8 +850,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         </div>
       )}
 
-     <div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} grid-cols-1 md:grid-cols-3 gap-3.5 mt-3`}>
-        {['modern', 'smooth', 'gifCard'].map((themeName) => {
+     <div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} grid-cols-2 gap-3.5 mt-3`}>
+        {['modern', 'smooth', 'gifCard', 'taptip'].map((themeName) => {
           const isActive = (settings.theme || 'modern') === themeName;
           return (
           <button

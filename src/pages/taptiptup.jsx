@@ -1026,7 +1026,7 @@ html{scroll-behavior:smooth}
 .ttx .ttx-menu a:hover,.ttx .ttx-drawer a:hover{color:#fff;background:#ffffff14}
 .ttx .ttx-menu a.is-active,.ttx .ttx-drawer a.is-active{color:#000;background:#fff}
 .ttx-nav-actions{display:flex;align-items:center;gap:6px}
-.ttx-login{padding:9px 14px;font-size:15px}
+.ttx-login{padding:9px 14px;font-size:15px;border-radius: 9px;}
 .ttx-nav .ttx-logo{font-size:17px}
 .ttx-nav .ttx-logo img{width:34px;height:34px}
 .ttx .ttx-cta-btn{padding:9px 16px;border-radius:9px;background:#a5f3fc;color:#000;font-size:15px;font-weight:700;white-space:nowrap}
@@ -1220,5 +1220,8 @@ html{scroll-behavior:smooth}
   .ttx .ttx-stats small{font-size:9px;letter-spacing:.08em;line-height:1.5}
   .ttx .ttx-stats>:nth-child(2){background:#fff;color:#000}
   .ttx .ttx-stats>:nth-child(2) small{color:#000}
+  .ttx .ttx-nav .ttx-login{border-radius:9px}
 }
+
+.ttx .ttx-btn{border-radius:10.5px}
 `;
