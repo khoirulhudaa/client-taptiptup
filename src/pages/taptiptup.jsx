@@ -701,7 +701,9 @@ function Nav() {
       <div className="ttx-bar">
         <a href="#top" className="ttx-logo">
           <img src="/jellyfish.png" alt="" />
-          TAPTIPTUP
+          <span className="relative top-[1.2px] !text-sm">
+            TAPTIPTUP
+          </span>
           <span className="ttx-badge">3,5%</span>
         </a>
         <nav className="ttx-menu">{links}</nav>
@@ -1018,9 +1020,9 @@ html{scroll-behavior:smooth}
 .ttx [id]{scroll-margin-top:80px}
 .ttx-nav{position:fixed;inset:12px 0 auto;z-index:50;padding:0 2vw}
 .ttx-bar{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 8px 8px 16px;background:rgba(12,12,14,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff1f;border-radius:14px;box-shadow:0 10px 30px #0008}
-.ttx-logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:13px}
-.ttx-logo img{width:28px;height:28px;object-fit:contain}
-.ttx-badge{letter-spacing:0;font-size:12px;padding:3px 8px;border-radius:99px;background:#a5f3fc;color:#000}
+.ttx-logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:13px;margin-left: -6px;}
+.ttx-logo img{width:28px;height:28px;object-fit:contain;border-radius: 5px;}
+.ttx-badge{letter-spacing:0;font-size:12px;padding:1px 8px;border-radius:99px;background:#a5f3fc;color:#000}
 .ttx-menu{display:flex;gap:2px 8px;padding:4px;background:#ffffff0a;border-radius:10px}
 .ttx-menu a,.ttx-drawer a{padding:9px 14px;border-radius:7px;font-size:15px;color:#a1a1aa;transition:.2s}
 .ttx .ttx-menu a:hover,.ttx .ttx-drawer a:hover{color:#fff;background:#ffffff14}
@@ -1028,7 +1030,7 @@ html{scroll-behavior:smooth}
 .ttx-nav-actions{display:flex;align-items:center;gap:6px}
 .ttx-login{padding:9px 14px;font-size:15px;border-radius: 9px;}
 .ttx-nav .ttx-logo{font-size:17px}
-.ttx-nav .ttx-logo img{width:34px;height:34px}
+.ttx-nav .ttx-logo img{width:40px;height:40px}
 .ttx .ttx-cta-btn{padding:9px 16px;border-radius:9px;background:#a5f3fc;color:#000;font-size:15px;font-weight:700;white-space:nowrap}
 .ttx-burger{display:none;width:36px;height:36px;border:1px solid #ffffff26;border-radius:9px;background:transparent;color:#fff;cursor:pointer}
 .ttx-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:#a5f3fc;transform-origin:left}
