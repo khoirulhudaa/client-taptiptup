@@ -348,7 +348,7 @@ export default function SuggestionForm() {
       <Reveal>
         <small>Kami dengerin kamu</small>
         <h2>Ada saran atau masukan?</h2>
-        <p className="ttxf-lead">Request fitur, laporan bug, atau ide perbaikan. Kirim langsung dari sini.</p>
+        {/* <p className="ttxf-lead">Request fitur, laporan bug, atau ide perbaikan. Kirim langsung dari sini.</p> */}
       </Reveal>
 
       <Reveal delay={0.1}>
@@ -362,7 +362,7 @@ export default function SuggestionForm() {
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <span className="ttxf-label">Kategori</span>
+            {/* <span className="ttxf-label">Kategori</span> */}
             <div className="ttxf-chips">
               {CATEGORIES.map(c => (
                 <button
@@ -376,17 +376,17 @@ export default function SuggestionForm() {
               ))}
             </div>
 
-            <label className="ttxf-label" htmlFor="saran-judul">Judul <span className="text-red-500">*</span></label>
+            {/* <label className="ttxf-label" htmlFor="saran-judul">Judul Laporan</label> */}
             <input
               id="saran-judul"
               type="text"
               value={form.title}
               onChange={e => handleChange("title", e.target.value)}
-              placeholder="Ringkasan singkat saranmu"
+              placeholder="Judul laporan anda"
               maxLength={200}
             />
 
-            <label className="ttxf-label" htmlFor="saran-pesan">Pesan <span className="text-red-500">*</span></label>
+            {/* <label className="ttxf-label" htmlFor="saran-pesan">Pesan Laporan</label> */}
             <textarea
               id="saran-pesan"
               value={form.message}
