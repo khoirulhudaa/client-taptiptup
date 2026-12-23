@@ -507,6 +507,20 @@ export const PollManager = ({ overlayToken, username }) => {
 const MAX_TIERS = 10;
 const CONFIG_KEYS = ['mode', 'initialSeconds', 'autoAddEnabled', 'maxSeconds', 'title', 'durationTiers'];
 
+const SaveButton = ({ onClick, saved, loading }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={loading}
+    className={`cursor-pointer w-full py-3.5 rounded-xl font-black text-sm text-white flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-70 ${
+      saved ? 'bg-green-500' : 'bg-blue-600 hover:bg-blue-700'
+    }`}
+  >
+    {saved ? <CheckCircle2 size={16} /> : <Save size={16} />}
+    {saved ? 'Tersimpan!' : loading ? 'Menyimpan...' : 'Simpan Konfigurasi'}
+  </button>
+);
+
 export const SubathonManager = ({ overlayToken }) => {
   const queryClient = useQueryClient();
   const [localTimer, setLocalTimer] = useState(null);
@@ -863,6 +877,8 @@ export const SubathonManager = ({ overlayToken }) => {
           </div>
         </div>
 
+        <SaveButton onClick={save} saved={saved} loading={configMutation.isPending} />
+
         <div className="border-t border-slate-100 dark:border-slate-800 pt-5 space-y-3">
           <div className="flex items-center justify-between">
             <div>
@@ -882,6 +898,18 @@ export const SubathonManager = ({ overlayToken }) => {
               onChange={(tiers) => upd('durationTiers', tiers)}
             />
           )}
+
+          <button
+            type="button"
+            onClick={save}
+            disabled={configMutation.isPending}
+            className={`cursor-pointer w-full py-3.5 rounded-xl font-black text-sm text-white flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-70 ${
+              saved ? 'bg-green-500' : 'bg-blue-600 hover:bg-blue-700'
+            }`}
+          >
+            {saved ? <CheckCircle2 size={16} /> : <Save size={16} />}
+            {saved ? 'Tersimpan!' : configMutation.isPending ? 'Menyimpan...' : 'Simpan Konfigurasi'}
+          </button>
         </div>
 
         {overlayToken && (
@@ -990,7 +1018,7 @@ export const SubathonManager = ({ overlayToken }) => {
             </div>
           </div>
         )}
-
+{/* 
         <button onClick={save} disabled={configMutation.isPending}
           className={`
               text-slate-900 dark:text-white 
@@ -1010,7 +1038,7 @@ export const SubathonManager = ({ overlayToken }) => {
             saved ? 'bg-green-500 text-white' : 'bg-slate-900 dark:bg-slate-100 hover:bg-blue-600 dark:hover:bg-blue-500 text-white dark:text-slate-900 dark:hover:text-white'
           } disabled:opacity-70`}>
           {saved ? <><CheckCircle2 size={16} /> Tersimpan!</> : configMutation.isPending ? 'Menyimpan...' : <><Save size={16} /> Simpan Konfigurasi</>}
-        </button>
+        </button> */}
       </div>
     </div>
   );
