@@ -38,13 +38,13 @@ const PLATFORMS = [
   ["Instagram", "IG", "#f56bb0"],
 ];
 
-function Reveal({ children, delay = 0, y = 40, x = 0, className, style }) {
+function Reveal({ children, delay = 0, className, style }) {
   return (
     <motion.div
       className={className}
       style={style}
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
     >
