@@ -1,82 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const TILES = [
-  { color: "#0a0f1e", word: null },
-  { color: "#0d2137", word: "TAP" },
-  { color: "#0e4f6b", word: "TIP" },
-  { color: "#0891b2", word: "TUP" },
-  { color: "#06b6d4", word: null },
-];
+const WORDS = ["TAP", "TIP", "TUP"];
+const HOLD = 1500; // lama tampil sebelum memudar (ms)
+const FADE = 500;  // lama memudar (ms)
 
 export default function LoadingOverlay({ onDone }) {
-  const [gone, setGone] = useState(TILES.map(() => false));
+  const [leaving, setLeaving] = useState(false);
+  const done = useRef(onDone);
+  done.current = onDone;
 
   useEffect(() => {
-    const timers = TILES.map((_, i) =>
-      setTimeout(() => {
-        setGone((prev) => {
-          const next = [...prev];
-          next[i] = true;
-          return next;
-        });
-      }, 300 + i * 260)
-    );
-
-    const doneTimer = setTimeout(() => {
-      onDone?.();
-    }, 300 + (TILES.length - 1) * 260 + 400);
-
+    const leave = setTimeout(() => setLeaving(true), HOLD);
+    const end = setTimeout(() => done.current?.(), HOLD + FADE);
     return () => {
-      timers.forEach(clearTimeout);
-      clearTimeout(doneTimer);
+      clearTimeout(leave);
+      clearTimeout(end);
     };
   }, []);
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        display: "flex",
-        zIndex: 99999,
-        pointerEvents: "none",
-        overflow: "hidden",
-      }}
-    >
-      {TILES.map((tile, i) => (
-        <div
-          key={i}
-          style={{
-            flex: 1,
-            height: "100%",
-            backgroundColor: tile.color,
-            zIndex: 3,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            transform: gone[i] ? "translateY(110%)" : "translateY(0)",
-            opacity: gone[i] ? 0 : 1,
-            transition: gone[i]
-              ? "transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease"
-              : "none",
-          }}
-        >
-          {tile.word && (
-            <span
-              style={{
-                fontSize: "clamp(2.5rem, 3.5vw, 64px)",
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
-                fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-                color: "rgba(255,255,255,0.92)",
-                userSelect: "none",
-              }}
-            >
-              {tile.word}
-            </span>
-          )}
-        </div>
-      ))}
+    <div className={`ttx-load ${leaving ? "is-leaving" : ""}`} role="status" aria-label="Memuat TapTipTup">
+      <style>{CSS}</style>
+      {/* <img src="/jellyfish.png" alt="" /> */}
+      <div className="ttx-load-words" aria-hidden="true">
+        {WORDS.map((word, i) => (
+          <span key={word} style={{ animationDelay: `${0.15 + i * 0.22}s` }}>{word}</span>
+        ))}
+      </div>
+      <div className="ttx-load-bar"><i /></div>
     </div>
   );
 }
+
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap');
+.ttx-load{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;pointer-events:none;background-color:#000;background-image:radial-gradient(#ffffff17 1px,transparent 1.5px);background-size:18px 18px;font-family:'Space Grotesk',sans-serif;color:#fff;transition:opacity ${FADE}ms ease}
+.ttx-load.is-leaving{opacity:0}
+.ttx-load img{width:56px;height:56px;object-fit:contain;animation:ttx-load-in .6s ease both}
+.ttx-load-words{display:flex;font-size:clamp(44px,9vw,112px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.ttx-load-words span{opacity:0;animation:ttx-load-in .5s ease forwards}
+.ttx-load-words span:nth-child(2){color:#a5f3fc}
+.ttx-load-bar{width:min(60vw,90vw);height:2px;background:#27272a;border-radius:99px;overflow:hidden}
+.ttx-load-bar i{display:block;height:100%;background:#a5f3fc;transform-origin:left;animation:ttx-load-fill ${HOLD}ms cubic-bezier(.4,0,.2,1) both}
+@keyframes ttx-load-in{from{opacity:0}to{opacity:1}}
+@keyframes ttx-load-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+`;

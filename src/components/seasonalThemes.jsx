@@ -54,6 +54,17 @@ const KEYFRAMES = `
 @keyframes st-blink { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
 @keyframes st-confetti { 0% { top: -5%; opacity: 0; transform: rotate(0deg) } 15% { opacity: .85 } 100% { top: 105%; opacity: 0; transform: rotate(540deg) translateX(14px) } }
 @keyframes st-drift { from { transform: translate(0, 0) } to { transform: translate(24px, 14px) } }
+
+/* Hanya di kartu pratinjau (.pv-fill). Kartu tema memenuhi wrapper */
+.pv-fill .st-fill { padding: 0 !important }
+/* radius mengikuti wrapper */
+.pv-fill, .pv-fill .st-fill, .pv-fill .st-frame, .pv-fill .st-card { border-radius: inherit !important }
+.pv-fill .st-fill .st-frame, .pv-fill .st-fill .st-card { flex: 1; min-height: 0; display: flex; flex-direction: column }
+.pv-fill .st-fill .st-media { flex: 1 1 0; min-height: 110px }
+.pv-fill .st-fill .st-media-box { position: absolute; inset: 8px 8px 0 }
+.pv-fill .st-fill .st-media-box > * { height: 100% !important }
+.pv-fill .st-fill .st-body { flex: 1 0 auto; justify-content: center }
+.pv-fill .st-fill .st-media ~ .st-body { flex: 0 0 auto }
 `;
 
 const layer = { position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' };
@@ -335,27 +346,27 @@ export const SeasonalAlertCard = ({
 
   return (
     // pembungkus memberi ruang untuk topi di pojok kiri atas
-    <div style={{ position: 'relative', width: '100%', minWidth: 320, boxSizing: 'border-box', paddingTop: 22, paddingLeft: 10 }}>
+    <div className="st-fill" style={{ position: 'relative', width: '100%', minWidth: 320, boxSizing: 'border-box', paddingTop: 22, paddingLeft: 10 }}>
     {isXmas ? <SantaHat /> : isEid ? <Crescent /> : <PartyHat />}
-    <div style={{
+    <div className="st-frame" style={{
       boxSizing: 'border-box', padding: t.edgeWidth || 1.5, borderRadius: 22,
       background: t.edge, color: '#fff', textAlign: 'left',
       fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
     }}>
       <style>{KEYFRAMES}</style>
-      <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 20.5, background: t.base }}>
+      <div className="st-card" style={{ position: 'relative', overflow: 'hidden', borderRadius: 20.5, background: t.base }}>
         <Glow colors={t.glow} />
         {isXmas ? <Snow /> : isEid ? <Sparkles /> : <><Sparkles /><Fireworks /><Confetti /></>}
 
         {isXmas ? <Garland /> : isEid ? <EidGarland /> : <PartyGarland />}
 
         {media && (
-          <div style={{ position: 'relative', padding: 8, paddingBottom: 0 }}>
-            <div style={{ borderRadius: 14, overflow: 'hidden' }}>{media}</div>
+          <div className="st-media" style={{ position: 'relative', padding: 8, paddingBottom: 0 }}>
+            <div className="st-media-box" style={{ borderRadius: 14, overflow: 'hidden' }}>{media}</div>
           </div>
         )}
 
-        <div style={{ position: 'relative', padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="st-body" style={{ position: 'relative', padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{
               width: 54, height: 54, flexShrink: 0, borderRadius: 16, fontSize: 28,
