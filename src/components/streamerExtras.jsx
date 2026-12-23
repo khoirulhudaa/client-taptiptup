@@ -38,28 +38,28 @@ const deletePoll    = async (id) => (await axios.delete(`${BASE_URL}/api/polls/$
 const fetchSubathon   = async () => (await axios.get(`${BASE_URL}/api/subathon`, { headers: authHeader() })).data;
 const updateSubConfig = async (d) => (await axios.put(`${BASE_URL}/api/subathon/config`, d, { headers: authHeader() })).data;
 const startSubathon   = async () => (await axios.post(`${BASE_URL}/api/subathon/start`, {}, { headers: authHeader() })).data;
-// const pauseSubathon   = async (data) => (await axios.post(`${BASE_URL}/api/subathon/pause`, data, { headers: authHeader() })).data;
-const pauseSubathon = async () => {
-  // Hitung currentSeconds yang akurat saat tombol pause ditekan
-  let correctedSeconds = localTimer.currentSeconds;
+const pauseSubathon   = async (data) => (await axios.post(`${BASE_URL}/api/subathon/pause`, data, { headers: authHeader() })).data;
+// const pauseSubathon = async () => {
+//   // Hitung currentSeconds yang akurat saat tombol pause ditekan
+//   let correctedSeconds = localTimer.currentSeconds;
 
-  if (localTimer.isRunning && localTimer.startedAt) {
-    const elapsed = Math.floor(
-      (Date.now() - new Date(localTimer.startedAt).getTime()) / 1000
-    );
-    if (localTimer.mode === 'countdown') {
-      correctedSeconds = Math.max(0, localTimer.currentSeconds - elapsed);
-    } else {
-      correctedSeconds = localTimer.currentSeconds + elapsed;
-    }
-  }
+//   if (localTimer.isRunning && localTimer.startedAt) {
+//     const elapsed = Math.floor(
+//       (Date.now() - new Date(localTimer.startedAt).getTime()) / 1000
+//     );
+//     if (localTimer.mode === 'countdown') {
+//       correctedSeconds = Math.max(0, localTimer.currentSeconds - elapsed);
+//     } else {
+//       correctedSeconds = localTimer.currentSeconds + elapsed;
+//     }
+//   }
 
-  await fetch('/api/subathon/pause', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ currentSeconds: correctedSeconds }), // ← kirim nilai akurat
-  });
-};
+//   await fetch('/api/subathon/pause', {
+//     method: 'POST',
+//     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+//     body: JSON.stringify({ currentSeconds: correctedSeconds }), // ← kirim nilai akurat
+//   });
+// };
 const resetSubathon   = async () => (await axios.post(`${BASE_URL}/api/subathon/reset`, {}, { headers: authHeader() })).data;
 const addTimeSubathon = async (s) => (await axios.post(`${BASE_URL}/api/subathon/add-time`, { seconds: s }, { headers: authHeader() })).data;
 
@@ -504,6 +504,9 @@ export const PollManager = ({ overlayToken, username }) => {
 // ─── SubathonManager ──────────────────────────────────────────────────────────
 
 
+const MAX_TIERS = 10;
+const CONFIG_KEYS = ['mode', 'initialSeconds', 'autoAddEnabled', 'maxSeconds', 'title', 'durationTiers'];
+
 export const SubathonManager = ({ overlayToken }) => {
   const queryClient = useQueryClient();
   const [localTimer, setLocalTimer] = useState(null);
@@ -521,6 +524,8 @@ export const SubathonManager = ({ overlayToken }) => {
   const [subTimerColor, setSubTimerColor] = useState('ffffff');
   const [subBgColor, setSubBgColor] = useState('0f0f19');
   const [subLabelColor, setSubLabelColor] = useState('ffffff');
+
+  const dirtyRef = useRef(false); // true = ada perubahan belum disimpan
 
   const { data, isLoading } = useQuery({
     queryKey: ['subathon'],
@@ -561,7 +566,11 @@ export const SubathonManager = ({ overlayToken }) => {
         : timerData.currentSeconds + elapsed;
     }
 
-    setLocalTimer({ ...timerData, currentSeconds: correctedSeconds });
+    setLocalTimer(prev => {
+      const next = { ...timerData, currentSeconds: correctedSeconds };
+      if (dirtyRef.current && prev) CONFIG_KEYS.forEach(k => { next[k] = prev[k]; });
+      return next;
+    });
     setDisplaySeconds(correctedSeconds); // ← tambah ini
   };
 
@@ -594,54 +603,38 @@ export const SubathonManager = ({ overlayToken }) => {
     setNewTierSeconds(0);
   };
 
-  const removeTier = (index) => {
-    const tiers = localTimer.durationTiers || [];
-    upd('durationTiers', tiers.filter((_, i) => i !== index));
+  const upd = (k, v) => {
+    dirtyRef.current = true;
+    setLocalTimer(t => ({ ...t, [k]: v }));
   };
 
   const configMutation = useMutation({
     mutationFn: updateSubConfig,
-    onSuccess: (d) => { setLocalTimer(d); setSaved(true); setTimeout(() => setSaved(false), 2000); },
+    onSuccess: (d) => {
+      dirtyRef.current = false;
+      queryClient.setQueryData(['subathon'], d);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
+    },
     onError: (e) => alert(e.response?.data?.message || 'Gagal simpan'),
   });
 
-  const startMutation = useMutation({
-    mutationFn: startSubathon,
-    onSuccess: (d) => { setLocalTimer(d); setDisplaySeconds(d.currentSeconds); },
-  });
-
-  const pauseMutation = useMutation({
-    mutationFn: pauseSubathon,
-    onSuccess: (d) => setLocalTimer(d),
-  });
-
-  const resetMutation = useMutation({
-    mutationFn: resetSubathon,
-    onSuccess: (d) => { setLocalTimer(d); setDisplaySeconds(d.currentSeconds); },
-  });
-
-  const addTimeMutation = useMutation({
-    mutationFn: addTimeSubathon,
-    onSuccess: (d) => { setLocalTimer(d); setDisplaySeconds(d.currentSeconds); },
-  });
-
-  // const upd = (k, v) => setLocalTimer(t => ({ ...t, [k]: v }));
-  const upd = (i, keyOrObj, val) => setLocal(list.map((m, idx) => {
-    if (idx !== i) return m;
-    if (typeof keyOrObj === 'object') return { ...m, ...keyOrObj }; // ← multi key
-    return { ...m, [keyOrObj]: val };
-  }));
-
+  const startMutation = useMutation({ mutationFn: startSubathon, onSuccess: syncTimer });
+  const pauseMutation = useMutation({ mutationFn: pauseSubathon, onSuccess: syncTimer });
+  const resetMutation = useMutation({ mutationFn: resetSubathon, onSuccess: syncTimer });
+  const addTimeMutation = useMutation({ mutationFn: addTimeSubathon, onSuccess: syncTimer });
 
   const save = () => {
-    configMutation.mutate({
-      mode: localTimer.mode,
-      initialSeconds: localTimer.initialSeconds,
-      autoAddEnabled: localTimer.autoAddEnabled,
-      maxSeconds: localTimer.maxSeconds,
-      title: localTimer.title,
-      durationTiers: localTimer.durationTiers,  // ← INI YANG BARU
-    });
+    const durationTiers = (localTimer.durationTiers || [])
+      .filter(t => t.amount > 0)
+      .map(t => ({ ...t, hours: t.hours || 0, minutes: t.minutes || 0, seconds: t.seconds || 0 }))
+      .sort((a, b) => a.amount - b.amount);
+
+    if (new Set(durationTiers.map(t => t.amount)).size !== durationTiers.length)
+      return alert('Nominal tier tidak boleh sama');
+
+    const { mode, initialSeconds, autoAddEnabled, maxSeconds, title } = localTimer;
+    configMutation.mutate({ mode, initialSeconds, autoAddEnabled, maxSeconds, title, durationTiers });
   };
 
   if (isLoading || !localTimer) {
@@ -884,101 +877,10 @@ export const SubathonManager = ({ overlayToken }) => {
           </div>
 
           {localTimer.autoAddEnabled && (
-            <div className="space-y-3">
-              <div className="mb-4 md:mb-0 flex items-center justify-between">
-                <div className='mb-1'>
-                  <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Kelipatan Durasi</p>
-                </div>
-                {/* Tombol Edit Tabel */}
-                <button
-                  onClick={() => setShowTiersTable(!showTiersTable)}
-                  className="
-                      text-slate-900 dark:text-white
-                      -translate-y-[3px] translate-x-[-3px]
-                      [box-shadow:4px_6px_0_#f1f5f9]
-                      dark:[box-shadow:4px_4px_0_#99a3b1]
-                      hover:translate-y-0 hover:translate-x-0
-                      border border-slate-300
-                      hover:[box-shadow:0_0_0_#f1f5f9]
-                      dark:hover:[box-shadow:0_0_0_#94a3b8]
-                      active:translate-y-[2px] active:translate-x-[2px]
-                      active:[box-shadow:none]
-                      active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-2xl text-xs font-black hover:bg-blue-200 dark:hover:bg-blue-800 transition-all">
-                  {showTiersTable ? 'Tutup' : 'Edit'}
-                </button>
-              </div>
-
-              {/* **PREVIEW Tiers** */}
-              <div className="grid grid-cols-2 md:flex flex-wrap gap-3">
-                {(localTimer.durationTiers || []).length === 0 && (
-                  <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Belum ada tier</p>
-                )}
-                {(localTimer.durationTiers || []).map((tier, i) => {
-                  const totalSec = (tier.hours * 3600) + (tier.minutes * 60) + tier.seconds;
-                  return (
-                    <div key={i} className="w-full justify-between md:w-max flex items-center gap-3.5 px-3 py-3 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="font-black text-blue-600 dark:text-blue-400 text-xs">
-                        Rp {tier.amount >= 1000 ? `${tier.amount / 1000}K` : tier.amount.toLocaleString('id-ID')}
-                      </span>
-                      <span className="font-black text-green-600 dark:text-green-400 text-xs font-mono">
-                        {formatSeconds(totalSec)}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* **EDIT Tabel (toggle)** */}
-              <AnimatePresence>
-                {showTiersTable && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-700"
-                  >
-                    <div className="flex items-center gap-3">
-                      <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest flex-1">
-                        Tambah Tier Baru
-                      </p>
-                      <button
-                        onClick={() => setShowTiersTable(false)}
-                        className="text-xs font-black text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
-                      >
-                        Tutup ×
-                      </button>
-                    </div>
-
-                    {/* Form Tambah Tier Baru */}
-                    <TierForm 
-                      onAdd={(newTier) => {
-                        upd('durationTiers', [...(localTimer.durationTiers || []), newTier]);
-                      }}
-                    />
-
-                    {/* Daftar Tier Existing */}
-                    {(localTimer.durationTiers || []).map((tier, i) => (
-                      <TierForm
-                        key={i}
-                        tier={tier}
-                        index={i}
-                        isEditing={true}
-                        onChange={(updatedTier) => {
-                          const tiers = [...(localTimer.durationTiers || [])];
-                          tiers[i] = updatedTier;
-                          upd('durationTiers', tiers);
-                        }}
-                        onRemove={(index) => {
-                          const tiers = localTimer.durationTiers || [];
-                          upd('durationTiers', tiers.filter((_, i) => i !== index));
-                        }}
-                      />
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <TierGrid
+              tiers={localTimer.durationTiers || []}
+              onChange={(tiers) => upd('durationTiers', tiers)}
+            />
           )}
         </div>
 
@@ -1264,94 +1166,59 @@ export const LeaderboardSettings = ({ overlayToken }) => {
   );
 };
 
-// ─── TierForm Component ────────────────────────────────────────────────────────
-const TierForm = ({ 
-  tier, 
-  onChange, 
-  onAdd, 
-  onRemove, 
-  index,
-  isEditing = false 
-}) => {
-  const [amount, setAmount] = useState(tier?.amount || '');
-  const [hours, setHours] = useState(tier?.hours || '');
-  const [minutes, setMinutes] = useState(tier?.minutes || '1');
-  const [seconds, setSeconds] = useState(tier?.seconds || '');
-
-  useEffect(() => {
-    if (tier) {
-      setAmount(tier.amount || '');
-      setHours(tier.hours || '');
-      setMinutes(tier.minutes || '');
-      setSeconds(tier.seconds || '');
-    }
-  }, [tier]);
-
-  const handleChange = (key, value) => {
-    const handlers = {
-      amount: setAmount,
-      hours: setHours,
-      minutes: setMinutes,
-      seconds: setSeconds
-    };
-    handlers[key](value);
-    onChange?.({ ...tier, [key]: value === '' ? null : Number(value) });
-  };
-
-  const handleAdd = () => {
-    if (!amount || Number(amount) <= 0) return;
-    onAdd({ 
-      amount: Number(amount), 
-      hours: Number(hours) || 0, 
-      minutes: Number(minutes) || 0, 
-      seconds: Number(seconds) || 0 
-    });
-    // Reset form
-    setAmount('');
-    setHours('');
-    setMinutes('1');
-    setSeconds('');
-  };
-
-  const totalSec = ((Number(hours) || 0) * 3600) + ((Number(minutes) || 0) * 60) + (Number(seconds) || 0);
+const TierGrid = ({ tiers, onChange }) => {
+  const update = (i, key, val) =>
+    onChange(tiers.map((t, idx) => idx === i ? { ...t, [key]: val === '' ? null : Number(val) } : t));
+  const remove = (i) => onChange(tiers.filter((_, idx) => idx !== i));
+  const add = () => onChange([...tiers, { amount: null, hours: 0, minutes: 1, seconds: 0 }]);
+  const input = 'w-full min-w-0 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500';
 
   return (
     <div className="space-y-3">
-      {isEditing && (
-        <div className="mb-8 flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-500/30">
-          <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400">
-            Tier {index + 1} - {formatSeconds(totalSec)}
-          </span>
-          <button
-            onClick={() => onRemove(index)}
-            className="p-0 text-red-400 hover:text-red-500 transition-colors"
-            title="Hapus tier"
-          >
-            <X size={18} className='cursor-pointer active:scale-[0.98]' />
-          </button>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
-        <InputField label="Rp"  type="number" value={amount}  onChange={val => handleChange('amount', val)}  placeholder="5000" min="1" />
-        <InputField label="Jam" type="number" value={hours}   onChange={val => handleChange('hours', val)}   placeholder="0"    min="0" />
-        <InputField label="Mnt" type="number" value={minutes} onChange={val => handleChange('minutes', val)} placeholder="1"    min="0" />
-        <InputField label="Dtk" type="number" value={seconds} onChange={val => handleChange('seconds', val)} placeholder="30"   min="0" />
+      <div className="flex justify-between items-center">
+        <p className="font-black text-sm text-slate-700 dark:text-slate-200">Tier Durasi</p>
+        <span className="text-xs font-black text-slate-400">{tiers.length}/{MAX_TIERS}</span>
       </div>
 
-      {isEditing ? (
-        <div className="md:w-full w-max md:px-0 px-3 text-xs text-center text-green-600 dark:text-green-200 font-bold bg-green-50 dark:bg-green-700 p-3 rounded-lg">
-          {formatSeconds(totalSec)}
-        </div>
-      ) : (
-        <button
-          onClick={handleAdd}
-          disabled={!amount || Number(amount) <= 0}
-          className="w-full py-3 bg-green-500 hover:bg-green-700 disabled:bg-green-900 text-white disabled:text-green-500/50 rounded-xl font-bold text-xs disabled:cursor-not-allowed transition-all"
-        >
-          Tambah Tier
-        </button>
-      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {tiers.map((t, i) => (
+          <div key={i} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 space-y-3 shadow-sm">
+            <div className="flex justify-between items-center">
+              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Tier {i + 1}</span>
+              <button type="button" onClick={() => remove(i)} className="cursor-pointer text-red-400 hover:text-red-600" title="Hapus tier">
+                <X size={16} />
+              </button>
+            </div>
+
+            <label className="block space-y-1">
+              <span className="text-[10px] font-black text-slate-400">NOMINAL (Rp)</span>
+              <input type="number" min="1" value={t.amount ?? ''} placeholder="5000"
+                onChange={e => update(i, 'amount', e.target.value)} className={input} />
+            </label>
+
+            <div className="grid grid-cols-3 gap-2">
+              {[['hours', 'JAM'], ['minutes', 'MNT'], ['seconds', 'DTK']].map(([key, label]) => (
+                <label key={key} className="block space-y-1 min-w-0">
+                  <span className="text-[10px] font-black text-slate-400">{label}</span>
+                  <input type="number" min="0" value={t[key] ?? ''} placeholder="0"
+                    onChange={e => update(i, key, e.target.value)} className={input} />
+                </label>
+              ))}
+            </div>
+
+            <div className="rounded-lg bg-green-100 dark:bg-green-900/40 py-2 text-center font-mono text-sm font-black text-green-700 dark:text-green-300">
+              +{formatSeconds((t.hours || 0) * 3600 + (t.minutes || 0) * 60 + (t.seconds || 0))}
+            </div>
+          </div>
+        ))}
+
+        {tiers.length < MAX_TIERS && (
+          <button type="button" onClick={add}
+            className="cursor-pointer min-h-40 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center gap-2 text-sm font-black text-slate-400 hover:text-blue-500 hover:border-blue-400">
+            <Plus size={20} /> Tambah Tier
+          </button>
+        )}
+      </div>
     </div>
   );
 };
