@@ -103,9 +103,11 @@ const LeftPanel = () => (
     <div className="ttxa-shade" />
     <div className="ttxa-left-content">
       <Link to="/" className="ttxa-logo">
-        <img src="/jellyfish.png" alt="" />
-        TAPTIPTUP
-        <span>v.1.0.0</span>
+        <img src="/jellyfish.png" alt="logo-taptiptup" />
+        <p className='p'>
+          TAPTIPTUP
+        </p>
+        {/* <span>New version</span> */}
       </Link>
       <div>
         <h1 className='uppercase'>TapTipTup</h1>
@@ -545,9 +547,10 @@ const CSS = `
 .ttxa-left-content{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:32px 3vw}
 .ttxa-left-content > div:nth-child(2){margin-top:auto}
 .ttxa .ttxa-logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:13px;color:#fff;text-decoration:none}
-.ttxa-logo img{width:28px;height:28px;object-fit:contain}
-.ttxa-logo span{letter-spacing:0;font-size:10px;padding:2px 7px;border-radius:99px;background:#a5f3fc;color:#000}
+.ttxa-logo img{width:40px;height:40px;object-fit:contain}
+.ttxa-logo span{letter-spacing:0;font-size:10px;padding:1px 5px;border-radius:0;height:max-content;display:flex;align-items:center;background:#a5f3fc;color:#000}
 .ttxa h1{font-size:clamp(44px,6vw,40px);font-weight:500;letter-spacing:-.05em;line-height:1;margin:0}
+.ttxa-logo .p{font-size: 24px;position:relative;top:-6px;}
 .ttxa-left p{font-size:clamp(15px,1.4vw,19px);color:#d4d4d8;margin:16px 0 0;max-width:30ch}
 .ttxa-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid #ffffff26;padding-top:24px}
 .ttxa-stats strong{display:block;font-size:clamp(22px,2.4vw,38px);font-weight:300;letter-spacing:-.04em;margin-bottom:6px}
@@ -597,11 +600,17 @@ const CSS = `
 .ttxa-chars span{width:40px;height:40px;display:grid;place-items:center;border:1px solid #3f3f46;color:#f87171}
 
 @media(max-width:900px){
-  .ttxa{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .ttxa{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100dvh}
   .ttxa-left{border-right:0;border-bottom:1px solid #27272a}
-  .ttxa-left-content{padding:20px 24px;gap:24px}
-  .ttxa-stats{display:none}
-  .ttxa-right{align-items:flex-start;padding:32px 24px}
+  .ttxa-left-content > div:nth-child(2),.ttxa-stats{display:none}
+  .ttxa-left-content{padding:16px}
+  .ttxa-right{min-width:0;align-items:flex-start;padding:32px 16px}
+  .ttxa-box{max-width:none}
+  .ttxa h2{font-size:clamp(32px,10vw,48px)}
+  .ttxa-heading{margin-bottom:24px}
+  .ttxa-input input{font-size:16px}
 }
-@media(max-width:480px){.ttxa-row{grid-template-columns:1fr}}
-`;
+@media(max-width:480px){
+  .ttxa-row{grid-template-columns:minmax(0,1fr)}
+  .ttxa-modal{padding:28px 20px}
+}`;
