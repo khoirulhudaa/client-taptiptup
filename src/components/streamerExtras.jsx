@@ -1302,7 +1302,7 @@ export const MilestonesManager = ({ overlayToken }) => {
   const list = local || [];
   const add    = () => setLocal([...list, { title: '', targetAmount: 1000000, order: list.length, period: 'alltime' }]);
   const remove = (i) => setLocal(list.filter((_, idx) => idx !== i));
-  const upd    = (i, key, val) => setLocal(list.map((m, idx) => idx === i ? { ...m, [key]: val } : m));
+  const upd = (i, key, val) => setLocal(prev => prev.map((m, idx) => idx === i ? { ...m, [key]: val } : m));
   
   const fetchPreviewTotal = async (period, periodSince) => {
     const key = period === 'since' && periodSince ? `since::${periodSince}` : (period || 'alltime');
