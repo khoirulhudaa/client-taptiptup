@@ -19,7 +19,7 @@ const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru', eid
 // penanda tema yang sedang dipakai: centang di pojok kanan atas
 const ActiveMark = () => (
   <>
-    <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
+    <span className="pointer-events-none absolute right-0 bottom-0 z-20 flex h-6 w-6 items-center justify-center rounded-none bg-emerald-500 text-white shadow-md">
       <Check size={14} strokeWidth={3} />
     </span>
   </>
@@ -36,6 +36,13 @@ const FILL_CSS = `
 .pv-fill .pv-art{flex:1 1 0;min-height:0;height:auto!important}
 .pv-fill .pv-auto{width:auto!important;max-width:100%}
 `;
+
+// ceklis kotak penanda tab yang sedang dipakai
+const CheckBox = () => (
+  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] bg-gradient-to-br from-emerald-400 to-emerald-600 text-white ring-1 ring-inset ring-white/40 shadow-[0_2px_8px_rgba(16,185,129,.55)]">
+    <Check size={10} strokeWidth={3.5} />
+  </span>
+);
 
 export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPreviewModeChange, autoPreviewTick, onTogglePreview, onThemeChange }) => {
   const [showAlert, setShowAlert] = useState(false);
@@ -134,7 +141,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
             overflow: 'visible',
           }}>   
           {/* Media block */}
-          <div className="pv-media" style={{ width: '100%', aspectRatio: mediaRatio, overflow: 'hidden', background: '#000', borderBottom: `1px solid ${hl}25`, borderRadius: 18 }}>
+          <div className="pv-media" style={{ width: '100%', aspectRatio: mediaRatio, overflow: 'hidden', background: '#000', borderBottom: `1px solid ${hl}25`, borderRadius: 0 }}>
             {mType === 'youtube' ? (
               <iframe src={getYouTubeEmbedUrl(mediaUrl)} width="100%" height="100%" frameBorder="0"
                 allow="autoplay; encrypted-media" allowFullScreen style={{ display: 'block', border: 'none' }} />
@@ -762,15 +769,21 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-1.5 bg-slate-100 dark:bg-slate-800 p-2 border border-slate-500 rounded-xl">
           {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
             ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
-              <button key={tab.id} onClick={() => {
-                setPreviewMode(tab.id);
-                if (SEASONAL_TABS[tab.id]) {
-                  if (!currentDonor) triggerDemo();
-                } else {
-                  onPreviewModeChange?.(tab.id);
-                }
-              }}
-              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-md border transition-all ${tabInUse(tab.id) ? 'border-blue-500' : previewMode === tab.id ? 'border-slate-400/70 dark:border-slate-500/80' : 'border-slate-300/80 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500'} ${previewMode === tab.id ? 'bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
+           <button key={tab.id} onClick={() => {
+              setPreviewMode(tab.id);
+              if (SEASONAL_TABS[tab.id]) {
+                if (!currentDonor) triggerDemo();
+              } else {
+                onPreviewModeChange?.(tab.id);
+              }
+            }}
+              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-md border transition-all ${
+                tabInUse(tab.id)
+                  ? `bg-[#A5F3FC] text-black ${previewMode === tab.id ? 'border-white shadow-md' : 'border-transparent opacity-70 hover:opacity-100'}`
+                  : previewMode === tab.id
+                    ? 'border-slate-400/70 dark:border-slate-500/80 bg-white/30 dark:bg-slate-900/60 text-slate-800 dark:text-slate-100 shadow-sm'
+                    : 'border-slate-300/80 dark:border-slate-600 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
+              }`}>
               {tab.label}
             </button>
           ))}
@@ -791,9 +804,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 onClick={() => onThemeChange?.(previewMode)}
                 className="flex flex-col gap-1.5 cursor-pointer text-left"
               >
-                {/* <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">{label}</span> */}
                 <div
-                  className={`relative overflow-hidden flex-1 w-full rounded-xl min-h-[410px] shadow-xl transition-all border-2 ${isActive ? 'border-emerald-500' : 'border-slate-600'}`}
+                  className={`relative overflow-hidden flex-1 w-full rounded-xl min-h-[410px] shadow-xl transition-all border-2 ${isActive ? 'border-none' : 'border-none'}`}
                   style={{
                     background: '#09090b',
                   }}
