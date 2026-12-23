@@ -952,9 +952,9 @@ export default function LandingModern() {
             <Reveal key={f.name} delay={i * 0.1} className={`ttx-card ${f.us ? "ttx-us" : ""}`}>
               <h3>{f.name}</h3>
               <strong>{f.donate}</strong>
-              <span>per dukungan</span>
+              <span className={`${f.us ? '!text-white bg-black': ''}`}>per dukungan</span>
               <strong>{f.wd}</strong>
-              <span>per penarikan</span>
+              <span className={`${f.us ? '!text-white bg-black': ''}`}>per penarikan</span>
             </Reveal>
           ))}
         </div>
