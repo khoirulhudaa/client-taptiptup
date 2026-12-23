@@ -86,7 +86,7 @@ const CSS = `
 .pv-fill .tta-card{border:0;border-radius:0}
 `;
 
-export function TaptipAlertCard({ donorName, amount, message, progress = 60, timestamp, media, gif, compact, timeColor }) {
+export function TaptipAlertCard({ donorName, amount, amountColor, message, progress = 60, textColor, timestamp, media, gif, compact, timeColor }) {
   return (
     <div className="tta-wrap">
       <style>{CSS}</style>
@@ -99,15 +99,15 @@ export function TaptipAlertCard({ donorName, amount, message, progress = 60, tim
         {media}
         <div className="tta-body">
           {compact ? (
-            <div className="tta-line"><b>{donorName}</b> mengirim <b>{amount}</b></div>
+            <div className="tta-line"><b style={{ color: textColor }}>{donorName}</b> mengirim <b style={{ color: amountColor }}>{amount}</b></div>
           ) : (
             <>
               <span className="tta-kicker">Dukungan masuk</span>
-              <div className="tta-name">{donorName}</div>
-              <div className="tta-amount">{amount}</div>
+              <div className="tta-name" style={{ color: textColor }}>{donorName}</div>
+              <div className="tta-amount" style={{ color: amountColor }}>{amount}</div>
             </>
           )}
-          {message && <div className="tta-msg">{message}</div>}
+          {message && <div className="tta-msg" style={{ color: textColor }}>{message}</div>}
           {timestamp && <div className="tta-time" style={timeColor ? { color: timeColor } : undefined}>{timestamp}</div>}
           <div className="tta-bar"><i style={{ width: `${progress}%` }} /></div>
         </div>

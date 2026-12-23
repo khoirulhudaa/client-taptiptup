@@ -12172,7 +12172,7 @@ const handleChangePin = async () => {
                       <ColorInput id="color-timestampColor" label="Warna Waktu" value={settings.timestampColor || '#71717a'} onChange={v => upd('timestampColor', v)} />
                       {/* Preset Warna Siap Pakai: di sebelah Progress */}
                     <div className="flex flex-col gap-3 min-w-0 md:col-span-2">
-                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
+                      <label className="text-[11px] pt-1 font-black text-slate-400 uppercase tracking-widest">
                         Preset Warna Siap Pakai
                       </label>
                       <div className="flex h-11 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

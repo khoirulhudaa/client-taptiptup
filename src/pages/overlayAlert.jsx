@@ -277,6 +277,8 @@ const OverlayAlert = () => {
           donorName={alert.donorName}
           amount={renderAmountOrItem(alert, '#fff')}
           message={alert.message}
+          textColor={fg}
+          amountColor={highlight}
           timeColor={timeColor}
           progress={progress}
           timestamp={showTs && alert.receivedAt ? formatTimestamp(alert.receivedAt) : null}
@@ -363,7 +365,7 @@ const OverlayAlert = () => {
           </div>
           <div style={{ padding: '10px 0px', display: 'flex', textAlign: 'center', flexDirection: 'column', alignItems: 'center', gap: 7, width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 20, width: 'max-content', fontWeight: 500, color: 'white', borderBottom: `1px solid ${highlight}25` }}>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 20, width: 'max-content', fontWeight: 500, color: fg, borderBottom: `1px solid ${highlight}25` }}>
                 {alert.donorName} mengirim
               </div>
               {renderAmountOrItem(alert, hl, {
@@ -373,8 +375,8 @@ const OverlayAlert = () => {
             </div>
             {alert.message && (
               <div style={{
-                fontFamily: "'Inter', sans-serif", fontSize: 18, color: 'black', fontWeight: 400,
-                minWidth: 400, borderRadius: 12, maxWidth: 500, background: 'white',
+                fontFamily: "'Inter', sans-serif", fontSize: 18, color: fg, fontWeight: 400,
+                minWidth: 400, borderRadius: 12, maxWidth: 500, background: bg,
                 border: `1px solid ${highlight}25`, padding: '5px 8px', lineHeight: 1.5,
               }}>
                 {alert.message}

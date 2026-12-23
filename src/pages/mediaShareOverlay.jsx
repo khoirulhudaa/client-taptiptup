@@ -314,6 +314,8 @@ const MediaShareOverlay = () => {
       return (
         <TaptipAlertCard
           compact
+          textColor={fg}
+          amountColor={highlight}
           donorName={alert.donorName}
           amount={renderAmountOrItem(alert, '#fff')}
           message={alert.message}
@@ -353,7 +355,7 @@ const MediaShareOverlay = () => {
           {mediaBlock}
           <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10, fontFamily: "'Inter', sans-serif" }}>
             <div style={{ fontSize: 20, color: fg, lineHeight: 1, textAlign: 'center' }}>
-              <span style={{ color: hl }}>{alert.donorName}</span>
+              <span style={{ color: fg }}>{alert.donorName}</span>
               <span> mengirim </span>
               {renderAmountOrItem(alert, hl, { color: hl, letterSpacing: '-0.5px' })}
             </div>
@@ -380,7 +382,7 @@ const MediaShareOverlay = () => {
           {mediaBlock}
           <div style={{ padding: '10px 12px', display: 'flex', textAlign: 'center', flexDirection: 'column', gap: 7 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 20, width: 'max-content', fontWeight: 500, color: 'white', borderBottom: `1px solid ${hl}25` }}>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 20, width: 'max-content', fontWeight: 500, color: fg, borderBottom: `1px solid ${hl}25` }}>
                 {alert.donorName} mengirim
               </div>
               {renderAmountOrItem(alert, hl, {
@@ -390,8 +392,8 @@ const MediaShareOverlay = () => {
             </div>
             {alert.message && (
               <div style={{
-                fontFamily: "'Inter', sans-serif", fontSize: 18, color: 'black', fontWeight: 400,
-                minWidth: 350, maxWidth: 500, borderRadius: 10, background: 'white',
+                fontFamily: "'Inter', sans-serif", fontSize: 18, color: fg, fontWeight: 400,
+                minWidth: 350, maxWidth: 500, borderRadius: 10, background: bg,
                 border: `1px solid ${hl}25`, padding: '5px 8px', lineHeight: 1.5,
               }}>
                 {alert.message}

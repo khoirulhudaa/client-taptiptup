@@ -117,8 +117,10 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
 
     if (theme === 'taptip') {
       return (
-        <TaptipAlertCard
+         <TaptipAlertCard
           compact
+          textColor={settings.textColor}
+          amountColor={settings.highlightColor}
           donorName={currentDonor.name}
           amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
           message={currentDonor.msg}
@@ -162,7 +164,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
           {/* Info area */}
           <div style={{ width: '100%', padding: '10px 12px', display: 'flex', flexDirection: 'column', textAlign: 'center', gap: 7, alignItems: 'center', justifyContent: 'center'}}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: 'max-content' }} className="pv-auto">
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, fontWeight: 500, color: 'white', borderBottom: `1px solid ${hl}25` }}>
+              {/* nama */}
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, fontWeight: 500, color: fg, borderBottom: `1px solid ${hl}25` }}>
                 {currentDonor.name} mengirim
               </div>
               <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, marginLeft: 5, fontWeight: 500, color: hl, letterSpacing: '-0.5px', lineHeight: 1, textShadow: `0 0 10px ${hl}55` }}>
@@ -170,7 +173,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
               </div>
             </div>
             {currentDonor.msg && (
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: 'black', fontWeight: 400, background: 'white', border: `1px solid ${hl}25`, padding: '5px 8px', lineHeight: 1.5, maxWidth: '100%', borderRadius: 8 }}>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: fg, fontWeight: 400, background: hl + '12', border: `1px solid ${hl}25`, padding: '5px 8px', lineHeight: 1.5, maxWidth: '100%', borderRadius: 8 }}>
                 {currentDonor.msg}
               </div>
             )}
@@ -222,7 +225,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
           <MediaBlock />
           <div style={{ fontFamily: "'Inter', sans-serif", padding: '14px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ fontSize: 20, color: fg, lineHeight: 1.6 }}>
-              <span style={{ color: hl, fontWeight: 500 }}>{currentDonor.name}</span>
+              <span style={{ color: fg, fontWeight: 500 }}>{currentDonor.name}</span>
               <span> mengirim </span>
               <span style={{ fontWeight: 500, color: hl, letterSpacing: '-0.5px' }}>
                 Rp {currentDonor.amount.toLocaleString('id-ID')}
@@ -563,9 +566,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
           <div style={{
             fontSize: 18,
             fontWeight: 500,
-            color: settings.timestampColor || fg,
-            opacity: settings.timestampColor ? 1 : 0.35,
-            lineHeight: 1.2,
+            color: fg,          // sebelumnya: settings.timestampColor || fg
+            lineHeight: 1.2,    // baris opacity dihapus
           }}>
             {currentDonor.name}
           </div>
@@ -619,8 +621,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {settings.showTimestamp !== false && (
         <div style={{
           fontSize: 14,
-          color: fg,
-          opacity: 0.35,
+          color: settings.timestampColor || fg,
+          opacity: settings.timestampColor ? 1 : 0.35,
           fontWeight: 400,
           letterSpacing: '0.04em',
         }}>
@@ -720,9 +722,11 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       <TaptipAlertCard
         donorName={currentDonor.name}
         timeColor={settings.timestampColor}
+        textColor={settings.textColor}   
         amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
         message={currentDonor.msg}
         progress={60}
+        amountColor={settings.highlightColor}
         timestamp={settings.showTimestamp !== false ? new Date().toLocaleTimeString('id-ID', { hour12: false }) : null}
       />
     );
