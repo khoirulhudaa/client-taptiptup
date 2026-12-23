@@ -335,6 +335,7 @@ export const SeasonalAlertCard = ({
   donorName,
   amount,          // node React: nominal atau item
   message,
+  timeColor,
   progress = 100,  // 0 - 100
   timestamp,       // string, opsional
   media,           // node React untuk mediashare, opsional
@@ -388,7 +389,7 @@ export const SeasonalAlertCard = ({
               </div>
             </div>
             {timestamp && (
-              <div style={{ alignSelf: 'flex-start', fontSize: 11, color: isXmas ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.45)', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ alignSelf: 'flex-start', fontSize: 11, color: timeColor || (isXmas ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.45)'), fontVariantNumeric: 'tabular-nums' }}>
                 {timestamp}
               </div>
             )}

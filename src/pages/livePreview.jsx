@@ -56,13 +56,6 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
   const [previewMode, setPreviewMode] = useState(() => (SEASONAL_TABS[settings.theme] ? settings.theme : 'alert')); // 'alert' | 'media' | 'christmas' | 'newYear' | 'eid'
   const [mediaUrl, setMediaUrl] = useState('https://picsum.photos/400/300');
 
-  const MEDIA_PRESETS = [
-    { url: 'https://picsum.photos/400/300?random=1', type: 'image', label: 'Media' },
-    { url: 'https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif', type: 'image', label: 'Gifty' },
-    { url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', type: 'youtube', label: 'YouTube' },
-  ];
-
-
   const getYouTubeEmbedUrl = (url) => {
     if (!url) return null;
     const watchMatch = url.match(/youtube\.com\/watch\?v=([\w-]+)/);
@@ -345,7 +338,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     ? (
       <div style={{
         fontSize: 14,
-        color: 'rgba(255,255,255,0.35)',
+        color: settings.timestampColor || 'rgba(255,255,255,0.35)',
         fontFamily: "Inter', sans-serif",
         letterSpacing: '0.05em',
         fontWeight: 500
@@ -570,7 +563,8 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
           <div style={{
             fontSize: 18,
             fontWeight: 500,
-            color: fg,
+            color: settings.timestampColor || fg,
+            opacity: settings.timestampColor ? 1 : 0.35,
             lineHeight: 1.2,
           }}>
             {currentDonor.name}
@@ -711,6 +705,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
    return (
      <SeasonalAlertCard
        theme={activeTheme}
+       timeColor={settings.timestampColor}
        donorName={currentDonor.name}
        amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
        message={currentDonor.msg}
@@ -724,6 +719,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
     return (
       <TaptipAlertCard
         donorName={currentDonor.name}
+        timeColor={settings.timestampColor}
         amount={`Rp ${currentDonor.amount.toLocaleString('id-ID')}`}
         message={currentDonor.msg}
         progress={60}
@@ -756,7 +752,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {isFullscreen && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed w-[100%] right-0 inset-0 z-[999999999] bg-black flex flex-col">
           <div className="flex items-center justify-between py-3 md:py-4 bg-black/80 backdrop-blur-sm border-b border-white/10 flex-shrink-0">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 bg-red-500 rounded-xl  animate-pulse" />
               <span className="text-white font-black text-sm tracking-wide">LIVE PREVIEW</span>
               <span className="px-2 py-0.5 bg-red-600 text-white text-[10px] font-black rounded-xl  tracking-widest">OBS SIMULATION</span>

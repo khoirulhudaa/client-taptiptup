@@ -9113,7 +9113,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
     if (!autoPreviewTick) return;
     triggerDemo();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPreviewTick]);
+  }, [autoPreviewTick, localSettings?.timestampColor]);
 
   // useEffect(() => () => timerRef.current && clearTimeout(timerRef.current), []);
 
@@ -12169,9 +12169,9 @@ const handleChangePin = async () => {
 
                       <ColorInput id="color-borderColor" label="Warna Border" value={settings.borderColor || '#ffffff26'} onChange={v => upd('borderColor', v)} allowAlpha={true} />
                       <ColorInput id="color-progressBarColor" label="Progress" value={settings.progressBarColor || '#39ff14'} onChange={v => upd('progressBarColor', v)} />
-
+                      <ColorInput id="color-timestampColor" label="Warna Waktu" value={settings.timestampColor || '#71717a'} onChange={v => upd('timestampColor', v)} />
                       {/* Preset Warna Siap Pakai: di sebelah Progress */}
-                    <div className="flex flex-col gap-3 min-w-0">
+                    <div className="flex flex-col gap-3 min-w-0 md:col-span-2">
                       <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                         Preset Warna Siap Pakai
                       </label>

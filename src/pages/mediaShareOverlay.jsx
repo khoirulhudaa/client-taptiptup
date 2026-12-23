@@ -70,11 +70,6 @@ const detectMediaType = (url, mediaType) => {
   return 'image';
 };
 
-const formatTimestamp = (date) => {
-  const d = date ? new Date(date) : new Date();
-  return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-};
-
 const calculateMediaShareDuration = (config, amount) => {
   if (!config || !amount || amount <= 0) return 15000;
   const base = Number(config.mediaShareBaseDuration) || 15;
@@ -223,7 +218,6 @@ const MediaShareOverlay = () => {
   const theme       = config.theme          || 'modern';
   const highlight   = config.highlightColor || '#a5b4fc';
   const animation   = config.animation      || 'bounce';
-  const showTs      = config.showTimestamp  !== false;
 
   const animVariants = {
     bounce: {
@@ -281,7 +275,7 @@ const MediaShareOverlay = () => {
         : t === 'tiktok' ? getTikTokEmbedUrl(alert.mediaUrl) : null;
 
       return (
-        <div style={{ width: '100%', aspectRatio: t === 'tiktok' ? '9/16' : '16/9', overflow: 'hidden', background: '#000', borderBottom: pixelBorder, position: 'relative', zIndex: 2 }}>
+        <div style={{ width: '100%', aspectRatio: t === 'tiktok' ? '9/16' : '16/9', overflow: 'hidden', background: '#000', borderBottom: mediaLine, position: 'relative', zIndex: 2 }}>
           {t === 'youtube' && embedUrl && (
             <iframe key={embedUrl} src={embedUrl} width="100%" height="100%" frameBorder="0" allow="autoplay; encrypted-media" allowFullScreen style={{ display: 'block', border: 'none' }} />
           )}

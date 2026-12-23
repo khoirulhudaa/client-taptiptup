@@ -207,6 +207,7 @@ const OverlayAlert = () => {
   const animation   = config.animation      || 'bounce';
   const customIcon  = config.customIcon     || '';
   const showTs      = config.showTimestamp  !== false;
+  const timeColor = config.timestampColor || '';
 
   const animVariants = {
     bounce: {
@@ -261,6 +262,7 @@ const OverlayAlert = () => {
         <SeasonalAlertCard
           theme={theme}
           donorName={alert.donorName}
+          timeColor={timeColor}
           amount={renderAmountOrItem(alert, hl)}
           message={alert.message}
           progress={progress}
@@ -275,6 +277,7 @@ const OverlayAlert = () => {
           donorName={alert.donorName}
           amount={renderAmountOrItem(alert, '#fff')}
           message={alert.message}
+          timeColor={timeColor}
           progress={progress}
           timestamp={showTs && alert.receivedAt ? formatTimestamp(alert.receivedAt) : null}
           gif={alert.donorGifChoice}
@@ -333,7 +336,7 @@ const OverlayAlert = () => {
             )}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 }}>
               {showTs && alert?.receivedAt
-                ? <div style={{ fontFamily: monospace, fontSize: 14, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.05em' }}>
+                ? <div style={{ fontFamily: monospace, fontSize: 14, color: timeColor || 'rgba(255,255,255,0.35)', letterSpacing: '0.05em' }}>
                     {formatTimestamp(alert.receivedAt)}
                   </div>
                 : <div />}
@@ -413,7 +416,7 @@ const OverlayAlert = () => {
             </div>
           )}
           {showTs && alert?.receivedAt && (
-            <div style={{ fontSize: 14, color: fg, opacity: 0.7, right: 0, fontWeight: 400, letterSpacing: '0.04em' }}>
+            <div style={{ fontSize: 14, color: timeColor || fg, opacity: timeColor ? 1 : 0.7, right: 0, fontWeight: 400, letterSpacing: '0.04em' }}>
               {formatTimestamp(alert.receivedAt)}
             </div>
           )}
@@ -441,7 +444,7 @@ const OverlayAlert = () => {
           )}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             {showTs && alert?.receivedAt
-              ? <div style={{ fontFamily: monospace, fontSize: 14, color: 'rgba(255,255,255,0.35)' }}>{formatTimestamp(alert.receivedAt)}</div>
+              ? <div style={{ fontFamily: monospace, fontSize: 14, color: timeColor || 'rgba(255,255,255,0.35)' }}>{formatTimestamp(alert.receivedAt)}</div>
               : <div />}
           </div>
           <div style={{ height: 2, background: 'rgba(255,255,255,0.06)', marginTop: 6 }}>
