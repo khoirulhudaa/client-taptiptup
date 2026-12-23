@@ -113,11 +113,31 @@ const SubathonWidget = () => {
     setLabelColor(params.get('labelcolor') || null);
   }, []);
 
+  const applyTimer = (t) => {
+    setTimer(t);
+    setDisplaySeconds(t.liveSeconds ?? t.currentSeconds ?? 0);
+  };
+
   useEffect(() => {
     if (!token) return;
-    axios.get(`${BASE_URL}/api/subathon/public/${token}`)
-      .then(res => { setTimer(res.data); setDisplaySeconds(res.data.currentSeconds || 0); })
-      .catch(() => console.error('Token tidak valid'));
+    const load = () =>
+      axios.get(`${BASE_URL}/api/subathon/public/${token}`)
+        .then(res => applyTimer(res.data))
+        .catch(() => console.error('Gagal memuat timer'));
+    load();
+    const sync = setInterval(load, 30000); // koreksi berkala untuk OBS
+    return () => clearInterval(sync);
+  }, [token]);
+
+  useEffect(() => {
+    if (!token) return;
+    const ably = new Ably.Realtime({ authUrl: `${BASE_URL}/api/overlay/ably-token?token=${token}` });
+    const channel = ably.channels.get(token);
+    channel.subscribe('subathon-updated', (message) => applyTimer(message.data));
+    return () => {
+      channel.unsubscribe();
+      ably.close();
+    };
   }, [token]);
 
   useEffect(() => {
@@ -130,23 +150,6 @@ const SubathonWidget = () => {
     return () => clearInterval(intervalRef.current);
   }, [timer?.isRunning, timer?.mode]);
 
-  // ==================== ABLY (ganti Socket.io) ====================
-  useEffect(() => {
-    if (!token) return;
-
-    const ably = new Ably.Realtime({ authUrl: `${BASE_URL}/api/overlay/ably-token?token=${token}` });
-    const channel = ably.channels.get(token);
-
-    channel.subscribe('subathon-updated', (message) => {
-      setTimer(message.data);
-      setDisplaySeconds(message.data.currentSeconds || 0);
-    });
-
-    return () => {
-      channel.unsubscribe();
-      ably.close();
-    };
-  }, [token]);
 
   if (!timer) return null;
 

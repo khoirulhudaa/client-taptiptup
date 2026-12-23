@@ -17,7 +17,6 @@ import {
   Vote
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { io } from 'socket.io-client';
 import { LEADERBOARD_THEMES, LeaderboardCard } from './leaderboardCard';
 import { Miles1, Miles2 } from './milestoneWidget';
 import { Subath1, Subath2 } from './subathonWidget';
@@ -569,16 +568,7 @@ export const SubathonManager = ({ overlayToken }) => {
 
   // Di useEffect yang fetch timer / terima socket update
   const syncTimer = (timerData) => {
-    let correctedSeconds = timerData.currentSeconds;
-
-    if (timerData.isRunning && timerData.startedAt) {
-      const elapsed = Math.floor(
-        (Date.now() - new Date(timerData.startedAt).getTime()) / 1000
-      );
-      correctedSeconds = timerData.mode === 'countdown'
-        ? Math.max(0, timerData.currentSeconds - elapsed)
-        : timerData.currentSeconds + elapsed;
-    }
+    const correctedSeconds = timerData.liveSeconds ?? timerData.currentSeconds ?? 0;
 
     setLocalTimer(prev => {
       const next = { ...timerData, currentSeconds: correctedSeconds };
@@ -588,14 +578,15 @@ export const SubathonManager = ({ overlayToken }) => {
     setDisplaySeconds(correctedSeconds); // ← tambah ini
   };
 
-  useEffect(() => {
+   useEffect(() => {
     if (!overlayToken) return;
-    const socket = io(BASE_URL);
-    socket.emit('join-room', overlayToken);
-    socket.on('subathon-updated', (data) => {
-      syncTimer(data); // syncTimer sudah set localTimer dengan nilai koreksi
-    });
-    return () => socket.disconnect();
+    const ably = new Ably.Realtime({ authUrl: `${BASE_URL}/api/overlay/ably-token?token=${overlayToken}` });
+    const channel = ably.channels.get(overlayToken);
+    channel.subscribe('subathon-updated', (message) => syncTimer(message.data));
+    return () => {
+      channel.unsubscribe();
+      ably.close();
+    };
   }, [overlayToken]);
   
   const addTier = () => {
