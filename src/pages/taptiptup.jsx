@@ -834,9 +834,90 @@ function TwinkleDots({ fade = false, shape, className = "", style }) {
   return <canvas ref={ref} className={`ttx-dots ${className}`} style={style} aria-hidden="true" />;
 }
 
+const TWINKLE_TARGET = "button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a";
+
+function useButtonTwinkle(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const active = new Map(); // tombol -> fungsi pembersih
+
+    const start = (btn) => {
+      const canvas = document.createElement("canvas");
+      canvas.className = "ttx-twinkle";
+      canvas.setAttribute("aria-hidden", "true");
+      btn.appendChild(canvas);
+
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = getComputedStyle(btn).getPropertyValue("--dot").trim() || "#fff";
+
+      const dots = [];
+      for (let y = 4; y < h; y += 11) {
+        for (let x = 4; x < w; x += 11) {
+          dots.push({ x, y, phase: Math.random() * 6.28, speed: 0.0008 + Math.random() * 0.0025 });
+        }
+      }
+
+      let raf = 0, last = 0, timeout = 0;
+      const draw = (t) => {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          const cloud = Math.sin(d.x * 0.012 + t * 0.0003) * Math.cos(d.y * 0.018 - t * 0.0002) + Math.sin((d.x + d.y) * 0.007 + t * 0.00015);
+          const blink = (Math.sin(t * d.speed + d.phase) + 1) / 2;
+          ctx.globalAlpha = Math.min(0.6, 0.04 + Math.max(0, cloud) * 0.13 * (0.4 + blink) + blink ** 12 * 0.35);
+          ctx.fillRect(d.x, d.y, 3, 3);
+        }
+      };
+      const loop = (t) => {
+        if (t - last > 50) { draw(t); last = t; }
+        raf = requestAnimationFrame(loop);
+      };
+
+      draw(performance.now());
+      if (!still) raf = requestAnimationFrame(loop);
+      requestAnimationFrame(() => { canvas.style.opacity = 1; });
+
+      const remove = () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timeout);
+        canvas.remove();
+        btn.removeEventListener("pointerenter", enter);
+        btn.removeEventListener("pointerleave", leave);
+        active.delete(btn);
+      };
+      const enter = () => { clearTimeout(timeout); canvas.style.opacity = 1; };
+      const leave = () => { canvas.style.opacity = 0; timeout = setTimeout(remove, 900); };
+
+      btn.addEventListener("pointerenter", enter);
+      btn.addEventListener("pointerleave", leave);
+      active.set(btn, remove);
+    };
+
+    const over = (e) => {
+        const btn = e.target.closest(TWINKLE_TARGET);
+        if (!btn || btn.closest(".ttx-actions")) return; // tombol hero tanpa twinkle
+        if (!btn.disabled && !active.has(btn)) start(btn);
+    };
+
+    root.addEventListener("pointerover", over);
+    return () => {
+      root.removeEventListener("pointerover", over);
+      active.forEach((remove) => remove());
+    };
+  }, [rootRef]);
+}
+
 export default function LandingModern() {
+  const rootRef = useRef(null);
+  useButtonTwinkle(rootRef);
+  
   return (
-    <div className="ttx">
+    <div ref={rootRef} className="ttx">
       <style>{CSS}</style>
       <Nav />
       <Hero />
@@ -1119,4 +1200,13 @@ html{scroll-behavior:smooth}
   .ttx-foot-brand{grid-column:1/-1}
   .ttx-wordmark{margin-top:56px}
 }
+ /* ── Tombol gelap + twinkle ── */
+.ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a):not(:where(.ttx-actions a)){position:relative;overflow:hidden;isolation:isolate;background:#111113!important;color:#fff!important;border:1px solid #3f3f46!important;transition:.2s}
+.ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a):not(:where(.ttx-actions a)):active:not(:disabled){scale:.93}
+.ttx .ttx-opt[aria-pressed="true"]{border-color:#a5f3fc!important;color:#a5f3fc!important}
+.ttx-twinkle{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.ttx-media .ttx-twinkle{z-index:1}
+.ttx .ttx-actions .ttx-btn:hover{background:#A5F3FC;color:#000;border-color:#A5F3FC}
+.ttx .ttx-actions .ttx-btn:not(.ttx-btn-solid):hover{background:#A5F3FC;color:#000;border-color:#A5F3FC}
+.ttx .ttx-actions .ttx-twinkle{display:none!important}
 `;
