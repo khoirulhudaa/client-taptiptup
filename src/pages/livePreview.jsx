@@ -851,7 +851,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       )}
 
      <div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} grid-cols-2 gap-3.5 mt-3`}>
-        {['modern', 'smooth', 'gifCard', 'taptip'].map((themeName) => {
+        {['modern', 'taptip', 'smooth', 'gifCard'].map((themeName) => {
           const isActive = (settings.theme || 'modern') === themeName;
           return (
           <button
