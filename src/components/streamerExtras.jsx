@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Ably from 'ably';
 import axios from 'axios';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Check,
@@ -520,10 +521,72 @@ const SaveButton = ({ onClick, saved, loading }) => (
   </button>
 );
 
+const ConfirmModal = ({ open, title, message, confirmLabel, confirmClass, loading, onConfirm, onCancel }) => {
+  // Tombol Esc untuk batal
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === 'Escape' && !loading) onCancel(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, loading, onCancel]);
+
+  // Portal ke body: parent memakai backdrop-blur, sehingga `fixed` di dalamnya tidak menutupi layar penuh
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => !loading && onCancel()}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirm-title"
+            className="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6 shadow-xl"
+            initial={{ scale: 0.95, y: 10 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.95, y: 10 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="confirm-title" className="text-lg font-black text-slate-800 dark:text-slate-100">{title}</h3>
+            <p className="mt-2 text-sm font-medium text-slate-500 dark:text-slate-400">{message}</p>
+
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {/* autoFocus di Batal, supaya Enter yang tidak sengaja tidak mengeksekusi aksi */}
+              <button
+                type="button"
+                autoFocus
+                onClick={onCancel}
+                disabled={loading}
+                className="cursor-pointer py-3 rounded-xl text-sm font-black bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-60"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={onConfirm}
+                disabled={loading}
+                className={`cursor-pointer py-3 rounded-xl text-sm font-black text-white disabled:opacity-60 ${confirmClass}`}
+              >
+                {loading ? 'Memproses...' : confirmLabel}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+};
+
 export const SubathonManager = ({ overlayToken }) => {
   const queryClient = useQueryClient();
   const [localTimer, setLocalTimer] = useState(null);
   const [timer, setTimer] = useState(null);
+  const [confirmAction, setConfirmAction] = useState(null); // 'pause' | 'reset' | null
   const [manualAdd, setManualAdd] = useState(60);
   const [displaySeconds, setDisplaySeconds] = useState(0);
   const [saved, setSaved] = useState(false);
@@ -639,6 +702,15 @@ export const SubathonManager = ({ overlayToken }) => {
   const pauseMutation = useMutation({ mutationFn: pauseSubathon, onSuccess: syncTimer });
   const resetMutation = useMutation({ mutationFn: resetSubathon, onSuccess: syncTimer });
   const addTimeMutation = useMutation({ mutationFn: addTimeSubathon, onSuccess: syncTimer });
+  const handleConfirm = () => {
+    const options = {
+      onSuccess: () => setConfirmAction(null),
+      onError: (e) => alert(e.response?.data?.message || 'Gagal memproses timer'),
+    };
+
+    if (confirmAction === 'pause') pauseMutation.mutate({ currentSeconds: displaySeconds }, options);
+    if (confirmAction === 'reset') resetMutation.mutate(undefined, options);
+  };
 
   const save = () => {
     const durationTiers = (localTimer.durationTiers || [])
@@ -732,10 +804,7 @@ export const SubathonManager = ({ overlayToken }) => {
       {/* Kontrol Utama */}
       <div className="grid grid-cols-3 md:grid-cols-3 gap-3">
         <button
-          onClick={() => isRunning 
-            ? pauseMutation.mutate({ currentSeconds: displaySeconds }) 
-            : startMutation.mutate()
-          }
+          onClick={() => isRunning ? setConfirmAction('pause') : startMutation.mutate()}
           disabled={startMutation.isPending || pauseMutation.isPending}
           className={`
               text-slate-900 dark:text-white
@@ -756,7 +825,7 @@ export const SubathonManager = ({ overlayToken }) => {
           {isRunning ? 'Pause' : 'Start'}
         </button>
         <button
-          onClick={() => { if (window.confirm('Reset timer ke waktu awal?')) resetMutation.mutate(); }}
+          onClick={() => setConfirmAction('reset')}
           disabled={resetMutation.isPending}
           className="
             text-slate-900 dark:text-white 
@@ -1020,28 +1089,22 @@ export const SubathonManager = ({ overlayToken }) => {
             </div>
           </div>
         )}
-{/* 
-        <button onClick={save} disabled={configMutation.isPending}
-          className={`
-              text-slate-900 dark:text-white 
-            bg-slate-100 dark:bg-white/20
-            -translate-y-[3px] translate-x-[-3px]
-            [box-shadow:4px_6px_0_#f1f5f9]
-            dark:[box-shadow:4px_4px_0_#99a3b1]
-            hover:translate-y-0 hover:translate-x-0
-            hover:bg-slate-200 dark:hover:bg-slate-700
-            border border-slate-300
-            hover:[box-shadow:0_0_0_#f1f5f9]
-            dark:hover:[box-shadow:0_0_0_#94a3b8]
-            active:translate-y-[2px] active:translate-x-[2px]
-            active:[box-shadow:none]
-            active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] w-full py-3 md:py-3.5 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-3 ${
-            saved ? 'bg-green-500 text-white' : 'bg-slate-900 dark:bg-slate-100 hover:bg-blue-600 dark:hover:bg-blue-500 text-white dark:text-slate-900 dark:hover:text-white'
-          } disabled:opacity-70`}>
-          {saved ? <><CheckCircle2 size={16} /> Tersimpan!</> : configMutation.isPending ? 'Menyimpan...' : <><Save size={16} /> Simpan Konfigurasi</>}
-        </button> */}
       </div>
+
+      <ConfirmModal
+        open={confirmAction !== null}
+        title={confirmAction === 'reset' ? 'Reset timer?' : 'Pause timer?'}
+        message={
+          confirmAction === 'reset'
+            ? `Timer akan berhenti dan kembali ke ${formatSeconds(data?.initialSeconds)}. Waktu yang sudah terkumpul akan hilang.`
+            : 'Timer akan berhenti, dan dukungan yang masuk selama pause tidak menambah waktu.'
+        }
+        confirmLabel={confirmAction === 'reset' ? 'Ya, Reset' : 'Ya, Pause'}
+        confirmClass={confirmAction === 'reset' ? 'bg-red-500 hover:bg-red-600' : 'bg-amber-500 hover:bg-amber-600'}
+        loading={pauseMutation.isPending || resetMutation.isPending}
+        onConfirm={handleConfirm}
+        onCancel={() => setConfirmAction(null)}
+      />
     </div>
   );
 };
