@@ -86,9 +86,7 @@ const NotifModal = ({ notification, onClose }) => {
 
 const SecurityModal = ({ show, onClose }) => (
   <Modal show={show} onClose={onClose}>
-    <AlertCircle size={36} color="#f87171" />
-    <h3>Aktivitas terlarang</h3>
-    <p>Karakter berikut tidak diizinkan di form ini karena berpotensi dipakai untuk injeksi kode.</p>
+    <p>Karakter berikut tidak diizinkan di form ini</p>
     <div className="ttxa-chars">
       {['<', '>', '&', ';', '='].map((c) => <span key={c}>{c}</span>)}
     </div>
@@ -593,7 +591,7 @@ const CSS = `
 @keyframes ttxa-spin{to{transform:rotate(360deg)}}
 
 .ttxa-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:#000c;backdrop-filter:blur(10px)}
-.ttxa-modal{width:100%;max-width:400px;background:#09090b;border:1px solid #3f3f46;padding:36px 32px;text-align:center}
+.ttxa-modal{width:100%;max-width:max-content;background:#09090b;border:1px solid #3f3f46;padding:36px 38px;text-align:center}
 .ttxa-modal > svg{display:block;margin:0 auto}
 .ttxa-modal h3{font-size:24px;font-weight:500;margin:16px 0 8px}
 .ttxa-modal p{font-size:14px;color:#a1a1aa;line-height:1.7;margin:0 0 24px}
