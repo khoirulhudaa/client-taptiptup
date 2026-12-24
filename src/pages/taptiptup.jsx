@@ -90,7 +90,7 @@ function Footer() {
       </div>
 
       <div className="ttx-foot-row ttx-foot-main">
-        <p>Platform dukungan streamer asal Indonesia. <span>Lebih banyak yang sampai ke kamu.</span></p>
+        <p>Platform dukungan streamer asal Indonesia. <span>Lebih banyak yang sampai ke kamu</span></p>
         <nav className="ttx-foot-actions" aria-label="Akun">
           <Link to="/register">Daftar gratis sekarang</Link>
         </nav>
@@ -928,7 +928,7 @@ export default function LandingModern() {
         <Patches name="statement" />
         <Reveal>
           <p className="ttx-statement">
-            Platform dukungan streamer Indonesia. <span>Lebih banyak yang sampai ke kamu.</span>
+            Platform dukungan streamer Indonesia. <span>Lebih banyak yang sampai ke kamu</span>
           </p>
         </Reveal>
         <div className="ttx-stats">
