@@ -3095,7 +3095,7 @@ const HistoryPage = () => {
 
   return (
     <div className="space-y-5 pb-0">
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-0 shadow-xs md:border-none border border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: 'Total Semua Waktu', value: statsLoading ? '...' : maskAmount(stats?.allTime?.total || 0), sub: `${stats?.allTime?.count || 0} dukungan`, color: 'bg-blue-600', icon: '❤️' },
           { label: 'Bulan Ini', value: statsLoading ? '...' : maskAmount(stats?.thisMonth?.total || 0), sub: `${stats?.thisMonth?.count || 0} dukungan`, color: 'bg-violet-500', icon: '📅' },
