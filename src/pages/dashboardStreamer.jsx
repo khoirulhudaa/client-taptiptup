@@ -5588,7 +5588,7 @@ const handleChangePin = async () => {
                         </AnimatePresence>
                     
                         {/* Tombol trigger */}
-                        <div className='w-full px-1 mt-3.5'>
+                        <div className='w-full mt-3.5'>
                         {tokenStep !== 'success' && (
                           <button
                             onClick={() => setShowTokenConfirm(true)}
@@ -5783,7 +5783,7 @@ const handleChangePin = async () => {
                           onChange={v => upd('songTextColor', v)}
                         />
                       </div>
-                      <div className='w-full px-1 mt-5 mb-[2px]'>
+                      <div className='w-full mt-5 mb-[2px]'>
                         <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
                           className="
                           text-slate-900 dark:text-white bg-slate-100 dark:bg-white/20
@@ -5809,8 +5809,8 @@ const handleChangePin = async () => {
                     </div>
 
 
-                    <div className='w-full md:px-0 px-4 md:flex items-center gap-3'>
-                      <div className="w-full mt-4 flex items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700">
+                    <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
+                      <div className="w-full flex items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700">
                         <div className="flex-1 min-w-0 relative top-[3px]">
                           <label className="block text-[11px] font-bold w-max rounded-sm bg-slate-500/30 text-white uppercase tracking-widest">
                             URL REQ SONG - OBS
@@ -5832,42 +5832,42 @@ const handleChangePin = async () => {
                           <Copy size={15} />
                         </button>
                       </div>
-                      <div className="w-full mt-4 flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[12px] font-bold text-slate-700 dark:text-white">Stream Deck — Skip Lagu</p>
-                      <input
-                        readOnly
-                        value={`${import.meta.env.VITE_API_URL}/api/midtrans/song-shortcut/${user.overlayToken}/skip`}
-                        aria-label="URL Stream Deck Skip Lagu"
-                        className="w-[95%] bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis"
-                      />
-                    </div>
-                    <button
-                      onClick={() => copyToClipboard(
-                        `${import.meta.env.VITE_API_URL}/api/midtrans/song-shortcut/${user.overlayToken}/skip`,
-                        'Stream Deck Skip Lagu'
-                      )}
-                      className="
-                          text-slate-900 dark:text-white 
-                          -translate-y-[3px] translate-x-[-3px]
-                          [box-shadow:4px_6px_0_#f1f5f9]
-                          dark:[box-shadow:4px_4px_0_#99a3b1]
-                          hover:translate-y-0 hover:translate-x-0
-                          border border-slate-300
-                          hover:[box-shadow:0_0_0_#f1f5f9]
-                          dark:hover:[box-shadow:0_0_0_#94a3b8]
-                          active:translate-y-[2px] active:translate-x-[2px]
-                          active:[box-shadow:none]
-                          active:bg-slate-300 dark:active:bg-slate-800
-                          cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl transition-all flex-shrink-0">
-                      <Copy size={15} />
-                    </button>
+                      <div className="w-full flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[12px] font-bold text-slate-700 dark:text-white">Stream Deck — Skip Lagu</p>
+                        <input
+                          readOnly
+                          value={`${import.meta.env.VITE_API_URL}/api/midtrans/song-shortcut/${user.overlayToken}/skip`}
+                          aria-label="URL Stream Deck Skip Lagu"
+                          className="w-[95%] bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis"
+                        />
+                      </div>
+                      <button
+                        onClick={() => copyToClipboard(
+                          `${import.meta.env.VITE_API_URL}/api/midtrans/song-shortcut/${user.overlayToken}/skip`,
+                          'Stream Deck Skip Lagu'
+                        )}
+                        className="
+                            text-slate-900 dark:text-white 
+                            -translate-y-[3px] translate-x-[-3px]
+                            [box-shadow:4px_6px_0_#f1f5f9]
+                            dark:[box-shadow:4px_4px_0_#99a3b1]
+                            hover:translate-y-0 hover:translate-x-0
+                            border border-slate-300
+                            hover:[box-shadow:0_0_0_#f1f5f9]
+                            dark:hover:[box-shadow:0_0_0_#94a3b8]
+                            active:translate-y-[2px] active:translate-x-[2px]
+                            active:[box-shadow:none]
+                            active:bg-slate-300 dark:active:bg-slate-800
+                            cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl transition-all flex-shrink-0">
+                        <Copy size={15} />
+                      </button>
                       </div>
                     </div>
 
                     {/* Tombol Skip Lagu Sekarang */}
-                  <div className='w-full md:px-0 px-4'>
-                  <div className="mt-4 md:flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                  <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
+                  <div className="w-full md:flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                       <div className="flex-1">
                         <p className="text-[12px] font-bold text-slate-700 dark:text-white">Skip Lagu Sekarang</p>
                         <p className="text-[12px] text-slate-400 font-medium mt-0.5">Lewati lagu yang sedang diputar</p>
