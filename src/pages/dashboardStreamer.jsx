@@ -5402,7 +5402,7 @@ const handleChangePin = async () => {
                           ).map((trigger, i, list) => (
                             <InputField
                               key={i}
-                              label={list.length > 1 ? `Nominal Media ${i + 1}` : 'Nominal Media'}
+                                label={list.length > 1 ? (['Medser Gambar', 'Medser Video'][i] ?? `Nominal Medser ${i}`) : 'Nominal Medser'}
                               value={trigger.minAmount}
                               placeholder="50.000"
                               onChange={v => {
