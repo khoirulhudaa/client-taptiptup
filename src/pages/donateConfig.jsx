@@ -2,9 +2,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, HandCoins, History, Save, Sparkles, Trophy } from 'lucide-react';
 import { useState } from 'react';
 import { SUPPORTER_THEMES } from '../components/supporterThemes';
+import { useLanguage } from '../hooks/useLanguage';
+
+const EN_THEMES = { default: 'Default', christmas: 'Christmas', eid: 'Eid al-Fitr', newYear: 'New Year' };
 
 const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, user }) => {
 
+  const { t: tr } = useLanguage();
   const [showCopyModal, setShowCopyModal] = useState(false);
   const [copiedLabel, setCopiedLabel]     = useState('');
   const [copiedUrl, setCopiedUrl]         = useState('');
@@ -31,7 +35,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
               </div>
               <div>
                   <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                      Halaman donasi
+                      {tr('Halaman donasi', 'Donation page')}
                   </h3>
               </div>
               </div>
@@ -43,7 +47,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
 
         {/* Pilih tema halaman dukungan */}
         <div className="space-y-3">
-          <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Tema Halaman Dukungan</p>
+          <p className="font-black text-slate-700 dark:text-slate-200 text-sm">{tr('Tema Halaman Dukungan', 'Support Page Theme')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {SUPPORTER_THEMES.map((t) => {
               const active = (settings.supporterTheme || 'default') === t.id;
@@ -65,7 +69,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
                     }}
                   />
                   <div className="flex items-center justify-between px-3 py-2 bg-slate-50 dark:bg-slate-800">
-                    <span className="text-xs font-black text-slate-700 dark:text-slate-200">{t.emoji} {t.label}</span>
+                    <span className="text-xs font-black text-slate-700 dark:text-slate-200">{t.emoji} {tr(t.label, EN_THEMES[t.id])}</span>
                     {active && <CheckCircle2 size={14} className="text-blue-600" />}
                   </div>
                 </button>
@@ -84,10 +88,10 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
               </div>
               <div>
                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">
-                  Peringkat Dukungan
+                  {tr('Peringkat Dukungan', 'Support Leaderboard')}
                 </p>
                 <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">
-                  Top donor ditampilkan
+                  {tr('Top donor ditampilkan', 'Show top supporters')}
                 </p>
               </div>
             </div>
@@ -110,10 +114,10 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
                 </div>
                 <div>
                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">
-                  3 Dukungan Terbaru
+                  {tr('3 Dukungan Terbaru', '3 Latest Supports')}
                 </p>
                 <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">
-                  Daftar pendukung
+                  {tr('Daftar pendukung', 'Supporter list')}
                 </p>
                 </div>
             </div>
@@ -137,10 +141,10 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
               </div>
               <div>
                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">
-                  Rekomendasi GIF
+                  {tr('Rekomendasi GIF', 'GIF Recommendations')}
                 </p>
                 <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">
-                  4 GIF rekomendasi
+                  {tr('4 GIF rekomendasi', '4 recommended GIFs')}
                 </p>
               </div>
             </div>
@@ -162,7 +166,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
         <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
         <div className='w-[85%]'>
           <p className="text-[10px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
-            Link Donate
+            {tr('Link Donate', 'Donation Link')}
           </p>
           <input
             readOnly
@@ -186,7 +190,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
               active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
             cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
-            Salin
+            {tr('Salin', 'Copy')}
           </button>
         </div>
         </div>
@@ -211,7 +215,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
           cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3"
         >
           <Save size={20} />
-          {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Konfigurasi'}
+          {saveSettingsMutation.isPending ? tr('Menyimpan...', 'Saving...') : tr('Simpan Konfigurasi', 'Save Settings')}
         </button>
       </div>
 
@@ -223,8 +227,8 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
                 <div className="w-16 h-16 mx-auto mb-6 mt-1 md:mt-2 bg-green-100 dark:bg-blue-950/40 rounded-xl  flex items-center justify-center">
                   <CheckCircle2 size={40} className="text-blue-600 dark:text-blue-400" />
                 </div>
-                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Berhasil</h3>
-                <p className="text-slate-600 dark:text-slate-400 mb-6"><span className="font-bold text-blue-600 dark:text-blue-400">{"URL"}</span> sudah selesai disalin</p>
+                <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">{tr('Berhasil', 'Success')}</h3>
+                <p className="text-slate-600 dark:text-slate-400 mb-6"><span className="font-bold text-blue-600 dark:text-blue-400">{"URL"}</span> {tr('sudah selesai disalin', 'has been copied')}</p>
                 <button onClick={() => setShowCopyModal(false)} 
                 className="
                     text-slate-900 dark:text-white
@@ -238,7 +242,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
                     dark:hover:[box-shadow:0_0_0_#94a3b8]
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
-                cursor-pointer hover:brightness-90 w-full py-3 md:py-4 bg-slate-900/70 dark:bg-blue-600 text-white font-black rounded-xl  transition-all active:scale-[0.99]">Tutup sekarang</button>
+                cursor-pointer hover:brightness-90 w-full py-3 md:py-4 bg-slate-900/70 dark:bg-blue-600 text-white font-black rounded-xl  transition-all active:scale-[0.99]">{tr('Tutup sekarang', 'Close')}</button>
               </div>
             </motion.div>
           </motion.div>

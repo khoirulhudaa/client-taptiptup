@@ -366,9 +366,9 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
           </motion.div>
 
           {/* Theme toggle (navbar) */}
-          <motion.div variants={navbarItemVariants}>
+          {/* <motion.div variants={navbarItemVariants}>
             <ThemeToggle theme={theme} onToggle={toggle} />
-          </motion.div>
+          </motion.div> */}
 
           {/* Bantuan */}
           <motion.button
