@@ -5812,7 +5812,7 @@ const handleChangePin = async () => {
 
 
                     <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
-                      <div className="w-full flex items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700">
+                      <div className="w-full flex md:mb-0 mb-4 items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700">
                         <div className="flex-1 min-w-0 relative top-[3px]">
                           <label className="block text-[11px] font-bold w-max rounded-sm bg-slate-500/30 text-white uppercase tracking-widest">
                             URL REQ SONG - OBS

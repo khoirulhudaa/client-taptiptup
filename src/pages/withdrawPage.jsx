@@ -538,7 +538,7 @@ export const WithdrawPage = () => {
         <AlertModal modal={alertModal} onClose={closeAlert} />
 
         {/* ── Balance Card ── */}
-        <div className="bg-blue-600 py-7 md:w-full !mt-5 w-[94.3vw] mx-auto rounded-xl p-4 md:p-6 text-white relative overflow-hidden">
+        <div className="bg-blue-600 py-7 w-full !mt-5 mx-auto rounded-none p-4 md:p-6 text-white relative overflow-hidden">
           <div className="relative z-[2]">
             <div className="flex flex-col items-start gap-3 mb-2">
               <p className="text-blue-100 font-bold uppercase tracking-widest text-xs">Saldo Bisa Ditarik</p>
@@ -617,7 +617,7 @@ export const WithdrawPage = () => {
 
         {/* ── Stats ringkas ── */}
         {withdrawals.length > 0 && (
-          <div className="px-4 md:px-0 grid grid-cols-3 gap-3">
+          <div className="md:!bg-transparent bg-white dark:bg-slate-900 rounded-none p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
             {[
               { label: 'Diproses', value: statsPending,    unit: 'request', color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-100 dark:bg-amber-950/30 border-amber-100 dark:border-amber-900' },
               { label: 'Diterima', value: `${statsCompleted.toLocaleString('id-ID')}`, unit: '', color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-950/30 border-green-100 dark:border-green-900' },
@@ -631,7 +631,7 @@ export const WithdrawPage = () => {
         )}
 
         {/* ── Form Penarikan ── */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+        <div className="bg-white dark:bg-slate-900 rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
           <h2 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-3">
             <CreditCard className="text-blue-600" size={20} /> Ajukan Penarikan Dana
           </h2>

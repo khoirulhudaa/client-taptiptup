@@ -277,7 +277,7 @@ export const SuggestionsManager = () => {
         ) : (
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {mySuggestions.map((s) => (
-              <div key={s._id} className="p-5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all">
+              <div key={s._id} className="p-4 md:p-5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all">
                 <div className="flex items-start gap-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
                     s.category === 'feature' ? 'bg-blue-100 dark:bg-blue-950/40 text-blue-600' :

@@ -430,14 +430,14 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
             <button
               type="button"
               onClick={() => setShowLogoutConfirm(true)}
-              className="py-3 flex items-center justify-center gap-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-black cursor-pointer active:scale-[0.98]"
+              className="py-2 md:py-3 flex items-center justify-center gap-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-black cursor-pointer active:scale-[0.98]"
             >
               <LogOut size={18} /> Keluar
             </button>
             <button
               type="button"
               onClick={() => setIsSidebarOpen(false)}
-              className="py-3 rounded-xl border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 text-sm font-black cursor-pointer active:scale-[0.98]"
+              className="py-2 md:py-3 rounded-xl border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 text-sm font-black cursor-pointer active:scale-[0.98]"
             >
               Tutup
             </button>

@@ -187,16 +187,16 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                cursor-pointer text-left p-4 py-3 rounded-xl border-2 transition-all active:scale-[0.99] space-y-1 ${
+                cursor-pointer text-left p-4 py-3.5 rounded-xl border-2 transition-all active:scale-[0.99] space-y-1 ${
                 cfg.mode === m.val
                   ? 'bg-blue-600 border-blue-600 text-white'
                   : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-600 hover:border-blue-300'
               }`}
             >
               <p className="font-black text-sm relative left-[-3px]">{m.label}</p>
-              <p className={`text-[10px] font-medium ${cfg.mode === m.val ? 'text-blue-200' : 'text-slate-400'}`}>
+              {/* <p className={`text-[11px] font-medium ${cfg.mode === m.val ? 'text-black' : 'text-slate-400'}`}>
                 {m.desc}
-              </p>
+              </p> */}
             </button>
           ))}
         </div>

@@ -44,8 +44,8 @@ import api from '../lib/axiosInstance';
     const previewDurations = [
         { label: 'Rp 10.000', amount: 10000 },
         { label: 'Rp 50.000', amount: 50000 },
-        { label: 'Rp 100.000', amount: 100000 },
-        { label: 'Rp 500.000', amount: 500000 },
+        // { label: 'Rp 100.000', amount: 100000 },
+        // { label: 'Rp 500.000', amount: 500000 },
         // { label: 'Rp 1.000.000', amount: 1000000 },
     ].map(({ label, amount }) => ({
         label,
@@ -125,7 +125,7 @@ import api from '../lib/axiosInstance';
             <p className="font-black text-xs text-slate-400 dark:text-slate-500 mb-4 uppercase tracking-widest">
             Simulasi Durasi
             </p>
-            <div className="grid grid-cols-2 mb-2 md:grid-cols-5 gap-3 md:justify-between">
+            <div className="grid grid-cols-2 mb-2 md:grid-cols-2 gap-3 md:justify-between">
             {previewDurations.map(({ label, seconds }, index) => (
                 <div 
                     key={label} 

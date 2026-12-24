@@ -72,7 +72,7 @@ const FeeSimulator = ({ feeBearer }) => {
               active:bg-slate-300 dark:active:bg-slate-800
               px-3 py-3 rounded-xl text-xs font-black transition-all border-2 cursor-pointer active:scale-[0.97] ${
               nominal === v
-                ? 'bg-indigo-600 border-indigo-600 text-white'
+                ? 'bg-indigo-600 border-indigo-600 !text-black'
                 : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-400 hover:border-indigo-300'
             }`}
           >
@@ -167,10 +167,10 @@ export const FeeConfigPage = () => {
       subtitle: '3.5% dipotong dari saldo streamer',
       desc: 'Donor hanya membayar sesuai nominal yang diketik. Biaya 3.5% akan dipotong otomatis dari saldo kamu saat donasi masuk. Biaya tetap Rp4.000 dibebankan saat penarikan.',
       badge: 'Ramah Donor',
-      badgeColor: 'bg-indigo-100 dark:bg-white text-slate-900',
-      borderActive: 'border-indigo-600',
-      bgActive: 'bg-indigo-50 dark:bg-indigo-950/30',
-      iconColor: 'bg-indigo-600',
+      badgeColor: 'bg-emerald-100 dark:bg-white text-black',
+      borderActive: 'border-emerald-500',
+      bgActive: 'bg-emerald-50 dark:bg-emerald-950/30',
+      iconColor: 'bg-emerald-500',
     },
     {
       id: 'donor',
@@ -179,7 +179,7 @@ export const FeeConfigPage = () => {
       subtitle: '3.5% ditambahkan ke nominal donasi',
       desc: 'Donor akan membayar nominal + 3.5%. Streamer menerima persis sesuai nominal yang diinput donor. Biaya tetap Rp4.000 tetap ditanggung streamer saat penarikan.',
       badge: 'Saldo Penuh',
-      badgeColor: 'bg-emerald-100 dark:bg-white text-slate-900',
+      badgeColor: 'bg-emerald-100 dark:bg-white text-black',
       borderActive: 'border-emerald-500',
       bgActive: 'bg-emerald-50 dark:bg-emerald-950/30',
       iconColor: 'bg-emerald-500',
