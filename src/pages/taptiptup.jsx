@@ -1034,7 +1034,7 @@ html{scroll-behavior:smooth}
 .ttx-nav .ttx-logo{font-size:17px}
 .ttx-nav .ttx-logo img{width:40px;height:40px}
 .ttx .ttx-cta-btn{padding:9px 16px;border-radius:9px;background:#a5f3fc;color:#000;font-size:15px;font-weight:700;white-space:nowrap}
-.ttx-burger{display:none;width:36px;height:36px;border:1px solid #ffffff26;border-radius:9px;background:transparent;color:#fff;cursor:pointer}
+.ttx-burger{display:none;width:38px;height:38px;border:1px solid #ffffff26;border-radius:9px;background:transparent;color:#fff;cursor:pointer}
 .ttx-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:#a5f3fc;transform-origin:left}
 .ttx-drawer{display:none}
 @media(max-width:1099px){
@@ -1044,9 +1044,9 @@ html{scroll-behavior:smooth}
   .ttx-drawer a{font-size:17px;padding:12px 14px}
 }
 @media(max-width:480px){
-  .ttx-bar{gap:8px;padding-left:10px}
+  .ttx-bar{gap:8px;padding-left:15px}
   .ttx-nav .ttx-logo{font-size:14px;gap:7px;letter-spacing:.1em}
-  .ttx-nav .ttx-logo img{width:28px;height:28px}
+  .ttx-nav .ttx-logo img{width:38px;height:38px}
   .ttx .ttx-cta-btn{padding:9px 11px;font-size:14px}
 }
 @media(max-width:390px){

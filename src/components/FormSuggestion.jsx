@@ -87,7 +87,7 @@ export default function SuggestionForm() {
 
       <Reveal>
         <small>Kami dengerin kamu</small>
-        <h2>Ada saran atau masukan?</h2>
+        <h2>Saran dan masukan</h2>
       </Reveal>
 
       <Reveal delay={0.1} className="ttxf-wrap">

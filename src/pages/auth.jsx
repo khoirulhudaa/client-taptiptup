@@ -562,9 +562,9 @@ const CSS = `
 .ttxa h2{font-size:clamp(40px,5vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:14px 0}
 .ttxa-heading p{color:#a1a1aa;line-height:1.7;margin:0;overflow-wrap:anywhere}
 
-.ttxa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;background:#ffffff0a;border-radius:10px;margin-bottom:24px}
-.ttxa-tabs button{padding:10px;border:0;border-radius:7px;background:transparent;color:#a1a1aa;font-size:13px;transition:.2s}
-.ttxa-tabs button.is-active{background:#fff;color:#000}
+.ttxa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0px;background:#ffffff0a;border-radius:0px;margin-bottom:24px}
+.ttxa-tabs button{padding:15px 10px;border:0;border-radius:0px;background:transparent;color:#a1a1aa;font-size:13px;transition:.2s}
+.ttxa-tabs button.is-active{background:#fff;color:#000;border-radius:0px;}
 
 .ttxa form{display:flex;flex-direction:column;gap:18px}
 .ttxa-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}

@@ -107,7 +107,7 @@ export const MediaShareControl = ({ overlayToken }) => {
       </button>
 
       {/* Volume */}
-      <div className="bg-slate-50 dark:bg-slate-800 rounded-xl p-3 space-y-3">
+      <div className="bg-slate-50 dark:bg-slate-800 rounded-xl space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
             Volume Overlay
