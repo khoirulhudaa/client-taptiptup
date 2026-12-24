@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Heart, Save, Trophy, Sparkles, History, HandCoins, CheckCircle2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2, HandCoins, History, Save, Sparkles, Trophy } from 'lucide-react';
+import { useState } from 'react';
+import { SUPPORTER_THEMES } from '../components/supporterThemes';
 
 const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, user }) => {
 
@@ -39,6 +40,39 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
       </div>
       {/* Header */}
       <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-6">
+
+        {/* Pilih tema halaman dukungan */}
+        <div className="space-y-3">
+          <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Tema Halaman Dukungan</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {SUPPORTER_THEMES.map((t) => {
+              const active = (settings.supporterTheme || 'default') === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => upd('supporterTheme', t.id)}
+                  aria-pressed={active}
+                  className={`cursor-pointer overflow-hidden rounded-xl border-2 text-left transition-all active:scale-[0.99] ${
+                    active ? 'border-blue-600' : 'border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                  }`}
+                >
+                  <div
+                    className="h-16 bg-cover bg-right-bottom"
+                    style={{
+                      backgroundColor: '#09090b',
+                      backgroundImage: t.art ? `url(${t.art})` : 'linear-gradient(135deg,#22d3ee,#3b82f6,#22c55e)',
+                    }}
+                  />
+                  <div className="flex items-center justify-between px-3 py-2 bg-slate-50 dark:bg-slate-800">
+                    <span className="text-xs font-black text-slate-700 dark:text-slate-200">{t.emoji} {t.label}</span>
+                    {active && <CheckCircle2 size={14} className="text-blue-600" />}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="space-y-3">
 
