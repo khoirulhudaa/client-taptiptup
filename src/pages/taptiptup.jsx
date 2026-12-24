@@ -97,9 +97,9 @@ function Footer() {
       </div>
 
       <div className="ttx-foot-bottom">
-        <span>© 2026 taptiptup.web.id</span>
-        <Link to="/privacy-policy">Kebijakan Privasi</Link>
-        <a href="#top">Kembali ke atas ↑</a>
+        <span className="uppercase">© 2026 taptiptup.web.id</span>
+        -
+        <Link to="/privacy-policy" className="uppercase">@ 2026 kebijakan privasi</Link>
       </div>
     </footer>
   );
@@ -928,7 +928,7 @@ export default function LandingModern() {
         <Patches name="statement" />
         <Reveal>
           <p className="ttx-statement">
-            Platform dukungan streamer asal Indonesia. <span>Lebih banyak yang sampai ke kamu.</span>
+            Platform dukungan streamer Indonesia. <span>Lebih banyak yang sampai ke kamu.</span>
           </p>
         </Reveal>
         <div className="ttx-stats">
@@ -974,8 +974,10 @@ export default function LandingModern() {
             <Reveal key={m.tag} delay={i * 0.1} className={`ttx-card ${i === 1 ? "ttx-us" : ""}`}>
                 <h3>{m.tag}</h3>
                 <strong>{m.sample}</strong>
-                <span>{m.title}</span>
-                <p>{m.desc}</p>
+                <span className={`${i === 1 ? "bg-black text-white" : ""}`}>{m.title}</span>
+                <br />
+                <br />
+                <span className={`${i === 1 ? "bg-black text-white w-max !h-max !py-0" : ""}`}>{m.desc}</span>
             </Reveal>
             ))}
         </div>
@@ -1164,7 +1166,7 @@ html{scroll-behavior:smooth}
 .ttx .ttx-foot-actions a:first-child{background:#fff;border-color:#fff;color:#000;font-weight:700}
 .ttx .ttx-foot-nav a,.ttx .ttx-foot-bottom a{color:#a1a1aa;transition:color .2s}
 .ttx .ttx-foot-nav a:hover,.ttx .ttx-foot-bottom a:hover{color:#fff}
-.ttx-foot-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;padding-top:20px;border-top:1px solid #18181b;font-size:12px;color:#71717a}
+.ttx-foot-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:12px 12px;padding-top:20px;border-top:1px solid #18181b;font-size:12px;color:#71717a}
 .ttx-foot-bottom span{margin-right:auto}
 .ttx-footer{text-align:center}
 .ttx-foot-row{flex-direction:column;justify-content:center}
@@ -1189,6 +1191,8 @@ html{scroll-behavior:smooth}
   .ttx-media{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ttx-stats{grid-template-columns:1fr;gap:40px;margin-top:64px}
   .ttx-cards{grid-template-columns:1fr}
+  .ttx-cards{padding: 15px;border-radius: 37px;display:grid;grid-template-columns:repeat(3,1fr);gap:17px;background:#27272a;border:1px solid #27272a}
+  .ttx-features{gap: 17px;padding: 14px;}
 }
 @media(max-width:900px){
   .ttx-studio{grid-template-columns:minmax(0,1fr)}
@@ -1216,14 +1220,19 @@ html{scroll-behavior:smooth}
   .ttx .ttx-cards,
   .ttx .ttx-features{grid-template-columns:minmax(0,1fr)!important}
 
-  .ttx .ttx-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:48px;padding:10px;background:#27272a;border:1px solid #27272a;border-radius:22px}
+  .ttx .ttx-stats{grid-template-columns:repeat(1,minmax(0,1fr));gap:16px;margin-top:48px;padding:15px;background:#27272a;border:1px solid #27272a;border-radius:22px}
   .ttx .ttx-stats>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;padding:20px 6px;background:#000;border-radius:17px;text-align:center}
   .ttx .ttx-stats strong{font-size:clamp(20px,6vw,44px);margin:0;white-space:nowrap}
   .ttx .ttx-stats small{font-size:9px;letter-spacing:.08em;line-height:1.5}
   .ttx .ttx-stats>:nth-child(2){background:#fff;color:#000}
   .ttx .ttx-stats>:nth-child(2) small{color:#000}
+  .ttx-section{max-width:100vw;margin:0 auto;padding:clamp(40px,14vw,30px) 6vw}
   .ttx .ttx-nav .ttx-login{border-radius:9px}
 }
 
 .ttx .ttx-btn{border-radius:10.5px}
+@media(max-width:480px){
+  .ttx .ttx-actions{flex-direction:column;align-items:stretch;width:min(100%,240px)}
+  .ttx .ttx-actions .ttx-btn{text-align:center}
+}
 `;
