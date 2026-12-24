@@ -12,10 +12,8 @@ import {
   LogOut,
   Mail,
   Mic,
-  Moon,
   Music,
   Search,
-  Sun,
   User,
   Video,
   Vote,
@@ -2034,6 +2032,37 @@ const SupporterPage = () => {
         console.log('res._id', res.data._id)
       })
       .catch(() => alert('Streamer tidak ditemukan'));
+  }, [username]);
+
+  // Tema halaman ikut berubah otomatis: cek tiap 10 detik + saat tab dibuka lagi
+  useEffect(() => {
+    if (!username) return;
+    const cleanUsername = username.replace(/^@+/, '');
+
+    const syncTheme = async () => {
+      if (document.hidden) return;
+      try {
+        const { data } = await axios.get(`${BASE_URL}/api/overlay/public/${cleanUsername}`);
+        const next = data?.overlaySetting?.supporterTheme || 'default';
+        setStreamer((prev) => {
+          if (!prev) return prev;
+          const current = prev.overlaySetting || prev.OverlaySetting || {};
+          // hanya tema yang diganti, supaya isian form donatur tidak terganggu
+          if ((current.supporterTheme || 'default') === next) return prev;
+          const updated = { ...current, supporterTheme: next };
+          return { ...prev, overlaySetting: updated, OverlaySetting: updated };
+        });
+      } catch {
+        // gagal sesaat: coba lagi di putaran berikutnya
+      }
+    };
+
+    const id = setInterval(syncTheme, 5000);
+    document.addEventListener('visibilitychange', syncTheme);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', syncTheme);
+    };
   }, [username]);
 
   // Fetch poll aktif + refresh tiap 15 detik
