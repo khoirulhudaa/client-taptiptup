@@ -265,7 +265,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         `}
       >
         {/* Logo + Toggle Mode */}
-        <div className={`flex items-center justify-between gap-3 mb-8 md:mb-11 mt-[-4px] px-2 ${isCollapsed ? 'lg:justify-center lg:px-1' : 'md:px-[8.5px]'}`}>
+        <div className={`flex items-center justify-between gap-3 mb-8 md:mb-9 mt-[0px] px-2 ${isCollapsed ? 'lg:justify-center lg:px-1' : 'md:px-[8.5px]'}`}>
           {isCollapsed ? (
             <a href="/" className="lg:w-full">
               <div className="w-11 lg:w-full h-11 lg:h-12 overflow-hidden bg-blue-600 border border-slate-300/80 rounded-lg flex items-center justify-center">
