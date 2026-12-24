@@ -538,7 +538,7 @@ export const WithdrawPage = () => {
         <AlertModal modal={alertModal} onClose={closeAlert} />
 
         {/* ── Balance Card ── */}
-        <div className="bg-blue-600 py-7 md:w-full !mt-5 w-[90vw] mx-auto rounded-xl p-4 md:p-6 text-white relative overflow-hidden">
+        <div className="bg-blue-600 py-7 md:w-full !mt-5 w-[94.3vw] mx-auto rounded-xl p-4 md:p-6 text-white relative overflow-hidden">
           <div className="relative z-[2]">
             <div className="flex flex-col items-start gap-3 mb-2">
               <p className="text-blue-100 font-bold uppercase tracking-widest text-xs">Saldo Bisa Ditarik</p>
