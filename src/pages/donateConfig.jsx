@@ -306,7 +306,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
         {/* Pilih tema halaman dukungan */}
         <div className="space-y-3">
           <p className="font-black text-slate-700 dark:text-slate-200 text-sm">{tr('Tema Halaman Dukungan', 'Support Page Theme')}</p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
             {SUPPORTER_THEMES.map((t) => {
               const active = (settings.supporterTheme || 'default') === t.id;
               return (
@@ -315,7 +315,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
                   type="button"
                   onClick={() => upd('supporterTheme', t.id)}
                   aria-pressed={active}
-                  className={`cursor-pointer overflow-hidden rounded-xl border-2 text-left transition-all active:scale-[0.99] ${
+                  className={`cursor-pointer overflow-hidden rounded-none border-2 text-left transition-all active:scale-[0.99] ${
                     active ? 'border-blue-600' : 'border-slate-200 dark:border-slate-700 hover:border-slate-400'
                   }`}
                 >
