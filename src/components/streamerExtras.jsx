@@ -3,6 +3,7 @@ import * as Ably from 'ably';
 import axios from 'axios';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useDebouncedSave } from '../hooks/useDebouncedSave';
 import {
   Check,
   CheckCircle2,
@@ -684,6 +685,7 @@ export const SubathonManager = ({ overlayToken }) => {
 
   const upd = (k, v) => {
     dirtyRef.current = true;
+    markDirty();
     setLocalTimer(t => ({ ...t, [k]: v }));
   };
 
@@ -724,6 +726,13 @@ export const SubathonManager = ({ overlayToken }) => {
     const { mode, initialSeconds, autoAddEnabled, maxSeconds, title } = localTimer;
     configMutation.mutate({ mode, initialSeconds, autoAddEnabled, maxSeconds, title, durationTiers });
   };
+
+  const markDirty = useDebouncedSave(localTimer, t => {
+    const tiers = t.durationTiers || [];
+    const lengkap = tiers.every(x => x.amount > 0);
+    const unik = new Set(tiers.map(x => x.amount)).size === tiers.length;
+    if (lengkap && unik && t.initialSeconds > 0) save();
+  });
 
   if (isLoading || !localTimer) {
     return (
@@ -891,7 +900,7 @@ export const SubathonManager = ({ overlayToken }) => {
           <InputField
             label="Judul Timer"
             value={localTimer.title || ''}
-            onChange={(v) => setLocalTimer(prev => ({ ...prev, title: v }))}
+            onChange={(v) => upd('title', v)}
             placeholder="Subathon Timer"
           />
         </div>
@@ -1135,7 +1144,12 @@ export const LeaderboardSettings = ({ overlayToken }) => {
 
   const saveMutation = useMutation({
     mutationFn: saveSettings,
-    onSuccess: () => {
+    onSuccess: (_, sent) => {
+      queryClient.setQueryData(['profile'], old => old && ({
+        ...old,
+        settings: { ...old.settings, ...sent },
+        overlaySetting: { ...old.overlaySetting, ...sent },
+      }));
       queryClient.invalidateQueries({ queryKey: ['profile'] });
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
@@ -1143,7 +1157,8 @@ export const LeaderboardSettings = ({ overlayToken }) => {
     onError: (e) => alert(e.response?.data?.message || 'Gagal simpan'),
   });
 
-  const upd = (k, v) => setLocal((s) => ({ ...s, [k]: v }));
+  const markDirty = useDebouncedSave(local, v => saveMutation.mutate(v));
+  const upd = (k, v) => { markDirty(); setLocal(s => ({ ...s, [k]: v })); };
 
   if (isLoading || !local) {
     return (
@@ -1357,17 +1372,18 @@ export const MilestonesManager = ({ overlayToken }) => {
 
   const mutation = useMutation({
     mutationFn: saveMilestones,
-    onSuccess: (saved) => {
-      queryClient.invalidateQueries({ queryKey: ['milestones'] });
-      setLocal(saved);
-    },
+    onSuccess: (saved) => queryClient.setQueryData(['milestones'], saved),
     onError: (e) => alert(e.response?.data?.message || 'Gagal simpan'),
   });
 
   const list = local || [];
-  const add    = () => setLocal([...list, { title: '', targetAmount: 1000000, order: list.length, period: 'alltime' }]);
-  const remove = (i) => setLocal(list.filter((_, idx) => idx !== i));
-  const upd = (i, key, val) => setLocal(prev => prev.map((m, idx) => idx === i ? { ...m, [key]: val } : m));
+  const markDirty = useDebouncedSave(local, v => {
+    // tunggu sampai judul dan target terisi
+    if (v.every(m => m.title?.trim() && m.targetAmount > 0)) mutation.mutate(v);
+  });
+  const add = () => { markDirty(); setLocal([...list, { title: '', targetAmount: 1000000, order: list.length, period: 'alltime' }]); };
+  const remove = (i) => { markDirty(); setLocal(list.filter((_, idx) => idx !== i)); };
+  const upd = (i, key, val) => { markDirty(); setLocal(prev => prev.map((m, idx) => idx === i ? { ...m, [key]: val } : m)); };
   
   const fetchPreviewTotal = async (period, periodSince) => {
     const key = period === 'since' && periodSince ? `since::${periodSince}` : (period || 'alltime');
