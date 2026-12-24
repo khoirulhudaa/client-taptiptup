@@ -106,7 +106,7 @@ const StoreManager = ({ overlayToken }) => {
 
   return (
     <div className="space-y-6 pb-0">
-      <div className="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-4">
             <div className="bg-blue-600 p-3 rounded-xl text-white shadow-lg"><StoreIcon size={20} /></div>
             <div>
@@ -128,7 +128,8 @@ const StoreManager = ({ overlayToken }) => {
             const isLinkValid = isValidUrl(p.link);
 
             return (
-            <div key={i} className="md:border-2 border-slate-200 md:dark:border-slate-700 p-0 md:p-6 md:py-4.5 md:bg-slate-50 md:dark:bg-slate-800 rounded-xl">
+              
+            <div key={i} className="md:border-2 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
       
               {/* Upload Gambar */}
               <div className="mb-4">

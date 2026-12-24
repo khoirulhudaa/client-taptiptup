@@ -631,7 +631,7 @@ export const WithdrawPage = () => {
         )}
 
         {/* ── Form Penarikan ── */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
           <h2 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-3">
             <CreditCard className="text-blue-600" size={20} /> Ajukan Penarikan Dana
           </h2>
@@ -951,7 +951,7 @@ export const WithdrawPage = () => {
 
         {/* ── Riwayat Withdrawal ── */}
         <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
-          <div className="flex items-center justify-between px-5 md:px-8 py-5 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between px-5 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
             <div>
               <p className="font-black text-slate-800 dark:text-slate-100">Riwayat Penarikan</p>
               <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">{pagination.total || 0} total request</p>
@@ -987,7 +987,7 @@ export const WithdrawPage = () => {
               </div>
             ) : viewMode === 'card' ? (
               /* ==================== CARD VIEW ==================== */
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-4 md:p-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-4 md:p-6">
                 {withdrawals.map((wd) => {
                   const cfg = STATUS_CONFIG[wd.status] || STATUS_CONFIG.PENDING;
                   return (
