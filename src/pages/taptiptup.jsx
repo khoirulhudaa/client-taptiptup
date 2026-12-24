@@ -919,7 +919,7 @@ export default function LandingModern() {
   useButtonTwinkle(rootRef);
   
   return (
-    <div ref={rootRef} className="ttx">
+    <div ref={rootRef} className="ttx" onTouchStart={() => {}}>
       <style>{CSS}</style>
       <Nav />
       <Hero />
@@ -1235,4 +1235,6 @@ html{scroll-behavior:smooth}
   .ttx .ttx-actions{flex-direction:column;align-items:stretch;width:min(100%,240px)}
   .ttx .ttx-actions .ttx-btn{text-align:center}
 }
+.ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a){transition:.2s,scale .1s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a):active:not(:disabled){scale:.97}
 `;
