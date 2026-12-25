@@ -62,8 +62,9 @@ const CSS = `
 .ttx-wa-list p{margin:0;color:#a1a1aa;font-size:14px;line-height:1.6}
 @media(max-width:900px){
   .ttx-wa{grid-template-columns:minmax(0,1fr)}
+  .ttx .ttx-wa-main h2{margin:0 0 16px;font-size:26px !important;}
   .ttx-wa-main{align-items:center;text-align:center}
-  .ttx-wa-list{text-align:center}
+  .ttx-wa-list{text-align:center;display:none;}
 }
 @media(prefers-reduced-motion:reduce){.ttx-wa-btn,.ttx-wa-btn::before,.ttx-wa-btn::after{transition:none;animation:none!important}}
 `;

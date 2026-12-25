@@ -10,9 +10,7 @@ const STATS = [
 ];
 
 const POSTS = [
-  ["official", "Saluran WhatsApp resmi TapTipTup"],
   ["live-aman", "Live aman bersama TapTipTup"],
-  ["kirim-dukungan", "Kirim dukungan untuk streamer favoritmu"],
   ["terjamin", "Kumpulkan dukungan sesuai target"],
 ];
 
@@ -49,7 +47,7 @@ export default function InstagramSection() {
             {STATS.map(([value, label]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{value}</dd>
+                <dd aria-hidden="true">{value}</dd>
               </div>
             ))}
           </dl>
@@ -87,7 +85,7 @@ const CSS = `
 .ttx-ig-head p{margin:0;color:#a1a1aa;font-size:14px}
 .ttx-ig-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
 .ttx-ig-stats div{display:flex;flex-direction:column-reverse;align-items:center;padding:14px 6px;background:#111113;border-radius:18px}
-.ttx-ig-stats dd{margin:0;font-size:26px;font-weight:500}
+.ttx-ig-stats dd{margin:0;font-size:26px;font-weight:500;filter:blur(7px);user-select:none}
 .ttx-ig-stats dt{color:#a1a1aa;font-size:12px}
 .ttx-ig-bio{margin:0;font-size:18px;line-height:1.6}
 .ttx-ig-bio span{display:block;color:#a1a1aa;font-size:14px}
@@ -99,6 +97,9 @@ const CSS = `
 .ttx-ig-grid a{display:block;overflow:hidden;border-radius:22px}
 .ttx-ig-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:scale .4s ease}
 .ttx-ig-grid a:hover img{scale:1.04}
-@media(max-width:900px){.ttx-ig{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+.ttx-ig{grid-template-columns:minmax(0,1fr)
+}
+.ttx-ig-grid{display:none;}
 @media(prefers-reduced-motion:reduce){.ttx-ig-btn,.ttx-ig-grid img{transition:none}}
 `;

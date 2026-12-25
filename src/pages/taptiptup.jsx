@@ -93,7 +93,8 @@ function Footer() {
 
       <div className="ttx-foot-row ttx-foot-main">
         <p>Platform dukungan streamer asal Indonesia. <span>Lebih banyak yang sampai ke kamu</span></p>
-        <nav className="ttx-foot-actions" aria-label="Akun">
+        <br />
+        <nav className="ttx-btn" aria-label="Akun">
           <Link to="/register">Daftar gratis sekarang</Link>
         </nav>
       </div>
@@ -1073,7 +1074,7 @@ html{scroll-behavior:smooth}
 @media(max-width:390px){
   .ttx-nav .ttx-badge{display:none}
 }
-.ttx .ttx-btn{display:inline-block;padding:14px 30px;border:1px solid #fff6;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.ttx .ttx-btn{display:inline-block;padding:14px;border:1px solid #fff6;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
 .ttx .ttx-btn:hover{background:#fff;color:#000}
 .ttx .ttx-btn-solid{background:#fff;color:#000;border-color:#fff}
 .ttx .ttx-btn-solid:hover{background:transparent;color:#fff}
@@ -1212,8 +1213,9 @@ html{scroll-behavior:smooth}
   .ttx-media{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ttx-stats{grid-template-columns:1fr;gap:40px;margin-top:64px}
   .ttx-cards{grid-template-columns:1fr}
-  .ttx-cards{padding: 15px;border-radius: 37px;display:grid;grid-template-columns:repeat(3,1fr);gap:17px;background:#27272a;border:1px solid #27272a}
-  .ttx-features{gap: 17px;padding: 14px;}
+  .ttx-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ttx-cards{padding: 10px;border-radius: 37px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#27272a;border:1px solid #27272a}
+  .ttx-features{gap: 10px;padding: 8px;}
 }
 @media(max-width:900px){
   .ttx-studio{grid-template-columns:minmax(0,1fr)}
@@ -1241,7 +1243,7 @@ html{scroll-behavior:smooth}
   .ttx .ttx-cards,
   .ttx .ttx-features{grid-template-columns:minmax(0,1fr)!important}
 
-  .ttx .ttx-stats{grid-template-columns:repeat(1,minmax(0,1fr));gap:16px;margin-top:48px;padding:15px;background:#27272a;border:1px solid #27272a;border-radius:22px}
+  .ttx .ttx-stats{grid-template-columns:repeat(1,minmax(0,1fr));gap:16px;margin-top:48px;padding:10px;background:#27272a;border:1px solid #27272a;border-radius:22px}
   .ttx .ttx-stats>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;padding:20px 6px;background:#000;border-radius:17px;text-align:center}
   .ttx .ttx-stats strong{font-size:clamp(20px,6vw,44px);margin:0;white-space:nowrap}
   .ttx .ttx-stats small{font-size:9px;letter-spacing:.08em;line-height:1.5}
@@ -1261,5 +1263,7 @@ html{scroll-behavior:smooth}
 @media(max-width:768px){
   .ttx h2{font-size:clamp(24px,7.5vw,32px)!important;line-height:1.15;letter-spacing:-.02em}
   .ttx .ttx-statement{font-size:22px}
+  .ttx .ttx-foot-actions{margin-top:8px}
+  .ttx .ttx-foot-actions a{padding:11px 18px;font-size:13px;border-radius:9px}
 }
 `;

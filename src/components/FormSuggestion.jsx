@@ -193,6 +193,6 @@ const CSS = `
 .ttxf-check{display:grid;place-items:center;width:64px;height:64px;margin-bottom:20px;border-radius:50%;background:#a5f3fc;color:#000;font-size:28px}
 .ttxf-done .ttxf-btn{margin-top:32px;padding:14px 28px}
 @media(max-width:900px){.ttxf form{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:768px){.ttxf{gap:40px;padding: 40px 6vw}.ttxf-cats button{min-height:122px;padding:14px}.ttxf-cats{grid-template-columns:repeat(1,minmax(0,1fr));gap: 18px;}.ttxf-fields{gap:18px}.ttxf-panel{padding: 17px 16px;}}
+@media(max-width:768px){.ttxf{gap:40px;padding: 40px 6vw}.ttxf-cats button{min-height:122px;padding:14px}.ttxf-wrap{padding: 10px !important;}.ttxf-cats{grid-template-columns:repeat(1,minmax(0,1fr));gap: 14px;}.ttxf-fields{gap:12px;padding: 11px !important;}.ttxf-panel{padding: 12px 12px;}}
 @media(prefers-reduced-motion:reduce){.ttxf-cats button,.ttxf-btn,.ttxf-btn b{transition:none}}
 `;
