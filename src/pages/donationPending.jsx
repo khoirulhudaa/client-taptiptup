@@ -135,7 +135,7 @@ const DonationPending = () => {
             initial={{ opacity: 0, scale: 0.85, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-            className="bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden border border-amber-100 dark:border-slate-800"
+            className="bg-white dark:bg-slate-900 rounded-none shadow-2xl overflow-hidden border border-amber-100 dark:border-slate-800"
           >
             {/* Top banner */}
             <div className="bg-gradient-to-r from-amber-500 to-yellow-500 p-8 text-center">
@@ -143,7 +143,7 @@ const DonationPending = () => {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.3, type: 'spring', stiffness: 260, damping: 14 }}
-                className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto shadow-lg"
+                className="w-20 h-20 bg-white rounded-none flex items-center justify-center mx-auto shadow-lg"
               >
                 <motion.div
                   animate={{ rotate: 360 }}
@@ -193,7 +193,7 @@ const DonationPending = () => {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.8 + i * 0.12 }}
-                      className={`flex items-center gap-3 rounded-xl p-4 border-2 transition-all ${
+                      className={`flex items-center gap-3 rounded-none p-4 border-2 transition-all ${
                         step.done
                           ? 'bg-green-50 dark:bg-green-900/20 border-green-100 dark:border-green-800'
                           : i === 1
@@ -244,7 +244,7 @@ const DonationPending = () => {
                     whileTap={{ scale: 0.98 }}
                     onClick={handleReopenPayment}
                     disabled={reopening}
-                    className="cursor-pointer w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-blue-600 text-white font-black text-sm hover:bg-blue-700 transition-all disabled:opacity-60"
+                    className="cursor-pointer w-full flex items-center justify-center gap-2 py-4 rounded-none bg-blue-600 text-white font-black text-sm hover:bg-blue-700 transition-all disabled:opacity-60"
                   >
                     {reopening ? (
                       <>
@@ -294,7 +294,7 @@ const DonationPending = () => {
                     }
                   }}
                   disabled={checking}
-                  className="cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 font-bold text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
+                  className="cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-none border-2 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 font-bold text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
                   >
                   {checking
                     ? <><RefreshCcw size={15.5} className="animate-spin" /> Proses...</>
@@ -304,7 +304,7 @@ const DonationPending = () => {
                   whileHover={{ scale: 1 }}
                   whileTap={{ scale: 0.99 }}
                   onClick={() => navigate(`/donate/${username}`)}
-                  className="cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 font-bold text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
+                  className="cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-none border-2 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 font-bold text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
                 >
                   <Gift size={16} />
                   Buat Baru
@@ -313,7 +313,7 @@ const DonationPending = () => {
                   whileHover={{ scale: 1 }}
                   whileTap={{ scale: 0.99 }}
                   onClick={() => navigate(username ? `/donate/${username}` : '/')}
-                  className="cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 font-bold text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
+                  className="cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-none border-2 border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 font-bold text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
                 >
                   <Home size={16} />
                   {username ? `@${username}` : 'Beranda'}
@@ -337,7 +337,7 @@ const DonationPending = () => {
             className="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800"
           >
             <div className="p-6 flex flex-col items-center text-center gap-3">
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center text-2xl ${
+              <div className={`w-12 h-12 rounded-none flex items-center justify-center text-2xl ${
                 modal.type === 'success' ? 'bg-green-50 dark:bg-green-900/30' :
                 modal.type === 'error' ? 'bg-red-50 dark:bg-red-900/30' : 'bg-blue-50 dark:bg-blue-900/30'
               }`}>
@@ -347,7 +347,7 @@ const DonationPending = () => {
               <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{modal.message}</p>
               <button
                 onClick={() => setModal(null)}
-                className="mt-1 w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm text-slate-700 dark:text-slate-300 transition-all cursor-pointer"
+                className="mt-1 w-full py-2.5 rounded-none bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm text-slate-700 dark:text-slate-300 transition-all cursor-pointer"
               >
                 Tutup
               </button>

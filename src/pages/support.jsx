@@ -82,32 +82,17 @@ export const ContactPage = () => {
 
       {/* Hero — gradient stays dark by design */}
       <motion.div
-        className="relative overflow-hidden rounded-xl mx-0 mb-5 px-4 md:px-8 py-12"
+        className="relative overflow-hidden rounded-xl mx-0 mb-5 px-4 md:p-6"
         style={{ background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)' }}
       >
-        <div className="relative max-w-full">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center">
-              <Headphones size={16} className="text-white/80" />
-            </div>
-            <span className="text-white/50 text-xs font-black uppercase tracking-widest">Bantuan & Kontak</span>
-          </div>
-          <h1 className="uppercase md:capitalize text-xl md:text-4xl font-black text-white tracking-tight leading-tight mb-3">
-            Apa yang perlu dibantu 🥸?
-          </h1>
-          <p className="text-white/50 text-sm font-medium leading-relaxed">
-            Tim kami siap membantu kamu. Hubungi developer atau admin platform melalui kanal yang tersedia di bawah.
-          </p>
-        </div>
-
-        <div className="relative hidden md:grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 pt-8 border-t border-white/10">
+        <div className="relative hidden md:grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             { val: '1x24 Jam', label: 'Avg. Response'     },
             { val: 'High',      label: 'Resolved Tickets'  },
             { val: '24/7',     label: 'System Monitor'    },
             { val: '2026',     label: 'New Generation'    },
           ].map((s, i) => (
-            <div key={i}>
+            <div key={i} className='border border-white/20 p-4'>
               <p className="text-xl font-black text-white">{s.val}</p>
               <p className="text-[10px] text-white/40 font-bold uppercase tracking-widest mt-0.5">{s.label}</p>
             </div>

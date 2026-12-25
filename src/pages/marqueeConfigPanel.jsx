@@ -156,9 +156,9 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
     <div className="space-y-5 pb-6">
 
       {/* ── Mode: Top Donor vs Dukungan Terbaru ─────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
          <div className="flex items-center gap-4 pb-[2px]">
-          <div className="bg-blue-600 p-3 rounded-xl text-white shadow-lg">
+          <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg">
             <Monitor size={20} />
           </div>
           <div>
@@ -187,7 +187,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                cursor-pointer text-left p-4 py-3.5 rounded-xl border-2 transition-all active:scale-[0.99] space-y-1 ${
+                cursor-pointer text-left p-4 py-3.5 rounded-none border-2 transition-all active:scale-[0.99] space-y-1 ${
                 cfg.mode === m.val
                   ? 'bg-blue-600 border-blue-600 text-white'
                   : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-600 hover:border-blue-300'
@@ -203,9 +203,9 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── Jumlah Item ───────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[2px]">
-          <div className="bg-emerald-600 p-3 rounded-xl text-white shadow-lg">
+          <div className="bg-emerald-600 p-3 rounded-none text-white shadow-lg">
             <List size={20} />
           </div>
           <div>
@@ -231,7 +231,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                   active:bg-slate-300 dark:active:bg-slate-800
-                w-full md:mb-0 mb-2.5 cursor-pointer text-left pl-3.5 flex-1 py-3.5 rounded-xl font-black text-sm border-2 transition-all active:scale-[0.97] ${
+                w-full md:mb-0 mb-2.5 cursor-pointer text-left pl-3.5 flex-1 py-3.5 rounded-none font-black text-sm border-2 transition-all active:scale-[0.97] ${
                 cfg.limit === n
                   ? 'bg-blue-600 border-blue-600 text-white'
                   : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-500 hover:border-blue-300'
@@ -244,9 +244,9 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── Tampilan Teks ─────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[0px]">
-          <div className="bg-rose-500 p-3 rounded-xl text-white shadow-lg">
+          <div className="bg-rose-500 p-3 rounded-none text-white shadow-lg">
             <Text size={20} />
           </div>
           <div>
@@ -264,10 +264,10 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                 type="color"
                 value={cfg.color}
                 onChange={e => upd('color', e.target.value)}
-                className="w-12 h-11.5 cursor-pointer rounded-xl border border-slate-300 dark:border-slate-600"
+                className="w-12 h-11.5 cursor-pointer rounded-none border border-slate-300 dark:border-slate-600"
               />
               <span className="font-mono text-sm text-slate-500">{cfg.color}</span>
-              <div className="flex-1 h-11.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700" style={{ background: cfg.color }} />
+              <div className="flex-1 h-11.5 py-3 rounded-none border border-slate-200 dark:border-slate-700" style={{ background: cfg.color }} />
             </div>
           </div>
 
@@ -280,10 +280,10 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                 type="color"
                 value={cfg.highlight}
                 onChange={e => upd('highlight', e.target.value)}
-                className="w-12 h-11.5 cursor-pointer rounded-xl border border-slate-300 dark:border-slate-600"
+                className="w-12 h-11.5 cursor-pointer rounded-none border border-slate-300 dark:border-slate-600"
               />
               <span className="font-mono text-sm text-slate-500">{cfg.highlight}</span>
-              <div className="flex-1 h-11.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700" style={{ background: cfg.highlight }} />
+              <div className="flex-1 h-11.5 py-3 rounded-none border border-slate-200 dark:border-slate-700" style={{ background: cfg.highlight }} />
             </div>
           </div>
         </div>
@@ -322,9 +322,9 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── Background OBS ────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[2px]">
-          <div className="bg-pink-500 p-3 rounded-xl text-white shadow-lg">
+          <div className="bg-pink-500 p-3 rounded-none text-white shadow-lg">
             <Cog size={20} />
           </div>
           <div>
@@ -358,7 +358,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-                cursor-pointer px-4 py-3 min-h-11.5 rounded-xl font-black text-xs border-2 transition-all active:scale-[0.97] ${
+                cursor-pointer px-4 py-3 min-h-11.5 rounded-none font-black text-xs border-2 transition-all active:scale-[0.97] ${
                 cfg.bg === preset.value
                   ? 'bg-blue-600 border-blue-600 text-white'
                   : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-500 hover:border-blue-300'
@@ -375,7 +375,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
               type="color"
               value={cfg.customBg}
               onChange={e => { upd('customBg', e.target.value); upd('bg', 'custom'); }}
-              className="w-10 h-11.5 py-3 cursor-pointer rounded-xl border border-slate-300 dark:border-slate-600 p-0.5"
+              className="w-10 h-11.5 py-3 cursor-pointer rounded-none border border-slate-300 dark:border-slate-600 p-0.5"
             />
             <span className="font-mono text-sm text-slate-500">{cfg.customBg}</span>
           </div>
@@ -383,7 +383,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
 
         {/* Live Preview Bar */}
         <div
-          className="relative overflow-hidden rounded-xl border border-slate-700"
+          className="relative overflow-hidden rounded-none border border-slate-700"
           style={{ height: 56, background: effectiveBg === 'transparent' ? '#111827' : effectiveBg }}
         >
           {effectiveBg === 'transparent' && (
@@ -414,9 +414,9 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── URL OBS ───────────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[2px]">
-          <div className="bg-blue-500 p-3 rounded-xl text-white shadow-lg">
+          <div className="bg-blue-500 p-3 rounded-none text-white shadow-lg">
             <Link2 size={20} />
           </div>
           <div>
@@ -426,7 +426,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
           </div>
         </div>
 
-        <div className="bg-slate-100 truncate max-w-[100%] dark:bg-slate-800 rounded-xl px-4 py-3 min-h-11.5 font-mono text-xs text-blue-600 dark:text-blue-400 break-all border border-slate-200 dark:border-slate-700 select-all">
+        <div className="bg-slate-100 truncate max-w-[100%] dark:bg-slate-800 rounded-none px-4 py-3 min-h-11.5 font-mono text-xs text-blue-600 dark:text-blue-400 break-all border border-slate-200 dark:border-slate-700 select-all">
           {buildUrl()}
         </div>
 
@@ -446,7 +446,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              w-full cursor-pointer active:scale-[0.97] flex items-center gap-3 px-4 py-3 min-h-11.5 rounded-xl font-black text-sm transition-all ${
+              w-full cursor-pointer active:scale-[0.97] flex items-center gap-3 px-4 py-3 min-h-11.5 rounded-none font-black text-sm transition-all ${
               copied
                 ? 'bg-green-600 border-green-600 text-white'
                 : 'bg-slate-900/70 dark:bg-slate-700 text-white hover:brightness-90'
@@ -471,7 +471,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            w-full cursor-pointer active:scale-[0.97] flex items-center gap-3 px-4 py-3 min-h-11.5 rounded-xl font-black text-sm border-slate-200 dark:border-slate-300 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all"
+            w-full cursor-pointer active:scale-[0.97] flex items-center gap-3 px-4 py-3 min-h-11.5 rounded-none font-black text-sm border-slate-200 dark:border-slate-300 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all"
           >
             <ExternalLink size={16} /> Buka Preview
           </a>

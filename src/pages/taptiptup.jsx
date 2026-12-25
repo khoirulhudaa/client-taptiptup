@@ -1024,7 +1024,7 @@ html{scroll-behavior:smooth}
 .ttx-bar{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 8px 8px 16px;background:rgba(12,12,14,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff1f;border-radius:14px;box-shadow:0 10px 30px #0008}
 .ttx-logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:13px;margin-left: -6px;}
 .ttx-logo img{width:28px;height:28px;object-fit:contain;border-radius: 5px;}
-.ttx-badge{letter-spacing:0;font-size:12px;padding:1px 8px;border-radius:99px;background:#a5f3fc;color:#000}
+.ttx-badge{letter-spacing:0;font-size:12px;padding:1px 8px;border-radius:10px;background:#a5f3fc;color:#000}
 .ttx-menu{display:flex;gap:2px 8px;padding:4px;background:#ffffff0a;border-radius:10px}
 .ttx-menu a,.ttx-drawer a{padding:9px 14px;border-radius:7px;font-size:15px;color:#a1a1aa;transition:.2s}
 .ttx .ttx-menu a:hover,.ttx .ttx-drawer a:hover{color:#fff;background:#ffffff14}
@@ -1091,18 +1091,18 @@ html{scroll-behavior:smooth}
 .ttx-feature h3{font-size:22px;margin:0}
 .ttx .ttx-feature:nth-child(2){background:#fff;border-color:#fff}
 .ttx .ttx-feature:nth-child(2) :is(small,h3,p){color:#000}
-.ttx-tabs{display:inline-flex;gap:4px;padding:5px;background:#000;border:1px solid #27272a;border-radius:99px;margin-bottom:24px}
+.ttx-tabs{display:inline-flex;gap:4px;padding:5px;background:#000;border:1px solid #27272a;border-radius:10px;margin-bottom:24px}
 .ttx-studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;padding:10px;background:#27272a;border-radius:37px;text-align:left}
 .ttx-panel{min-width:0;background:#000;border-radius:30px}
 .ttx-controls{padding:clamp(20px,3vw,36px)}
 .ttx-group+.ttx-group{margin-top:24px;padding-top:24px;border-top:1px solid #27272a}
 .ttx .ttx-group>small{margin-bottom:14px}
-.ttx-opt{padding:10px 12px;background:transparent;border:1px solid #27272a;border-radius:99px;color:#a1a1aa;font:500 12px 'Space Grotesk',sans-serif;cursor:pointer;transition:.2s}
+.ttx-opt{padding:10px 12px;background:transparent;border:1px solid #27272a;border-radius:10px;color:#a1a1aa;font:500 12px 'Space Grotesk',sans-serif;cursor:pointer;transition:.2s}
 .ttx-opt:hover{color:#fff;border-color:#71717a}
 .ttx-opt[aria-pressed="true"]{background:#fff;border-color:#fff;color:#000}
 .ttx button:focus-visible{outline:2px solid #a5f3fc;outline-offset:2px}
 .ttx-tabs .ttx-opt{border-color:transparent;padding:10px 20px}
-.ttx-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:#111113;border-radius:99px}
+.ttx-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:#111113;border-radius:10px}
 .ttx-seg .ttx-opt{border-color:transparent}
 .ttx-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .ttx-presets .ttx-opt{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px}
@@ -1127,7 +1127,7 @@ html{scroll-behavior:smooth}
 .ttx-stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 16px 14px}
 .ttx .ttx-stage-head small{display:flex;align-items:center;gap:10px}
 .ttx-stage-head i{width:7px;height:7px;border-radius:50%;background:#a5f3fc;box-shadow:0 0 10px #a5f3fc;animation:twinkle 1.6s ease-in-out infinite alternate}
-.ttx-replay{padding:8px 16px;background:transparent;border:1px solid #3f3f46;border-radius:99px;color:#fff;font:500 12px 'Space Grotesk',sans-serif;white-space:nowrap;cursor:pointer;transition:.2s}
+.ttx-replay{padding:8px 16px;background:transparent;border:1px solid #3f3f46;border-radius:10px;color:#fff;font:500 12px 'Space Grotesk',sans-serif;white-space:nowrap;cursor:pointer;transition:.2s}
 .ttx-replay:hover{background:#fff;color:#000;border-color:#fff}
 .ttx-canvas{flex:1;display:flex;align-items:center;justify-content:center;min-height:460px;padding:clamp(16px,4vw,48px);border-radius:22px;overflow:hidden;background-color:#09090b;background-image:radial-gradient(#ffffff1c 1px,transparent 1.5px);background-size:18px 18px}
 .ttx-alert{width:100%;display:flex;justify-content:center}
@@ -1150,7 +1150,7 @@ html{scroll-behavior:smooth}
 .ttx-marquee.is-reverse .ttx-track{animation-direction:reverse}
 .ttx-apps:hover .ttx-track{animation-play-state:paused}
 .ttx-set{display:flex;gap:10px;padding-right:10px}
-.ttx .ttx-app{display:flex;align-items:center;gap:12px;padding:8px 24px 8px 8px;background:#111113;border-radius:99px;font-size:15px;font-weight:500;white-space:nowrap}
+.ttx .ttx-app{display:flex;align-items:center;gap:12px;padding:8px 24px 8px 8px;background:#111113;border-radius:10px;font-size:15px;font-weight:500;white-space:nowrap}
 .ttx-app i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 12px 'Space Mono',monospace;font-style:normal}
 .ttx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
 @keyframes ttx-scroll{to{transform:translateX(-50%)}}
@@ -1161,7 +1161,7 @@ html{scroll-behavior:smooth}
 .ttx-foot-main p{margin:0;flex:1 1 320px;max-width:34ch;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.02em}
 .ttx-foot-main p span{color:#71717a}
 .ttx-foot-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;}
-.ttx .ttx-foot-actions a{padding:12px 22px;border:1px solid #27272a;border-radius:99px;font-size:13px;transition:.2s}
+.ttx .ttx-foot-actions a{padding:12px 22px;border:1px solid #27272a;border-radius:10px;font-size:13px;transition:.2s}
 .ttx .ttx-foot-actions a:hover{border-color:#fff}
 .ttx .ttx-foot-actions a:first-child{background:#fff;border-color:#fff;color:#000;font-weight:700}
 .ttx .ttx-foot-nav a,.ttx .ttx-foot-bottom a{color:#a1a1aa;transition:color .2s}

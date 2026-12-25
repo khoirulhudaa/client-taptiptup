@@ -50,7 +50,7 @@ const getTierColor = (amount) => {
 
 // ── InputField with label ──────────────────────────────────────────────────────
 const InputField = ({ label, className = '', inputClassName = '', ...props }) => (
-  <div className={`w-full flex pl-[2.7px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
+  <div className={`w-full flex pl-[2.7px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
     <div className="w-max px-3 py-3 rounded-lg text-[11px] font-medium text-slate-400 dark:text-slate-100 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
       {label}
     </div>
@@ -82,7 +82,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 overflow-visible"
+      className="bg-white dark:bg-slate-800 rounded-none border border-slate-100 dark:border-slate-700 overflow-visible"
     >
       <div className="p-3 space-y-2">
         {/* Row 1: Emoji + Nama + Hapus */}
@@ -113,7 +113,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition-all cursor-pointer active:scale-95"
+              w-11 h-11 rounded-none bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition-all cursor-pointer active:scale-95"
             >
               {item.emoji || '❓'}
             </button>
@@ -123,7 +123,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
                   initial={{ opacity: 0, scale: 0.9, y: -4 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="absolute z-[999999999999999999] shadow-2xl right-[-56px] top-13 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 md:w-max w-[83.5vw] h-max overflow-y-auto"
+                  className="absolute z-[999999999999999999] shadow-2xl right-[-56px] top-13 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none p-3 md:w-max w-[83.5vw] h-max overflow-y-auto"
                 >
                   <div className="grid grid-cols-7 md:grid-cols-10 gap-3">
                     {EMOJI_PRESETS.map(({ emoji, label }) => (
@@ -143,7 +143,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
                           active:[box-shadow:none]
                           border border-slate-300
                           active:bg-slate-300 dark:active:bg-slate-800
-                          w-9 h-9 rounded-xl flex items-center justify-center text-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all cursor-pointer active:scale-95 ${
+                          w-9 h-9 rounded-none flex items-center justify-center text-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all cursor-pointer active:scale-95 ${
                           item.emoji === emoji
                             ? 'bg-blue-100 dark:bg-blue-900/50 ring-2 ring-blue-500'
                             : 'bg-slate-50 dark:bg-slate-800'
@@ -182,7 +182,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-            shrink-0 cursor-pointer bg-red-700 h-[44px] w-[44px] flex justify-center items-center text-slate-300 hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-800 rounded-xl transition-all active:scale-95"
+            shrink-0 cursor-pointer bg-red-700 h-[44px] w-[44px] flex justify-center items-center text-slate-300 hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-800 rounded-none transition-all active:scale-95"
           >
             <Trash2 size={18} className='relative left-[-1px]' />
           </button>
@@ -230,7 +230,7 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
 const ItemPreviewCard = ({ item }) => {
   const tier = getTierColor(item.price || 0);
   return (
-    <div className="relative bg-white dark:bg-slate-800 rounded-xl border-2 border-slate-100 dark:border-slate-700">
+    <div className="relative bg-white dark:bg-slate-800 rounded-none border-2 border-slate-100 dark:border-slate-700">
       <div className={`h-0.5 w-full bg-gradient-to-r ${tier.bg}`} />
       <div className="p-3 text-center space-y-1.5">
         <div className="text-3xl">{item.emoji || '❓'}</div>
@@ -325,9 +325,9 @@ const DonationItemsEditor = ({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.92, opacity: 0 }}
           onClick={e => e.stopPropagation()}
-          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 w-full max-w-sm text-center flex justify-center items-center flex-col shadow-2xl space-y-4"
+          className="bg-white dark:bg-slate-900 rounded-none border border-slate-200 dark:border-slate-700 p-6 w-full max-w-sm text-center flex justify-center items-center flex-col shadow-2xl space-y-4"
         >
-          <div className="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-2xl">
+          <div className="w-11 h-11 rounded-none bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-2xl">
             ⚠️
           </div>
           <div>
@@ -336,7 +336,7 @@ const DonationItemsEditor = ({
           </div>
           <button
             onClick={() => setBlockModal(null)}
-            className="cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 text-white font-black text-sm rounded-xl active:scale-[0.99] hover:brightness-90 transition-all"
+            className="cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 text-white font-black text-sm rounded-none active:scale-[0.99] hover:brightness-90 transition-all"
           >
             Oke, tambah item dulu
           </button>
@@ -392,12 +392,12 @@ const DonationItemsEditor = ({
   const sortedPreview = [...localItems].filter(i => i.name && i.price > 0).sort((a, b) => a.price - b.price);
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-2xl p-3 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-4.5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-3 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-4.5">
 
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 w-11 h-11 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg flex-shrink-0">
+          <div className="p-3 w-11 h-11 bg-indigo-600 rounded-none flex items-center justify-center text-white shadow-lg flex-shrink-0">
             <Flower />
           </div>
           <div>
@@ -421,7 +421,7 @@ const DonationItemsEditor = ({
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-none border border-slate-200 dark:border-slate-700">
               <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-3">
                 Tampilan di halaman dukungan
               </p>
@@ -464,7 +464,7 @@ const DonationItemsEditor = ({
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                   active:bg-slate-300 dark:active:bg-slate-800
-                text-left px-4 pt-2.5 pb-3.5 rounded-xl border-2 transition-all cursor-pointer active:scale-[0.99] ${
+                text-left px-4 pt-2.5 pb-3.5 rounded-none border-2 transition-all cursor-pointer active:scale-[0.99] ${
                 currentMode === opt.value
                   ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
                   : 'border-slate-200 dark:border-slate-300 bg-slate-50 dark:bg-slate-800 hover:border-slate-300'
@@ -523,7 +523,7 @@ const DonationItemsEditor = ({
           <button
             onClick={handleAdd}
             disabled={localItems.length >= 20}
-            className="cursor-pointer active:scale-[0.99] w-full py-3.5 border border-dashed border-slate-400 dark:border-slate-400 text-slate-500 dark:text-white rounded-xl font-black text-sm hover:border-slate-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="cursor-pointer active:scale-[0.99] w-full py-3.5 border border-dashed border-slate-400 dark:border-slate-400 text-slate-500 dark:text-white rounded-none font-black text-sm hover:border-slate-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Plus size={16} />
             Tambah Item Dukungan
@@ -557,7 +557,7 @@ const DonationItemsEditor = ({
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3"
+          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3"
         >
           <Save size={20} />
           {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Sekarang'}

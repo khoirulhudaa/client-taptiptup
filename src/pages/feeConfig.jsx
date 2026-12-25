@@ -15,7 +15,7 @@ const formatRupiah = (num) =>
   new Intl.NumberFormat('id-ID').format(Math.round(num));
 
 const InputField = ({ label, ...props }) => (
-  <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
+  <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
     <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
       {label}
     </div>
@@ -47,7 +47,7 @@ const FeeSimulator = ({ feeBearer }) => {
   const PRESETS = [20000, 50000, 100000, 500000];
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 rounded-xl p-5 space-y-4">
+    <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 rounded-none p-5 space-y-4">
       <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">
         SIMULASI KALKULASI FEE
       </p>
@@ -70,7 +70,7 @@ const FeeSimulator = ({ feeBearer }) => {
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              px-3 py-3 rounded-xl text-xs font-black transition-all border-2 cursor-pointer active:scale-[0.97] ${
+              px-3 py-3 rounded-none text-xs font-black transition-all border-2 cursor-pointer active:scale-[0.97] ${
               nominal === v
                 ? 'bg-indigo-600 border-indigo-600 !text-black'
                 : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-300 text-slate-400 hover:border-indigo-300'
@@ -188,12 +188,12 @@ export const FeeConfigPage = () => {
 
   return (
     <motion.div className="w-full space-y-5 pb-10" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5 text-white relative overflow-hidden">
+      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-4">
-              <div className="bg-blue-600 p-3 rounded-xl text-white shadow-lg">
+              <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg">
                   <BadgeDollarSignIcon size={20} />
               </div>
               <div>
@@ -205,7 +205,7 @@ export const FeeConfigPage = () => {
           </div>
         </div>
       </div>
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-4 md:p-5 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white dark:bg-slate-900 rounded-none p-4 md:p-5 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
         {isLoading ? (
           <div className="py-12 text-center text-slate-400">Memuat konfigurasi...</div>
         ) : (
@@ -226,17 +226,17 @@ export const FeeConfigPage = () => {
                       active:translate-y-[2px] active:translate-x-[2px]
                       active:[box-shadow:none]
                       active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.98] text-left p-6 rounded-xl border-2 transition-all space-y-4 ${
+                  cursor-pointer active:scale-[0.98] text-left p-6 rounded-none border-2 transition-all space-y-4 ${
                   feeBearer === opt.id
                     ? `${opt.borderActive} ${opt.bgActive} shadow-lg`
                     : 'border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-slate-300'
                 }`}
               >
                 <div className="flex items-start justify-between">
-                  <div className={`${opt.iconColor} p-3 rounded-xl text-white shadow-md`}>
+                  <div className={`${opt.iconColor} p-3 rounded-none text-white shadow-md`}>
                     {opt.icon}
                   </div>
-                  <div className={`px-3 py-1 rounded-xl text-[10px] font-bold ${opt.badgeColor}`}>
+                  <div className={`px-3 py-1 rounded-none text-[10px] font-bold ${opt.badgeColor}`}>
                     {opt.badge}
                   </div>
                 </div>
@@ -257,7 +257,7 @@ export const FeeConfigPage = () => {
         <FeeSimulator feeBearer={feeBearer} />
 
         {/* Ringkasan */}
-        <div className={`p-5 rounded-xl border ${feeBearer === 'streamer' 
+        <div className={`p-5 rounded-none border ${feeBearer === 'streamer' 
           ? 'bg-indigo-50 border-indigo-200 dark:bg-indigo-950/30' 
           : 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950/30'}`}>
           <p className="font-black text-sm mb-1">
@@ -290,7 +290,7 @@ export const FeeConfigPage = () => {
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.98] hover:brightness-90 w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black md-text-md text-sm rounded-xl transition-all active:scale-[0.98] disabled:opacity-60"
+          cursor-pointer active:scale-[0.98] hover:brightness-90 w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black md-text-md text-sm rounded-none transition-all active:scale-[0.98] disabled:opacity-60"
         >
           {saveMutation.isPending ? 'Menyimpan...' : 'Simpan Konfigurasi Fee'}
         </button>

@@ -19,7 +19,7 @@ const authHeader = () => ({ Authorization: `Bearer ${getToken()}` });
 
 // ── InputField lokal (sama dengan yg sudah ada di project) ───────────────────
 const InputField = ({ label, ...props }) => (
-  <div className="w-full flex p-[2.5px] pl-[5px] items-center bg-transparent dark:bg-slate-900 border border-slate-100 dark:border-slate-500/50 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
+  <div className="w-full flex p-[2.5px] pl-[5px] items-center bg-transparent dark:bg-slate-900 border border-slate-100 dark:border-slate-500/50 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
     <div className="relative w-max px-3 py-3 rounded-lg text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap bg-slate-200/50 dark:bg-slate-800">
       {label}
     </div>
@@ -76,7 +76,7 @@ const BlockedIpList = ({ blacklist, onDelete, loading }) => {
           placeholder="Cari IP, nama donor, atau alasan..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-700 dark:text-white outline-none focus:border-blue-400 transition-all"
+          className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none text-sm font-bold text-slate-700 dark:text-white outline-none focus:border-blue-400 transition-all"
         />
       </div>
 
@@ -102,10 +102,10 @@ const BlockedIpList = ({ blacklist, onDelete, loading }) => {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, x: -20 }}
-              className="flex items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-700 rounded-xl"
+              className="flex items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-700 rounded-none"
             >
               {/* Icon */}
-              <div className="w-9 h-9 bg-red-100 dark:bg-red-900/30 border border-red-500/50 rounded-xl flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 bg-red-100 dark:bg-red-900/30 border border-red-500/50 rounded-none flex items-center justify-center flex-shrink-0">
                 <Ban size={15} className="text-red-500" />
               </div>
 
@@ -224,7 +224,7 @@ const AddFromDonations = ({ onAdd, blacklist }) => {
   return (
     <div className="space-y-6">
       {/* ── Manual Add ── */}
-      <div className="p-4 md:p-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl space-y-3">
+      <div className="p-4 md:p-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-none space-y-3">
         <p className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">
           Tambah IP Manual
         </p>
@@ -250,7 +250,7 @@ const AddFromDonations = ({ onAdd, blacklist }) => {
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex items-center gap-2 px-3 py-2.5 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-[11px] font-bold text-red-600 dark:text-red-400"
+              className="flex items-center gap-2 px-3 py-2.5 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-none text-[11px] font-bold text-red-600 dark:text-red-400"
             >
               <AlertCircle size={12} /> {error}
             </motion.div>
@@ -260,7 +260,7 @@ const AddFromDonations = ({ onAdd, blacklist }) => {
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex items-center gap-2 px-3 py-2.5 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl text-[11px] font-bold text-green-700 dark:text-green-400"
+              className="flex items-center gap-2 px-3 py-2.5 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-none text-[11px] font-bold text-green-700 dark:text-green-400"
             >
               ✅ {success}
             </motion.div>
@@ -282,7 +282,7 @@ const AddFromDonations = ({ onAdd, blacklist }) => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          w-full py-3 bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-xl transition-all active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          w-full py-3 bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-none transition-all active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {adding === 'manual' ? (
             <><Loader2 size={15} className="animate-spin" /> Memblokir...</>
@@ -313,14 +313,14 @@ const AddFromDonations = ({ onAdd, blacklist }) => {
               return (
                 <div
                   key={d._id}
-                  className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all ${
+                  className={`flex items-center gap-3 p-3.5 rounded-none border transition-all ${
                     alreadyBlocked
                       ? 'bg-red-50 dark:bg-red-900/10 border-red-100 dark:border-red-800/50 opacity-60'
                       : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-700'
                   }`}
                 >
                   {/* Avatar */}
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white font-black text-xs flex-shrink-0">
+                  <div className="w-8 h-8 rounded-none bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white font-black text-xs flex-shrink-0">
                     {(d.donorName || 'A').charAt(0).toUpperCase()}
                   </div>
 
@@ -411,9 +411,9 @@ const IpBlacklistPage = () => {
   return (
     <div className="space-y-5 pb-0 w-full">
       {/* ── Header Card ── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 bg-red-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+          <div className="w-11 h-11 bg-red-600 rounded-none flex items-center justify-center text-white shadow-lg">
             <Shield size={20} className='relative top-[-1.5px]' />
           </div>
           <div>
@@ -446,7 +446,7 @@ const IpBlacklistPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-black text-sm transition-all cursor-pointer border ${
+              flex items-center justify-center gap-2 py-3 px-3 rounded-none font-black text-sm transition-all cursor-pointer border ${
               activeTab === id
                 ? 'bg-slate-900 dark:bg-slate-700 text-white border-transparent'
                 : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-500/70'
@@ -458,7 +458,7 @@ const IpBlacklistPage = () => {
       </div>
 
       {/* ── Tab Content ── */}
-      <div className="md:bg-white/30 dark:md:bg-slate-900/60 backdrop-blur-sm md:rounded-xl px-4 md:p-6 md:shadow-xs md:border border-slate-100 dark:border-slate-800">
+      <div className="md:bg-white/30 dark:md:bg-slate-900/60 backdrop-blur-sm md:rounded-none px-4 md:p-6 md:shadow-xs md:border border-slate-100 dark:border-slate-800">
         <AnimatePresence mode="wait">
           {activeTab === 'list' ? (
             <motion.div

@@ -241,7 +241,7 @@ const getTokenPayload = () => {
 const SectionHeader = ({ icon, title, color }) => (
   <div className="flex items-center gap-3">
     {icon && (
-      <div className={`${color} p-3 rounded-xl  text-white shadow-lg`}>{icon}</div>
+      <div className={`${color} p-3 rounded-none  text-white shadow-lg`}>{icon}</div>
     )}
     <h3 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">{title}</h3>
   </div>
@@ -264,7 +264,7 @@ const InputField = ({ label, ...props }) => {
     : props.value ?? '';
 
   return (
-    <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
+    <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
       <div className="w-max px-3 py-3 rounded-lg text-[11px] font-medium text-slate-400 dark:text-slate-100 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
         {label}
       </div>
@@ -281,7 +281,7 @@ const InputField = ({ label, ...props }) => {
 };
 
 const TextareaField = ({ label, className = '', inputClassName = '', onChange, ...props }) => (
-  <div className={`w-full flex pl-[3px] pt-[3px] items-start bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
+  <div className={`w-full flex pl-[3px] pt-[3px] items-start bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm ${className}`}>
     <div className="w-max px-3 py-3 rounded-lg text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
       {label}
     </div>
@@ -305,11 +305,11 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
   };
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <SectionHeader icon={<Settings size={20} />} title={`Quick Nominal`} color="bg-red-600" />
         <div className="gap-3 grid grid-cols-1 mt-5 md:grid-cols-2">
         {amounts.map((amt, i) => (
-          <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 md:p-3 rounded-xl">
+          <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 md:p-3 rounded-none">
            <InputField
             label={`Nominal ${i + 1}`}
             type="number"
@@ -331,14 +331,14 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              shrink-0 cursor-pointer bg-red-700 h-[40px] w-[40px] flex justify-center items-center text-slate-300 hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-800 rounded-xl transition-all active:scale-95"
+              shrink-0 cursor-pointer bg-red-700 h-[40px] w-[40px] flex justify-center items-center text-slate-300 hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-800 rounded-none transition-all active:scale-95"
             >
               <Trash2 size={18} />
             </button>
           </div>
         ))}
       </div>
-      <button onClick={add} className="cursor-pointer active:scale-[0.98] hover:brightness-[85%] w-full mt-4 py-3.5 border-2 border-dashed border-slate-500 text-white rounded-xl font-black text-sm">
+      <button onClick={add} className="cursor-pointer active:scale-[0.98] hover:brightness-[85%] w-full mt-4 py-3.5 border-2 border-dashed border-slate-500 text-white rounded-none font-black text-sm">
         + Tambah Nominal
       </button>
 
@@ -359,7 +359,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3 mt-8">
+          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3 mt-8">
           <Save size={18} className='relative top-[-1px]' />
           Simpan Sekarang
         </button>
@@ -372,10 +372,10 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
 
 const InstantTestAlertSkeleton = () => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-xl animate-pulse" />
+        <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none animate-pulse" />
         <div className="space-y-2">
           <div className="h-6 w-48 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
         </div>
@@ -386,7 +386,7 @@ const InstantTestAlertSkeleton = () => {
         {[...Array(4)].map((_, i) => (
           <div key={i} className="flex flex-col gap-1">
             <div className="h-3 w-24 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
           </div>
         ))}
       </div>
@@ -394,15 +394,15 @@ const InstantTestAlertSkeleton = () => {
       {/* Preset Buttons */}
       <div className="flex flex-wrap gap-3">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="h-8 w-16 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+          <div key={i} className="h-8 w-16 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
         ))}
       </div>
 
       {/* Send Button */}
-      <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+      <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
 
       {/* Last Sent Placeholder */}
-      <div className="h-12 bg-emerald-50/50 dark:bg-emerald-950/30 rounded-xl animate-pulse" />
+      <div className="h-12 bg-emerald-50/50 dark:bg-emerald-950/30 rounded-none animate-pulse" />
 
       {/* Warning */}
       <div className="h-4 w-3/4 mx-auto bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
@@ -412,10 +412,10 @@ const InstantTestAlertSkeleton = () => {
 
 const InstantTestMediaShareSkeleton = () => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
       {/* Header */}
       <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
-        <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-xl animate-pulse" />
+        <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none animate-pulse" />
         <div className="space-y-2">
           <div className="h-6 w-52 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
         </div>
@@ -426,7 +426,7 @@ const InstantTestMediaShareSkeleton = () => {
         {[...Array(2)].map((_, i) => (
           <div key={i} className="flex flex-col gap-1">
             <div className="h-3 w-28 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
           </div>
         ))}
       </div>
@@ -434,13 +434,13 @@ const InstantTestMediaShareSkeleton = () => {
       {/* Message */}
       <div className="flex flex-col gap-1">
         <div className="h-3 w-32 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
-        <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+        <div className="h-20 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
       </div>
 
       {/* Media URL */}
       <div className="space-y-3">
         <div className="h-3 w-24 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
-        <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+        <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
       </div>
 
       {/* Quick Presets */}
@@ -448,16 +448,16 @@ const InstantTestMediaShareSkeleton = () => {
         <div className="h-4 w-32 bg-slate-200 dark:bg-slate-700 rounded mb-3 animate-pulse" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-28 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+            <div key={i} className="h-28 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
           ))}
         </div>
       </div>
 
       {/* Send Button */}
-      <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-xl  animate-pulse" />
+      <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-none  animate-pulse" />
 
       {/* Last Sent */}
-      <div className="h-12 bg-emerald-50/50 dark:bg-emerald-950/30 rounded-xl animate-pulse" />
+      <div className="h-12 bg-emerald-50/50 dark:bg-emerald-950/30 rounded-none animate-pulse" />
     </div>
   );
 };
@@ -605,9 +605,9 @@ export const InstantTestSong = ({ overlayToken, user }) => {
   };
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-4">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-4">
       <div className="flex items-center gap-3">
-        <div className="p-3 w-11 h-11 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg flex-shrink-0">
+        <div className="p-3 w-11 h-11 bg-blue-600 rounded-none flex items-center justify-center text-white shadow-lg flex-shrink-0">
           <Music size={20} />
         </div>
         <div>
@@ -625,7 +625,7 @@ export const InstantTestSong = ({ overlayToken, user }) => {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           placeholder="Judul lagu atau nama artis..."
-          className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-blue-400 transition-all"
+          className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none px-4 py-3 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-blue-400 transition-all"
         />
         <button
           onClick={handleSearch}
@@ -642,7 +642,7 @@ export const InstantTestSong = ({ overlayToken, user }) => {
           dark:hover:[box-shadow:0_0_0_#94a3b8]
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
-          cursor-pointer active:scale-[0.99] w-14 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-xl disabled:opacity-50 transition-all flex-shrink-0"
+          cursor-pointer active:scale-[0.99] w-14 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-none disabled:opacity-50 transition-all flex-shrink-0"
         >
           {searching ? <Loader2 className="animate-spin" size={18} /> : <Search size={18} />}
         </button>
@@ -668,7 +668,7 @@ export const InstantTestSong = ({ overlayToken, user }) => {
                 dark:hover:[box-shadow:0_0_0_#94a3b8]
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
-              flex gap-3 p-3 items-center bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-300 hover:border-blue-400 cursor-pointer transition-all active:scale-[0.99]"
+              flex gap-3 p-3 items-center bg-slate-50 dark:bg-slate-800 rounded-none border border-slate-200 dark:border-slate-300 hover:border-blue-400 cursor-pointer transition-all active:scale-[0.99]"
             >
               <img src={track.artworkUrl} alt="" className="w-12 h-12 rounded-lg object-cover flex-shrink-0" />
               <div className="flex-1 min-w-0">
@@ -691,17 +691,17 @@ export const InstantTestSong = ({ overlayToken, user }) => {
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96 }}
-            className="bg-slate-50 p-3 dark:bg-slate-800 rounded-xl border border-blue-200 dark:border-blue-800 overflow-hidden"
+            className="bg-slate-50 p-3 dark:bg-slate-800 rounded-none border border-blue-200 dark:border-blue-800 overflow-hidden"
           >
             <div className="relative flex items-center gap-3 p-3">
               <div className="relative flex-shrink-0">
                 <img
                   src={selected.artworkUrl || '/default-cover.png'}
                   alt={selected.title}
-                  className={`w-14 h-14 rounded-xl object-cover transition-all ${isPlaying ? 'ring-2 ring-blue-400 ring-offset-2' : ''}`}
+                  className={`w-14 h-14 rounded-none object-cover transition-all ${isPlaying ? 'ring-2 ring-blue-400 ring-offset-2' : ''}`}
                 />
                 {isPlaying && (
-                  <div className="absolute inset-0 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                  <div className="absolute inset-0 rounded-none bg-blue-500/10 flex items-center justify-center">
                     <div className="flex items-end gap-[2px] h-4">
                       {[1, 2, 3].map(i => (
                         <div key={i} className="w-[3px] bg-blue-500 rounded-full animate-bounce"
@@ -768,7 +768,7 @@ export const InstantTestSong = ({ overlayToken, user }) => {
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer active:scale-[0.99] w-full py-3  md:py-3.5 bg-slate-900/70 dark:bg-slate-700 hover:brightness-90 text-white rounded-xl font-black text-sm transition-all disabled:opacity-70 flex items-center justify-center gap-2"
+              cursor-pointer active:scale-[0.99] w-full py-3  md:py-3.5 bg-slate-900/70 dark:bg-slate-700 hover:brightness-90 text-white rounded-none font-black text-sm transition-all disabled:opacity-70 flex items-center justify-center gap-2"
             >
             {sending ? <><Loader2 size={16} className="animate-spin" /> Mengirim...</> : <><Send size={16} /> Kirim Test ke Overlay</>}
           </button>
@@ -840,9 +840,9 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
   ];
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
       <div className="flex items-center gap-3">
-        <div className="bg-blue-600 p-3 rounded-xl  text-white shadow-lg">
+        <div className="bg-blue-600 p-3 rounded-none  text-white shadow-lg">
           <Zap size={20} />
         </div>
         <div>
@@ -868,7 +868,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
         active:translate-y-[2px] active:translate-x-[2px]
         active:[box-shadow:none]
         active:bg-slate-300 dark:active:bg-slate-800
-        cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+        cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
         {isSending ? (
           <><RefreshCw size={18} className="animate-spin" /> Mengirim...</>
         ) : (
@@ -877,7 +877,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
       </button>
       </div>
 
-      <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
+      <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-none border border-blue-200 dark:border-blue-800">
         <div className='w-[85%]'>
           <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
             Link OBS Alert
@@ -903,7 +903,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
+            cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
             Salin
           </button>
         </div>
@@ -913,7 +913,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
         <motion.div 
           initial={{ opacity: 0, y: 4 }} 
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-3 text-xs text-white dark:text-white font-bold bg-emerald-50 dark:bg-emerald-950/40 rounded-xl px-4 py-3 border border-emerald-100 dark:border-emerald-900"
+          className="flex items-center gap-3 text-xs text-white dark:text-white font-bold bg-emerald-50 dark:bg-emerald-950/40 rounded-none px-4 py-3 border border-emerald-100 dark:border-emerald-900"
         >
           <CheckCircle2 size={14} /> Test terakhir dikirim: {lastSent.toLocaleTimeString('id-ID')}
         </motion.div>
@@ -978,9 +978,9 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
   const updateForm = (field, value) => setFormData(prev => ({ ...prev, [field]: value }));
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
       <div className="flex items-center gap-3 pb-[3px] mb-6">
-        <div className="bg-blue-600 p-3 rounded-xl  text-white shadow-lg">
+        <div className="bg-blue-600 p-3 rounded-none  text-white shadow-lg">
           <Video size={20} />
         </div>
         <div>
@@ -1004,7 +1004,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer hover:brightness-90 w-full py-4 hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white rounded-xl  font-black text-sm active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3">
+          cursor-pointer hover:brightness-90 w-full py-4 hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white rounded-none  font-black text-sm active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3">
           {isSending ? (
             <><div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" /><span>Mengirim...</span></>
           ) : (
@@ -1013,7 +1013,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
         </button>
       </div>
 
-      <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
+      <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-none border border-blue-200 dark:border-blue-800">
         <div className='w-[85%]'>
           <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
             Link OBS Mediashare
@@ -1039,7 +1039,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
+            cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
             Salin
           </button>
         </div>
@@ -1047,7 +1047,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
 
       {lastSent && (
         <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-3 text-xs text-white dark:text-white font-bold bg-emerald-50 dark:bg-emerald-950/40 rounded-xl px-4 py-3 border border-emerald-100 dark:border-emerald-900">
+          className="flex items-center gap-3 text-xs text-white dark:text-white font-bold bg-emerald-50 dark:bg-emerald-950/40 rounded-none px-4 py-3 border border-emerald-100 dark:border-emerald-900">
           <CheckCircle2 size={14} /> MediaShare berhasil dikirim: {lastSent.toLocaleTimeString('id-ID')}
         </motion.div>
       )}
@@ -1083,7 +1083,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
           className="fixed inset-0 bg-black/70 backdrop-blur-md z-[300] flex items-center justify-center p-4"
           onClick={onClose}>
           <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }}
-            className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-8 text-center max-w-sm w-full"
+            className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-8 text-center max-w-sm w-full"
             onClick={e => e.stopPropagation()}>
             <p className="text-red-500 text-4xl mb-4">⚠️</p>
             <p className="font-black text-xl">Gagal memuat profil</p>
@@ -1100,7 +1100,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-            mt-6 px-6 py-3 bg-slate-900/70 text-white rounded-xl font-bold">Tutup</button>
+            mt-6 px-6 py-3 bg-slate-900/70 text-white rounded-none font-bold">Tutup</button>
           </motion.div>
         </motion.div>
       </AnimatePresence>,
@@ -1117,11 +1117,11 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0 }}
-          className="z-[999999] mt-auto md:mt-0 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  min-h-[60vh] max-h-[90vh] pb-4 md:h-max overflow-y-auto max-w-5xl w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 relative"
+          className="z-[999999] mt-auto md:mt-0 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  min-h-[60vh] max-h-[90vh] pb-4 md:h-max overflow-y-auto max-w-5xl w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 relative"
           onClick={e => e.stopPropagation()}
         >
           <div className="h-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 relative">
-            <button onClick={onClose} className="absolute top-6 md:top-4 right-4 z-10 w-9 h-9 bg-slate-100/20 hover:bg-slate-100/30 rounded-xl  flex items-center justify-center text-white cursor-pointer active:scale-[0.98] transition-all">
+            <button onClick={onClose} className="absolute top-6 md:top-4 right-4 z-10 w-9 h-9 bg-slate-100/20 hover:bg-slate-100/30 rounded-none  flex items-center justify-center text-white cursor-pointer active:scale-[0.98] transition-all">
               <X size={18} className='text-white' />
             </button>
           </div>
@@ -1129,8 +1129,8 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
           <div className="flex flex-col md:flex-row">
             <div className="md:w-[40%] p-6 md:p-8 md:border-r border-slate-50 dark:border-slate-800/50 flex flex-col justify-between">
               <div className="relative mt-0 md:mt-0 mb-4">
-                <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  ml-[-5px] mb-4 shadow-xl inline-block">
-                  <div className="w-24 h-24 md:w-28 md:h-28 rounded-xl  bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-4xl font-black text-blue-600 border-4 border-white dark:border-slate-900 overflow-hidden">
+                <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  ml-[-5px] mb-4 shadow-xl inline-block">
+                  <div className="w-24 h-24 md:w-28 md:h-28 rounded-none  bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-4xl font-black text-blue-600 border-4 border-white dark:border-slate-900 overflow-hidden">
                     {streamer?.profilePicture ? (
                       <img src={streamer.profilePicture} alt={username} className="w-full h-full object-cover" />
                     ) : username?.charAt(0).toUpperCase()}
@@ -1138,8 +1138,8 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
                 </div>
                 <h2 className="text-2xl font-black text-slate-800 dark:text-white flex items-center gap-3">
                   {streamer?.fullName || username}
-                  <div className="w-4 h-4 bg-blue-500 rounded-xl  flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 bg-white rounded-xl" />
+                  <div className="w-4 h-4 bg-blue-500 rounded-none  flex items-center justify-center">
+                    <div className="w-1.5 h-1.5 bg-white rounded-none" />
                   </div>
                 </h2>
                 <p className="text-blue-600 dark:text-blue-400 font-bold text-sm">@{username}</p>
@@ -1160,7 +1160,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
                     active:translate-y-[2px] cursor-pointer active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  w-full flex items-center justify-center gap-3 py-3 bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 rounded-xl font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-all border border-slate-200 dark:border-slate-700">
+                  w-full flex items-center justify-center gap-3 py-3 bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 rounded-none font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-all border border-slate-200 dark:border-slate-700">
                     {copied ? <><CheckCircle2 size={16} /> Tersalin!</> : <><Copy size={16} /> Salin Link Profile</>}
                   </button>
                   <button className="
@@ -1175,7 +1175,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  w-full py-3 bg-blue-600 cursor-pointer text-white rounded-xl  font-black text-sm shadow-lg shadow-blue-100 dark:shadow-none hover:bg-blue-700 transition-all flex items-center justify-center gap-3">
+                  w-full py-3 bg-blue-600 cursor-pointer text-white rounded-none  font-black text-sm shadow-lg shadow-blue-100 dark:shadow-none hover:bg-blue-700 transition-all flex items-center justify-center gap-3">
                     <Heart size={16} /> Follow
                   </button>
                 </div>
@@ -1196,25 +1196,25 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
                   <div className="flex flex-wrap gap-3">
                     {streamer.instagram && (
                       <a href={`https://instagram.com/${streamer.instagram.replace('@','')}`} target="_blank" rel="noreferrer"
-                        className="flex items-center gap-3 px-4 py-3 bg-pink-50 dark:bg-pink-600 text-white rounded-xl  text-sm font-medium hover:bg-pink-700 active:scale-[0.98]">
+                        className="flex items-center gap-3 px-4 py-3 bg-pink-50 dark:bg-pink-600 text-white rounded-none  text-sm font-medium hover:bg-pink-700 active:scale-[0.98]">
                         📷 Instagram
                       </a>
                     )}
                     {streamer.facebook && (
                       <a href={streamer.facebook.startsWith('http') ? streamer.facebook : `https://facebook.com/${streamer.facebook}`} target="_blank" rel="noreferrer"
-                        className="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-600 text-white rounded-xl  text-sm font-medium hover:bg-blue-700 active:scale-[0.98]">
+                        className="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-600 text-white rounded-none  text-sm font-medium hover:bg-blue-700 active:scale-[0.98]">
                         👍 Facebook
                       </a>
                     )}
                     {streamer.youtube && (
                       <a href={streamer.youtube} target="_blank" rel="noreferrer"
-                        className="flex items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-600 text-white rounded-xl  text-sm font-medium hover:bg-red-700 active:scale-[0.98]">
+                        className="flex items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-600 text-white rounded-none  text-sm font-medium hover:bg-red-700 active:scale-[0.98]">
                         ▶ YouTube
                       </a>
                     )}
                     {streamer.twitter && (
                       <a href={`https://twitter.com/${streamer.twitter.replace('@','')}`} target="_blank" rel="noreferrer"
-                        className="flex items-center gap-3 px-4 py-3 bg-sky-50 dark:bg-emerald-600 text-white rounded-xl  text-sm font-medium hover:bg-emerald-700 active:scale-[0.98]">
+                        className="flex items-center gap-3 px-4 py-3 bg-sky-50 dark:bg-emerald-600 text-white rounded-none  text-sm font-medium hover:bg-emerald-700 active:scale-[0.98]">
                         𝕏 Twitter
                       </a>
                     )}
@@ -1239,7 +1239,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
               active:[box-shadow:none]
               cursor-pointer
               active:bg-slate-300 dark:active:bg-slate-800
-                  flex items-center justify-center gap-3 w-full py-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white rounded-xl  font-black text-sm shadow-xl shadow-blue-100 dark:shadow-blue-900/20 hover:brightness-110 transition-all active:scale-[0.98]">
+                  flex items-center justify-center gap-3 w-full py-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white rounded-none  font-black text-sm shadow-xl shadow-blue-100 dark:shadow-blue-900/20 hover:brightness-110 transition-all active:scale-[0.98]">
                   <Heart size={16} fill="white" /> Dukung @{username}
                 </a>
               </div>
@@ -1289,7 +1289,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
   ];
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
       <SectionHeader icon={<ShieldCheck size={20} />} title="Filter Kata Terlarang" color="bg-red-500" />
       <div className="space-y-3">
         {/* <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Aksi saat kata terlarang terdeteksi</label> */}
@@ -1310,7 +1310,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800 
-              cursor-pointer active:scale-[0.99] text-left p-4 rounded-xl transition-all space-y-1.5 ${localAction === opt.id ? opt.active + ' shadow-md' : 'border-slate-100 dark:border-slate-300 bg-slate-50 dark:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600'}`}>
+              cursor-pointer active:scale-[0.99] text-left p-4 rounded-none transition-all space-y-1.5 ${localAction === opt.id ? opt.active + ' shadow-md' : 'border-slate-100 dark:border-slate-300 bg-slate-50 dark:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600'}`}>
               <div className="flex items-center gap-3">
                 <span className="text-xl">{opt.emoji}</span>
                 <span className="font-black text-sm text-slate-700 dark:text-slate-200">{opt.title}</span>
@@ -1341,13 +1341,13 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
             placeholder="Ketik kata lalu tekan Enter..."
             // className="flex-1"
           />
-          <button onClick={add} className="md:w-max w-max mt-1 md:mt-0 cursor-pointer active:scale-[0.99] px-6 py-3 bg-red-500 hover:bg-red-600 text-white rounded-xl font-black text-sm transition-all flex items-center gap-3">
+          <button onClick={add} className="md:w-max w-max mt-1 md:mt-0 cursor-pointer active:scale-[0.99] px-6 py-3 bg-red-500 hover:bg-red-600 text-white rounded-none font-black text-sm transition-all flex items-center gap-3">
             <Plus size={16} /> Tambah
           </button>
         </div>
         {isLoading ? <div className="text-slate-400 text-sm font-bold animate-pulse">Memuat...</div>
           : words.length === 0
-            ? <div className="rounded-xl  border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center text-slate-400">
+            ? <div className="rounded-none  border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center text-slate-400">
                 <p className="text-2xl mb-2">🚫</p>
                 <p className="font-black text-sm">Belum ada kata terlarang</p>
               </div>
@@ -1366,7 +1366,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                  w-full md:w-max flex justify-center md:justify-start items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl text-sm font-black border border-red-100 dark:border-slate-300">
+                  w-full md:w-max flex justify-center md:justify-start items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-none text-sm font-black border border-red-100 dark:border-slate-300">
                     {word}
                     <button onClick={() => remove(word)} className="cursor-pointer hover:text-slate-800 dark:hover:text-red-300 transition-colors"><Trash2 size={12} /></button>
                   </span>
@@ -1387,7 +1387,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">          
+          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">          
           <Save size={18} className='relative top-[-1px]' />
           {saveSettingsMutation.isPending ? (
             <><RefreshCw size={18} className="animate-spin" /> Menyimpan...</>
@@ -1420,18 +1420,18 @@ const MilestonesEditor = () => {
   const upd    = (i, key, val) => setLocal(list.map((m, idx) => idx === i ? { ...m, [key]: val } : m));
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
       <SectionHeader icon={<TrendingUp size={20} />} title="Milestones" color="bg-green-500" />
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan progress target dukungan di halaman publik kamu.</p>
       {isLoading ? <div className="text-slate-400 text-sm font-bold animate-pulse">Memuat...</div> : (
         <div className="space-y-3">
           {list.length === 0 && (
-            <div className="rounded-xl  border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center text-slate-400">
+            <div className="rounded-none  border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center text-slate-400">
               <p className="text-2xl mb-2">🎯</p><p className="font-black text-sm">Belum ada milestone</p>
             </div>
           )}
           {list.map((m, i) => (
-            <div key={i} className="flex gap-3 items-end bg-slate-50 dark:bg-slate-800 rounded-xl p-4 border border-slate-100 dark:border-slate-700">
+            <div key={i} className="flex gap-3 items-end bg-slate-50 dark:bg-slate-800 rounded-none p-4 border border-slate-100 dark:border-slate-700">
               <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
                 {[['Judul Milestone', 'title', m.title, 'text', 'contoh: Beli mic baru!'], ['Target (Rp)', 'targetAmount', m.targetAmount, 'number', '']].map(([lbl, key, val, type, ph]) => (
                   <InputField
@@ -1447,12 +1447,12 @@ const MilestonesEditor = () => {
               <button onClick={() => remove(i)} className="cursor-pointer active:scale-[0.99] text-red-400 hover:text-red-600 p-2 flex-shrink-0"><Trash2 size={16} /></button>
             </div>
           ))}
-          <button onClick={add} className="cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-green-200 dark:border-green-900 text-green-600 dark:text-green-400 rounded-xl font-black text-sm hover:border-green-400 hover:bg-green-50 dark:hover:bg-green-950/30 transition-all flex items-center justify-center gap-3">
+          <button onClick={add} className="cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-green-200 dark:border-green-900 text-green-600 dark:text-green-400 rounded-none font-black text-sm hover:border-green-400 hover:bg-green-50 dark:hover:bg-green-950/30 transition-all flex items-center justify-center gap-3">
             <Plus size={16} /> Tambah Milestone
           </button>
           {list.length > 0 && (
             <button onClick={() => mutation.mutate(list)} disabled={mutation.isPending}
-              className="cursor-pointer active:scale-[0.99] w-full py-3 md:py-4 bg-green-600 hover:bg-green-700 text-white rounded-xl font-black text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-70">
+              className="cursor-pointer active:scale-[0.99] w-full py-3 md:py-4 bg-green-600 hover:bg-green-700 text-white rounded-none font-black text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-70">
               <Save size={16} /> {mutation.isPending ? 'Menyimpan...' : 'Simpan Milestones'}
             </button>
           )}
@@ -1539,7 +1539,7 @@ const SoundPicker = ({ value, onChange, label = 'Pilih Suara' }) => {
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer uppercase active:scale-[0.99] text-left px-4 py-4 rounded-xl font-black text-xs transition-all flex-1 ${
+              cursor-pointer uppercase active:scale-[0.99] text-left px-4 py-4 rounded-none font-black text-xs transition-all flex-1 ${
               mode === m.id ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -1552,7 +1552,7 @@ const SoundPicker = ({ value, onChange, label = 'Pilih Suara' }) => {
       {mode === 'preset' && (
         <div className="grid grid-cols-2 md:grid-cols-4 md:gap-3 gap-2">
           <button onClick={() => { onChange(''); setPlaying(null); }}
-            className={`cursor-pointer uppercase active:scale-[0.99] flex items-center gap-1.5 p-3 rounded-xl border-2 font-black text-xs transition-all ${
+            className={`cursor-pointer uppercase active:scale-[0.99] flex items-center gap-1.5 p-3 rounded-none border-2 font-black text-xs transition-all ${
               !value ? 'border-slate-600 bg-slate-800 text-white' : 'border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400'
             }`}>
             <span className="text-lg">🔇</span> Tanpa Suara
@@ -1561,7 +1561,7 @@ const SoundPicker = ({ value, onChange, label = 'Pilih Suara' }) => {
           {SOUND_PRESETS.map(preset => (
             <button key={preset.url}
               onClick={() => { playPreview(preset.url); onChange(preset.url); }}
-              className={`cursor-pointer active:scale-[0.99] flex items-center gap-1.5 p-3 rounded-xl border-2 font-black text-xs transition-all ${
+              className={`cursor-pointer active:scale-[0.99] flex items-center gap-1.5 p-3 rounded-none border-2 font-black text-xs transition-all ${
                 value === preset.url ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700' : 'border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400'
               }`}>
               <span className="text-lg">{preset.label.split(' ')[1]}</span>
@@ -1573,7 +1573,7 @@ const SoundPicker = ({ value, onChange, label = 'Pilih Suara' }) => {
 
       {/* Upload MP3 */}
       {mode === 'upload' && (
-        <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl  p-6 text-center">
+        <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-none  p-6 text-center">
           <input
             type="file"
             accept="audio/*"
@@ -1594,10 +1594,10 @@ const SoundPicker = ({ value, onChange, label = 'Pilih Suara' }) => {
 
       {/* Preview Suara Saat Ini */}
       {value && (
-        <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800 rounded-xl  p-4 border border-slate-200 dark:border-slate-700">
+        <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800 rounded-none  p-4 border border-slate-200 dark:border-slate-700">
           <button
             onClick={() => playPreview(value)}
-            className="cursor-pointer active:scale-[0.98] w-9 h-9 bg-blue-600 rounded-xl  flex items-center justify-center text-white flex-shrink-0"
+            className="cursor-pointer active:scale-[0.98] w-9 h-9 bg-blue-600 rounded-none  flex items-center justify-center text-white flex-shrink-0"
           >
             {playing === value ? <Pause size={18} /> : <Play size={18} />}
           </button>
@@ -1627,21 +1627,21 @@ const QrCodeCard = ({ username }) => {
   const [copied, setCopied] = useState(false);
   const copy = () => { navigator.clipboard.writeText(donateUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan QR ini di stream / sosmed. Scan langsung ke halaman dukungan kamu.</p>
       <div className="flex flex-col items-start gap-3">
-        <div className="p-4 bg-white rounded-xl border-4 border-slate-900 shadow-xl inline-block">
+        <div className="p-4 bg-white rounded-none border-4 border-slate-900 shadow-xl inline-block">
           <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(donateUrl)}&color=0f172a&bgcolor=ffffff&format=svg&margin=0`} alt="QR Code" width={200} height={200} />
         </div>
         <p className="font-black text-slate-700 dark:text-slate-300 text-sm">{donateUrl}</p>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <button onClick={copy} className={`cursor-pointer active:scale-[0.99] flex items-center justify-center gap-3 py-3 md:py-4 rounded-xl  font-black text-sm transition-all ${copied ? 'bg-green-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'}`}>
+        <button onClick={copy} className={`cursor-pointer active:scale-[0.99] flex items-center justify-center gap-3 py-3 md:py-4 rounded-none  font-black text-sm transition-all ${copied ? 'bg-green-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'}`}>
           {copied ? <><CheckCircle2 size={16} /> Tersalin!</> : <><Copy size={16} /> Salin URL</>}
         </button>
         <a href={`https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(donateUrl)}&color=0f172a&format=png`}
           download={`qr-dukungan-${username}.png`} target="_blank" rel="noreferrer"
-          className="cursor-pointer active:scale-[0.99] flex items-center justify-center gap-3 py-3 md:py-4 rounded-xl  font-black text-sm bg-slate-900/70 dark:bg-slate-700 text-white hover:bg-slate-800 dark:hover:bg-slate-600 transition-all">
+          className="cursor-pointer active:scale-[0.99] flex items-center justify-center gap-3 py-3 md:py-4 rounded-none  font-black text-sm bg-slate-900/70 dark:bg-slate-700 text-white hover:bg-slate-800 dark:hover:bg-slate-600 transition-all">
           ↓ Download QR
         </a>
       </div>
@@ -1656,16 +1656,16 @@ const LeaderboardCard = ({ stats }) => {
   if (!topDonors.length) return null;
   const medals = ['🥇', '🥈', '🥉'];
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  pb-1.5 shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  pb-1.5 shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
       <div className="px-4 md:px-6 py-5 dark:border-slate-800 flex items-center gap-3">
-        <div className="w-9 h-9 bg-amber-500 rounded-xl flex items-center justify-center text-lg">🏆</div>
+        <div className="w-9 h-9 bg-amber-500 rounded-none flex items-center justify-center text-lg">🏆</div>
         <div><p className="font-black text-slate-800 dark:text-slate-100">Leaderboard Donor</p><p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium">Semua waktu</p></div>
       </div>
       <div className="py-0 md:px-2 space-y-3">
         {topDonors.slice(0, 3).map((donor, i) => (
           <motion.div key={donor.name} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}
             className={`flex items-center gap-3 p-4 dark:border-slate-100/10 border-t border-slate-200 dark:text-white text-black`}>
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg flex-shrink-0 ${i < 3 ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-400'}`}>
+            <div className={`w-10 h-10 rounded-none flex items-center justify-center font-black text-lg flex-shrink-0 ${i < 3 ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-400'}`}>
               {i < 3 ? medals[i] : `#${i + 1}`}
             </div>
             <div className="flex-1 min-w-0">
@@ -1710,13 +1710,13 @@ const AdminWithdrawalPage = () => {
       <AnimatePresence>
           {showApproveModal && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed z-[99999] inset-0 bg-black/70 h-screen backdrop-blur-md z-[200] flex items-center justify-center p-4" onClick={() => setShowApproveModal(false)}>
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl max-w-md w-full p-8 text-center border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
-                <div className="w-20 h-20 mx-auto mb-6 bg-green-100 dark:bg-green-950/40 rounded-xl flex items-center justify-center text-5xl">✅</div>
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none max-w-md w-full p-8 text-center border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
+                <div className="w-20 h-20 mx-auto mb-6 bg-green-100 dark:bg-green-950/40 rounded-none flex items-center justify-center text-5xl">✅</div>
                 <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Konfirmasi Approve</h3>
                 <p className="text-slate-600 dark:text-slate-400 mb-8">Apakah Anda yakin sudah mentransfer dana ke streamer ini?</p>
                 <div className="flex gap-3">
-                  <button onClick={() => setShowApproveModal(false)} className="cursor-pointer flex-1 py-3 md:py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-black rounded-xl ">Batal</button>
-                  <button onClick={() => updateMutation.mutate({ id: selectedId, status: 'COMPLETED' })} disabled={updateMutation.isPending} className="cursor-pointer flex-1 py-3 md:py-4 bg-green-600 hover:bg-green-700 text-white font-black rounded-xl transition-all disabled:opacity-70">
+                  <button onClick={() => setShowApproveModal(false)} className="cursor-pointer flex-1 py-3 md:py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-black rounded-none ">Batal</button>
+                  <button onClick={() => updateMutation.mutate({ id: selectedId, status: 'COMPLETED' })} disabled={updateMutation.isPending} className="cursor-pointer flex-1 py-3 md:py-4 bg-green-600 hover:bg-green-700 text-white font-black rounded-none transition-all disabled:opacity-70">
                     {updateMutation.isPending ? 'Memproses...' : 'Ya, Sudah Transfer'}
                   </button>
                 </div>
@@ -1727,13 +1727,13 @@ const AdminWithdrawalPage = () => {
         <AnimatePresence>
           {showRejectModal && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/70 backdrop-blur-md z-[200] flex items-center justify-center p-4" onClick={() => setShowRejectModal(false)}>
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl max-w-md w-full p-8 border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none max-w-md w-full p-8 border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
                 <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2 text-center">Tolak Penarikan</h3>
                 <p className="text-slate-600 dark:text-slate-400 text-center mb-6">Berikan alasan penolakan (opsional)</p>
-                <textarea value={rejectNote} onChange={e => setRejectNote(e.target.value)} placeholder="Contoh: Rekening tidak valid..." className="w-full h-32 p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl  focus:border-red-400 outline-none resize-y font-medium" />
+                <textarea value={rejectNote} onChange={e => setRejectNote(e.target.value)} placeholder="Contoh: Rekening tidak valid..." className="w-full h-32 p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-none  focus:border-red-400 outline-none resize-y font-medium" />
                 <div className="flex gap-3 mt-6">
-                  <button onClick={() => setShowRejectModal(false)} className="cursor-pointer flex-1 py-3 md:py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-black rounded-xl">Batal</button>
-                  <button onClick={() => updateMutation.mutate({ id: selectedId, status: 'FAILED', note: rejectNote || 'Ditolak oleh admin' })} disabled={updateMutation.isPending} className="cursor-pointer flex-1 py-3 md:py-4 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl  transition-all disabled:opacity-70">
+                  <button onClick={() => setShowRejectModal(false)} className="cursor-pointer flex-1 py-3 md:py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-black rounded-none">Batal</button>
+                  <button onClick={() => updateMutation.mutate({ id: selectedId, status: 'FAILED', note: rejectNote || 'Ditolak oleh admin' })} disabled={updateMutation.isPending} className="cursor-pointer flex-1 py-3 md:py-4 bg-red-600 hover:bg-red-700 text-white font-black rounded-none  transition-all disabled:opacity-70">
                     {updateMutation.isPending ? 'Memproses...' : 'Konfirmasi Tolak'}
                   </button>
                 </div>
@@ -1741,14 +1741,14 @@ const AdminWithdrawalPage = () => {
             </motion.div>
           )}
         </AnimatePresence>
-      <div className="bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 from-blue-700 to-indigo-800  rounded-xl p-4 md:p-6 text-white">
+      <div className="bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 from-blue-700 to-indigo-800  rounded-none p-4 md:p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-blue-300 dark:text-slate-400 text-xs font-black uppercase tracking-widest mb-1">Super Admin</p>
             <h2 className="text-2xl font-black">Penarikan Dana</h2>
           </div>
           <div className="hidden md:flex items-center gap-3 text-blue-200 dark:text-slate-400 text-xs font-bold">
-            <span className="w-2 h-2 bg-green-400 rounded-xl  animate-pulse" /> Auto 30s
+            <span className="w-2 h-2 bg-green-400 rounded-none  animate-pulse" /> Auto 30s
             <button onClick={() => refetch()} disabled={isFetching} className="ml-1 hover:text-white transition-colors disabled:opacity-50">
               <RefreshCw size={14} className={isFetching ? 'animate-spin' : ''} />
             </button>
@@ -1758,21 +1758,21 @@ const AdminWithdrawalPage = () => {
       <div className="flex px-4 md:px-0 gap-3 flex-wrap">
         {[{ val: 'PENDING', label: '⏳ Pending' }, { val: 'COMPLETED', label: '✅ Selesai' }, { val: 'FAILED', label: '❌ Ditolak' }, { val: '', label: '📋 Semua' }].map(f => (
           <button key={f.val} onClick={() => setStatusFilter(f.val)}
-            className={`cursor-pointer active:scale-[0.98] px-4 py-3 rounded-xl font-black text-sm transition-all ${statusFilter === f.val ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border border-slate-100 dark:border-slate-700'}`}>
+            className={`cursor-pointer active:scale-[0.98] px-4 py-3 rounded-none font-black text-sm transition-all ${statusFilter === f.val ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border border-slate-100 dark:border-slate-700'}`}>
             {f.label}
           </button>
         ))}
       </div>
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm w-[91vw] mx-auto md:w-full rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm w-[91vw] mx-auto md:w-full rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
         <div className="hidden md:flex items-center justify-between px-4 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
           <div>
             <p className="text-xs font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{statusFilter ? `Request ${statusFilter}` : 'Semua Request'}</p>
             <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">{pagination.total || 0} total</p>
           </div>
-          {/* <span className="px-4 py-3 bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl  text-[11px] font-black uppercase tracking-widest">Super Admin Only</span> */}
+          {/* <span className="px-4 py-3 bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-none  text-[11px] font-black uppercase tracking-widest">Super Admin Only</span> */}
         </div>
         {isLoading
-          ? <div className="flex items-center justify-center py-30 text-slate-400 font-bold gap-3"><div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-xl animate-spin" />Memuat data...</div>
+          ? <div className="flex items-center justify-center py-30 text-slate-400 font-bold gap-3"><div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-none animate-spin" />Memuat data...</div>
           : withdrawals.length === 0
             ? <div className="py-16 text-center text-slate-400"><p className="text-4xl mb-3">📭</p><p className="font-black text-slate-400">Tidak ada request</p></div>
             : (
@@ -1791,15 +1791,15 @@ const AdminWithdrawalPage = () => {
                         <td className="px-6 py-5"><p className="font-bold text-slate-600 dark:text-slate-300 text-sm">{wd.paymentMethod || 'BANK'}</p></td>
                         <td className="px-6 py-5"><p className="font-mono font-bold text-slate-700 dark:text-slate-200 text-sm">{wd.accountNumber}</p></td>
                         <td className="px-6 py-5">
-                          <span className={`inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-[11px] font-black ${wd.status === 'COMPLETED' ? 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400' : wd.status === 'FAILED' ? 'bg-red-100 dark:bg-red-950/40 text-red-500 dark:text-red-400' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'}`}>{wd.status}</span>
+                          <span className={`inline-flex items-center gap-1.5 px-3 py-3 rounded-none text-[11px] font-black ${wd.status === 'COMPLETED' ? 'bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400' : wd.status === 'FAILED' ? 'bg-red-100 dark:bg-red-950/40 text-red-500 dark:text-red-400' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'}`}>{wd.status}</span>
                         </td>
                         <td className="px-6 py-5"><p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium whitespace-nowrap">{formatDate(wd.createdAt)}</p></td>
                           {statusFilter === 'PENDING' && (
                           <td className="px-6 py-5">
                             {wd.status === 'PENDING' && (
                             <div className="flex gap-3">
-                              <button onClick={() => { setSelectedId(wd._id); setShowApproveModal(true); }} className="cursor-pointer px-2.5 py-3 bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400 rounded-xl text-sm font-black hover:bg-green-200 transition-all flex items-center"><Check size={18} /></button>
-                              <button onClick={() => { setSelectedId(wd._id); setRejectNote(''); setShowRejectModal(true); }} className="cursor-pointer px-2.5 py-3 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 rounded-xl  text-sm font-black hover:bg-red-100 transition-all"><X size={18} /></button>
+                              <button onClick={() => { setSelectedId(wd._id); setShowApproveModal(true); }} className="cursor-pointer px-2.5 py-3 bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400 rounded-none text-sm font-black hover:bg-green-200 transition-all flex items-center"><Check size={18} /></button>
+                              <button onClick={() => { setSelectedId(wd._id); setRejectNote(''); setShowRejectModal(true); }} className="cursor-pointer px-2.5 py-3 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 rounded-none  text-sm font-black hover:bg-red-100 transition-all"><X size={18} /></button>
                             </div>
                           )}
                         </td>
@@ -1820,10 +1820,10 @@ const AdminWithdrawalPage = () => {
 
 const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-8 animate-pulse">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-8 animate-pulse">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-xl" />
+        <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none" />
         <div className="h-7 w-64 bg-slate-200 dark:bg-slate-700 rounded" />
       </div>
 
@@ -1837,15 +1837,15 @@ const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
               {/* Durasi Dasar */}
               <div>
                 <div className="h-3 w-40 bg-slate-200 dark:bg-slate-700 rounded mb-2" />
-                <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl " />
+                <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none " />
               </div>
 
               {/* Tambahan */}
               <div>
                 <div className="h-3 w-36 bg-slate-200 dark:bg-slate-700 rounded mb-2" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl " />
-                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl " />
+                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none " />
+                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none " />
                 </div>
               </div>
             </div>
@@ -1861,15 +1861,15 @@ const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
               {/* Durasi Dasar */}
               <div>
                 <div className="h-3 w-40 bg-slate-200 dark:bg-slate-700 rounded mb-2" />
-                <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl " />
+                <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none " />
               </div>
 
               {/* Tambahan */}
               <div>
                 <div className="h-3 w-36 bg-slate-200 dark:bg-slate-700 rounded mb-2" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl " />
-                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl " />
+                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none " />
+                  <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none " />
                 </div>
               </div>
             </div>
@@ -1878,7 +1878,7 @@ const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
       </div>
 
       {/* Preview Kalkulasi */}
-      <div className="bg-slate-50 dark:bg-slate-800/70 p-5 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+      <div className="bg-slate-50 dark:bg-slate-800/70 p-5 rounded-none border border-dashed border-slate-200 dark:border-slate-700">
         <div className="h-4 w-40 bg-slate-200 dark:bg-slate-700 rounded mb-4" />
         <div className="space-y-3">
           {!mediaOnly && (
@@ -1897,14 +1897,14 @@ const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
       </div>
 
       {/* Save Button */}
-      <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-xl " />
+      <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-none " />
     </div>
   );
 };
 
 const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly = false, mediaOnly = false, activeSlot }) => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-5">
       <SectionHeader
         icon={<Timer size={18} />}
         title={mediaOnly ? 'Durasi Medshare' : alertOnly ? 'Durasi Alert' : 'Pengaturan Durasi'}
@@ -1982,7 +1982,7 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
       </div>
 
       {/* Preview kalkulasi */}
-        <div className={`${!mediaOnly ? 'hidden' : ''} bg-slate-50 dark:bg-slate-800/70 p-4 md:p-5 rounded-xl text-sm border border-dashed border-slate-200 dark:border-slate-700`}>
+        <div className={`${!mediaOnly ? 'hidden' : ''} bg-slate-50 dark:bg-slate-800/70 p-4 md:p-5 rounded-none text-sm border border-dashed border-slate-200 dark:border-slate-700`}>
           {/* <p className="font-black text-xs text-slate-400 mb-3">DURASI SAAT INI</p> */}
           <div className="space-y-3">
             {!mediaOnly && (
@@ -2023,7 +2023,7 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
         active:translate-y-[2px] active:translate-x-[2px]
         active:[box-shadow:none]
         active:bg-slate-300 dark:active:bg-slate-800
-        cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+        cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
         <Save size={18} className='relative top-[-1px]' />
         {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Durasi'}
       </button>
@@ -2045,13 +2045,13 @@ const MediaTriggersEditor = ({ triggers, onChange, saveSettingsMutation, setting
   return (
     <div className="space-y-3">
       {triggers.length === 0 && (
-        <div className="rounded-xl  bg-slate-50 dark:bg-slate-800 border border-dashed border-slate-200 dark:border-slate-700 px-5 py-6 text-center">
-          <div className="w-10 h-10 rounded-xl  bg-slate-100 dark:bg-slate-700 flex items-center justify-center mx-auto mb-3"><ImageIcon size={18} className="text-slate-400" /></div>
+        <div className="rounded-none  bg-slate-50 dark:bg-slate-800 border border-dashed border-slate-200 dark:border-slate-700 px-5 py-6 text-center">
+          <div className="w-10 h-10 rounded-none  bg-slate-100 dark:bg-slate-700 flex items-center justify-center mx-auto mb-3"><ImageIcon size={18} className="text-slate-400" /></div>
           <p className="text-sm font-black text-slate-400 dark:text-slate-400">Belum ada ketentuan media</p>
         </div>
       )}
       {triggers.map((t, i) => (
-        <div key={i} className="bg-slate-50 dark:bg-slate-800 rounded-xl  p-5 border border-slate-100 dark:border-slate-700 space-y-5">
+        <div key={i} className="bg-slate-50 dark:bg-slate-800 rounded-none  p-5 border border-slate-100 dark:border-slate-700 space-y-5">
           <div className="flex items-center justify-between">
             <span className="font-black text-slate-700 dark:text-slate-200 text-sm">{t.label || `Media Alert ${i + 1}`}</span>
             <button onClick={() => remove(i)} className="cursor-pointer active:scale-[0.99] text-red-400 hover:text-red-600 transition-colors p-1"><Trash2 size={15} /></button>
@@ -2067,7 +2067,7 @@ const MediaTriggersEditor = ({ triggers, onChange, saveSettingsMutation, setting
           <div className="grid grid-cols-3 gap-3">
             {mediaTypeOptions.map(opt => (
               <button key={opt.value} onClick={() => update(i, 'mediaType', opt.value)}
-                className={`cursor-pointer active:scale-[0.99] flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl  border-2 font-black text-xs transition-all ${t.mediaType === opt.value ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' : 'border-slate-100 dark:border-slate-700 text-slate-400 hover:border-slate-300 hover:bg-white dark:hover:bg-slate-700'}`}>
+                className={`cursor-pointer active:scale-[0.99] flex flex-col items-center gap-1.5 py-3 px-2 rounded-none  border-2 font-black text-xs transition-all ${t.mediaType === opt.value ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' : 'border-slate-100 dark:border-slate-700 text-slate-400 hover:border-slate-300 hover:bg-white dark:hover:bg-slate-700'}`}>
                 <span className='md:flex hidden'>
                   {opt.icon}
                 </span>
@@ -2078,7 +2078,7 @@ const MediaTriggersEditor = ({ triggers, onChange, saveSettingsMutation, setting
           </div>
         </div>
       ))}
-      <button onClick={add} className="cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-blue-200 dark:border-blue-900 text-blue-500 dark:text-blue-400 rounded-xl font-black text-sm hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-3">
+      <button onClick={add} className="cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-blue-200 dark:border-blue-900 text-blue-500 dark:text-blue-400 rounded-none font-black text-sm hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-3">
         <Plus size={16} /> Tambah Ketentuan Media Alert
       </button>
       <button onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })} disabled={saveSettingsMutation.isPending}
@@ -2095,7 +2095,7 @@ const MediaTriggersEditor = ({ triggers, onChange, saveSettingsMutation, setting
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-        cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+        cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
         <Save size={18} className='relative top-[-1px]' />
         {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Izin Media'}
       </button>
@@ -2447,7 +2447,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
         active:translate-y-[2px] active:translate-x-[2px]
         active:[box-shadow:none]
         cursor-pointer hover:brightness-90 w-full
-        text-white font-black rounded-xl  transition-all active:scale-[0.99]"
+        text-white font-black rounded-none  transition-all active:scale-[0.99]"
     >
       <div style={scanlineStyle} />
       {/* Header bar */}
@@ -2625,7 +2625,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           cursor-pointer hover:brightness-90 w-full
-          text-white font-black rounded-xl  transition-all active:scale-[0.99]'  
+          text-white font-black rounded-none  transition-all active:scale-[0.99]'  
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: 16, color: fg, fontWeight: 400,
@@ -2659,7 +2659,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           cursor-pointer hover:brightness-90 w-full
-          text-white font-black rounded-xl  transition-all active:scale-[0.99]'  
+          text-white font-black rounded-none  transition-all active:scale-[0.99]'  
     style={{
       fontFamily: "'Inter', sans-serif",
       padding: '14px 16px',
@@ -2834,15 +2834,15 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed w-[100%] right-0 inset-0 z-[999999999] bg-black flex flex-col">
           <div className="flex items-center justify-between py-3 md:py-4 bg-black/80 backdrop-blur-sm border-b border-white/10 flex-shrink-0">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 bg-red-500 rounded-xl  animate-pulse" />
+              <span className="w-2.5 h-2.5 bg-red-500 rounded-none  animate-pulse" />
               <span className="text-white font-black text-sm tracking-wide">LIVE PREVIEW</span>
-              <span className="px-2 py-0.5 bg-red-600 text-white text-[11px] font-black rounded-xl  tracking-widest">OBS SIMULATION</span>
+              <span className="px-2 py-0.5 bg-red-600 text-white text-[11px] font-black rounded-none  tracking-widest">OBS SIMULATION</span>
             </div>
             <div className="flex items-center gap-3">
-              <button onClick={triggerDemo} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs transition-all">
-                <span className="w-1.5 h-1.5 bg-red-400 rounded-xl  animate-pulse" /> Simulasi Dukungan
+              <button onClick={triggerDemo} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-none font-black text-xs transition-all">
+                <span className="w-1.5 h-1.5 bg-red-400 rounded-none  animate-pulse" /> Simulasi Dukungan
               </button>
-              <button onClick={() => handleFullScreen()} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl  font-black text-xs transition-all border border-white/10">
+              <button onClick={() => handleFullScreen()} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-white/10 hover:bg-white/20 text-white rounded-none  font-black text-xs transition-all border border-white/10">
                 ✕ Tutup
               </button>
             </div>
@@ -2900,7 +2900,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] flex items-center justify-center w-13 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-400 hover:border-blue-400 hover:text-blue-500 transition-all flex-shrink-0"
+          cursor-pointer active:scale-[0.99] flex items-center justify-center w-13 h-12 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-400 hover:border-blue-400 hover:text-blue-500 transition-all flex-shrink-0"
         >
           <PanelLeft size={18} />
         </button>
@@ -2923,7 +2923,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
                 dark:hover:[box-shadow:0_0_0_#94a3b8]
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
-                cursor-pointer flex-1 py-3 text-xs font-black rounded-xl transition-all 
+                cursor-pointer flex-1 py-3 text-xs font-black rounded-none transition-all 
               ${previewMode === tab.id ? 'bg-white/30 dark:bg-blue-600 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'bg-slate-900 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
             </button>
@@ -2931,7 +2931,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
         </div>
       </div>
 
-      <div className={`relative overflow-hidden rounded-xl ${previewMode === 'alert' ? '2xl:h-[40vh] h-[73.4vh]' : '2xl:h-[55vh] h-[73vh]'} w-full`} style={{ aspectRatio: '16/9' }}>
+      <div className={`relative overflow-hidden rounded-none ${previewMode === 'alert' ? '2xl:h-[40vh] h-[73.4vh]' : '2xl:h-[55vh] h-[73vh]'} w-full`} style={{ aspectRatio: '16/9' }}>
         <div className="absolute inset-0 flex items-center justify-center bg-white/30 dark:bg-slate-900/60">
         </div>
         <div className="relative inset-0 w-full pointer-events-none">
@@ -3096,14 +3096,14 @@ const HistoryPage = () => {
 
   return (
     <div className="space-y-5 pb-0">
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-0 shadow-xs md:border-none border border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-0 shadow-xs md:border-none border border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: 'Total Semua Waktu', value: statsLoading ? '...' : maskAmount(stats?.allTime?.total || 0), sub: `${stats?.allTime?.count || 0} dukungan`, color: 'bg-blue-600', icon: '❤️' },
           { label: 'Bulan Ini', value: statsLoading ? '...' : maskAmount(stats?.thisMonth?.total || 0), sub: `${stats?.thisMonth?.count || 0} dukungan`, color: 'bg-violet-500', icon: '📅' },
           { label: 'Hari Ini', value: statsLoading ? '...' : maskAmount(stats?.today?.total || 0), sub: `${stats?.today?.count || 0} dukungan`, color: 'bg-purple-500', icon: '⚡' },
           { label: 'Top Donatur', value: statsLoading ? '...' : (stats?.topDonors?.[0]?.name || '-'), sub: stats?.topDonors?.[0] ? maskAmount(stats.topDonors[0].totalAmount) : 'Belum ada', color: 'bg-amber-500', icon: '🏆' },
         ].map((card) => (
-          <div key={card.label} className={`${card.color} rounded-xl  p-4 md:p-6 text-white relative overflow-hidden`}>
+          <div key={card.label} className={`${card.color} rounded-none  p-4 md:p-6 text-white relative overflow-hidden`}>
             {/* <div className="absolute top-3 right-4 text-2xl opacity-20">{card.icon}</div> */}
             <p className="text-[11px] font-black uppercase tracking-widest opacity-70 mb-1">{card.label}</p>
             <p className="text-xl font-black leading-tight">{card.value}</p>
@@ -3114,7 +3114,7 @@ const HistoryPage = () => {
 
       {stats && <LeaderboardCard stats={stats} />}
 
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800 gap-3">
           <div>
             <p className="text-xs font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Riwayat Dukungan</p>
@@ -3136,7 +3136,7 @@ const HistoryPage = () => {
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                   active:bg-slate-300 dark:active:bg-slate-800
-                  px-4 py-3 text-xs cursor-pointer font-black rounded-md transition-all border border-slate-200 dark:border-slate-700 ${historyTab === t.id ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-400 hover:border-blue-200'}`}>
+                  px-4 py-3 text-xs cursor-pointer font-black rounded-none transition-all border border-slate-200 dark:border-slate-700 ${historyTab === t.id ? 'bg-blue-600 hover:!text-slate-400 text-white' : 'bg-white dark:bg-slate-800 text-slate-400 hover:border-blue-200'}`}>
                   {t.label}
                 </button>
               ))}
@@ -3144,7 +3144,7 @@ const HistoryPage = () => {
             {/* <div className='!text-slate-400 h-[1px] bg-slate-700 mx-[2px] !w-[10px]'>
               
             </div> */}
-            <div className="flex gap-1.5 rounded-md overflow-hidden">
+            <div className="flex gap-1.5 rounded-none overflow-hidden">
               <button
                 onClick={() => setViewMode('table')}
                 className={`
@@ -3210,7 +3210,7 @@ const HistoryPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                flex items-center gap-1.5 px-3 py-3 rounded-xl cursor-pointer  text-[11px] font-black transition-all border-2 ${showAmounts ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
+                flex items-center gap-1.5 px-3 py-3 rounded-none cursor-pointer  text-[11px] font-black transition-all border-2 ${showAmounts ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
                 {showAmounts ? <Eye size={12} /> : <EyeOff size={12} />} Nominal
               </button>
               <button onClick={() => setShowEmails(v => !v)}
@@ -3227,7 +3227,7 @@ const HistoryPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                flex items-center gap-1.5 cursor-pointer px-3 py-3 rounded-xl  text-[11px] font-black transition-all border-2 ${showEmails ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
+                flex items-center gap-1.5 cursor-pointer px-3 py-3 rounded-none  text-[11px] font-black transition-all border-2 ${showEmails ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 text-slate-400'}`}>
                 {showEmails ? <Eye size={12} /> : <EyeOff size={12} />} Email
               </button>
             </div>
@@ -3247,7 +3247,7 @@ const HistoryPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-                  px-3 py-3 rounded-xl cursor-pointer  text-[11px] font-black transition-all ${statusFilter === f.val ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200'}`}>
+                  px-3 py-3 rounded-none cursor-pointer  text-[11px] font-black transition-all ${statusFilter === f.val ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200'}`}>
                   {f.label}
                 </button>
               ))}
@@ -3262,7 +3262,7 @@ const HistoryPage = () => {
               /* ==================== TABLE VIEW ==================== */
               isLoading ? (
                 <div className="flex items-center justify-center py-30 text-slate-400 font-bold gap-3">
-                  <div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-xl  animate-spin" />
+                  <div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-none  animate-spin" />
                   Memuat riwayat...
                 </div>
               ) : (
@@ -3297,7 +3297,7 @@ const HistoryPage = () => {
                             </td>
                             <td className="px-5 md:px-8 py-5">
                               {item.donorIp ? (
-                                <span className="font-mono text-[11px] text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-1 rounded-md">
+                                <span className="font-mono text-[11px] text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-1 rounded-none">
                                   {item.donorIp}
                                 </span>
                               ) : (
@@ -3329,7 +3329,7 @@ const HistoryPage = () => {
                               <button
                                 onClick={() => replayDonation(item._id)}
                                 disabled={isReplaying}
-                                className={`cursor-pointer active:scale-[0.99] inline-flex items-center gap-1.5 px-4 py-3 rounded-xl  text-xs font-black transition-all ${isReplaying ? 'text-slate-400 cursor-not-allowed' : 'text-blue-500 hover:text-blue-300'}`}
+                                className={`cursor-pointer active:scale-[0.99] inline-flex items-center gap-1.5 px-4 py-3 rounded-none  text-xs font-black transition-all ${isReplaying ? 'text-slate-400 cursor-not-allowed' : 'text-blue-500 hover:text-blue-300'}`}
                               >
                                 {isReplaying ? (
                                   <><Loader2 size={14} className="animate-spin" /> Replay...</>
@@ -3346,7 +3346,7 @@ const HistoryPage = () => {
                               ) : <span className="text-slate-300 text-xs">-</span>}
                             </td>
                             <td className="px-5 md:px-8 py-5">
-                              <span className={`px-3 py-1 rounded-xl  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
+                              <span className={`px-3 py-1 rounded-none  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
                                 {item.status}
                               </span>
                             </td>
@@ -3373,7 +3373,7 @@ const HistoryPage = () => {
                     return (
                       <div
                         key={item._id}
-                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 md:p-6 hover:shadow-lg transition-all duration-200"
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none p-3.5 md:p-6 hover:shadow-lg transition-all duration-200"
                       >
                         <div className='h-[80%]'>
 
@@ -3387,7 +3387,7 @@ const HistoryPage = () => {
                               )}
                             </div>
                             <p className="text-[11px] relative mt-[2.4px] flex items-center gap-1 flex-shrink-0">
-                              <span className="font-mono text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-0.5 rounded-md">
+                              <span className="font-mono text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-0.5 rounded-none">
                                 {item.donorIp || 'NO-IP'}
                               </span>
                             </p>
@@ -3505,7 +3505,7 @@ const HistoryPage = () => {
                         </td>
                         <td className="px-5 md:px-8 py-5 max-w-[250px]"><p className="text-slate-400 dark:text-slate-400 text-sm italic truncate">{item.message || '-'}</p></td>
                         <td className="px-5 md:px-8 py-5">
-                          <span className={`px-3 py-3 rounded-xl  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600 dark:bg-green-950/40 dark:text-green-400' : 'bg-amber-100 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400'}`}>{item.status}</span>
+                          <span className={`px-3 py-3 rounded-none  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600 dark:bg-green-950/40 dark:text-green-400' : 'bg-amber-100 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400'}`}>{item.status}</span>
                         </td>
                         <td className="px-5 md:px-8 py-5 text-[11px] text-slate-400 dark:text-slate-400">{formatDate(item.createdAt)}</td>
                       </tr>
@@ -3518,7 +3518,7 @@ const HistoryPage = () => {
           {pagination.totalPages > 1 && (
             <div className="flex items-center justify-between px-6 py-3 md:py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-                className="px-4 py-3 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-100 dark:hover:bg-slate-600 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                className="px-4 py-3 rounded-none bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-100 dark:hover:bg-slate-600 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
                 ← Sebelumnya
               </button>
               <div className="flex items-center gap-3">
@@ -3526,7 +3526,7 @@ const HistoryPage = () => {
                 <span className="md:flex hidden text-xs text-slate-300 dark:text-slate-600">({pagination.total} total dukungan)</span>
               </div>
               <button onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))} disabled={page === pagination.totalPages}
-                className="px-4 py-3 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-100 dark:hover:bg-slate-600 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                className="px-4 py-3 rounded-none bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-100 dark:hover:bg-slate-600 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
                 Berikutnya →
               </button>
             </div>
@@ -3585,14 +3585,14 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
   };
 
   const renderUsers = (users, isLoading, showFollowBtn = true) => {
-    if (isLoading) return <div className="flex items-center justify-center py-30 text-slate-400 font-bold gap-3"><div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-xl animate-spin" />Memuat...</div>;
+    if (isLoading) return <div className="flex items-center justify-center py-30 text-slate-400 font-bold gap-3"><div className="w-5 h-5 border-4 border-slate-200 border-t-blue-600 rounded-none animate-spin" />Memuat...</div>;
     if (!users?.length) return <div className="text-center py-30 text-slate-400"><p className="text-4xl mb-3">👥</p><p className="font-black text-slate-400">Belum ada streamer</p></div>;
     return (
       <div className="grid grid-cols-1 md:mt-0 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {users.map(u => (
-          <div key={u._id} className="md:bg-white/30 dark:md:bg-slate-900/60 md:backdrop-blur-sm rounded-xl p-4 md:p-6 md:mb-0 mb-0 border-b-slate-100/20 border border-slate-100 dark:border-slate-700 md:shadow-sm flex flex-col gap-3 hover:shadow-md hover:border-slate-200 dark:hover:border-slate-700 transition-all">
+          <div key={u._id} className="md:bg-white/30 dark:md:bg-slate-900/60 md:backdrop-blur-sm rounded-none p-4 md:p-6 md:mb-0 mb-0 border-b-slate-100/20 border border-slate-100 dark:border-slate-700 md:shadow-sm flex flex-col gap-3 hover:shadow-md hover:border-slate-200 dark:hover:border-slate-700 transition-all">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl  bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-black text-xl flex-shrink-0 shadow-lg">
+              <div className="w-12 h-12 rounded-none  bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-black text-xl flex-shrink-0 shadow-lg">
                 {
                   u.profilePicture ? (
                     <>
@@ -3607,7 +3607,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
                 {/* <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium truncate">{u.email}</p> */}
               </div>
             </div>
-            <div className="flex flex-wrap gap-1.5 p-1 h-[44px] bg-slate-50/50 dark:bg-slate-800/50 rounded-xl  border border-slate-100/50 dark:border-slate-700/50">
+            <div className="flex flex-wrap gap-1.5 p-1 h-[44px] bg-slate-50/50 dark:bg-slate-800/50 rounded-none  border border-slate-100/50 dark:border-slate-700/50">
               <UserBadges userId={u._id} />
             </div>
             {u.followersCount !== undefined && (
@@ -3629,7 +3629,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                   active:bg-slate-300 dark:active:bg-slate-800
-                flex-1 flex items-center justify-center gap-1.5 py-3.5 rounded-xl  border-2 border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:border-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all cursor-pointer active:scale-[0.99]">
+                flex-1 flex items-center justify-center gap-1.5 py-3.5 rounded-none  border-2 border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:border-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all cursor-pointer active:scale-[0.99]">
                 <User size={12} /> Profil
               </button>
               {showFollowBtn && u._id !== currentUserId && (
@@ -3646,7 +3646,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  flex-1 flex items-center justify-center gap-1.5 py-3.5 rounded-xl font-black text-xs transition-all disabled:opacity-60 cursor-pointer active:scale-[0.99] ${u.isFollowing ? 'bg-slate-100 dark:bg-red-500 text-slate-400 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-600 hover:text-white' : 'bg-blue-600 text-white hover:bg-blue-700 border border-blue-600 shadow-sm'}`}>
+                  flex-1 flex items-center justify-center gap-1.5 py-3.5 rounded-none font-black text-xs transition-all disabled:opacity-60 cursor-pointer active:scale-[0.99] ${u.isFollowing ? 'bg-slate-100 dark:bg-red-500 text-slate-400 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-600 hover:text-white' : 'bg-blue-600 text-white hover:bg-blue-700 border border-blue-600 shadow-sm'}`}>
                   {toggleMutation.isPending ? <RefreshCw className="w-3 h-3 animate-spin" /> : u.isFollowing ? 'Unfollow' : '+ Follow'}
                 </button>
               )}
@@ -3663,8 +3663,8 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
         <StreamerProfileModal username={viewingProfile} currentUserId={currentUserId} onClose={() => setViewingProfile(null)} onFollow={null} />
       )}
 
-      <div className="md:flex hidden bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl p-4 md:p-6 text-white relative overflow-hidden">
-        <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-white/5 rounded-xl " />
+      <div className="md:flex hidden bg-gradient-to-br from-blue-600 to-purple-600 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+        <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-white/5 rounded-none " />
         <div className="relative z-10">
           <p className="text-blue-200 text-xs font-black uppercase tracking-widest mb-2">Jaringan Streamer</p>
           <h2 className="text-3xl font-black tracking-tight">Komunitas</h2>
@@ -3672,12 +3672,12 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
         </div>
       </div>
 
-      <div className="flex md:hidden mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl  p-4 md:p-5 text-white relative overflow-hidden">
+      <div className="flex md:hidden mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none  p-4 md:p-5 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-3">
-              <div className="bg-blue-500 p-3 rounded-xl  text-white shadow-lg">
+              <div className="bg-blue-500 p-3 rounded-none  text-white shadow-lg">
                   <Users2 size={20} />
               </div>
               <div>
@@ -3705,7 +3705,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            w-full cursor-pointer active:scale-[0.99] px-5 py-3.5 rounded-xl  font-black text-sm transition-all ${subTab === t.id ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border border-slate-100 dark:border-slate-300 hover:brightness-[80%]'}`}>
+            w-full cursor-pointer active:scale-[0.99] px-5 py-3.5 rounded-none  font-black text-sm transition-all ${subTab === t.id ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border border-slate-100 dark:border-slate-300 hover:brightness-[80%]'}`}>
             {t.label}
           </button>
         ))}
@@ -3713,7 +3713,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
           <div className="flex gap-3.5">
             <input value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && setSearch(searchInput)}
               placeholder="Cari username streamer..."
-              className="flex-1 bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-300 rounded-xl px-5 py-3 font-bold text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-400 transition-all" />
+              className="flex-1 bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-300 rounded-none px-5 py-3 font-bold text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-400 transition-all" />
             <button onClick={() => setSearch(searchInput)} className="
             text-slate-900 dark:text-white 
             -translate-y-[3px] translate-x-[-3px]
@@ -3726,7 +3726,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] px-6 py-3.5 bg-blue-600 text-white rounded-xl  font-black text-sm hover:bg-blue-700 transition-all">Cari</button>
+            cursor-pointer active:scale-[0.99] px-6 py-3.5 bg-blue-600 text-white rounded-none  font-black text-sm hover:bg-blue-700 transition-all">Cari</button>
           </div>
         )}
       </div>
@@ -3786,7 +3786,7 @@ const ColorInput = React.memo(({ label, value, onChange, allowAlpha = false, id 
     <div className="flex flex-col gap-3">
       <label htmlFor={inputId} className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{label}</label>
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 flex-shrink-0 rounded-xl  overflow-hidden border border-slate-300 dark:border-slate-600 relative group">
+        <div className="w-10 h-10 flex-shrink-0 rounded-none  overflow-hidden border border-slate-300 dark:border-slate-600 relative group">
           <input id={`${inputId}-picker`} name={`${inputId}-picker`} type="color" value={pickerHex} onChange={handlePickerChange}
             className="absolute inset-0 w-full h-full opacity-0 py-3 cursor-pointer peer z-10"
             style={{ width: '100%', height: '100%', border: 0, backgroundColor: 'transparent' }}
@@ -3795,11 +3795,11 @@ const ColorInput = React.memo(({ label, value, onChange, allowAlpha = false, id 
         </div>
         <input id={inputId} name={inputId} type="text" value={raw} onChange={handleTextChange} onBlur={handleTextBlur}
           spellCheck={false} placeholder={allowAlpha ? '#rrggbbaa' : '#rrggbb'} maxLength={allowAlpha ? 9 : 7}
-          className="w-28 bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-xl px-3 py-3 font-mono text-xs text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
+          className="w-28 bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none px-3 py-3 font-mono text-xs text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
           aria-label={`${label} hex value`} />
-        <div className="flex-1 h-full rounded-xl  border border-slate-200 dark:border-slate-700 cursor-pointer hover:shadow-md hover:border-blue-300 transition-all" style={{ backgroundColor: previewColor }} title={previewColor} aria-hidden="true" />
+        <div className="flex-1 h-full rounded-none  border border-slate-200 dark:border-slate-700 cursor-pointer hover:shadow-md hover:border-blue-300 transition-all" style={{ backgroundColor: previewColor }} title={previewColor} aria-hidden="true" />
       </div>
-      {/* <div className="text-[11px] font-mono text-slate-400 dark:text-slate-400 truncate bg-slate-50/50 dark:bg-slate-800/50 px-2 py-3 rounded-xl" aria-live="polite">{previewColor}</div> */}
+      {/* <div className="text-[11px] font-mono text-slate-400 dark:text-slate-400 truncate bg-slate-50/50 dark:bg-slate-800/50 px-2 py-3 rounded-none" aria-live="polite">{previewColor}</div> */}
     </div>
   );
 });
@@ -3845,15 +3845,15 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
   };
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
        <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 w-11 h-11 bg-rose-500 rounded-xl  flex items-center justify-center text-white shadow-lg"><Mic size={20} /></div>
+        <div className="p-3 w-11 h-11 bg-rose-500 rounded-none  flex items-center justify-center text-white shadow-lg"><Mic size={20} /></div>
         <div>
           <h4 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-white">Text-to-speech</h4>
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800 rounded-xl  border border-slate-100 dark:border-slate-700">
+      <div className="flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800 rounded-none  border border-slate-100 dark:border-slate-700">
         <div>
           <p className="font-black text-slate-700 dark:text-slate-200">Aktifkan TTS</p>
           <p className="md:flex hidden text-xs text-slate-400 dark:text-slate-400">
@@ -3861,8 +3861,8 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
           </p>
         </div>
         <button onClick={() => upd('ttsEnabled', !settings.ttsEnabled)}
-          className={`relative inline-flex h-7 w-14 items-center rounded-xl transition-colors duration-300 cursor-pointer ${settings.ttsEnabled ? 'bg-rose-500' : 'bg-slate-300 dark:bg-slate-600'}`}>
-          <span className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform ${settings.ttsEnabled ? 'translate-x-8' : 'translate-x-1'}`} />
+          className={`relative inline-flex h-7 w-14 items-center rounded-none transition-colors duration-300 cursor-pointer ${settings.ttsEnabled ? 'bg-rose-500' : 'bg-slate-300 dark:bg-slate-600'}`}>
+          <span className={`inline-block h-5 w-5 transform rounded-none bg-white shadow-md transition-transform ${settings.ttsEnabled ? 'translate-x-8' : 'translate-x-1'}`} />
         </button>
       </div>
 
@@ -3902,7 +3902,7 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
               <button 
                 onClick={handleTest} 
                 disabled={isTesting}
-                className="cursor-pointer px-5 py-3.5 bg-rose-500 hover:brightness-90 disabled:opacity-60 text-white font-black rounded-xl  transition-all active:scale-[0.99] flex items-center gap-3 whitespace-nowrap"
+                className="cursor-pointer px-5 py-3.5 bg-rose-500 hover:brightness-90 disabled:opacity-60 text-white font-black rounded-none  transition-all active:scale-[0.99] flex items-center gap-3 whitespace-nowrap"
               >
                 {isTesting ? <><span className="animate-spin inline-block">⏳</span> Memutar...</> : <>▶ Test</>}
               </button>
@@ -3925,7 +3925,7 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+            cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
             <Save size={18} className='relative top-[-1px]' />
             {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Pengaturan TTS'}
           </button>
@@ -3945,7 +3945,7 @@ const PinRow = ({ label, groupKey, refs, pinForm, setPinForm, showPins, setShowP
       <button
         type="button"
         onClick={() => setShowPins(prev => ({ ...prev, [groupKey]: !prev[groupKey] }))}
-        className="rounded-xl uppercase cursor-pointer flex items-center gap-1 text-[11px] font-black text-slate-400 hover:text-blue-500 transition-colors"
+        className="rounded-none uppercase cursor-pointer flex items-center gap-1 text-[11px] font-black text-slate-400 hover:text-blue-500 transition-colors"
       >
         {showPins[groupKey]
           ? <><EyeOff size={11} /> Sembunyikan</>
@@ -3964,12 +3964,12 @@ const PinRow = ({ label, groupKey, refs, pinForm, setPinForm, showPins, setShowP
           onChange={e => handlePinInputChange(groupKey, i, e.target.value, refs, setPinForm)}
           onKeyDown={e => handlePinKeyDown(groupKey, i, e, refs)}
           onFocus={e => e.target.select()}
-          className={`${!showPins[groupKey] ? 'pb-2' : 'pb-1'} rounded-xl w-14 h-14 text-center text-2xl font-black bg-slate-50 dark:bg-slate-800 border-2 outline-none transition-all
+          className={`${!showPins[groupKey] ? 'pb-2' : 'pb-1'} rounded-none w-14 h-14 text-center text-2xl font-black bg-slate-50 dark:bg-slate-800 border-2 outline-none transition-all
             ${digit
-              ? 'rounded-xl border-blue-500 dark:border-blue-400 text-slate-800 dark:text-slate-100'
-              : 'rounded-xl border-slate-200 dark:border-slate-700 text-slate-300'
+              ? 'rounded-none border-blue-500 dark:border-blue-400 text-slate-800 dark:text-slate-100'
+              : 'rounded-none border-slate-200 dark:border-slate-700 text-slate-300'
             }
-            rounded-xl  focus:border-blue-500 dark:focus:border-blue-400`}
+            rounded-none  focus:border-blue-500 dark:focus:border-blue-400`}
         />
       ))}
     </div>
@@ -4013,7 +4013,7 @@ const IconPresetPicker = ({ value, onChange }) => {
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          w-full flex items-center justify-between gap-3 h-[46px] px-4 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-300 transition-all cursor-pointer"
+          w-full flex items-center justify-between gap-3 h-[46px] px-4 py-1 rounded-none bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-300 transition-all cursor-pointer"
       >
         <span className="flex items-center gap-3">
           <span className="text-2xl">{selected}</span>
@@ -4039,7 +4039,7 @@ const IconPresetPicker = ({ value, onChange }) => {
                   }}
                   title={label}
                   className={`
-                    w-9 h-9 rounded-xl flex items-center justify-center text-lg transition-all cursor-pointer active:scale-95 ${
+                    w-9 h-9 rounded-none flex items-center justify-center text-lg transition-all cursor-pointer active:scale-95 ${
                     (value || '❤️') === emoji
                       ? 'bg-blue-100 dark:bg-blue-900/50 ring-2 ring-blue-500'
                       : 'bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30'
@@ -4604,7 +4604,7 @@ const handleChangePin = async () => {
     return (
       <div className="space-y-3">
         {localTiers.map((t, i) => (
-          <div key={i} className="bg-slate-50 dark:bg-slate-800 rounded-xl  p-4 border border-slate-100 dark:border-slate-700 space-y-3">
+          <div key={i} className="bg-slate-50 dark:bg-slate-800 rounded-none  p-4 border border-slate-100 dark:border-slate-700 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-black text-slate-600 dark:text-slate-300 text-sm">{t.label || `Tier Suara ${i + 1}`}</span>
               <button onClick={() => remove(i)} className="cursor-pointer text-red-400 hover:text-red-600 p-1"><Trash2 size={15} /></button>
@@ -4650,7 +4650,7 @@ const handleChangePin = async () => {
             />
           </div>
         ))}
-        <button onClick={add} className="cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-blue-200 dark:border-blue-900 text-blue-500 dark:text-blue-400 rounded-xl font-black text-sm hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-3">
+        <button onClick={add} className="cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-blue-200 dark:border-blue-900 text-blue-500 dark:text-blue-400 rounded-none font-black text-sm hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-3">
           <Plus size={16} /> Tambah Suara per Nominal
         </button>
         <button 
@@ -4673,7 +4673,7 @@ const handleChangePin = async () => {
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
           <Save size={18} className='relative top-[-1px]' />
           {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Audio'}
         </button>
@@ -4750,10 +4750,10 @@ const handleChangePin = async () => {
     
     return (
       <>
-        <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-8">
+        <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-8">
           <audio ref={previewAudioRef} />
           <SectionHeader icon={<Music size={20} />} title="Pengaturan Suara Alert" color="bg-gradient-to-r from-emerald-500 to-blue-500" />
-          <div className="md:p-5 md:bg-slate-50 md:dark:bg-slate-800/50 rounded-xl  md:border border-slate-200 dark:border-slate-700">
+          <div className="md:p-5 md:bg-slate-50 md:dark:bg-slate-800/50 rounded-none  md:border border-slate-200 dark:border-slate-700">
             <h4 className="font-black text-sm text-slate-700 dark:text-slate-200 mb-4 flex items-center gap-3">📢 Suara Default (Semua Dukungan)</h4>
             <SoundPicker
               label="Pilih suara default"
@@ -4771,7 +4771,7 @@ const handleChangePin = async () => {
           />
           <div className="pt-2 md:pt-8 md:border-t border-slate-200 dark:border-slate-700">
             <div className="flex items-center gap-3 md:mb-6 mb-5">
-              <div className="p-3 w-11 h-11 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-lg"><Music size={20} /></div>
+              <div className="p-3 w-11 h-11 bg-emerald-500 rounded-none flex items-center justify-center text-white shadow-lg"><Music size={20} /></div>
               <div>
                 <h4 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-white">Quick Soundboard</h4>
                 {/* <p className="md:flex hidden text-sm text-slate-400 dark:text-slate-400">Donatur bisa pilih suara ini saat dukungan ke streamer</p> */}
@@ -4799,7 +4799,7 @@ const handleChangePin = async () => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+            cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
               <Save size={18} className='relative top-[-1px]' />
               {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Soundboard'}
             </button>
@@ -4877,7 +4877,7 @@ const handleChangePin = async () => {
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer w-full py-3 bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-black rounded-xl transition-all"
+                  cursor-pointer w-full py-3 bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-black rounded-none transition-all"
                 >
                   Tutup
                 </button>
@@ -4891,10 +4891,10 @@ const handleChangePin = async () => {
           <AnimatePresence>
             {donationToasts.map(t => (
               <motion.div key={t.id} initial={{ x: 100, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 100, opacity: 0 }}
-                className="bg-white dark:bg-slate-800 rounded-xl  p-5 shadow-2xl border border-slate-100 dark:border-slate-700 flex items-start gap-3">
+                className="bg-white dark:bg-slate-800 rounded-none  p-5 shadow-2xl border border-slate-100 dark:border-slate-700 flex items-start gap-3">
                 {t.isWithdrawal
-                  ? <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl flex-shrink-0 ${t.status === 'COMPLETED' ? 'bg-green-500' : 'bg-red-500'}`}>{t.status === 'COMPLETED' ? '✓' : '✕'}</div>
-                  : <div className="w-12 h-12 bg-blue-600 rounded-xl  flex items-center justify-center flex-shrink-0">{renderIconPreview(settings.customIcon, 24)}</div>
+                  ? <div className={`w-12 h-12 rounded-none flex items-center justify-center text-white text-xl flex-shrink-0 ${t.status === 'COMPLETED' ? 'bg-green-500' : 'bg-red-500'}`}>{t.status === 'COMPLETED' ? '✓' : '✕'}</div>
+                  : <div className="w-12 h-12 bg-blue-600 rounded-none  flex items-center justify-center flex-shrink-0">{renderIconPreview(settings.customIcon, 24)}</div>
                 }
                 <div className="flex-1 min-w-0">
                   <span className={`text-[11px] font-black uppercase tracking-widest ${t.isWithdrawal ? (t.status === 'COMPLETED' ? 'text-green-600 dark:text-green-400' : 'text-red-500') : 'text-blue-600 dark:text-blue-400'}`}>
@@ -4928,24 +4928,24 @@ const handleChangePin = async () => {
             <div className="flex items-center gap-3">
               {
                 !isSidebarOpen && (
-                  <div className="w-[44px] md:w-10 h-11 md:h-10 p-[6px] bg-blue-500 rounded-xl  flex items-center justify-center"><img src="/logoNew.png" className='relative left-[-0.8px]' alt="icon" /></div>
+                  <div className="w-[44px] md:w-10 h-11 md:h-10 p-[6px] bg-blue-500 rounded-none  flex items-center justify-center"><img src="/logoNew.png" className='relative left-[-0.8px]' alt="icon" /></div>
                 )
               }
               {/* <span className="font-black text-lg tracking-tight text-slate-800 dark:text-slate-100">TTT</span> */}
             </div>
           </a>
           <div className="flex items-center gap-3">
-            <button onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="h-[40px] cursor-pointer active:scale-[0.99] flex items-center gap-3 px-3 rounded-xl  border bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700">
+            <button onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="h-[40px] cursor-pointer active:scale-[0.99] flex items-center gap-3 px-3 rounded-none  border bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700">
               {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
             </button>
-            <button onClick={() => setActiveTab('contact')} aria-label="Bantuan & Kontak" className={`h-[40px] cursor-pointer active:scale-[0.99] flex items-center gap-3 px-3 rounded-xl border shadow-none font-medium text-md transition-all ${activeTab === 'contact' ? 'bg-slate-800 dark:bg-slate-700 text-white border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+            <button onClick={() => setActiveTab('contact')} aria-label="Bantuan & Kontak" className={`h-[40px] cursor-pointer active:scale-[0.99] flex items-center gap-3 px-3 rounded-none border shadow-none font-medium text-md transition-all ${activeTab === 'contact' ? 'bg-slate-800 dark:bg-slate-700 text-white border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>
               <HeadphonesIcon size={14} />
             </button>
-            <button onClick={() => setActiveTab('community')} aria-label="Komunitas Streamer" className="h-[40px] cursor-pointer hover:brightness-90 active:scale-[0.99] relative flex items-center gap-3 px-3 py-3 rounded-xl  font-medium text-md overflow-hidden" style={{ background: 'linear-gradient(90deg, #0f0c29, #302b63, #24243e, #0f0c29)', backgroundSize: '300% 100%', animation: 'rainbowSlide 3s ease-in-out infinite' }}>
+            <button onClick={() => setActiveTab('community')} aria-label="Komunitas Streamer" className="h-[40px] cursor-pointer hover:brightness-90 active:scale-[0.99] relative flex items-center gap-3 px-3 py-3 rounded-none  font-medium text-md overflow-hidden" style={{ background: 'linear-gradient(90deg, #0f0c29, #302b63, #24243e, #0f0c29)', backgroundSize: '300% 100%', animation: 'rainbowSlide 3s ease-in-out infinite' }}>
               <Users size={16} className="relative z-10 text-white" />
             </button>
             <InboxBell setActiveTab={setActiveTab} />
-            <button onClick={() => setIsSidebarOpen(true)} aria-label="Buka navigasi" className="h-[40px] cursor-pointer active:scale-[0.99] p-2 bg-white dark:bg-slate-800 rounded-xl  text-slate-600 dark:text-slate-400">
+            <button onClick={() => setIsSidebarOpen(true)} aria-label="Buka navigasi" className="h-[40px] cursor-pointer active:scale-[0.99] p-2 bg-white dark:bg-slate-800 rounded-none  text-slate-600 dark:text-slate-400">
               <Menu size={24} />
             </button>
           </div>
@@ -5092,7 +5092,7 @@ const handleChangePin = async () => {
                <section className={`space-y-5 ${showPreviewPanel ? 'xl:col-span-12' : 'xl:col-span-12'}`}>
                     <DashboardHero onUseTheme={(theme) => upd('theme', theme)} />
                     {/* Konfigurasi Alert */}
-                    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl space-y-3 p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+                    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none space-y-3 p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center justify-between gap-3">
                         <SectionHeader icon={<Settings size={20} />} title="Konfigurasi Utama" color="bg-blue-600" />
                         {
@@ -5112,7 +5112,7 @@ const handleChangePin = async () => {
                               active:translate-y-[2px] active:translate-x-[2px]
                               active:[box-shadow:none]
                               active:bg-slate-300 dark:active:bg-slate-800
-                              absolute right-6 top-[24px] cursor-pointer active:scale-[0.99] hidden md:flex items-center justify-center p-3 rounded-xl text-white shadow-lg rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-400 hover:border-blue-400 hover:text-blue-500 transition-all flex-shrink-0"
+                              absolute right-6 top-[24px] cursor-pointer active:scale-[0.99] hidden md:flex items-center justify-center p-3 rounded-none text-white shadow-lg rounded-none bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-400 hover:border-blue-400 hover:text-blue-500 transition-all flex-shrink-0"
                             >
                               <Monitor size={18} />
                             </button>
@@ -5170,7 +5170,7 @@ const handleChangePin = async () => {
                             </div>
 
                             {/* Status Badge */}
-                            <div className={`px-3 py-1 text-[11px] font-black rounded-xl  transition-all ${
+                            <div className={`px-3 py-1 text-[11px] font-black rounded-none  transition-all ${
                               activeSlot === slot 
                                 ? 'bg-black/90 !text-white shadow-inner' 
                                 : 'bg-slate-200 dark:bg-white text-slate-400 dark:text-slate-900 group-hover:bg-slate-100 hover:dark:text-white'
@@ -5186,7 +5186,7 @@ const handleChangePin = async () => {
                         ))}
                       </div>
 
-                      <div className="mt-3 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                      <div className="mt-3 border border-slate-200 dark:border-slate-700 rounded-none overflow-hidden">
                         <button
                           onClick={() => setShowVideoTutorial(v => !v)}
                           className="cursor-pointer w-full flex items-center justify-between px-3 py-4 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all"
@@ -5194,7 +5194,7 @@ const handleChangePin = async () => {
                           <span className="flex items-center gap-3 font-black text-sm text-slate-700 dark:text-slate-200">
                           Video Tutorial
                           </span>
-                          <div className='w-6 h-6 border p-[1.4px] hover:bg-blue-600 border-slate-600 rounded-md'>
+                          <div className='w-6 h-6 border p-[1.4px] hover:bg-blue-600 border-slate-600 rounded-none'>
                             <ChevronDown
                               size={20}
                               className={`text-white transition-transform duration-200 ${showVideoTutorial ? 'rotate-180' : ''}`}
@@ -5209,7 +5209,7 @@ const handleChangePin = async () => {
                       </div>
 
                       <div className="mt-2.5 space-y-3">
-                        <div className="mb-2.5 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                        <div className="mb-2.5 border border-slate-200 dark:border-slate-700 rounded-none overflow-hidden">
                           <button
                             onClick={() => setShowOBSConnect(v => !v)}
                             className="cursor-pointer w-full flex items-center justify-between px-3 py-4 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all"
@@ -5217,7 +5217,7 @@ const handleChangePin = async () => {
                             <span className="flex items-center gap-3 font-black text-sm text-slate-700 dark:text-slate-200">
                             OBS Auto-inject 
                             </span>
-                            <div className='w-6 h-6 border p-[1.4px] group hover:bg-blue-600 hover:text-white border-slate-600 rounded-md'>
+                            <div className='w-6 h-6 border p-[1.4px] group hover:bg-blue-600 hover:text-white border-slate-600 rounded-none'>
                               <ChevronDown
                                 size={20}
                                 className={`text-white transition-transform duration-200 ${showOBSConnect ? 'rotate-180' : ''}`}
@@ -5236,14 +5236,14 @@ const handleChangePin = async () => {
                             { key: 'overlayEnabled', label: 'Overlay OBS',  desc: 'Alert tidak muncul di OBS' },
                             { key: 'showTimestamp',  label: 'Waktu Dukungan',  desc: 'Waktu kapan dukungan diterima' },
                           ].map(({ key, label, desc }) => (
-                            <div key={key} className="w-full flex items-center justify-between p-4 px-5 bg-slate-50 dark:bg-slate-800 rounded-xl  border border-slate-100 dark:border-slate-700">
+                            <div key={key} className="w-full flex items-center justify-between p-4 px-5 bg-slate-50 dark:bg-slate-800 rounded-none  border border-slate-100 dark:border-slate-700">
                               <div>
                                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">{label}</p>
                                 <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">{desc}</p>
                               </div>
                               <button onClick={() => upd(key, !settings[key])}
-                                className={`relative inline-flex h-7 w-14 items-center rounded-xl transition-colors duration-300 cursor-pointer focus:outline-none ${settings[key] ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
-                                <span className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${settings[key] ? 'translate-x-8' : 'translate-x-1'}`} />
+                                className={`relative inline-flex h-7 w-14 items-center rounded-none transition-colors duration-300 cursor-pointer focus:outline-none ${settings[key] ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
+                                <span className={`inline-block h-5 w-5 transform rounded-none bg-white shadow-md transition-transform duration-300 ${settings[key] ? 'translate-x-8' : 'translate-x-1'}`} />
                               </button>
                             </div>
                           ))}
@@ -5266,7 +5266,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800 
-                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3 mt-3">
+                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3 mt-3">
                           {saveSettingsMutation.isPending ? (
                             <><RefreshCw size={18} className="animate-spin" /> Menyimpan...</>
                           ) : (
@@ -5277,7 +5277,7 @@ const handleChangePin = async () => {
                     </div>
 
                     
-                    <div id="tour-tema-visual" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-xl backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
+                    <div id="tour-tema-visual" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                       <SectionHeader icon={<Palette size={20} />} title={`Tema visual`} color="bg-cyan-600" />
                       
                      <YouTubeLivePreview2
@@ -5304,7 +5304,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                          w-full px-2 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-300 rounded-xl font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all">
+                          w-full px-2 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-300 rounded-none font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all">
                           <option value="bounce">Bounce</option><option value="slide-left">Slide Kiri</option>
                           <option value="slide-right">Slide Kanan</option><option value="fade">Fade</option>
                         </select>
@@ -5340,7 +5340,7 @@ const handleChangePin = async () => {
                               upd('textColor',      preset.textColor);
                               upd('borderColor',    preset.borderColor);
                             }}
-                            className="h-11 flex-1 shrink-0 min-w-max px-3 rounded-xl border-2 cursor-pointer transition-all hover:brightness-125 active:scale-[0.98] uppercase text-[11px] font-semibold whitespace-nowrap"
+                            className="h-11 flex-1 shrink-0 min-w-max px-3 rounded-none border-2 cursor-pointer transition-all hover:brightness-125 active:scale-[0.98] uppercase text-[11px] font-semibold whitespace-nowrap"
                             style={{
                               borderColor: preset.highlightColor + '60',
                               background: preset.primaryColor,
@@ -5368,7 +5368,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3 mt-8">
+                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3 mt-8">
                           <Save size={18} className='relative top-[-1px]' />
                           {saveSettingsMutation.isPending ? (
                             <><RefreshCw size={18} className="animate-spin" /> Menyimpan...</>
@@ -5389,7 +5389,7 @@ const handleChangePin = async () => {
                       />
                     </div>
                     
-                    <div id="tour-min-max-dukungan" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-xl backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
+                    <div id="tour-min-max-dukungan" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                         <SectionHeader icon={<BadgeDollarSign size={20} />} title={`Minimal Dukungan`} color="bg-red-600" />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <InputField label="Nominal Alert" value={settings.minDonate} onChange={v => upd('minDonate', v)} />
@@ -5429,7 +5429,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+                            cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
                             <Save size={18} className='relative top-[-1px]' />
                             {saveSettingsMutation.isPending ? (
                               <><RefreshCw size={18} className="animate-spin" /> Menyimpan...</>
@@ -5444,12 +5444,12 @@ const handleChangePin = async () => {
                     <QuickAmountsEditor amounts={settings.quickAmounts || DEFAULT_SETTINGS.quickAmounts} onChange={v => upd('quickAmounts', v)} saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
 
                     {/* OBS URLs */}
-                    <div id="tour-overlay-url" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 md:pb-2.5 shadow-xs border border-slate-100 dark:border-slate-800">
+                    <div id="tour-overlay-url" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 md:pb-2.5 shadow-xs border border-slate-100 dark:border-slate-800">
                       <div className='mb-5'>
                         <SectionHeader icon={<Monitor size={20} className='relative left-[0.2px]' />} title={`URL Overlay`} color="bg-blue-500" />
                       </div>
-                      <div className="!mt-[21px] flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-3 py-4 rounded-xl  border border-slate-100/10 mb-3">
-                        <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">💝</div>
+                      <div className="!mt-[21px] flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-3 py-4 rounded-none  border border-slate-100/10 mb-3">
+                        <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-none flex items-center justify-center text-xl flex-shrink-0">💝</div>
                         <div className='flex-1 min-w-0'>
                           <label className="block text-[11px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">MY DONATE URL</label>
                           <input readOnly value={`https://taptiptup.web.id/donate/${user.username}`} aria-label="URL halaman dukungan" className="w-[86%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden truncate" />
@@ -5467,7 +5467,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                          cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl transition-all flex-shrink-0">
+                          cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-none transition-all flex-shrink-0">
                               <Copy size={15} />
                             </button>
                         </div>
@@ -5479,8 +5479,8 @@ const handleChangePin = async () => {
                           { label: 'URL VOICE NOTE - OBS',      emoji: '🎙️', url: `${window.location.origin}/overlay/${user.overlayToken}/voice` },
                           { label: 'URL COMBINED', emoji: '🧩', url: `${window.location.origin}/overlay/${user.overlayToken}/combined` }
                         ].map(({ label, emoji, url }) => (
-                          <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-4 px-3 rounded-xl  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
-                            <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">{emoji}</div>
+                          <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-4 px-3 rounded-none  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
+                            <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-none flex items-center justify-center text-xl flex-shrink-0">{emoji}</div>
                             <div className='flex-1 min-w-0 relative top-[3px]'>
                               <label className="block text-[11px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">{label}</label>
                               <input readOnly value={url} aria-label={`URL ${label}`} className="w-[90%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis" />
@@ -5498,7 +5498,7 @@ const handleChangePin = async () => {
                                 active:translate-y-[2px] active:translate-x-[2px]
                                 active:[box-shadow:none]
                                 active:bg-slate-300 dark:active:bg-slate-800
-                              cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl  transition-all flex-shrink-0">
+                              cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-none  transition-all flex-shrink-0">
                                 <Copy size={15} />
                               </button>
                             </div>
@@ -5511,13 +5511,13 @@ const handleChangePin = async () => {
                     <BannedWordsEditor saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
 
                     {/* GANTI OVERLAY TOKEN */}
-                    <div id="tour-ganti-token" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+                    <div id="tour-ganti-token" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                       <SectionHeader icon={<Link size={18} />} title="Ganti Overlay Token" color="bg-violet-500" />
                     
                       <div className="space-y-3">
                         {/* Info box: URL saat ini */}
-                        <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/70 rounded-xl  border border-slate-200 dark:border-slate-700">
-                          <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
+                        <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/70 rounded-none  border border-slate-200 dark:border-slate-700">
+                          <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-none flex items-center justify-center text-xl flex-shrink-0">
                             <Link2 size={20} className="text-white relative left-[-0.2px]" />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -5540,7 +5540,7 @@ const handleChangePin = async () => {
                               active:translate-y-[2px] active:translate-x-[2px]
                               active:[box-shadow:none]
                               active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl  transition-all flex-shrink-0">
+                            cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-none  transition-all flex-shrink-0">
                             <Copy size={14} />
                           </button>
                         </div>
@@ -5553,9 +5553,9 @@ const handleChangePin = async () => {
                               initial={{ opacity: 0, scale: 0.95 }}
                               animate={{ opacity: 1, scale: 1 }}
                               exit={{ opacity: 0 }}
-                              className="flex flex-col items-center gap-3 py-6 bg-green-50 dark:bg-green-950/20 rounded-xl  border border-green-200 dark:border-green-800/50"
+                              className="flex flex-col items-center gap-3 py-6 bg-green-50 dark:bg-green-950/20 rounded-none  border border-green-200 dark:border-green-800/50"
                             >
-                              <div className="w-12 h-12 bg-green-100 dark:bg-green-950/40 rounded-xl  flex items-center justify-center">
+                              <div className="w-12 h-12 bg-green-100 dark:bg-green-950/40 rounded-none  flex items-center justify-center">
                                 <CheckCircle2 size={26} className="text-green-600 dark:text-green-400" />
                               </div>
                               <div className="text-center">
@@ -5563,9 +5563,9 @@ const handleChangePin = async () => {
                                 <p className="text-xs text-slate-400 font-medium mt-1">Perbarui semua Browser Source di OBS sekarang.</p>
                               </div>
                               {newOverlayToken && (
-                                <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 w-full max-w-xs">
+                                <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-3 rounded-none border border-slate-200 dark:border-slate-700 w-full max-w-xs">
                                   <p className="font-mono text-sm text-violet-600 dark:text-violet-400 font-bold flex-1 truncate">{newOverlayToken}</p>
-                                  <button onClick={() => copyToClipboard(newOverlayToken, 'Token Baru')} className="cursor-pointer p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl  transition-all">
+                                  <button onClick={() => copyToClipboard(newOverlayToken, 'Token Baru')} className="cursor-pointer p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-none  transition-all">
                                     <Copy size={13} />
                                   </button>
                                 </div>
@@ -5581,7 +5581,7 @@ const handleChangePin = async () => {
                               initial={{ opacity: 0, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0 }}
-                              className="flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-xl "
+                              className="flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-none "
                             >
                               <AlertCircle size={14} className="text-red-500 flex-shrink-0" />
                               <p className="text-xs font-bold text-red-600 dark:text-red-400">{tokenError}</p>
@@ -5608,7 +5608,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                         active:bg-slate-300 dark:active:bg-slate-800
-                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
                           
                             {tokenStep === 'loading' ? (
                               <><Loader2 size={16} className="animate-spin" /> Memproses...</>
@@ -5621,7 +5621,7 @@ const handleChangePin = async () => {
                         {tokenStep === 'success' && (
                           <button
                             onClick={() => { setTokenStep('idle'); setNewOverlayToken(''); setTokenError(''); }}
-                            className="cursor-pointer active:scale-[0.99] w-full py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-black text-sm rounded-xl  transition-all"
+                            className="cursor-pointer active:scale-[0.99] w-full py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-black text-sm rounded-none  transition-all"
                           >
                             Kembali
                           </button>
@@ -5707,7 +5707,7 @@ const handleChangePin = async () => {
                   {profileLoading ? <InstantTestMediaShareSkeleton /> : <InstantTestMediaShare copyToClipboard={copyToClipboard} overlayToken={user.overlayToken} settings={settings} user={user}/>}
 
                   {/* Izin Media */}
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
                     <SectionHeader icon={<ImageIcon size={20} />} title="Izinkan Donor Kirim Media" color="bg-purple-500" />
                     <MediaTriggersEditor saveSettingsMutation={saveSettingsMutation} settings={settings} triggers={settings.mediaTriggers || []} onChange={v => upd('mediaTriggers', v)} activeSlot={activeSlot} />
                   </div>
@@ -5731,22 +5731,22 @@ const handleChangePin = async () => {
 
               {activeTab === 'songSettings' && (
                 <motion.div key="songSettings" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 pb-0 w-full">
-                  <div className="backdrop-blur-sm rounded-xl shadow-xs space-y-3">
+                  <div className="backdrop-blur-sm rounded-none shadow-xs space-y-3">
                     <InstantTestSong overlayToken={user.overlayToken} user={user} />
 
                     <div className="
-                    bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 px-[17px] md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 flex items-center justify-between"> 
+                    bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 px-[17px] md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 flex items-center justify-between"> 
                       <div>
                         <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Aktifkan Song Request</p>
                         <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">Donor bisa request lagu</p>
                       </div>
                       <button onClick={() => upd('songRequestEnabled', !settings.songRequestEnabled)}
-                        className={`relative inline-flex h-7 w-14 items-center rounded-xl transition-colors duration-300 cursor-pointer focus:outline-none ${settings.songRequestEnabled ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
-                        <span className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${settings.songRequestEnabled ? 'translate-x-8' : 'translate-x-1'}`} />
+                        className={`relative inline-flex h-7 w-14 items-center rounded-none transition-colors duration-300 cursor-pointer focus:outline-none ${settings.songRequestEnabled ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
+                        <span className={`inline-block h-5 w-5 transform rounded-none bg-white shadow-md transition-transform duration-300 ${settings.songRequestEnabled ? 'translate-x-8' : 'translate-x-1'}`} />
                       </button>
                     </div>
 
-                    <div className='bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3'>
+                    <div className='bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3'>
                       {/* <InputField
                         label="Min. Nominal"
                         type="number"
@@ -5770,7 +5770,7 @@ const handleChangePin = async () => {
                     </div>
 
 
-                    <div className="mt-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
+                    <div className="mt-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <ColorInput
                           id="color-songBgColor"
@@ -5800,7 +5800,7 @@ const handleChangePin = async () => {
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-xl font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
+                          cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-slate-900/70 dark:bg-slate-700 text-white py-3 md:py-4 rounded-none font-black text-sm transition-all shadow-xl shadow-slate-200 dark:shadow-none disabled:opacity-70 flex items-center justify-center gap-3">
                           {saveSettingsMutation.isPending ? (
                             <><RefreshCw size={18} className="animate-spin" /> Menyimpan...</>
                           ) : (
@@ -5811,8 +5811,8 @@ const handleChangePin = async () => {
                     </div>
 
 
-                    <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
-                      <div className="w-full flex md:mb-0 mb-4 items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700">
+                    <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
+                      <div className="w-full flex md:mb-0 mb-4 items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-none border-2 border-dashed border-slate-200 dark:border-slate-700">
                         <div className="flex-1 min-w-0 relative top-[3px]">
                           <label className="block text-[11px] font-bold w-max rounded-sm bg-slate-500/30 text-white uppercase tracking-widest">
                             URL REQ SONG - OBS
@@ -5829,12 +5829,12 @@ const handleChangePin = async () => {
                             `${window.location.origin}/overlay/${user.overlayToken}/now-playing`,
                             'Now Playing Overlay'
                           )}
-                          className="cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 rounded-xl transition-all flex-shrink-0"
+                          className="cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 rounded-none transition-all flex-shrink-0"
                         >
                           <Copy size={15} />
                         </button>
                       </div>
-                      <div className="w-full flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                      <div className="w-full flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none">
                       <div className="flex-1 min-w-0">
                         <p className="text-[12px] font-bold text-slate-700 dark:text-white">Stream Deck — Skip Lagu</p>
                         <input
@@ -5861,15 +5861,15 @@ const handleChangePin = async () => {
                             active:translate-y-[2px] active:translate-x-[2px]
                             active:[box-shadow:none]
                             active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-xl transition-all flex-shrink-0">
+                            cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-none transition-all flex-shrink-0">
                         <Copy size={15} />
                       </button>
                       </div>
                     </div>
 
                     {/* Tombol Skip Lagu Sekarang */}
-                  <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
-                  <div className="w-full md:flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                  <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
+                  <div className="w-full md:flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none">
                       <div className="flex-1">
                         <p className="text-[12px] font-bold text-slate-700 dark:text-white">Skip Lagu Sekarang</p>
                         <p className="text-[12px] text-slate-400 font-medium mt-0.5">Lewati lagu yang sedang diputar</p>
@@ -5883,7 +5883,7 @@ const handleChangePin = async () => {
                             toast.error('Gagal skip lagu');
                           }
                         }}
-                        className="md:!mt-0 !mt-3 md:w-max w-full flex items-center justify-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm rounded-xl transition-all active:scale-[0.99] cursor-pointer flex items-center gap-2"
+                        className="md:!mt-0 !mt-3 md:w-max w-full flex items-center justify-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm rounded-none transition-all active:scale-[0.99] cursor-pointer flex items-center gap-2"
                       >
                         Skip
                       </button>
@@ -5921,11 +5921,11 @@ const handleChangePin = async () => {
                       initial={{ scale: 0.9, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0.9, opacity: 0 }}
-                      className="bg-white dark:bg-slate-900 rounded-xl max-w-md w-full p-7 shadow-2xl border border-slate-100 dark:border-slate-800"
+                      className="bg-white dark:bg-slate-900 rounded-none max-w-md w-full p-7 shadow-2xl border border-slate-100 dark:border-slate-800"
                       onClick={e => e.stopPropagation()}
                     >
                       <div className="flex flex-col items-center gap-3 text-center">
-                        <div className="w-16 h-16 bg-violet-100 dark:bg-violet-950/40 rounded-xl flex items-center justify-center">
+                        <div className="w-16 h-16 bg-violet-100 dark:bg-violet-950/40 rounded-none flex items-center justify-center">
                           <RefreshCw size={30} className="text-violet-500" />
                         </div>
                         <div>
@@ -5949,7 +5949,7 @@ const handleChangePin = async () => {
                               active:translate-y-[2px] active:translate-x-[2px]
                               active:[box-shadow:none]
                             active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-sm rounded-xl  transition-all active:scale-[0.99]"
+                            cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-sm rounded-none  transition-all active:scale-[0.99]"
                           >
                             Batal
                           </button>
@@ -5983,7 +5983,7 @@ const handleChangePin = async () => {
                               active:translate-y-[2px] active:translate-x-[2px]
                               active:[box-shadow:none]
                             active:bg-slate-300 dark:active:bg-slate-800
-                            cursor-pointer flex-1 py-3 bg-violet-600 hover:bg-violet-700 text-white font-black text-sm rounded-xl  transition-all active:scale-[0.99]"
+                            cursor-pointer flex-1 py-3 bg-violet-600 hover:bg-violet-700 text-white font-black text-sm rounded-none  transition-all active:scale-[0.99]"
                           >
                             Ya, Ganti
                           </button>
@@ -5997,9 +5997,9 @@ const handleChangePin = async () => {
               {/* ══════════════════════ PROFILE ══════════════════════ */}
               {activeTab === 'profile' && (
                 <motion.div key="profile" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="space-y-3 pb-0">
-                  <div className="relative bg-slate-900/70 backdrop-blur-sm rounded-xl  pt-8 pb-7 md:pl-7 pr-8 shadow-sm border border-slate-100 dark:border-slate-800 px-8 py-0 text-white relative overflow-hidden">
+                  <div className="relative bg-slate-900/70 backdrop-blur-sm rounded-none  pt-8 pb-7 md:pl-7 pr-8 shadow-sm border border-slate-100 dark:border-slate-800 px-8 py-0 text-white relative overflow-hidden">
                     <div className="relative z-2 flex flex-col md:flex-row items-center gap-3">
-                      <div className="rounded-xl w-26 h-26 mt-[-1.6px] mx-auto rounded-xl overflow-hidden bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white text-5xl font-black shadow-lg border-4 border-white dark:border-slate-900">
+                      <div className="rounded-none w-26 h-26 mt-[-1.6px] mx-auto rounded-none overflow-hidden bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white text-5xl font-black shadow-lg border-4 border-white dark:border-slate-900">
                         {profileForm.profilePicture || user?.profilePicture ? (
                           <img src={profileForm.profilePicture || user?.profilePicture} alt={user.username} className="w-full h-full object-cover"
                             onError={(e) => { e.target.style.display = 'none'; const parent = e.target.parentElement; if (parent) parent.innerHTML = (user.username?.charAt(0) || '?').toUpperCase(); }} />
@@ -6011,32 +6011,32 @@ const handleChangePin = async () => {
                             <h2 className="text-3xl font-black text-white tracking-tighter">@{user.username}</h2> <Verified className='relative top-[3.9px] text-blue-400' />
                           </div>
                         </div>
-                        <div className="w-max px-4 md:flex hidden py-3 relative bg-green-100 relative top-1 text-green-600 rounded-xl text-[11px] font-black uppercase tracking-widest border border-green-200">Verified Creator</div>
+                        <div className="w-max px-4 md:flex hidden py-3 relative bg-green-100 relative top-1 text-green-600 rounded-none text-[11px] font-black uppercase tracking-widest border border-green-200">Verified Creator</div>
                         <p className="text-slate-200 font-medium text-sm">{user.email}</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex w-full flex-wrap gap-2 justify-center md:justify-start bg-gradient-to-r from-slate-50/50 to-blue-50/30 dark:from-slate-900/50 dark:to-blue-900/20 p-3 py-3 border border-slate-100/20 dark:border-slate-700/50 backdrop-blur-sm rounded-xl shadow-sm">
+                  <div className="flex w-full flex-wrap gap-2 justify-center md:justify-start bg-gradient-to-r from-slate-50/50 to-blue-50/30 dark:from-slate-900/50 dark:to-blue-900/20 p-3 py-3 border border-slate-100/20 dark:border-slate-700/50 backdrop-blur-sm rounded-none shadow-sm">
                     {['10k','50k','100k','500k','1jt'].map(name => (
                       <Badge key={name} type="streamer" name={name} active={profileData?.user?.donationMilestones?.[name] || false} />
                     ))}
                   </div>
 
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
                     <SectionHeader icon={<User size={18} />} title="Profil Publik" color="bg-blue-500" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-10">
                       <div className="md:col-span-2">
                         <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-3 uppercase tracking-widest">Foto Profil</label>
                         <div className="flex flex-col sm:flex-row items-start gap-3">
-                          <div className="w-20 h-20 rounded-xl  border-2 border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-5xl font-black flex-shrink-0">
+                          <div className="w-20 h-20 rounded-none  border-2 border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-5xl font-black flex-shrink-0">
                             {profileForm.profilePicture ? (
                               <img src={profileForm.profilePicture} alt="Profile Preview" className="w-full h-full object-cover" onError={(e) => e.target.src = ''} />
                             ) : profileForm.username?.charAt(0)?.toUpperCase() || '?'}
                           </div>
                           <div className="flex-1 space-y-3 w-full">
                             <label className="cursor-pointer block">
-                              <div className="h-20 border-2 active:scale-[0.99] border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-4 text-center hover:border-blue-400 transition-all">
+                              <div className="h-20 border-2 active:scale-[0.99] border-dashed border-slate-300 dark:border-slate-600 rounded-none p-4 text-center hover:border-blue-400 transition-all">
                                 <input type="file" accept="image/*" onChange={handleProfilePictureUpload} className="hidden h-20" id="profile-upload" />
                                 <label htmlFor="profile-upload" className="cursor-pointer flex flex-col items-center">
                                   <p className="flex items-center gap-3 mb-1 font-bold text-slate-600 dark:text-slate-300">Klik untuk upload gambar <Image size={16} /></p>
@@ -6052,9 +6052,9 @@ const handleChangePin = async () => {
                         <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 mb-2 uppercase tracking-widest ml-1">Link Halaman Dukungan</label>
                         <div className="flex gap-3">
                           <input readOnly value={`${window.location.origin}/donate/${user.username}`}
-                            className="flex-1 bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-100 dark:border-blue-900 rounded-xl p-5 font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none" />
+                            className="flex-1 bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-100 dark:border-blue-900 rounded-none p-5 font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none" />
                           <button onClick={() => copyToClipboard(`${window.location.origin}/donate/${user.username}`)}
-                            className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-xl  transition-all flex items-center justify-center active:scale-95">
+                            className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-none  transition-all flex items-center justify-center active:scale-95">
                             <Copy size={20} />
                           </button>
                         </div>
@@ -6110,7 +6110,7 @@ const handleChangePin = async () => {
                           hover:[box-shadow:0_0_0_#f1f5f9]
                           dark:hover:[box-shadow:0_0_0_#94a3b8]
                           active:translate-y-[2px] active:translate-x-[2px]
-                          rounded-xl
+                          rounded-none
                           active:[box-shadow:none]
                           cursor-pointer active:scale-[0.99] w-full py-4
                           bg-blue-500 hover:bg-amber-600 font-black text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed">
@@ -6121,7 +6121,7 @@ const handleChangePin = async () => {
                     </div>
                   </div>
                   <QrCodeCard username={user.username} />
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
                     <SectionHeader icon={<ShieldCheck size={18} />} title="Ubah PIN Keamanan" color="bg-amber-500" />
                     {/* <span className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
                       PIN digunakan untuk konfirmasi transfer saldo. Pastikan tidak membagikannya ke siapapun.
@@ -6143,7 +6143,7 @@ const handleChangePin = async () => {
                           <p className="text-sm text-slate-400 font-medium">Gunakan PIN baru untuk konfirmasi transfer berikutnya.</p>
                         </motion.div>
                       ) : (
-                        <motion.div key="pin-form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl w-full grid grid-cols-1 gap-3 md:gap-14 items-center justify-center md:grid-cols-3 space-y-0">
+                        <motion.div key="pin-form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-none w-full grid grid-cols-1 gap-3 md:gap-14 items-center justify-center md:grid-cols-3 space-y-0">
                           <PinRow
                             label="PIN Saat Ini"
                             groupKey="currentPin"
@@ -6187,7 +6187,7 @@ const handleChangePin = async () => {
                             initial={{ opacity: 0, y: -4 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
-                            className="rounded-xl w-max flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800"
+                            className="rounded-none w-max flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800"
                           >
                             <AlertCircle size={14} className="text-red-500 flex-shrink-0" />
                             <p className="text-xs font-bold text-red-600 dark:text-red-400">{pinError}</p>
@@ -6215,7 +6215,7 @@ const handleChangePin = async () => {
                           hover:[box-shadow:0_0_0_#f1f5f9]
                           dark:hover:[box-shadow:0_0_0_#94a3b8]
                           active:translate-y-[2px] active:translate-x-[2px]
-                          rounded-xl
+                          rounded-none
                           active:[box-shadow:none]
                           cursor-pointer active:scale-[0.99] w-full py-3.5
                           bg-blue-500 hover:bg-amber-600 font-black text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed"
@@ -6228,12 +6228,12 @@ const handleChangePin = async () => {
                       </button>
                   </div>
                      {/* HAPUS AKUN */}
-                    <div id="tour-hapus-akun" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 pb-4.5 md:pb-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-500/20 space-y-3">
+                    <div id="tour-hapus-akun" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 pb-4.5 md:pb-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-500/20 space-y-3">
                       <SectionHeader icon={<Trash2 size={18} />} title="Hapus Akun" color="bg-red-500" />
                     
                       <div className="space-y-3">
                         <div className="grid md:hidden grid-cols-1 sm:grid-cols-2 gap-2">
-                          <div key={"Note"} className="md:hidden flex items-center gap-3 p-3 py-2.5 bg-slate-500/20 rounded-xl  border border-slate-500/30">
+                          <div key={"Note"} className="md:hidden flex items-center gap-3 p-3 py-2.5 bg-slate-500/20 rounded-none  border border-slate-500/30">
                             <span className="text-base flex-shrink-0">{'⚙️'}</span>
                             <p className="text-[11px] font-bold text-white">{"Semua data dan saldo terhapus permanent"}</p>
                           </div>
@@ -6252,7 +6252,7 @@ const handleChangePin = async () => {
                                 value={deleteConfirmText}
                                 onChange={e => setDeleteConfirmText(e)}
                                 placeholder="HAPUS AKUN SAYA"
-                                // className="w-full p-3 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-red-400 dark:focus:border-red-600 text-slate-900 dark:text-slate-100 rounded-xl  font-bold text-sm outline-none transition-all"
+                                // className="w-full p-3 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-red-400 dark:focus:border-red-600 text-slate-900 dark:text-slate-100 rounded-none  font-bold text-sm outline-none transition-all"
                               />
                             </div>
                              <div className='w-full'>
@@ -6278,7 +6278,7 @@ const handleChangePin = async () => {
                                   dark:hover:[box-shadow:0_0_0_#94a3b8]
                                   active:translate-y-[2px] active:translate-x-[2px]
                                   active:[box-shadow:none] py-4
-                                cursor-pointer active:scale-[0.99] w-full bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-xl  transition-all flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed"
+                                cursor-pointer active:scale-[0.99] w-full bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-none  transition-all flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed"
                               >
                                 <Trash2 className='relative top-[-1px]' size={16} /> Lanjut ke Verifikasi PIN
                               </button>
@@ -6294,7 +6294,7 @@ const handleChangePin = async () => {
                             animate={{ opacity: 1, y: 0 }}
                             className="space-y-5 pt-1"
                           >
-                            <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800/50 rounded-xl ">
+                            <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800/50 rounded-none ">
                               <p className="text-xs font-black text-red-600 dark:text-red-400 mb-0.5">Konfirmasi dengan PIN Keamanan</p>
                               <p className="text-[11px] text-red-500 dark:text-red-500 font-medium">
                                 Masukkan PIN 4-digit yang kamu gunakan untuk konfirmasi transfer.
@@ -6328,7 +6328,7 @@ const handleChangePin = async () => {
                                         deletePinRefs[idx - 1].current?.focus();
                                       }
                                     }}
-                                    className="w-13 h-13 text-center text-xl font-black bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-red-500 dark:focus:border-red-500 rounded-xl outline-none text-slate-900 dark:text-slate-100 transition-all"
+                                    className="w-13 h-13 text-center text-xl font-black bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-red-500 dark:focus:border-red-500 rounded-none outline-none text-slate-900 dark:text-slate-100 transition-all"
                                   />
                                 ))}
                               </div>
@@ -6353,7 +6353,7 @@ const handleChangePin = async () => {
                                   active:translate-y-[2px] active:translate-x-[2px]
                                   active:[box-shadow:none]
                                 active:bg-slate-300 dark:active:bg-slate-800
-                                cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-sm rounded-xl  transition-all active:scale-[0.99]"
+                                cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-sm rounded-none  transition-all active:scale-[0.99]"
                               >
                                 Batal
                               </button>
@@ -6395,7 +6395,7 @@ const handleChangePin = async () => {
                                   active:translate-y-[2px] active:translate-x-[2px]
                                   active:[box-shadow:none]
                                 active:bg-slate-300 dark:active:bg-slate-800
-                                cursor-pointer flex-1 py-3 bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-xl  transition-all active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                                cursor-pointer flex-1 py-3 bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-none  transition-all active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
                               >
                                 <Trash2 size={15} /> Hapus Selamanya
                               </button>
@@ -6423,9 +6423,9 @@ const handleChangePin = async () => {
                             key="delete-done"
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="flex flex-col items-center gap-3 py-8 bg-slate-50 dark:bg-slate-800/50 rounded-xl "
+                            className="flex flex-col items-center gap-3 py-8 bg-slate-50 dark:bg-slate-800/50 rounded-none "
                           >
-                            <div className="w-16 h-16 bg-red-100 dark:bg-red-950/40 rounded-xl flex items-center justify-center">
+                            <div className="w-16 h-16 bg-red-100 dark:bg-red-950/40 rounded-none flex items-center justify-center">
                               <Trash2 size={28} className="text-red-500" />
                             </div>
                             <div className="text-center">
@@ -6442,7 +6442,7 @@ const handleChangePin = async () => {
                               initial={{ opacity: 0, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0 }}
-                              className="flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-xl "
+                              className="flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-none "
                             >
                               <AlertCircle size={14} className="text-red-500 flex-shrink-0" />
                               <p className="text-xs font-bold text-red-600 dark:text-red-400">{deleteError}</p>
@@ -6489,12 +6489,12 @@ const handleChangePin = async () => {
               {/* ══════════════════════ POLL ══════════════════════ */}
               {activeTab === 'poll' && (
                 <motion.div key="poll" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5 text-white relative overflow-hidden">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
                       <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
                       <div className="relative flex items-start justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-3">
-                            <div className="bg-blue-600 p-3 rounded-xl  text-white shadow-lg">
+                            <div className="bg-blue-600 p-3 rounded-none  text-white shadow-lg">
                                 <Box size={20} />
                             </div>
                             <div>
@@ -6518,12 +6518,12 @@ const handleChangePin = async () => {
               {/* ══════════════════════ SUBATHON ══════════════════════ */}
               {activeTab === 'subathon' && (
                 <motion.div key="subathon" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                  <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl  p-4 md:p-5 text-white relative overflow-hidden">
+                  <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none  p-4 md:p-5 text-white relative overflow-hidden">
                     <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
                     <div className="relative flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-3">
-                          <div className="bg-blue-600 p-3 rounded-xl  text-white shadow-lg">
+                          <div className="bg-blue-600 p-3 rounded-none  text-white shadow-lg">
                               <Timer size={20} className='relative left-[0.5px]' />
                           </div>
                           <div>
@@ -6543,7 +6543,7 @@ const handleChangePin = async () => {
               {activeTab === 'leaderboard' && (
                 <motion.div key="leaderboard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                   <LeaderboardSettings overlayToken={user?.overlayToken} settings={settings} />
-                  {/* <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-xl  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+                  {/* <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                   </div> */}
                 </motion.div>
               )}
@@ -6602,9 +6602,9 @@ const handleChangePin = async () => {
                 initial={{ scale: 0.85, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.85, opacity: 0, y: 20 }}
-                className="flex rounded-xl  flex-col items-center w-[95vw] md:w-md gap-3 text-center p-12 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-2xl"
+                className="flex rounded-none  flex-col items-center w-[95vw] md:w-md gap-3 text-center p-12 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-2xl"
               >
-                <div className="w-20 h-20 rounded-xl  bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center">
+                <div className="w-20 h-20 rounded-none  bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center">
                   <ShieldCheck size={40} className="text-blue-500" />
                 </div>
                 <div>
@@ -6635,17 +6635,17 @@ const handleChangePin = async () => {
                   exit={{ scale: 0.88, opacity: 0, y: -24 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative max-w-3xl bg-slate-700 p-3 w-full mx-4 rounded-xl overflow-hidden shadow-2xl border border-white/10"
+                  className="relative max-w-3xl bg-slate-700 p-3 w-full mx-4 rounded-none overflow-hidden shadow-2xl border border-white/10"
                 >
                   <img
                     src={LOGIN_POSTERS[posterIndex]}
                     alt={`poster ${posterIndex + 1}`}
-                    className="w-full max-h-[80vh] object-contain rounded-xl block"
+                    className="w-full max-h-[80vh] object-contain rounded-none block"
                   />
 
                   <button
                     onClick={handleClosePoster}
-                    className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white rounded-xl border border-slate-300 transition-all cursor-pointer active:scale-95"
+                    className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white rounded-none border border-slate-300 transition-all cursor-pointer active:scale-95"
                     aria-label={posterIndex < LOGIN_POSTERS.length - 1 ? 'Poster berikutnya' : 'Tutup'}
                   >
                     ✕

@@ -805,7 +805,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 onPreviewModeChange?.(tab.id);
               }
             }}
-              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-md border transition-all ${
+              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-none border transition-all ${
                 tabInUse(tab.id)
                   ? `bg-[#A5F3FC] text-black ${previewMode === tab.id ? 'border-white shadow-md' : 'border-transparent opacity-70 hover:opacity-100'}`
                   : previewMode === tab.id

@@ -370,7 +370,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
             <ThemeToggle theme={theme} onToggle={toggle} />
           </motion.div> */}
 
-          {/* Bantuan */}
+          {/* Bantuan */} 
           <motion.button
             id="tour-help"
             onClick={() => setActiveTab('contact')}
@@ -612,7 +612,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] w-full py-4 bg-red-600 text-white rounded-2xl font-bold text-md shadow-xl shadow-red-200 dark:shadow-red-900/20 hover:bg-red-700 transition-all"
+                  cursor-pointer active:scale-[0.99] w-full py-3 md:py-3.5 bg-red-600 text-white rounded-2xl font-bold text-md shadow-xl shadow-red-200 dark:shadow-red-900/20 hover:bg-red-700 transition-all"
                 >
                   Ya, Keluar
                 </button>
@@ -632,7 +632,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] w-full py-4 rounded-2xl font-bold text-md transition-all"
+                  cursor-pointer active:scale-[0.99] w-full py-3 md:py-3.5 rounded-2xl font-bold text-md transition-all"
                 >
                   Batal
                 </button>
