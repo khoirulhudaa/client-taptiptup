@@ -537,56 +537,106 @@ const renderMediaInner = ({ alert, config, progress, videoRef, setMediaError }) 
     );
 };
 
-const renderVoiceInner = ({ alert, config, progress, audioProgress, isPlaying }) => {
-  const hl        = config.highlightColor || '#a5b4fc';
-  const fg        = config.textColor      || '#ffffff';
-  const theme     = config.theme          || 'modern';
-  const monospace = "'Courier New', 'Lucida Console', monospace";
+// ── Voice note — isi disalin dari VoiceNoteOverlay ──────────────────────────
+const formatRp = (n) => {
+  if (n >= 1000000) return `${(n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1)}jt`;
+  if (n >= 1000) return `${(n / 1000).toFixed(0)}K`;
+  return `${Number(n).toLocaleString('id-ID')}`;
+};
 
-  const vbars = Array.from({ length: 16 });
-  const barStyle = (i) => ({
-    width: 4, display: 'inline-block',
-    background: isPlaying ? hl : hl + '30',
-    height: isPlaying ? `${30 + Math.abs(Math.sin(i * 0.7)) * 70}%` : '20%',
-    animation: isPlaying ? `vbar${i % 5} ${0.35 + (i % 4) * 0.07}s ease-in-out infinite alternate` : 'none',
-    transition: 'background 0.3s',
-  });
-
-  const vbarKeyframes = `
-    @keyframes vbar0 { from{height:20%} to{height:85%} }
-    @keyframes vbar1 { from{height:35%} to{height:70%} }
-    @keyframes vbar2 { from{height:50%} to{height:95%} }
-    @keyframes vbar3 { from{height:25%} to{height:75%} }
-    @keyframes vbar4 { from{height:40%} to{height:60%} }
-  `;
-
-  if (theme === 'smooth') {
+const renderVoiceAmount = (alert, hl, style = {}) => {
+  if (alert?.donationItem?.name) {
+    const qty = alert.donationItem.quantity || 1;
     return (
-      <div style={{ fontFamily: "'Poppins', sans-serif", padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <span style={style}>
+        {alert.donationItem.emoji || '🎁'} {alert.donationItem.name}{qty > 1 ? ` ×${qty}` : ''}
+      </span>
+    );
+  }
+  return (
+    <span style={style}>
+      {formatRp(alert.amount)}
+    </span>
+  );
+};
+
+const renderVoiceInner = ({ alert, config, progress, audioProgress, isPlaying }) => {
+  const fg        = config.textColor      || '#ffffff';
+  const highlight = config.highlightColor || '#a5b4fc';
+
+  const monospace = "'Inter', 'Courier New', monospace";
+  const hl = highlight;
+  const scanlineStyle = {
+    position: 'absolute', inset: 0,
+    backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px)',
+    pointerEvents: 'none', zIndex: 1,
+  };
+
+  // ── SMOOTH theme ────────────────────────────────────────────────
+  if (config.theme === 'smooth') {
+    return (
+      <div style={{ fontFamily: "'Inter', sans-serif", padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {/* Icon + Nama + Amount/Item */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 14, background: hl + '22', border: `1.5px solid ${hl}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>
+          <div style={{
+            width: 44, height: 44, borderRadius: 14,
+            background: hl + '22',
+            border: `1px solid ${hl}40`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0,
+          }}>
             🎙️
           </div>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 500, color: fg, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 2 }}>Voice Donation</div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: fg }}>{alert.donorName}</div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: hl, letterSpacing: '-0.5px' }}>Rp {Number(alert.amount).toLocaleString('id-ID')}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, top: 2 }}>
+              <div style={{ fontSize: 20, fontWeight: 500, color: fg, textTransform: 'lowercase' }}>
+                {alert.donorName}
+              </div>
+              {renderVoiceAmount(alert, hl, {
+                fontSize: 20,
+                fontWeight: 500,
+                color: hl,
+                letterSpacing: '-0.5px',
+              })}
+            </div>
           </div>
         </div>
+
+        {/* Divider */}
         <div style={{ height: 1, background: hl + '25', borderRadius: 99 }} />
+
+        {/* Pesan */}
         {alert.message && (
-          <div style={{ fontSize: 13, color: fg, background: hl + '10', borderRadius: 10, padding: '8px 12px', lineHeight: 1.5, border: `1px solid ${hl}20` }}>
+          <div style={{
+            fontSize: 18, color: fg,
+            background: hl + '10', borderRadius: 20, padding: '8px 12px',
+            lineHeight: 1.5, border: `1px solid ${hl}20`, maxWidth: 500
+          }}>
             {alert.message}
           </div>
         )}
-        <div style={{ background: hl + '0d', borderRadius: 10, padding: '8px 12px', border: `1px solid ${hl}20`, display: 'flex', flexDirection: 'column', gap: 6 }}>
+
+        {/* Visualizer smooth */}
+        <div style={{
+          background: hl + '0d', borderRadius: 16, padding: '8px 12px',
+          border: `1px solid ${hl}20`, display: 'flex', flexDirection: 'column', gap: 6,
+        }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 24 }}>
-            {vbars.map((_, i) => <span key={i} style={{ ...barStyle(i), borderRadius: 2 }} />)}
+            {Array.from({ length: 68 }).map((_, i) => (
+              <span key={i} style={{
+                width: 4, display: 'inline-block', borderRadius: 20,
+                background: isPlaying ? hl : hl + '40',
+                height: isPlaying ? `${30 + Math.abs(Math.sin(i * 0.7)) * 70}%` : '20%',
+                animation: isPlaying ? `vbar${i % 5} ${0.35 + (i % 4) * 0.07}s ease-in-out infinite alternate` : 'none',
+                transition: 'background 0.3s',
+              }} />
+            ))}
           </div>
           <div style={{ height: 3, background: hl + '25', borderRadius: 99, overflow: 'hidden' }}>
             <div style={{ height: '100%', width: `${audioProgress}%`, background: isPlaying ? '#22c55e' : hl, borderRadius: 99, transition: 'width 100ms linear' }} />
           </div>
         </div>
+
+        {/* Timestamp + overall progress */}
         {alert.receivedAt && (
           <div style={{ fontSize: 11, color: fg }}>
             {new Date(alert.receivedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
@@ -595,59 +645,114 @@ const renderVoiceInner = ({ alert, config, progress, audioProgress, isPlaying })
         <div style={{ height: 3, background: hl + '20', borderRadius: 99, overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${progress}%`, background: hl, borderRadius: 99, transition: 'width 50ms linear' }} />
         </div>
-        <style>{vbarKeyframes}</style>
+
+        <style>{`
+          @keyframes vbar0 { from{height:20%} to{height:85%} }
+          @keyframes vbar1 { from{height:35%} to{height:70%} }
+          @keyframes vbar2 { from{height:50%} to{height:95%} }
+          @keyframes vbar3 { from{height:25%} to{height:75%} }
+          @keyframes vbar4 { from{height:40%} to{height:60%} }
+        `}</style>
       </div>
     );
   }
 
-  // modern / classic / minimal → pakai layout retro sama seperti VoiceNoteOverlay
+  // ── MODERN / default theme ───────────────────────────────────────
   return (
     <div style={{ position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px)', pointerEvents: 'none', zIndex: 1 }} />
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: hl + '18', borderBottom: `2px solid ${hl}`, padding: '5px 10px', position: 'relative', zIndex: 2 }}>
+      <div style={scanlineStyle} />
+
+      {/* Header bar */}
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        background: hl + '18', borderBottom: `2px solid ${hl}`,
+        padding: '5px 10px', position: 'relative', zIndex: 2,
+        width: '100%'
+      }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontFamily: monospace, fontSize: 11, color: hl, letterSpacing: '-1px' }}>(o_o)</span>
-          <span style={{ fontFamily: monospace, fontSize: 9, color: hl, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700 }}>VOICE DONATION</span>
+          <span style={{ fontFamily: monospace, fontSize: 9, color: hl, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 500 }}>
+            VOICE DONATION
+          </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ width: 7, height: 7, display: 'inline-block', background: isPlaying ? '#22c55e' : hl + '50', border: `1px solid ${isPlaying ? '#22c55e' : hl}`, transition: 'all 0.3s' }} />
+          <span style={{
+            width: 7, height: 7, display: 'inline-block',
+            background: isPlaying ? '#22c55e' : hl + '50',
+            border: `1px solid ${isPlaying ? '#22c55e' : hl}`,
+            transition: 'all 0.3s',
+          }} />
           <span style={{ fontFamily: monospace, fontSize: 8, color: isPlaying ? '#22c55e' : hl, opacity: isPlaying ? 1 : 0.5, letterSpacing: '0.1em', transition: 'all 0.3s' }}>
             {isPlaying ? 'PLAYING' : 'READY'}
           </span>
         </div>
       </div>
+
       {/* Body */}
       <div style={{ padding: '10px 12px', position: 'relative', zIndex: 2 }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 8 }}>
-          <div style={{ width: 40, height: 40, border: `2px solid ${hl}`, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, background: hl + '12' }}>🎙️</div>
+          <div style={{
+            width: 40, height: 40,
+            border: `1px solid ${hl}40`, flexShrink: 0,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 20, background: hl + '12', borderRadius: 14
+          }}>
+            🎙️
+          </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontFamily: monospace, fontSize: 10, color: fg, marginBottom: 2, letterSpacing: '0.1em' }}>{'> DONOR:'}</div>
-            <div style={{ fontFamily: monospace, fontSize: 15, fontWeight: 900, color: fg, lineHeight: 1.1 }}>{alert.donorName}</div>
-            <div style={{ fontFamily: monospace, fontSize: 16, fontWeight: 900, color: hl, letterSpacing: '-0.5px', marginTop: 2, textShadow: `0 0 8px ${hl}55` }}>
-              Rp {Number(alert.amount).toLocaleString('id-ID')}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative', top: "3.5px" }}>
+              <div style={{ fontFamily: monospace, fontSize: 20, fontWeight: 500, color: fg, lineHeight: 1.1, textTransform: 'lowercase' }}>
+                {alert.donorName} mengirim
+              </div>
+              {renderVoiceAmount(alert, hl, {
+                fontFamily: monospace,
+                fontSize: 20,
+                fontWeight: 500,
+                color: hl,
+                letterSpacing: '-0.5px',
+                textShadow: `0 0 8px ${hl}55`,
+              })}
             </div>
           </div>
         </div>
+
         {alert.message && (
-          <div style={{ fontFamily: monospace, fontSize: 10, color: fg, background: 'rgba(255,255,255,0.04)', border: `1px solid ${hl}35`, padding: '5px 8px', lineHeight: 1.4, marginBottom: 8 }}>
+          <div style={{
+            fontFamily: monospace, fontSize: 20, color: fg,
+            background: 'rgba(255,255,255,0.04)', border: `1px solid ${hl}35`,
+            padding: '5px 8px', lineHeight: 1.4, marginBottom: 8, maxWidth: 500
+          }}>
             {'>> '}{alert.message}
           </div>
         )}
-        {/* Visualizer */}
-        <div style={{ border: `1px solid ${hl}35`, background: 'rgba(0,0,0,0.25)', padding: '7px 10px', marginBottom: 6 }}>
+
+        {/* Visualizer block */}
+        <div style={{
+          border: `1px solid ${hl}35`, background: 'rgba(0,0,0,0.25)',
+          padding: '7px 10px', marginBottom: 6, borderRadius: 16
+        }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 24, marginBottom: 5 }}>
-            {vbars.map((_, i) => <span key={i} style={barStyle(i)} />)}
+            {Array.from({ length: 68 }).map((_, i) => (
+              <span key={i} style={{
+                width: 4, display: 'inline-block',
+                background: isPlaying ? hl : hl + '30',
+                height: isPlaying ? `${30 + Math.abs(Math.sin((i * 0.7))) * 70}%` : '20%',
+                animation: isPlaying ? `vbar${i % 5} ${0.35 + (i % 4) * 0.07}s ease-in-out infinite alternate` : 'none',
+                transition: 'background 0.3s, height 0.2s',
+              }} />
+            ))}
           </div>
           <div style={{ height: 2, background: 'rgba(255,255,255,0.08)' }}>
-            <div style={{ height: '100%', width: `${audioProgress}%`, background: isPlaying ? '#22c55e' : hl, transition: 'width 100ms linear, background 0.3s' }} />
+            <div style={{
+              height: '100%', width: `${audioProgress}%`,
+              background: isPlaying ? '#22c55e' : hl,
+              transition: 'width 100ms linear, background 0.3s',
+            }} />
           </div>
         </div>
+
         {/* Footer */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ fontFamily: monospace, fontSize: 9, color: 'rgba(255,255,255,0.35)' }}>
-            {'> VOICE · '}{alert.receivedAt ? new Date(alert.receivedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : ''}
-          </div>
           <div style={{ display: 'flex', gap: 2 }}>
             {Array.from({ length: 8 }).map((_, i) => (
               <span key={i} style={{ width: 6, height: 6, display: 'inline-block', background: i < Math.round(progress / 12.5) ? hl : hl + '22' }} />
@@ -655,7 +760,14 @@ const renderVoiceInner = ({ alert, config, progress, audioProgress, isPlaying })
           </div>
         </div>
       </div>
-      <style>{vbarKeyframes}</style>
+
+      <style>{`
+        @keyframes vbar0 { from{height:20%} to{height:85%} }
+        @keyframes vbar1 { from{height:35%} to{height:70%} }
+        @keyframes vbar2 { from{height:50%} to{height:95%} }
+        @keyframes vbar3 { from{height:25%} to{height:75%} }
+        @keyframes vbar4 { from{height:40%} to{height:60%} }
+      `}</style>
     </div>
   );
 };
@@ -1149,7 +1261,6 @@ const CombinedOverlay = () => {
   const borderColor = config.borderColor    || 'rgba(255,255,255,0.15)';
   const theme       = config.theme          || 'modern';
   const animation   = config.animation      || 'bounce';
-  const maxW        = 650;
 
   const animVariants = {
     bounce: {
@@ -1174,17 +1285,6 @@ const CombinedOverlay = () => {
     },
   };
   const anim = animVariants[animation] || animVariants.bounce;
-
-  const wrapperStyle = {
-    backgroundColor: theme === 'gifCard' ? 'transparent' : bg,
-    color: fg,
-    width: theme === 'gifCard' ? '480px' : `${maxW}px`,
-    borderRadius: theme === 'smooth' ? 20 : 0,
-    border: theme === 'gifCard' ? 'none' : `1px solid ${borderColor}`,
-    boxShadow: theme === 'gifCard' ? 'none' : '0 16px 40px rgba(0,0,0,0.55)',
-    overflow: theme === 'gifCard' ? 'visible' : 'hidden',
-    fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
-  };
 
   const isGif = theme === 'gifCard';
 
@@ -1214,6 +1314,18 @@ const CombinedOverlay = () => {
     fontFamily: "'Inter', sans-serif",
     ...(isSeasonalTheme(theme) ? SEASONAL_WRAPPER_STYLE : {}),
     ...(theme === 'taptip' ? { ...TAPTIP_WRAPPER_STYLE, width: 480, maxWidth: 480 } : {}),
+  };
+
+  // sama dengan wrapper di VoiceNoteOverlay
+  const voiceStyle = {
+    backgroundColor: bg,
+    color: fg,
+    width: 'max-content',
+    borderRadius: 20,
+    border: `1px solid ${borderColor}`,
+    boxShadow: '0 16px 40px rgba(0,0,0,0.6)',
+    overflow: 'hidden',
+    fontFamily: "'Inter', -apple-system, 'Segoe UI', sans-serif",
   };
 
   // Tampilkan MediaShare di atas, Alert di bawah (atau sesuaikan posisi)
@@ -1256,8 +1368,7 @@ const CombinedOverlay = () => {
             initial={anim.initial}
             animate={anim.animate}
             exit={anim.exit}
-            style={wrapperStyle}
-            className="combined-reset"
+            style={voiceStyle}
           >
             {renderVoiceInner({
               alert: voiceData,
