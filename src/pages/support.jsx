@@ -2,19 +2,14 @@ import { motion } from 'framer-motion';
 import {
   AtSign,
   Clock,
-  Code2,
   ExternalLink,
-  GitBranch,
   Globe,
-  Headphones,
-  Link2,
   Mail,
   MapPin,
   MessageCircle,
-  Phone,
   Send,
   Shield,
-  Sparkles,
+  Sparkles
 } from 'lucide-react';
 import { SuggestionsManager } from './SuggestionsManager';
 
@@ -107,7 +102,7 @@ export const ContactPage = () => {
         {/* ── Platform Section ── */}
         <motion.div {...fadeUp(0.1)} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 overflow-hidden">
 
-          <div className="px-4 md:px-8 pt-8 pb-6 border-b border-slate-50 dark:border-slate-800">
+          <div className="p-4 md:p-6 border-b border-slate-50 dark:border-slate-800">
             <div className="flex items-start gap-3">
               <div
                 className="w-16 h-16 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -131,7 +126,7 @@ export const ContactPage = () => {
             </div>
           </div>
 
-          <div className="px-4 md:px-8 py-7 space-y-7">
+          <div className="p-4 md:p-6 space-y-7">
 
             <div>
               <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">Kontak Support</p>
@@ -164,7 +159,7 @@ export const ContactPage = () => {
         </motion.div>
 
         {/* ── FAQ Quick ── */}
-        <motion.div {...fadeUp(0.15)} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 px-4 md:px-8 py-7">
+        <motion.div {...fadeUp(0.15)} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 md:p-6">
           <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-5">Pertanyaan Umum</p>
           <div className="space-y-3">
             {[
@@ -181,29 +176,6 @@ export const ContactPage = () => {
             ))}
           </div>
         </motion.div>
-
-        {/* ── Bottom CTA — gradient stays dark by design ── */}
-        <motion.div
-          {...fadeUp(0.2)}
-          className="rounded-xl px-4 md:px-8 py-8 text-center"
-          style={{ background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 100%)' }}
-        >
-          <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
-            <MessageCircle size={22} className="text-white/80" />
-          </div>
-          <h3 className="text-xl font-black text-white mb-2">Masih ada pertanyaan?</h3>
-          <p className="text-white/50 text-sm font-medium mb-6">Hubungi kami langsung via WhatsApp, respons lebih cepat.</p>
-          <a
-            href={`https://wa.me/${PLATFORM.whatsapp.replace(/\D/g, '')}`}
-            target="_blank"
-            rel="noreferrer"
-            className="md:inline-flex w-full md:w-max flex justify-center items-center gap-3.5 px-6 py-3.5 bg-white text-slate-800 rounded-xl font-black text-sm hover:bg-slate-100 active:scale-[0.97] transition-all"
-          >
-            <MessageCircle size={16} className="text-green-500" />
-            Chat WhatsApp Admin
-          </a>
-        </motion.div>
-
       </div>
     </div>
   );

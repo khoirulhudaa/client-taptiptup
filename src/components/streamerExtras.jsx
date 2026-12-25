@@ -1,9 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Ably from 'ably';
 import axios from 'axios';
-import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useDebouncedSave } from '../hooks/useDebouncedSave';
 import {
   Check,
   CheckCircle2,
@@ -19,6 +17,8 @@ import {
   Vote
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useDebouncedSave } from '../hooks/useDebouncedSave';
 import { LEADERBOARD_THEMES, LeaderboardCard } from './leaderboardCard';
 import { Miles1, Miles2 } from './milestoneWidget';
 import { Subath1, Subath2 } from './subathonWidget';
@@ -103,7 +103,7 @@ const PERIODS = [
   { id: 'today', label: '📅 Hari Ini' },
 ];
 
-const BOX = 'bg-white dark:bg-slate-900 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5';
+const BOX = 'bg-white dark:bg-slate-900 rounded-none p-6 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5';
 const LABEL = 'text-[10px] font-black text-slate-400 uppercase tracking-widest';
 const choice = (active) =>
   `cursor-pointer py-3 px-2 rounded-none border-2 text-xs font-black text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] ${
@@ -119,7 +119,7 @@ const PollManagerSkeleton = () => (
       <div className="h-4 w-32 bg-slate-200 dark:bg-slate-700 rounded mx-auto" />
     </div>
     <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-    <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl">
+    <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl">
       <div className="h-3 w-40 bg-slate-200 dark:bg-slate-700 rounded mb-3" />
       <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded-xl" />
     </div>
@@ -244,7 +244,7 @@ export const PollManager = ({ overlayToken, username }) => {
       {/* Active Poll */}
       {activePoll ? (
         <div className="mt-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 md:py-4 border-b border-slate-100 dark:border-slate-800 bg-green-50 dark:bg-green-950/30">
+          <div className="flex items-center justify-between p-4 md:p-6 border-b border-slate-100 dark:border-slate-800 bg-green-50 dark:bg-green-950/30">
             <div className="flex items-center gap-3">
               <PollSwitch
                 checked
@@ -371,7 +371,7 @@ export const PollManager = ({ overlayToken, username }) => {
             </div>
 
             {/* Toggle show results */}
-            <div className="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
+            <div className="flex items-center justify-between p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
               <div>
                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Tampilkan Hasil di OBS</p>
                 <p className="text-[10px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">Persentase vote terlihat live di widget OBS</p>
@@ -395,7 +395,7 @@ export const PollManager = ({ overlayToken, username }) => {
 
       {/* OBS Widget URL */}
       {overlayToken && (
-        <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+        <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
           <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-2">Widget URL untuk OBS (420×300px)</p>
           <div className="flex gap-3">
             <input readOnly value={`${window.location.origin}/widget/${overlayToken}/poll`}
@@ -426,7 +426,7 @@ export const PollManager = ({ overlayToken, username }) => {
 
       {/* Link vote untuk donor — memakai username dari props (sebelumnya tertulis 'USERNAME') */}
       {overlayToken && username && (
-        <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-200 dark:border-blue-800">
+        <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-6 rounded-xl border border-blue-200 dark:border-blue-800">
           <div className="min-w-0">
             <p className="text-[10px] font-black text-blue-400 dark:text-blue-500 uppercase tracking-widest mb-1">
               Link Vote untuk Donor
@@ -472,7 +472,7 @@ export const PollManager = ({ overlayToken, username }) => {
             const total = getTotalVotes(poll);
             const winner = [...(data.options || [])].sort((a, b) => b.votes - a.votes)[0];
             return (
-              <div key={poll._id || poll.question || i} className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
+              <div key={poll._id || poll.question || i} className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="font-black text-slate-700 dark:text-slate-200 text-sm truncate">{data.question}</p>
                   {winner && (
@@ -536,7 +536,7 @@ const ConfirmModal = ({ open, title, message, confirmLabel, confirmClass, loadin
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -586,18 +586,12 @@ const ConfirmModal = ({ open, title, message, confirmLabel, confirmClass, loadin
 export const SubathonManager = ({ overlayToken }) => {
   const queryClient = useQueryClient();
   const [localTimer, setLocalTimer] = useState(null);
-  const [timer, setTimer] = useState(null);
   const [confirmAction, setConfirmAction] = useState(null); // 'pause' | 'reset' | null
   const [manualAdd, setManualAdd] = useState(60);
   const [displaySeconds, setDisplaySeconds] = useState(0);
   const [saved, setSaved] = useState(false);
   const [subCopied, setSubCopied] = useState(false);
   const intervalRef = useRef(null);
-  const [showTiersTable, setShowTiersTable] = useState(false);
-  const [newTierAmount, setNewTierAmount] = useState(5000);
-  const [newTierHours, setNewTierHours] = useState(0);
-  const [newTierMinutes, setNewTierMinutes] = useState(1);
-  const [newTierSeconds, setNewTierSeconds] = useState(0);
   const [subTimerColor, setSubTimerColor] = useState('ffffff');
   const [subBgColor, setSubBgColor] = useState('0f0f19');
   const [subLabelColor, setSubLabelColor] = useState('ffffff');
@@ -663,25 +657,6 @@ export const SubathonManager = ({ overlayToken }) => {
       ably.close();
     };
   }, [overlayToken]);
-  
-  const addTier = () => {
-    if (!newTierAmount || newTierAmount <= 0) return;
-    
-    const totalSec = (newTierHours * 3600) + (newTierMinutes * 60) + newTierSeconds;
-    const newTier = {
-      amount: newTierAmount,
-      hours: newTierHours,
-      minutes: newTierMinutes,
-      seconds: newTierSeconds
-    };
-    
-    upd('durationTiers', [...(localTimer.durationTiers || []), newTier]);
-    // Reset form
-    setNewTierAmount(5000);
-    setNewTierHours(0);
-    setNewTierMinutes(1);
-    setNewTierSeconds(0);
-  };
 
   const upd = (k, v) => {
     dirtyRef.current = true;
@@ -736,7 +711,7 @@ export const SubathonManager = ({ overlayToken }) => {
 
   if (isLoading || !localTimer) {
     return (
-      <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5 animate-pulse">
+      <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-6 animate-pulse">
         {/* Timer Display */}
         <div className="rounded-xl px-8 py-10 text-center bg-slate-800 dark:bg-slate-700">
           <div className="h-4 w-32 bg-slate-600 rounded mx-auto mb-4" />
@@ -784,7 +759,7 @@ export const SubathonManager = ({ overlayToken }) => {
   const progressColor = progressPct > 50 ? 'bg-green-500' : progressPct > 20 ? 'bg-amber-500' : 'bg-red-500';
 
   return (
-    <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5">
+    <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-6">
       {/* Timer Display */}
       <div className={`rounded-xl px-8 py-10 text-center relative overflow-hidden ${isRunning ? 'bg-blue-600' : 'bg-slate-800 dark:bg-slate-700'}`}>
         <div className="relative z-10">
@@ -1181,7 +1156,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
   return (
     <div className="space-y-5">
 
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden !mb-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden !mb-5">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-3">
           <div>
@@ -1304,7 +1279,7 @@ const TierGrid = ({ tiers, onChange }) => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {tiers.map((t, i) => (
-          <div key={i} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 space-y-3 shadow-sm">
+          <div key={i} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-6 space-y-3 shadow-sm">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Tier {i + 1}</span>
               <button type="button" onClick={() => remove(i)} className="flex items-center cursor-pointer text-red-400 hover:text-red-600" title="Hapus tier">
@@ -1418,7 +1393,7 @@ export const MilestonesManager = ({ overlayToken }) => {
 
   if (isLoading) return (
     <div className="space-y-5 animate-pulse">
-      <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5">
+      <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 bg-slate-200 dark:bg-slate-700 rounded-none" />
           <div className="h-5 w-28 bg-slate-200 dark:bg-slate-700 rounded" />
@@ -1452,7 +1427,7 @@ export const MilestonesManager = ({ overlayToken }) => {
           </div>
         )}
 
-        <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden !mb-5">
+        <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden !mb-5">
           <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
           <div className="relative flex items-start justify-between gap-3">
             <div>
@@ -1471,7 +1446,7 @@ export const MilestonesManager = ({ overlayToken }) => {
         </div>
 
         {list.map((m, i) => (
-          <div key={`milestone-${m._id || ''}-${i}`} className="bg-white dark:bg-slate-900 rounded-none p-4 py-2 md:p-5 md:py-5 border border-slate-100 dark:border-slate-800 space-y-3">
+          <div key={`milestone-${m._id || ''}-${i}`} className="bg-white dark:bg-slate-900 rounded-none p-6 py-2 md:p-5 md:py-5 border border-slate-100 dark:border-slate-800 space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Judul</label>
@@ -1588,7 +1563,7 @@ export const MilestonesManager = ({ overlayToken }) => {
         ))}
       </div>
       
-      <div className='md:w-full w-[100vw] p-4 md:p-5 mx-auto space-y-3 bg-white dark:bg-slate-900 rounded-none shadow-sm border border-slate-100 dark:border-slate-800'>
+      <div className='md:w-full w-[100vw] p-4 md:p-6 mx-auto space-y-3 bg-white dark:bg-slate-900 rounded-none shadow-sm border border-slate-100 dark:border-slate-800'>
         <button
           onClick={add}
           className="

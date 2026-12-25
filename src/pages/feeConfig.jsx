@@ -188,7 +188,7 @@ export const FeeConfigPage = () => {
 
   return (
     <motion.div className="w-full space-y-5 pb-10" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
+      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-4">
           <div>
@@ -205,7 +205,7 @@ export const FeeConfigPage = () => {
           </div>
         </div>
       </div>
-      <div className="bg-white dark:bg-slate-900 rounded-none p-4 md:p-5 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="bg-white dark:bg-slate-900 rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
         {isLoading ? (
           <div className="py-12 text-center text-slate-400">Memuat konfigurasi...</div>
         ) : (

@@ -372,7 +372,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
 
 const InstantTestAlertSkeleton = () => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none animate-pulse" />
@@ -412,7 +412,7 @@ const InstantTestAlertSkeleton = () => {
 
 const InstantTestMediaShareSkeleton = () => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
       {/* Header */}
       <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
         <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none animate-pulse" />
@@ -840,7 +840,7 @@ const InstantTestAlert = ({ overlayToken, settings, user, copyToClipboard }) => 
   ];
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
       <div className="flex items-center gap-3">
         <div className="bg-blue-600 p-3 rounded-none  text-white shadow-lg">
           <Zap size={20} />
@@ -978,7 +978,7 @@ const InstantTestMediaShare = ({ overlayToken, settings, user, copyToClipboard }
   const updateForm = (field, value) => setFormData(prev => ({ ...prev, [field]: value }));
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
       <div className="flex items-center gap-3 pb-[3px] mb-6">
         <div className="bg-blue-600 p-3 rounded-none  text-white shadow-lg">
           <Video size={20} />
@@ -1289,7 +1289,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
   ];
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
       <SectionHeader icon={<ShieldCheck size={20} />} title="Filter Kata Terlarang" color="bg-red-500" />
       <div className="space-y-3">
         {/* <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Aksi saat kata terlarang terdeteksi</label> */}
@@ -1420,7 +1420,7 @@ const MilestonesEditor = () => {
   const upd    = (i, key, val) => setLocal(list.map((m, idx) => idx === i ? { ...m, [key]: val } : m));
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
       <SectionHeader icon={<TrendingUp size={20} />} title="Milestones" color="bg-green-500" />
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan progress target dukungan di halaman publik kamu.</p>
       {isLoading ? <div className="text-slate-400 text-sm font-bold animate-pulse">Memuat...</div> : (
@@ -1627,7 +1627,7 @@ const QrCodeCard = ({ username }) => {
   const [copied, setCopied] = useState(false);
   const copy = () => { navigator.clipboard.writeText(donateUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan QR ini di stream / sosmed. Scan langsung ke halaman dukungan kamu.</p>
       <div className="flex flex-col items-start gap-3">
         <div className="p-4 bg-white rounded-none border-4 border-slate-900 shadow-xl inline-block">
@@ -1820,7 +1820,7 @@ const AdminWithdrawalPage = () => {
 
 const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-8 animate-pulse">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-8 animate-pulse">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none" />
@@ -1904,7 +1904,7 @@ const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
 
 const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly = false, mediaOnly = false, activeSlot }) => {
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-5">
       <SectionHeader
         icon={<Timer size={18} />}
         title={mediaOnly ? 'Durasi Medshare' : alertOnly ? 'Durasi Alert' : 'Pengaturan Durasi'}
@@ -1982,7 +1982,7 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
       </div>
 
       {/* Preview kalkulasi */}
-        <div className={`${!mediaOnly ? 'hidden' : ''} bg-slate-50 dark:bg-slate-800/70 p-4 md:p-5 rounded-none text-sm border border-dashed border-slate-200 dark:border-slate-700`}>
+        <div className={`${!mediaOnly ? 'hidden' : ''} bg-slate-50 dark:bg-slate-800/70 p-4 md:p-6 rounded-none text-sm border border-dashed border-slate-200 dark:border-slate-700`}>
           {/* <p className="font-black text-xs text-slate-400 mb-3">DURASI SAAT INI</p> */}
           <div className="space-y-3">
             {!mediaOnly && (
@@ -3103,7 +3103,7 @@ const HistoryPage = () => {
           { label: 'Hari Ini', value: statsLoading ? '...' : maskAmount(stats?.today?.total || 0), sub: `${stats?.today?.count || 0} dukungan`, color: 'bg-purple-500', icon: '⚡' },
           { label: 'Top Donatur', value: statsLoading ? '...' : (stats?.topDonors?.[0]?.name || '-'), sub: stats?.topDonors?.[0] ? maskAmount(stats.topDonors[0].totalAmount) : 'Belum ada', color: 'bg-amber-500', icon: '🏆' },
         ].map((card) => (
-          <div key={card.label} className={`${card.color} rounded-none  p-4 md:p-6 text-white relative overflow-hidden`}>
+          <div key={card.label} className={`${card.color} rounded-none p-4 md:p-6 text-white relative overflow-hidden`}>
             {/* <div className="absolute top-3 right-4 text-2xl opacity-20">{card.icon}</div> */}
             <p className="text-[11px] font-black uppercase tracking-widest opacity-70 mb-1">{card.label}</p>
             <p className="text-xl font-black leading-tight">{card.value}</p>
@@ -3672,7 +3672,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
         </div>
       </div>
 
-      <div className="flex md:hidden mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none  p-4 md:p-5 text-white relative overflow-hidden">
+      <div className="flex md:hidden mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-3">
           <div>
@@ -3845,7 +3845,7 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
   };
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
        <div className="flex items-center gap-3 mb-6">
         <div className="p-3 w-11 h-11 bg-rose-500 rounded-none  flex items-center justify-center text-white shadow-lg"><Mic size={20} /></div>
         <div>
@@ -5511,7 +5511,7 @@ const handleChangePin = async () => {
                     <BannedWordsEditor saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
 
                     {/* GANTI OVERLAY TOKEN */}
-                    <div id="tour-ganti-token" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+                    <div id="tour-ganti-token" className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                       <SectionHeader icon={<Link size={18} />} title="Ganti Overlay Token" color="bg-violet-500" />
                     
                       <div className="space-y-3">
@@ -5707,7 +5707,7 @@ const handleChangePin = async () => {
                   {profileLoading ? <InstantTestMediaShareSkeleton /> : <InstantTestMediaShare copyToClipboard={copyToClipboard} overlayToken={user.overlayToken} settings={settings} user={user}/>}
 
                   {/* Izin Media */}
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
                     <SectionHeader icon={<ImageIcon size={20} />} title="Izinkan Donor Kirim Media" color="bg-purple-500" />
                     <MediaTriggersEditor saveSettingsMutation={saveSettingsMutation} settings={settings} triggers={settings.mediaTriggers || []} onChange={v => upd('mediaTriggers', v)} activeSlot={activeSlot} />
                   </div>
@@ -6023,7 +6023,7 @@ const handleChangePin = async () => {
                     ))}
                   </div>
 
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
                     <SectionHeader icon={<User size={18} />} title="Profil Publik" color="bg-blue-500" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-10">
                       <div className="md:col-span-2">
@@ -6489,7 +6489,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ POLL ══════════════════════ */}
               {activeTab === 'poll' && (
                 <motion.div key="poll" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
+                  <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
                       <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
                       <div className="relative flex items-start justify-between gap-3">
                         <div>
@@ -6518,7 +6518,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ SUBATHON ══════════════════════ */}
               {activeTab === 'subathon' && (
                 <motion.div key="subathon" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                  <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none  p-4 md:p-5 text-white relative overflow-hidden">
+                  <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
                     <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
                     <div className="relative flex items-start justify-between gap-3">
                       <div>
@@ -6543,7 +6543,7 @@ const handleChangePin = async () => {
               {activeTab === 'leaderboard' && (
                 <motion.div key="leaderboard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                   <LeaderboardSettings overlayToken={user?.overlayToken} settings={settings} />
-                  {/* <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none  p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+                  {/* <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                   </div> */}
                 </motion.div>
               )}
