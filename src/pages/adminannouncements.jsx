@@ -121,7 +121,7 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
           onChange={e => upd('title', e.target.value)}
           placeholder="Judul pengumuman..."
           maxLength={120}
-          className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-bold text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
+          className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-none font-bold text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
         />
         <p className="text-[10px] text-slate-400 mt-1 text-right">{form.title.length}/120</p>
       </div>
@@ -135,7 +135,7 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
           placeholder="Isi pengumuman secara detail..."
           rows={5}
           maxLength={2000}
-          className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-medium text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all resize-y"
+          className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-none font-medium text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all resize-y"
         />
         <p className="text-[10px] text-slate-400 mt-1 text-right">{form.description.length}/2000</p>
       </div>
@@ -149,7 +149,7 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
               <button
                 key={key}
                 onClick={() => upd('type', key)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-black transition-all cursor-pointer active:scale-[0.98] ${
+                className={`flex items-center gap-2 px-3 py-2 rounded-none border-2 text-xs font-black transition-all cursor-pointer active:scale-[0.98] ${
                   form.type === key
                     ? `border-current ${cfg.badge}`
                     : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400'
@@ -168,15 +168,15 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
             <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-2">Status</label>
             <button
               onClick={() => upd('isActive', !form.isActive)}
-              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl border-2 font-black text-sm transition-all cursor-pointer active:scale-[0.97] ${
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-none border-2 font-black text-sm transition-all cursor-pointer active:scale-[0.97] ${
                 form.isActive
                   ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400'
                   : 'border-slate-200 dark:border-slate-700 text-slate-400 bg-slate-50 dark:bg-slate-800'
               }`}
             >
               <span>{form.isActive ? '● Aktif' : '○ Non-aktif'}</span>
-              <div className={`w-10 h-5 rounded-xl relative ${form.isActive ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'}`}>
-                <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-xl shadow transition-all ${form.isActive ? 'left-5' : 'left-0.5'}`} />
+              <div className={`w-10 h-5 rounded-none relative ${form.isActive ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'}`}>
+                <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-none shadow transition-all ${form.isActive ? 'left-5' : 'left-0.5'}`} />
               </div>
             </button>
           </div>
@@ -190,7 +190,7 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
               type="datetime-local"
               value={form.expiresAt}
               onChange={e => upd('expiresAt', e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
+              className="w-full px-3 py-2.5 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-none text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
             />
             {form.expiresAt && (
               <button onClick={() => upd('expiresAt', '')} className="text-[10px] text-red-400 hover:text-red-600 mt-1 font-bold cursor-pointer">
@@ -204,16 +204,16 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
             <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-1.5">Gambar</label>
             {preview ? (
               <div className="relative group">
-                <img src={preview} alt="preview" className="w-full h-32 object-cover rounded-xl border-2 border-slate-200 dark:border-slate-700" />
+                <img src={preview} alt="preview" className="w-full h-32 object-cover rounded-none border-2 border-slate-200 dark:border-slate-700" />
                 <button
                   onClick={removeImg}
-                  className="cursor-pointer absolute top-1.5 right-1.5 w-7 h-7 bg-red-600 text-white rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="cursor-pointer absolute top-1.5 right-1.5 w-7 h-7 bg-red-600 text-white rounded-none flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <X size={14} />
                 </button>
               </div>
             ) : (
-              <label className="cursor-pointer block border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center hover:border-blue-400 transition-all">
+              <label className="cursor-pointer block border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-none p-4 text-center hover:border-blue-400 transition-all">
                 <input ref={fileRef} type="file" accept="image/*" onChange={handleImage} className="hidden" />
                 <ImageIcon size={20} className="mx-auto text-slate-300 dark:text-slate-600 mb-1" />
                 <p className="text-xs font-bold text-slate-400">Upload gambar</p>
@@ -226,11 +226,11 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
 
       {/* Actions */}
       <div className="flex gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <button onClick={onClose} className="cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl font-black text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+        <button onClick={onClose} className="cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-none font-black text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
           Batal
         </button>
         <button onClick={handleSubmit} disabled={loading}
-          className="cursor-pointer flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-sm transition-all disabled:opacity-60 flex items-center justify-center gap-2">
+          className="cursor-pointer flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-none font-black text-sm transition-all disabled:opacity-60 flex items-center justify-center gap-2">
           {loading ? <><Loader2 size={15} className="animate-spin" /> Menyimpan...</> : <>{isEdit ? <><PenLine size={15}/> Perbarui</> : <><Plus size={15}/> Buat</>}</>}
         </button>
       </div>
@@ -293,12 +293,12 @@ export const AdminAnnouncementsPage = () => {
 
   return (
     <div className="space-y-0 pb-8">
-      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-5 text-white relative overflow-hidden">
+      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
           <div className="relative flex items-start justify-between gap-3">
             <div>
                 <div className="flex items-center gap-3">
-                <div className="bg-blue-600 p-3 rounded-xl text-white shadow-lg">
+                <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg">
                     <Megaphone size={20} />
                 </div>
                 <div>
@@ -312,12 +312,12 @@ export const AdminAnnouncementsPage = () => {
       </div>
 
       {/* Header */}
-      <div className="bg-gradient-to-br from-blue-700 to-indigo-800 rounded-xl p-4 md:p-5 md:p-4 text-white relative overflow-hidden">
+      <div className="bg-gradient-to-br from-blue-700 to-indigo-800 rounded-none p-4 md:p-6 md:p-4 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)', backgroundSize: '20px 20px' }} />
         <div className="relative md:flex items-center justify-between gap-3">
           <button
             onClick={() => { setEditItem(null); setShowForm(true); }}
-            className="cursor-pointer flex-shrink-0 flex items-center gap-2 px-2 md:pl-2 md:pr-2.5 py-2 bg-white/20 hover:bg-white/30 text-white rounded-xl font-black text-sm border border-white/30 backdrop-blur-sm transition-all active:scale-[0.97]"
+            className="cursor-pointer flex-shrink-0 flex items-center gap-2 px-2 md:pl-2 md:pr-2.5 py-2 bg-white/20 hover:bg-white/30 text-white rounded-none font-black text-sm border border-white/30 backdrop-blur-sm transition-all active:scale-[0.97]"
           >
             <Plus size={16} /> Buat Pengumuman
           </button>
@@ -335,16 +335,16 @@ export const AdminAnnouncementsPage = () => {
               onClick={closeForm}
               className="fixed inset-0 bg-black/70 backdrop-blur-md" />
             <motion.div initial={{ opacity: 0, y: 20, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.97 }}
-              className="relative w-full max-w-2xl min-h-screen bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-800 z-10"
+              className="relative w-full max-w-2xl min-h-screen bg-white dark:bg-slate-900 rounded-none shadow-2xl border border-slate-100 dark:border-slate-800 z-10"
               onClick={e => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-4 md:p-5 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between p-4 md:p-6 border-b border-slate-100 dark:border-slate-800">
                 <h3 className="font-black md:text-md text-slate-800 dark:text-slate-100">
                   {editItem ? 'Edit Pengumuman' : 'Buat Pengumuman Baru'}
                 </h3>
                 <button onClick={closeForm} className="cursor-pointer text-slate-400 hover:text-slate-600 p-1"><X size={20} /></button>
               </div>
-              <div className="p-4 md:p-5">
+              <div className="p-4 md:p-6">
                 <AnnouncementForm initial={editItem} onClose={closeForm} onSuccess={handleSuccess} />
               </div>
             </motion.div>
@@ -360,18 +360,18 @@ export const AdminAnnouncementsPage = () => {
               onClick={() => setDeleteId(null)}
               className="fixed inset-0 bg-black/70 backdrop-blur-md" />
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-xl p-8 text-center shadow-2xl border border-slate-100 dark:border-slate-800 z-10"
+              className="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-none p-8 text-center shadow-2xl border border-slate-100 dark:border-slate-800 z-10"
               onClick={e => e.stopPropagation()}
             >
-              <div className="w-16 h-16 mx-auto mb-5 bg-red-100 dark:bg-red-950/40 rounded-xl flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-5 bg-red-100 dark:bg-red-950/40 rounded-none flex items-center justify-center">
                 <Trash2 size={28} className="text-red-600" />
               </div>
               <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 mb-2">Hapus Pengumuman?</h3>
               <p className="text-slate-500 text-sm font-medium mb-7">Tindakan ini tidak dapat dibatalkan.</p>
               <div className="flex gap-3">
-                <button onClick={() => setDeleteId(null)} className="cursor-pointer flex-1 py-3.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-black text-sm">Batal</button>
+                <button onClick={() => setDeleteId(null)} className="cursor-pointer flex-1 py-3.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-none font-black text-sm">Batal</button>
                 <button onClick={handleDelete} disabled={deleting}
-                  className="cursor-pointer flex-1 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-black text-sm transition-all disabled:opacity-60">
+                  className="cursor-pointer flex-1 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-none font-black text-sm transition-all disabled:opacity-60">
                   {deleting ? 'Menghapus...' : 'Hapus'}
                 </button>
               </div>
@@ -385,12 +385,12 @@ export const AdminAnnouncementsPage = () => {
         {/* Type filter */}
         <div className="grid grid-cols-3 md:grid-cols-6 gap-2 mb-2">
           <button onClick={() => setTypeFilter('')}
-            className={`px-3 py-2 rounded-xl text-[11px] font-black border transition-all cursor-pointer ${!typeFilter ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+            className={`px-3 py-2 rounded-none text-[11px] border transition-all cursor-pointer ${!typeFilter ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-white border-transparent' : 'bg-white dark:bg-slate-800 !text-white border-slate-200 dark:border-slate-700'}`}>
             Semua Jenis
           </button>
           {Object.entries(TYPE_CONFIG).map(([key, cfg]) => (
             <button key={key} onClick={() => setTypeFilter(k => k === key ? '' : key)}
-              className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black border transition-all cursor-pointer ${typeFilter === key ? cfg.badge + ' border-current' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+              className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-none text-[11px] font-black border transition-all cursor-pointer ${typeFilter === key ? cfg.badge + ' border-current' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
               {cfg.icon} {cfg.label}
             </button>
           ))}
@@ -399,7 +399,7 @@ export const AdminAnnouncementsPage = () => {
         <div className='w-full grid gap-2 border-t border-slate-200/20 pt-2 md:border-t-none grid-cols-3'>
           {[{ v: '', l: 'Semua Status' }, { v: 'true', l: '✅ Aktif' }, { v: 'false', l: '○ Non-aktif' }].map(f => (
             <button key={f.v} onClick={() => setActiveFilter(f.v)}
-            className={`px-3 py-2 rounded-xl text-[11px] font-black border transition-all cursor-pointer ${activeFilter === f.v ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+            className={`px-3 py-2 rounded-none text-[11px] font-black border transition-all cursor-pointer ${activeFilter === f.v ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-white border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
               {f.l}
             </button>
           ))}
@@ -411,36 +411,36 @@ export const AdminAnnouncementsPage = () => {
         {isLoading ? (
           <div className={`w-full grid grid-cols-1 md:grid-cols-2 gap-3 animate-pulse`}>
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden h-[200px]">
+              <div key={i} className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none overflow-hidden h-[200px]">
                 {/* top accent */}
                 <div className="h-[3px] bg-slate-200 dark:bg-slate-700" />
-                <div className="p-4 md:p-5 flex items-start gap-3">
+                <div className="p-4 md:p-6 flex items-start gap-3">
                   {/* icon */}
-                  <div className="w-9 h-9 flex-shrink-0 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+                  <div className="w-9 h-9 flex-shrink-0 bg-slate-200 dark:bg-slate-700 rounded-none" />
                   {/* content */}
                   <div className="flex-1 space-y-2.5">
-                    <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-xl" style={{ width: `${50 + i * 7}%` }} />
-                    <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-xl w-full" />
-                    <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-xl" style={{ width: '75%' }} />
+                    <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded-none" style={{ width: `${50 + i * 7}%` }} />
+                    <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-none w-full" />
+                    <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-none" style={{ width: '75%' }} />
                     {/* meta row */}
                     <div className="flex items-center gap-3 mt-1">
-                      <div className="h-2.5 w-24 bg-slate-100 dark:bg-slate-800 rounded-xl" />
-                      <div className="h-2.5 w-20 bg-slate-100 dark:bg-slate-800 rounded-xl" />
-                      <div className="h-2.5 w-16 bg-slate-100 dark:bg-slate-800 rounded-xl" />
+                      <div className="h-2.5 w-24 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                      <div className="h-2.5 w-20 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                      <div className="h-2.5 w-16 bg-slate-100 dark:bg-slate-800 rounded-none" />
                     </div>
                   </div>
                 </div>
                 {/* bottom right badges + actions */}
                 <div className="absolute bottom-4 right-4 flex items-center gap-2">
-                  <div className="h-7 w-14 bg-slate-100 dark:bg-slate-800 rounded-xl" />
-                  <div className="h-7 w-8 bg-slate-100 dark:bg-slate-800 rounded-xl" />
-                  <div className="h-7 w-8 bg-slate-100 dark:bg-slate-800 rounded-xl" />
+                  <div className="h-7 w-14 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                  <div className="h-7 w-8 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                  <div className="h-7 w-8 bg-slate-100 dark:bg-slate-800 rounded-none" />
                 </div>
               </div>
             ))}
           </div>
         ) : announcements.length === 0 ? (
-          <div className="py-20 text-center text-slate-400 bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-xl">
+          <div className="py-20 text-center text-slate-400 bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none">
             <Megaphone size={36} className="mx-auto mb-4 opacity-30" />
             <p className="font-black text-slate-500">Belum ada pengumuman</p>
             <p className="text-sm font-medium mt-1">Buat pengumuman pertama untuk streamer</p>
@@ -456,17 +456,17 @@ export const AdminAnnouncementsPage = () => {
                 key={ann._id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04 } }}
-                className={`relative bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm h-[210px] md:h-[200px] dark:bg-slate-900 border rounded-xl overflow-hidden shadow-sm transition-all ${
+                className={`relative bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm h-[210px] md:h-[200px] dark:bg-slate-900 border rounded-none overflow-hidden shadow-sm transition-all ${
                   !ann.isActive || expired
                     ? 'border-slate-200 dark:border-slate-800 opacity-60'
                     : 'border-slate-200 dark:border-slate-800 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className={`h-[3px] ${cfg.color}`} />
-                <div className="p-4 md:p-5">
+                <div className="p-4 md:p-6">
                   <div className="flex items-start gap-3">
                     {/* Icon */}
-                    <div className={`relative top-1 w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${cfg.color} text-white`}>
+                    <div className={`relative top-1 w-9 h-9 rounded-none flex items-center justify-center flex-shrink-0 ${cfg.color} text-white`}>
                       {cfg.icon}
                     </div>
 
@@ -488,7 +488,7 @@ export const AdminAnnouncementsPage = () => {
                       {/* Preview image */}
                       {isExpanded && ann.imageUrl && (
                         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-3">
-                          <img src={ann.imageUrl} alt="preview" className="max-h-48 object-cover rounded-xl border border-slate-200 dark:border-slate-700" />
+                          <img src={ann.imageUrl} alt="preview" className="max-h-48 object-cover rounded-none border border-slate-200 dark:border-slate-700" />
                         </motion.div>
                       )}
 
@@ -514,25 +514,25 @@ export const AdminAnnouncementsPage = () => {
                     </div>
                   </div>
                   <div className="absolute bottom-4 right-4 flex items-center gap-2 mt-6 flex-shrink-0">
-                      <span className={`px-2 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-wider border ${cfg.badge}`}>
+                      <span className={`px-2 py-2.5 rounded-none text-[9px] font-black uppercase tracking-wider border ${cfg.badge}`}>
                         {cfg.label}
                       </span>
                       {!ann.isActive && (
-                        <span className="px-2 py-2.5 rounded-xl text-[9px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">
+                        <span className="px-2 py-2.5 rounded-none text-[9px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">
                           Non-aktif
                         </span>
                       )}
                       {expired && (
-                        <span className="px-2 py-2.5 rounded-xl text-[9px] font-black bg-red-100 dark:bg-red-950/40 text-red-500 border border-red-200 dark:border-red-900">
+                        <span className="px-2 py-2.5 rounded-none text-[9px] font-black bg-red-100 dark:bg-red-950/40 text-red-500 border border-red-200 dark:border-red-900">
                           Kedaluwarsa
                         </span>
                       )}
                       <button onClick={() => openEdit(ann)}
-                      className="border border-white/20 active:scale-[0.98] cursor-pointer p-2 text-white hover:text-white/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl transition-all">
+                      className="border border-white/20 active:scale-[0.98] cursor-pointer p-2 text-white hover:text-white/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-none transition-all">
                       <PenLine size={16} />
                       </button>
                       <button onClick={() => setDeleteId(ann._id)}
-                      className="cursor-pointer p-2 border border-white/20 active:scale-[0.98]  text-white hover:text-white/80 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-xl transition-all">
+                      className="cursor-pointer p-2 border border-white/20 active:scale-[0.98]  text-white hover:text-white/80 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-none transition-all">
                       <Trash2 size={16} />
                       </button>
                   </div>

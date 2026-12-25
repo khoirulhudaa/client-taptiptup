@@ -4,8 +4,8 @@ import {
   Heart,
   History,
   Layout,
-  Mail,
   LogOut,
+  Mail,
   Megaphone,
   MessageSquare,
   Mic,
@@ -105,7 +105,7 @@ const getBtnClass = (isActive, extraClass = '') => {
   `;
 };
 
-const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isCollapsed, setIsCollapsed }) => {
+const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isCollapsed }) => {
   const navigate = useNavigate();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [superMode, setSuperMode] = useState(() => {
@@ -382,7 +382,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                 </div>
                 <div className="space-y-1">
                   {[
-                    { id: 'suggestions',     label: 'Saran',      icon: <MessageSquare size={20} /> },
+                    // { id: 'suggestions',     label: 'Saran',      icon: <MessageSquare size={20} /> },
                     { id: 'ghostAlert',      label: 'Test Notif', icon: <Zap size={20} /> },
                     { id: 'streamerManager', label: 'Data User',  icon: <Users size={20} /> },
                     { id: 'terminal',        label: 'Riwayat',    icon: <Terminal size={20} /> },
