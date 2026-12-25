@@ -36,6 +36,10 @@ const FILL_CSS = `
 .pv-fill .pv-media>*{position:absolute;inset:0}
 .pv-fill .pv-art{flex:1 1 0;min-height:0;height:auto!important}
 .pv-fill .pv-auto{width:auto!important;max-width:100%}
+.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:767px){
+  .pv-grid{grid-template-columns:minmax(0,1fr)!important}
+}
 `;
 
 // ceklis kotak penanda tab yang sedang dipakai
@@ -850,7 +854,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         </div>
       )}
 
-     <div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} grid-cols-2 gap-3.5 mt-3`}>
+<div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} pv-grid gap-2.5 mt-3`}>
         {['modern', 'taptip', 'smooth', 'gifCard'].map((themeName) => {
           const isActive = (settings.theme || 'modern') === themeName;
           return (
