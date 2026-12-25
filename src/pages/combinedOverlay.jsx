@@ -5,7 +5,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { io } from 'socket.io-client';
+import * as Ably from 'ably';
 import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -869,25 +869,28 @@ const CombinedOverlay = () => {
   useEffect(() => {
     if (!token) return;
 
-    const socket = io(API_URL, {
-      reconnection: true,
-      reconnectionAttempts: Infinity,
-      reconnectionDelay: 2000,
-      reconnectionDelayMax: 10000,
-      timeout: 10000,
-    });
+    // const socket = io(API_URL, {
+    //   reconnection: true,
+    //   reconnectionAttempts: Infinity,
+    //   reconnectionDelay: 2000,
+    //   reconnectionDelayMax: 10000,
+    //   timeout: 10000,
+    // });
 
-    const joinRooms = () => {
-      socket.emit('join-room', token);
-      socket.emit('join-room', `${token}-mediashare`);
-      socket.emit('join-room', `${token}-voice`); 
-      console.log(`[CombinedOverlay] ✅ Joined: ${token} & ${token}-mediashare`);
-    };
+    // const joinRooms = () => {
+    //   socket.emit('join-room', token);
+    //   socket.emit('join-room', `${token}-mediashare`);
+    //   socket.emit('join-room', `${token}-voice`); 
+    //   console.log(`[CombinedOverlay] ✅ Joined: ${token} & ${token}-mediashare`);
+    // };
 
-    socket.on('connect',    () => { console.log(`[CombinedOverlay] 🔌 Connected: ${socket.id}`); joinRooms(); });
-    socket.on('reconnect',  (n) => { console.log(`[CombinedOverlay] 🔄 Reconnected (${n})`); joinRooms(); });
-    socket.on('disconnect', (r) => console.warn(`[CombinedOverlay] ❌ Disconnected: ${r}`));
-    socket.on('connect_error', (e) => console.error(`[CombinedOverlay] ⚠️ Connect error: ${e.message}`));
+    // socket.on('connect',    () => { console.log(`[CombinedOverlay] 🔌 Connected: ${socket.id}`); joinRooms(); });
+    // socket.on('reconnect',  (n) => { console.log(`[CombinedOverlay] 🔄 Reconnected (${n})`); joinRooms(); });
+    // socket.on('disconnect', (r) => console.warn(`[CombinedOverlay] ❌ Disconnected: ${r}`));
+    // socket.on('connect_error', (e) => console.error(`[CombinedOverlay] ⚠️ Connect error: ${e.message}`));
+
+    const handlers = {};
+    const socket = { on: (event, fn) => { handlers[event] = fn; } };
 
     // ── Donasi biasa ──────────────────────────────────────────────────────────
     socket.on('new-donation', async (data) => {   // ← tambah async
@@ -1126,25 +1129,51 @@ const CombinedOverlay = () => {
       }
     });
 
-    socket.on('reconnect', () => {
-      joinRooms();
-      loadActiveConfig('reconnect');
-    });
+    socket.on('settings-updated', () => loadActiveConfig('realtime'));
 
-    socket.on('settings-updated', () => {
-      loadActiveConfig('socket');
-    });
+    let ably;
+    let channels = [];
+    let cancelled = false;
 
+    const init = async () => {
+      await loadActiveConfig('initial');
+
+      // donasi yang masuk saat overlay belum terbuka
+      for (const event of ['new-donation', 'new-media-donation', 'new-voice-donation']) {
+        try {
+          const res = await fetch(`${API_URL}/api/overlay/pending-queue/${token}?events=${event}`);
+          const data = await res.json();
+          if (cancelled) return;
+          data.items?.forEach((item) => handlers[event](item.data));
+        } catch (err) {
+          console.error('[CombinedOverlay] pending-queue:', err);
+        }
+      }
+
+      if (cancelled) return;
+      ably = new Ably.Realtime({ authUrl: `${API_URL}/api/overlay/ably-token?token=${token}` });
+      channels = [token, `${token}-mediashare`, `${token}-voice`].map((name) => ably.channels.get(name));
+
+      channels.forEach((channel) => {
+        Object.entries(handlers).forEach(([event, fn]) => {
+          channel.subscribe(event, (message) => fn(message.data || {}))
+            ?.catch?.((err) => console.error(`[Ably] ${channel.name}:`, err.message));
+        });
+      });
+
+      ably.connection.on('connected', () => loadActiveConfig('reconnect'));
+    };
+
+    init();
     const polling = setInterval(() => loadActiveConfig('polling'), 4000);
 
     return () => {
-      ['connect','reconnect','disconnect','connect_error','new-donation','new-media-donation',
-      'new-voice-donation','mediashare-control','settings-updated']
-        .forEach(ev => socket.off(ev));
-      socket.disconnect();
-      clearInterval(polling);  // ← tambah ini
-      [alertIntervalRef, mediaIntervalRef].forEach(r => clearInterval(r.current));
-      [alertTimerRef, mediaTimerRef].forEach(r => clearTimeout(r.current));
+      cancelled = true;
+      channels.forEach((channel) => channel.unsubscribe());
+      ably?.close();
+      clearInterval(polling);
+      [alertIntervalRef, mediaIntervalRef].forEach((r) => clearInterval(r.current));
+      [alertTimerRef, mediaTimerRef].forEach((r) => clearTimeout(r.current));
       clearMediaDisplay();
       stopVoiceAudio();
     };

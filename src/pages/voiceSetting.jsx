@@ -1,20 +1,12 @@
-    // pages/VoiceSettings.jsx
-    // Tab baru di sidebar — activeTab = 'voiceSettings'
-    // Fitur: test kirim voice note (rekam langsung), pengaturan durasi, URL overlay
-
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
-    CheckCircle2,
     Plus,
-    RefreshCw,
     Save,
-    Timer,
-    Zap
+    Timer
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { VoiceRecorder } from '../components/voiceOver';
+import { InstantTestVoice, useSaveToast } from '../components/instantTest';
 import api from '../lib/axiosInstance';
 
     // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -168,151 +160,151 @@ import api from '../lib/axiosInstance';
 
     // ─── InstantTestVoice ─────────────────────────────────────────────────────────
 
-    const InstantTestVoice = ({ user, localSettings }) => {
-        const [isSending, setIsSending]         = useState(false);
-        const [lastSent, setLastSent]           = useState(null);
-        const [voiceUrl, setVoiceUrl]           = useState('');
-        const [customName, setCustomName]       = useState('Seseorang');
-        const [customAmount, setCustomAmount]   = useState(50000);
-        const [customMsg, setCustomMsg]         = useState('');
+    // const InstantTestVoice = ({ user, localSettings }) => {
+    //     const [isSending, setIsSending]         = useState(false);
+    //     const [lastSent, setLastSent]           = useState(null);
+    //     const [voiceUrl, setVoiceUrl]           = useState('');
+    //     const [customName, setCustomName]       = useState('Seseorang');
+    //     const [customAmount, setCustomAmount]   = useState(50000);
+    //     const [customMsg, setCustomMsg]         = useState('');
 
-        // Perhitungan Durasi
-        const base   = Number(localSettings?.voiceBaseDuration)     || 10;
-        const perAmt = Number(localSettings?.voiceExtraPerAmount)   || 10000;
-        const extra  = Number(localSettings?.voiceExtraDuration)    || 5;
+    //     // Perhitungan Durasi
+    //     const base   = Number(localSettings?.voiceBaseDuration)     || 10;
+    //     const perAmt = Number(localSettings?.voiceExtraPerAmount)   || 10000;
+    //     const extra  = Number(localSettings?.voiceExtraDuration)    || 5;
 
-        const extraSeconds = perAmt > 0 
-            ? Math.floor(customAmount / perAmt) * extra 
-            : 0;
+    //     const extraSeconds = perAmt > 0 
+    //         ? Math.floor(customAmount / perAmt) * extra 
+    //         : 0;
 
-        const actualDuration = base + extraSeconds;
-        const maxRecordSeconds = actualDuration;   // ← Diubah jadi sama persis
+    //     const actualDuration = base + extraSeconds;
+    //     const maxRecordSeconds = actualDuration;   // ← Diubah jadi sama persis
 
-        const sendTest = async () => {
-            if (!user?.overlayToken || !voiceUrl) return;
-            setIsSending(true);
-            try {
-                await api.post('/api/test-alert/send', {
-                    targetUsername: user.username,
-                    donorName:      customName,
-                    amount:         Number(customAmount),
-                    message:        customMsg || null,
-                    mediaUrl:       null,
-                    mediaType:      null,
-                    voiceUrl:       voiceUrl,
-                });
-                setLastSent(new Date());
-                toast.success('✅ Voice test terkirim ke OBS!');
-            } catch (err) {
-                toast.error(err.response?.data?.message || 'Gagal mengirim test');
-            } finally {
-                setIsSending(false);
-            }
-        };
+    //     const sendTest = async () => {
+    //         if (!user?.overlayToken || !voiceUrl) return;
+    //         setIsSending(true);
+    //         try {
+    //             await api.post('/api/test-alert/send', {
+    //                 targetUsername: user.username,
+    //                 donorName:      customName,
+    //                 amount:         Number(customAmount),
+    //                 message:        customMsg || null,
+    //                 mediaUrl:       null,
+    //                 mediaType:      null,
+    //                 voiceUrl:       voiceUrl,
+    //             });
+    //             setLastSent(new Date());
+    //             toast.success('✅ Voice test terkirim ke OBS!');
+    //         } catch (err) {
+    //             toast.error(err.response?.data?.message || 'Gagal mengirim test');
+    //         } finally {
+    //             setIsSending(false);
+    //         }
+    //     };
 
-        return (
-            <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
-                <div className="flex items-center gap-4">
-                    <div className="bg-rose-500 p-3 rounded-none text-white shadow-lg">
-                        <Zap size={20} />
-                    </div>
-                    <div>
-                        <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
-                            Testing Rekam
-                        </h3>
-                    </div>
-                </div>
+    //     return (
+    //         <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
+    //             <div className="flex items-center gap-4">
+    //                 <div className="bg-rose-500 p-3 rounded-none text-white shadow-lg">
+    //                     <Zap size={20} />
+    //                 </div>
+    //                 <div>
+    //                     <h3 className="md:capitalize text-sm uppercase md:text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">
+    //                         Testing Rekam
+    //                     </h3>
+    //                 </div>
+    //             </div>
 
-                {/* VoiceRecorder */}
-                <div className="space-y-2 mt-6">
-                    <label className="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
-                        <span className="text-white font-medium">
-                            Maksimal {maxRecordSeconds} detik 
-                        </span>
-                    </label>
+    //             {/* VoiceRecorder */}
+    //             <div className="space-y-2 mt-6">
+    //                 <label className="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
+    //                     <span className="text-white font-medium">
+    //                         Maksimal {maxRecordSeconds} detik 
+    //                     </span>
+    //                 </label>
 
-                    <VoiceRecorder
-                        onVoiceReady={(url) => setVoiceUrl(url || '')}
-                        maxSeconds={maxRecordSeconds}
-                        disabled={false}
-                    />
-                </div>
+    //                 <VoiceRecorder
+    //                     onVoiceReady={(url) => setVoiceUrl(url || '')}
+    //                     maxSeconds={maxRecordSeconds}
+    //                     disabled={false}
+    //                 />
+    //             </div>
 
-                {/* Tombol kirim */}
-                <button
-                    onClick={sendTest}
-                    disabled={isSending || !voiceUrl || !user?.overlayToken}
-                    className="
-                     text-slate-900 dark:text-white 
-                    bg-slate-100 dark:bg-white/20
-                    -translate-y-[3px] translate-x-[-3px]
-                    [box-shadow:4px_6px_0_#f1f5f9]
-                    dark:[box-shadow:4px_4px_0_#99a3b1]
-                    hover:translate-y-0 hover:translate-x-0
-                    hover:bg-slate-200 dark:hover:bg-slate-700
-                    border border-slate-300
-                    hover:[box-shadow:0_0_0_#f1f5f9]
-                    dark:hover:[box-shadow:0_0_0_#94a3b8]
-                    active:translate-y-[2px] active:translate-x-[2px]
-                    active:[box-shadow:none]
-                active:bg-slate-300 dark:active:bg-slate-800
-                    cursor-pointer active:scale-[0.97] hover:brightness-90 w-full py-4 bg-rose-500 hover:bg-rose-600 text-white rounded-none font-black text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-rose-200 dark:shadow-rose-900/30"
-                >
-                    {isSending ? (
-                        <><RefreshCw size={18} className="animate-spin" /> Mengirim...</>
-                    ) : (
-                        <><Zap size={18} /> Kirim Voice Test ke OBS</>
-                    )}
-                </button>
+    //             {/* Tombol kirim */}
+    //             <button
+    //                 onClick={sendTest}
+    //                 disabled={isSending || !voiceUrl || !user?.overlayToken}
+    //                 className="
+    //                  text-slate-900 dark:text-white 
+    //                 bg-slate-100 dark:bg-white/20
+    //                 -translate-y-[3px] translate-x-[-3px]
+    //                 [box-shadow:4px_6px_0_#f1f5f9]
+    //                 dark:[box-shadow:4px_4px_0_#99a3b1]
+    //                 hover:translate-y-0 hover:translate-x-0
+    //                 hover:bg-slate-200 dark:hover:bg-slate-700
+    //                 border border-slate-300
+    //                 hover:[box-shadow:0_0_0_#f1f5f9]
+    //                 dark:hover:[box-shadow:0_0_0_#94a3b8]
+    //                 active:translate-y-[2px] active:translate-x-[2px]
+    //                 active:[box-shadow:none]
+    //             active:bg-slate-300 dark:active:bg-slate-800
+    //                 cursor-pointer active:scale-[0.97] hover:brightness-90 w-full py-4 bg-rose-500 hover:bg-rose-600 text-white rounded-none font-black text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-rose-200 dark:shadow-rose-900/30"
+    //             >
+    //                 {isSending ? (
+    //                     <><RefreshCw size={18} className="animate-spin" /> Mengirim...</>
+    //                 ) : (
+    //                     <><Zap size={18} /> Kirim Voice Test ke OBS</>
+    //                 )}
+    //             </button>
 
-                {/* Last sent notification */}
-                <AnimatePresence>
-                    {lastSent && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 rounded-none px-4 py-3 border border-emerald-100 dark:border-emerald-900"
-                        >
-                            <CheckCircle2 size={14} />
-                            Voice test terakhir dikirim: {lastSent.toLocaleTimeString('id-ID')}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+    //             {/* Last sent notification */}
+    //             <AnimatePresence>
+    //                 {lastSent && (
+    //                     <motion.div
+    //                         initial={{ opacity: 0, y: 4 }}
+    //                         animate={{ opacity: 1, y: 0 }}
+    //                         className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 rounded-none px-4 py-3 border border-emerald-100 dark:border-emerald-900"
+    //                     >
+    //                         <CheckCircle2 size={14} />
+    //                         Voice test terakhir dikirim: {lastSent.toLocaleTimeString('id-ID')}
+    //                     </motion.div>
+    //                 )}
+    //             </AnimatePresence>
 
-                <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-none border border-blue-200 dark:border-blue-800">
-                    <div className='w-[85%]'>
-                    <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
-                        Link OBS Voice
-                    </p>
-                    <input
-                        readOnly
-                        value={`${window.location.origin}/overlay/${user.overlayToken}/voice`}
-                        className="flex-1 w-full bg-transparent font-mono text-xs text-blue-600 dark:text-blue-300 font-bold outline-none truncate max-w-[86%]"
-                        />
-                    </div>
-                    <div className="flex gap-3">
-                    <button
-                        onClick={() => copyToClipboard(`${window.location.origin}/overlay/${user.overlayToken}/mediashare`, 'URL OBS Alert')}
-                        className={`
-                        text-slate-900 dark:text-white 
-                        -translate-y-[3px] translate-x-[-3px]
-                        [box-shadow:4px_6px_0_#f1f5f9]
-                        dark:[box-shadow:4px_4px_0_#99a3b1]
-                        hover:translate-y-0 hover:translate-x-0
-                        border border-slate-300
-                        hover:[box-shadow:0_0_0_#f1f5f9]
-                        dark:hover:[box-shadow:0_0_0_#94a3b8]
-                        active:translate-y-[2px] active:translate-x-[2px]
-                        active:[box-shadow:none]
-                        active:bg-slate-300 dark:active:bg-slate-800
-                        cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
-                        Salin
-                    </button>
-                    </div>
-                </div>
-            </div>
-        );
-    };
+    //             <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-4 rounded-none border border-blue-200 dark:border-blue-800">
+    //                 <div className='w-[85%]'>
+    //                 <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">
+    //                     Link OBS Voice
+    //                 </p>
+    //                 <input
+    //                     readOnly
+    //                     value={`${window.location.origin}/overlay/${user.overlayToken}/voice`}
+    //                     className="flex-1 w-full bg-transparent font-mono text-xs text-blue-600 dark:text-blue-300 font-bold outline-none truncate max-w-[86%]"
+    //                     />
+    //                 </div>
+    //                 <div className="flex gap-3">
+    //                 <button
+    //                     onClick={() => copyToClipboard(`${window.location.origin}/overlay/${user.overlayToken}/mediashare`, 'URL OBS Alert')}
+    //                     className={`
+    //                     text-slate-900 dark:text-white 
+    //                     -translate-y-[3px] translate-x-[-3px]
+    //                     [box-shadow:4px_6px_0_#f1f5f9]
+    //                     dark:[box-shadow:4px_4px_0_#99a3b1]
+    //                     hover:translate-y-0 hover:translate-x-0
+    //                     border border-slate-300
+    //                     hover:[box-shadow:0_0_0_#f1f5f9]
+    //                     dark:hover:[box-shadow:0_0_0_#94a3b8]
+    //                     active:translate-y-[2px] active:translate-x-[2px]
+    //                     active:[box-shadow:none]
+    //                     active:bg-slate-300 dark:active:bg-slate-800
+    //                     cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 bg-blue-600 hover:bg-blue-700 text-white`}>
+    //                     Salin
+    //                 </button>
+    //                 </div>
+    //             </div>
+    //         </div>
+    //     );
+    // };
 
     const fetchProfile  = async () => (await api.get('/api/overlay/settings')).data;
     const saveSettings  = async (s) => {
@@ -326,7 +318,7 @@ import api from '../lib/axiosInstance';
     export const VoiceSettingsPage = ({ user, onCopyUrl }) => {
     const queryClient = useQueryClient();
     const [localSettings, setLocalSettings] = useState(null);
-    const [showToast, setShowToast]         = useState(false);
+    const [showToast, toastNode] = useSaveToast();
 
     const { data: profileData } = useQuery({
         queryKey: ['profile'],
@@ -349,10 +341,8 @@ import api from '../lib/axiosInstance';
     const saveSettingsMutation = useMutation({
         mutationFn: saveSettings,
         onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ['profile'] });
-        setShowToast(true);
-        setTimeout(() => setShowToast(false), 3000);
-        toast.success('✅ Pengaturan voice tersimpan!');
+            queryClient.invalidateQueries({ queryKey: ['profile'] });
+            showToast('Tersimpan!', 'Pengaturan durasi voice diperbarui.');
         },
         onError: (err) => toast.error(err.response?.data?.message || 'Gagal menyimpan'),
     });
@@ -360,12 +350,6 @@ import api from '../lib/axiosInstance';
     const upd = useCallback((key, val) => {
         setLocalSettings(prev => ({ ...prev, [key]: val }));
     }, []);
-
-    const handleCopy = (url, label) => {
-        navigator.clipboard.writeText(url);
-        toast.success(`✅ URL ${label} tersalin!`);
-        if (onCopyUrl) onCopyUrl(url, label);
-    };
 
     if(!localSettings) return (
         <div className="space-y-6 pb-6 w-full animate-pulse">
@@ -462,32 +446,15 @@ import api from '../lib/axiosInstance';
 
     return (
         <div className="space-y-5 pb-0 w-full">
-        {/* ── Save Toast ── */}
-        <AnimatePresence>
-            {showToast && (
-            <motion.div
-                initial={{ y: -50, opacity: 0 }}
-                animate={{ y: 20, opacity: 1 }}
-                exit={{ y: -50, opacity: 0 }}
-                className="fixed top-0 left-1/2 -translate-x-1/2 z-[100] bg-slate-900/70 text-white px-8 py-4 rounded-none shadow-2xl flex items-center gap-3 font-bold border border-white/10 backdrop-blur-md"
-            >
-                <CheckCircle2 size={18} className="text-green-500" /> Pengaturan Voice Tersimpan!
-            </motion.div>
-            )}
-        </AnimatePresence>
-
-        {/* Instant Test */}
-        <InstantTestVoice user={user} localSettings={localSettings} />
-        
-        {/* Durasi */}
-        <VoiceDurationSettings
-            settings={localSettings}
-            onChange={upd}
-            saveSettingsMutation={saveSettingsMutation}
-        />
-        
+            <InstantTestVoice user={user} localSettings={localSettings} />
+            <VoiceDurationSettings
+                settings={localSettings}
+                onChange={upd}
+                saveSettingsMutation={saveSettingsMutation}
+            />
+            {toastNode}
         </div>
     );
-    };
+};
 
     export default VoiceSettingsPage;
