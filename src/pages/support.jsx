@@ -56,9 +56,9 @@ const ContactCard = ({ icon, label, value, href, mono = false }) => (
     href={href || '#'}
     target={href && href !== '#' ? '_blank' : undefined}
     rel="noreferrer"
-    className={`group flex items-start gap-3.5 p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-100 dark:hover:border-blue-800 hover:shadow-md hover:shadow-blue-50 dark:hover:shadow-blue-900/20 transition-all duration-300 ${href && href !== '#' ? 'cursor-pointer' : 'cursor-default'}`}
+    className={`group flex items-start gap-3.5 p-4 rounded-none border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-100 dark:hover:border-blue-800 hover:shadow-md hover:shadow-blue-50 dark:hover:shadow-blue-900/20 transition-all duration-300 ${href && href !== '#' ? 'cursor-pointer' : 'cursor-default'}`}
   >
-    <div className="w-9 h-9 rounded-xl bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 flex items-center justify-center text-blue-500 dark:text-blue-400 flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-300">
+    <div className="w-9 h-9 rounded-none bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600 flex items-center justify-center text-blue-500 dark:text-blue-400 flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-300">
       {icon}
     </div>
     <div className="min-w-0">
@@ -77,7 +77,7 @@ export const ContactPage = () => {
 
       {/* Hero — gradient stays dark by design */}
       <motion.div
-        className="relative overflow-hidden rounded-xl mx-0 mb-5 px-4 md:p-6"
+        className="relative overflow-hidden rounded-none md:rounded-none md:border border-slate-100 dark:border-slate-800 mx-0 mb-5 px-4 md:p-6"
         style={{ background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)' }}
       >
         <div className="relative hidden md:grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -100,12 +100,12 @@ export const ContactPage = () => {
       <div className="space-y-8 mt-6">
 
         {/* ── Platform Section ── */}
-        <motion.div {...fadeUp(0.1)} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <motion.div {...fadeUp(0.1)} className="bg-white dark:bg-slate-900 rounded-none border border-slate-100 dark:border-slate-800 overflow-hidden">
 
           <div className="p-4 md:p-6 border-b border-slate-50 dark:border-slate-800">
             <div className="flex items-start gap-3">
               <div
-                className="w-16 h-16 rounded-xl flex items-center justify-center flex-shrink-0"
+                className="w-16 h-16 rounded-none flex items-center justify-center flex-shrink-0"
                 style={{ background: 'linear-gradient(135deg, #0f172a, #1e293b)' }}
               >
                 <Sparkles size={24} className="text-amber-400" />
@@ -113,11 +113,11 @@ export const ContactPage = () => {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 flex-wrap">
                   <h3 className="text-lg font-black text-slate-800 dark:text-slate-100">{PLATFORM.name}</h3>
-                  <span className="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl text-[10px] font-black uppercase tracking-widest">
+                  <span className="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-none text-[10px] font-black uppercase tracking-widest">
                     Platform
                   </span>
-                  <span className="md:px-2.5 py-1 md:bg-green-50 dark:md:bg-green-950/40 text-green-600 dark:text-green-400 rounded-xl text-[10px] font-black uppercase tracking-widest hidden md:flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 bg-green-500 rounded-xl animate-pulse" />
+                  <span className="md:px-2.5 py-1 md:bg-green-50 dark:md:bg-green-950/40 text-green-600 dark:text-green-400 rounded-none text-[10px] font-black uppercase tracking-widest hidden md:flex items-center gap-3">
+                    <span className="w-1.5 h-1.5 bg-green-500 rounded-none animate-pulse" />
                     Online
                   </span>
                 </div>
@@ -159,7 +159,7 @@ export const ContactPage = () => {
         </motion.div>
 
         {/* ── FAQ Quick ── */}
-        <motion.div {...fadeUp(0.15)} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 md:p-6">
+        <motion.div {...fadeUp(0.15)} className="bg-white dark:bg-slate-900 rounded-none border border-slate-100 dark:border-slate-800 p-4 md:p-6">
           <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-5">Pertanyaan Umum</p>
           <div className="space-y-3">
             {[
@@ -169,7 +169,7 @@ export const ContactPage = () => {
               { q: 'Kenapa dukungan saya belum masuk?',      a: 'Pastikan status pembayaran sudah Settlement di Midtrans. Jika sudah 1 jam belum masuk, hubungi support.' },
               { q: 'Apakah bisa ganti metode pembayaran?', a: 'Semua metode pembayaran Midtrans tersedia: QRIS, transfer bank, e-wallet, kartu kredit.' },
             ].map((item, i) => (
-              <div key={i} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-1.5">
+              <div key={i} className="p-4 rounded-none bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-1.5">
                 <p className="text-sm font-black text-slate-700 dark:text-slate-200">{item.q}</p>
                 <p className="text-xs text-slate-400 dark:text-slate-500 font-medium leading-relaxed">{item.a}</p>
               </div>

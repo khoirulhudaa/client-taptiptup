@@ -126,7 +126,7 @@ export const SuggestionsManager = () => {
       </AnimatePresence>
 
       {/* Header */}
-      <div className="bg-slate-900 md:flex flex-col hidden rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+      <div className="bg-slate-900 md:flex flex-col hidden rounded-none p-4 md:p-6 md:rounded-none md:border border-slate-100 dark:border-slate-800 text-white relative overflow-hidden">
         <div className="relative">
           <div className="flex items-center gap-3 mb-2">
             <MessageCircle size={20} />
