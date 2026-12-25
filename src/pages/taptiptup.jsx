@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SuggestionForm from "../components/FormSuggestion";
+import WhatsAppChannel from "../components/WhatsAppChannel";
 
 // Cek berkala di situs resmi tiap platform sebelum dipublikasikan
 const FEES = [
@@ -748,7 +749,14 @@ function Hero() {
         <p>Streamingnya jadi lebih cuan. Potongan hanya 3,5%.</p>
         <div className="ttx-actions">
           <Link to="/register" className="ttx-btn ttx-btn-solid">Mulai gratis</Link>
-          <Link to="/donate/taptiptup" className="ttx-btn">Coba kirim dukungan</Link>
+          <a
+            href="https://whatsapp.com/channel/0029VbELip94o7qESK2d5D3q"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ttx-btn"
+          >
+            Gabung saluran wa
+          </a>
         </div>
       </motion.div>
     </section>
@@ -759,6 +767,7 @@ function Hero() {
 const PATCHES = {
   statement: [["-6%", "4%", "30%", "42%", 1], ["74%", "58%", "32%", "40%", 4]],
   biaya:     [["68%", "0%", "38%", "30%", 2], ["-10%", "66%", "28%", "34%", 6]],
+  saluran: [["-9%", "0%", "34%", "46%", 14], ["72%", "52%", "36%", "48%", 15], ["38%", "-6%", "24%", "26%", 16]],
   dukung:    [["-8%", "2%", "34%", "40%", 3], ["58%", "70%", "26%", "30%", 8]],
   overlay:   [["76%", "3%", "30%", "22%", 5], ["-12%", "40%", "26%", "28%", 7], ["70%", "82%", "34%", "18%", 9]],
   fitur:     [["4%", "0%", "24%", "34%", 10], ["72%", "38%", "36%", "46%", 11]],
@@ -836,7 +845,7 @@ function TwinkleDots({ fade = false, shape, className = "", style }) {
   return <canvas ref={ref} className={`ttx-dots ${className}`} style={style} aria-hidden="true" />;
 }
 
-const TWINKLE_TARGET = "button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a";
+const TWINKLE_TARGET = "button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a,.ttx-wa-btn";
 
 function useButtonTwinkle(rootRef) {
   useEffect(() => {
@@ -1003,6 +1012,11 @@ export default function LandingModern() {
           ))}
         </div>
       </section>
+
+      <div className="ttx-has-dots">
+        <Patches name="saluran" />
+        <WhatsAppChannel />
+      </div>
 
       <div id="saran" className="ttx-has-dots">
         <Patches name="saran" />
