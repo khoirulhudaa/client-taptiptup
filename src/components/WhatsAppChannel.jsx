@@ -42,7 +42,7 @@ export default function WhatsAppChannel() {
 
 const CSS = `
 .ttx-wa{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:10px;padding:10px;background:#27272a;border-radius:37px}
-.ttx-wa-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,64px);background:#25d366;color:#04210f;border-radius:30px}
+.ttx-wa-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,55px);background:#25d366;color:#04210f;border-radius:30px}
 .ttx .ttx-wa-main h2{margin:0 0 16px;font-size:clamp(32px,4.6vw,60px)}
 .ttx-wa-main p{margin:0 0 32px;font-size:clamp(15px,1.6vw,19px);line-height:1.6}
 .ttx .ttx-wa-btn{position:relative;overflow:hidden;isolation:isolate;padding:14px 30px;border-radius:10px;background:black;color:#fff;font-weight:700;transition:background .2s,scale .1s ease;-webkit-tap-highlight-color:transparent}
