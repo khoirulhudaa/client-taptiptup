@@ -382,7 +382,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
             {/* Super Admin Section */}
             {isStreamerSuper && superMode && (
               <div>
-                <div className={`relative text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 mt-5 md:mt-6 ${isCollapsed ? 'text-left' : ''}`}>
+                <div className={`relative text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 mt-5 md:mt-7 ${isCollapsed ? 'text-left' : ''}`}>
                   Super Admin
                   {!isCollapsed && <div className='top-1/2 absolute right-0 w-[66%] h-[1px] bg-white/10'></div>}
                 </div>
