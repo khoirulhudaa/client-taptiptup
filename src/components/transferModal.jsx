@@ -157,13 +157,13 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92, y: 24 }}
         transition={{ type: "spring", stiffness: 420, damping: 32 }}
-        className="rounded-xl relative w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl z-[9999] overflow-hidden"
+        className="rounded-none relative w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl z-[9999] overflow-hidden"
         
       >
         {/* Header */}
-        <div className="rounded-xl flex items-center justify-between px-4 py-4 border-b border-slate-100 dark:border-slate-800">
-          <div className="rounded-xl flex items-center gap-3.5">
-            <div className="rounded-xl w-8 h-8 bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center">
+        <div className="rounded-none flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+          <div className="rounded-none flex items-center gap-3.5">
+            <div className="rounded-none w-8 h-8 bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center">
               <SendHorizonal size={16} className="text-blue-600 dark:text-blue-400" />
             </div>
             <div>
@@ -181,7 +181,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
           </div>
           <button
             onClick={onClose}
-            className="rounded-xl cursor-pointer w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-red-600 transition-all"
+            className="rounded-none cursor-pointer w-8 h-8 flex active:scale-[0.98] items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:!text-white dark:bg-slate-800 dark:hover:!bg-red-700 transition-all"
           >
             <X size={16} />
           </button>
@@ -197,17 +197,17 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
               exit={{ opacity: 0, x: 16 }}
               transition={{ duration: 0.18 }}
             >
-              <div className="rounded-xl px-4 pt-4 pb-2">
-                <div className="relative rounded-xl">
+              <div className="rounded-none p-6">
+                <div className="relative rounded-none">
                   <Search
                     size={14}
-                    className="rounded-xl absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="rounded-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
                   />
                   <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Cari username streamer..."
-                    className="rounded-xl w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-blue-400 dark:focus:border-blue-600 transition-all font-medium"
+                    className="rounded-none w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-blue-400 dark:focus:border-blue-600 transition-all font-medium"
                   />
                 </div>
               </div>
@@ -239,14 +239,14 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                       className="
                         text-slate-900 dark:text-whi
                     
-                      rounded-xl cursor-pointer w-full flex items-center gap-3 px-3 py-2.5 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all active:scale-[0.99] group"
+                      rounded-none cursor-pointer w-full flex items-center gap-3 px-3 py-2.5 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all active:scale-[0.99] group"
                     >
-                      <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0 overflow-hidden">
+                      <div className="w-9 h-9 rounded-none bg-blue-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0 overflow-hidden">
                         {u.profilePicture ? (
                           <img
                             src={u.profilePicture}
                             alt={u.username}
-                            className="w-full rounded-xl h-full object-cover"
+                            className="w-full rounded-none h-full object-cover"
                             onError={(e) => {
                               e.target.style.display = "none";
                               e.target.parentElement.innerText =
@@ -286,8 +286,8 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
               className="px-6 py-5 space-y-5"
             >
               {/* Penerima */}
-              <div className="rounded-xl flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
-                <div className="rounded-xl w-10 h-10 bg-blue-600 flex items-center justify-center text-white font-bold text-md flex-shrink-0 overflow-hidden">
+              <div className="rounded-none flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                <div className="rounded-none w-10 h-10 bg-blue-600 flex items-center justify-center text-white font-bold text-md flex-shrink-0 overflow-hidden">
                   {selected?.profilePicture ? (
                     <img
                       src={selected.profilePicture}
@@ -316,7 +316,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                 <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">
                   Jumlah Transfer
                 </label>
-                <div className="relative rounded-xl">
+                <div className="relative rounded-none">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">
                     Rp
                   </span>
@@ -327,7 +327,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                     value={amount ? Number(amount).toLocaleString("id-ID") : ""}
                     onChange={handleAmountInput}
                     placeholder="0"
-                    className="rounded-xl w-full pl-10 pr-4 py-3 text-lg font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-300 outline-none focus:border-blue-400 dark:focus:border-blue-600 transition-all"
+                    className="rounded-none w-full pl-10 pr-4 py-3 text-lg font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-300 outline-none focus:border-blue-400 dark:focus:border-blue-600 transition-all"
                     
                   />
                 </div>
@@ -369,7 +369,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                   onChange={(e) => setNote(e.target.value)}
                   maxLength={60}
                   placeholder="Tulis catatan..."
-                  className="rounded-xl w-full px-3 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-blue-400 dark:focus:border-blue-600 transition-all font-medium"
+                  className="rounded-none w-full px-3 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-blue-400 dark:focus:border-blue-600 transition-all font-medium"
                   
                 />
               </div>
@@ -398,7 +398,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  rounded-xl cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all active:scale-[0.99]"
+                  rounded-none cursor-pointer flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all active:scale-[0.99]"
                   
                 >
                   Kembali
@@ -419,7 +419,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                       active:translate-y-[2px] active:translate-x-[2px]
                       active:[box-shadow:none]
                       active:bg-slate-300 dark:active:bg-slate-800
-                  rounded-xl cursor-pointer flex-[2] py-3 bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99] flex items-center justify-center gap-3"
+                  rounded-none cursor-pointer flex-[2] py-3 bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99] flex items-center justify-center gap-3"
                   
                 >
                   <SendHorizonal size={15} />
@@ -439,7 +439,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                 className="px-6 py-8 text-center space-y-6"
               >
                 <div>
-                  <div className="rounded-xl w-12 h-12 mx-auto bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center mb-4">
+                  <div className="rounded-none w-12 h-12 mx-auto bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center mb-4">
                     <ShieldCheck size={22} className="text-amber-500" />
                   </div>
                   <p className="font-bold text-slate-800 dark:text-slate-100 text-base">
@@ -465,7 +465,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                     onClick={() => setShowPin(v => !v)}
                     className="
                      
-                    rounded-xl cursor-pointer flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-blue-500 transition-colors"
+                    rounded-none cursor-pointer flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-blue-500 transition-colors"
                   >
                     {showPin ? <EyeOff size={13} /> : <Eye size={13} />}
                     {showPin ? 'Sembunyikan PIN' : 'Tampilkan PIN'}
@@ -485,7 +485,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                       onChange={(e) => handlePinInput(i, e.target.value)}
                       onKeyDown={(e) => handlePinKeyDown(i, e)}
                       onFocus={(e) => e.target.select()}  // ← select saat focus agar langsung replace
-                      className={`rounded-xl pb-1 w-14 h-14 text-center text-2xl font-black bg-slate-50 dark:bg-slate-800 border-2 outline-none transition-all
+                      className={`rounded-none pb-1 w-14 h-14 text-center text-2xl font-black bg-slate-50 dark:bg-slate-800 border-2 outline-none transition-all
                         ${digit
                           ? "border-blue-500 dark:border-blue-400 text-slate-800 dark:text-slate-100"
                           : "border-slate-200 dark:border-slate-700 text-slate-300"
@@ -519,7 +519,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                       active:translate-y-[2px] active:translate-x-[2px]
                       active:[box-shadow:none]
                       active:bg-slate-300 dark:active:bg-slate-800
-                    rounded-xl cursor-pointer flex-1 py-3.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm hover:bg-slate-700 transition-all active:scale-[0.99] disabled:opacity-40"
+                    rounded-none cursor-pointer flex-1 py-3.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm hover:bg-slate-700 transition-all active:scale-[0.99] disabled:opacity-40"
                     
                   >
                     Kembali
@@ -539,7 +539,7 @@ export const TransferModal = ({ user, onClose, onSuccess }) => {
                       active:translate-y-[2px] active:translate-x-[2px]
                       active:[box-shadow:none]
                       active:bg-slate-300 dark:active:bg-slate-800
-                    rounded-xl cursor-pointer flex-[2] py-3.5 bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-all active:scale-[0.99] flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed"
+                    rounded-none cursor-pointer flex-[2] py-3.5 bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-all active:scale-[0.99] flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed"
                     
                   >
                     {submitting ? (

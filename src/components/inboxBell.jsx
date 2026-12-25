@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import api from '../lib/axiosInstance';
+import ShareActions from './ShareActions';
 
 // ─── Config ─────────────────────────────────────────────────────────────────
 
@@ -552,6 +553,7 @@ export const InboxPage = () => {
                             </p>
                           </div>
                         )}
+                        <ShareActions announcement={ann} />
                       </div>
                     </motion.div>
                   )}
