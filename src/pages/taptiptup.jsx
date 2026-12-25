@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SuggestionForm from "../components/FormSuggestion";
 import WhatsAppChannel from "../components/WhatsAppChannel";
+import InstagramSection from "../components/InstagramSection";
 
 // Cek berkala di situs resmi tiap platform sebelum dipublikasikan
 const FEES = [
@@ -771,6 +772,7 @@ const PATCHES = {
   dukung:    [["-8%", "2%", "34%", "40%", 3], ["58%", "70%", "26%", "30%", 8]],
   overlay:   [["76%", "3%", "30%", "22%", 5], ["-12%", "40%", "26%", "28%", 7], ["70%", "82%", "34%", "18%", 9]],
   fitur:     [["4%", "0%", "24%", "34%", 10], ["72%", "38%", "36%", "46%", 11]],
+  instagram: [["70%", "4%", "34%", "40%", 17], ["-10%", "58%", "32%", "42%", 18]],
   saran:     [["-8%", "8%", "28%", "36%", 12], ["76%", "60%", "30%", "34%", 13]],
 };
 
@@ -1016,6 +1018,11 @@ export default function LandingModern() {
       <div className="ttx-has-dots">
         <Patches name="saluran" />
         <WhatsAppChannel />
+      </div>
+
+      <div className="ttx-has-dots">
+        <Patches name="instagram" />
+        <InstagramSection />
       </div>
 
       <div id="saran" className="ttx-has-dots">
