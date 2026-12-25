@@ -72,9 +72,9 @@ const menuItemVariants = {
   }
 };
 
-const getBtnClass = (isActive, extraClass = '') => {
+const getBtnClass = (isActive, extraClass = '', spacing = 'mb-4') => {
   const base = `
-    cursor-pointer mb-4 w-max md:w-full flex rounded-lg font-black text-sm select-none
+    cursor-pointer ${spacing} w-max md:w-full flex rounded-lg font-black text-sm select-none
     ${extraClass}
   `;
 
@@ -205,6 +205,9 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
     ? 'md:flex-col items-center justify-center px-3 md:px-1 py-2 gap-1'
     : 'flex-row items-center gap-3 px-4 py-3';
 
+  const isAdminView = isSuperAdmin || (isStreamerSuper && superMode);
+  const btnSpacing = isAdminView ? 'mb-1 md:mb-4' : 'mb-4';
+
   return (
     <>
       {/* ── MODAL LOGOUT ── */}
@@ -324,7 +327,10 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
               if (visibleItems.length === 0) return null;
 
               return (
-                <div key={group.groupLabel} className={`${groupIndex != 0 ? 'mt-7' : ''}`}>
+                <div
+                  key={group.groupLabel}
+                  className={groupIndex !== 0 ? (isAdminView ? 'mt-4 md:mt-7' : 'mt-7') : ''}
+                >
                   {/* Group Label */}
                   {!isCollapsed && (
                     <div className="relative text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-white mb-2">
@@ -333,13 +339,13 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                     </div>
                   )}
                   {isCollapsed && (
-                    <div className="flex text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-white text-center md:text-left justify-center md:justify-start mb-1 leading-tight">
+                    <div className="flex text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-white text-left md:justify-start mb-1 leading-tight">
                       {group.groupLabel}
                     </div>
                   )}
 
                   {/* Menu Items */}
-                  <div className="space-y-1 flex md:block flex-wrap gap-3 md:gap-0 pt-4">
+                  <div className={`space-y-1 flex md:block flex-wrap gap-3 md:gap-0 ${isAdminView ? 'pt-2 md:pt-4' : 'pt-4'}`}>
                     {visibleItems.map((item) => (
                       <motion.button
                         key={item.id}
@@ -347,7 +353,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                         onClick={() => { setActiveTab(item.id); setIsSidebarOpen(false); }}
                         {...btnTransition}
                         variants={menuItemVariants}
-                        className={getBtnClass(activeTab === item.id, itemLayout)}
+                        className={getBtnClass(activeTab === item.id, itemLayout, btnSpacing)}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.97 }}
                       >
@@ -376,11 +382,11 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
             {/* Super Admin Section */}
             {isStreamerSuper && superMode && (
               <div>
-                <div className={`relative text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 mt-6 ${isCollapsed ? 'text-center md:text-left' : ''}`}>
+                <div className={`relative text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 mt-5 md:mt-6 ${isCollapsed ? 'text-left' : ''}`}>
                   Super Admin
                   {!isCollapsed && <div className='top-1/2 absolute right-0 w-[66%] h-[1px] bg-white/10'></div>}
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 md:block flex md:gap-0 gap-3 flex-wrap pt-2 md:pt-0">
                   {[
                     // { id: 'suggestions',     label: 'Saran',      icon: <MessageSquare size={20} /> },
                     { id: 'ghostAlert',      label: 'Test Notif', icon: <Zap size={20} /> },
@@ -394,7 +400,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                       onClick={() => { setActiveTab(item.id); setIsSidebarOpen(false); }}
                       {...btnTransition}
                       variants={menuItemVariants}
-                      className={getBtnClass(activeTab === item.id, itemLayout)}
+                      className={getBtnClass(activeTab === item.id, itemLayout, btnSpacing)}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.97 }}
                     >
