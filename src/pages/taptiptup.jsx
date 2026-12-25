@@ -1251,4 +1251,8 @@ html{scroll-behavior:smooth}
 }
 .ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a){transition:.2s,scale .1s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a):active:not(:disabled){scale:.97}
+@media(max-width:768px){
+  .ttx h2{font-size:clamp(24px,7.5vw,32px)!important;line-height:1.15;letter-spacing:-.02em}
+  .ttx .ttx-statement{font-size:22px}
+}
 `;
