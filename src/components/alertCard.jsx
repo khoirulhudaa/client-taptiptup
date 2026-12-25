@@ -5,7 +5,7 @@ import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from './se
 
 const SHADOW_CLASS = 'text-slate-900 dark:text-white -translate-y-[3px] translate-x-[-3px] [box-shadow:4px_6px_0_#f1f5f9] dark:[box-shadow:4px_4px_0_#99a3b1] border border-slate-300';
 
-export const ANIM = {
+const ANIM = {
   bounce: {
     initial: { scale: 0.5, opacity: 0, y: 40 },
     animate: { scale: [0.5, 1.08, 1], opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -39,7 +39,7 @@ const renderIcon = (icon, size = 20) => {
   return icon;
 };
 
-export const renderAmount = (alert, style = {}) => {
+const renderAmount = (alert, style = {}) => {
   const item = alert.donationItem;
   if (item?.name) {
     const qty = item.quantity || 1;
