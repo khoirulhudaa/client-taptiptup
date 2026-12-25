@@ -310,7 +310,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
         <SectionHeader icon={<Settings size={20} />} title={`Quick Nominal`} color="bg-red-600" />
         <div className="gap-3 grid grid-cols-1 mt-5 md:grid-cols-2">
         {amounts.map((amt, i) => (
-          <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 md:p-3 rounded-none">
+          <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 md:p-0 rounded-none">
            <InputField
             label={`Nominal ${i + 1}`}
             type="number"
@@ -343,7 +343,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
         + Tambah Nominal
       </button>
 
-       <div className='w-full px-1.5'>
+       <div className='w-full'>
         <button
           onClick={() => saveSettingsMutation.mutate({ settings, slot: activeSlot })}
           disabled={saveSettingsMutation.isPending}

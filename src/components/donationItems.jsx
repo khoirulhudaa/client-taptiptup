@@ -540,7 +540,7 @@ const DonationItemsEditor = ({
 
         </>
       )}
-       <div className='w-full px-1'>
+       <div className='w-full'>
         <button
           onClick={syncAndSave}
           disabled={saveSettingsMutation.isPending}

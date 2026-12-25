@@ -42,7 +42,7 @@ const Header = ({ icon, title, color = 'bg-blue-600' }) => (
 );
 
 const SendButton = ({ sending, disabled, onClick, label }) => (
-  <div className="w-full px-[3px]">
+  <div className="w-full">
     <button onClick={onClick} disabled={sending || disabled} className={BIG_BTN}>
       {sending
         ? <><Loader2 size={18} className="animate-spin" /> Mengirim...</>
