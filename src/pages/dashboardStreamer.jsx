@@ -4573,10 +4573,10 @@ const handleChangePin = async () => {
                             <div className="flex items-center gap-3">
                               <div className={`w-6 h-6 flex items-center justify-center rounded border transition-all ${
                                 activeSlot === slot 
-                                  ? 'border-white/50 bg-white/20' 
-                                  : 'border-slate-300 dark:border-slate-600'
+                                  ? 'border-white/50 bg-black/90 !text-white' 
+                                  : 'border-slate-300 dark:border-slate-600 font-black'
                               }`}>
-                                <span className="text-xs font-black tracking-widest">{slot}</span>
+                                <span className="text-xs tracking-widest">{slot}</span>
                               </div>
                               <div>
                                 <p className="text-sm md:text-md -mt-0.5">Overlay</p>
@@ -4587,7 +4587,7 @@ const handleChangePin = async () => {
                             <div className={`px-3 py-1 text-[11px] font-black rounded-none  transition-all ${
                               activeSlot === slot 
                                 ? 'bg-black/90 !text-white shadow-inner' 
-                                : 'bg-slate-200 dark:bg-white text-slate-400 dark:text-slate-900 group-hover:bg-slate-100 hover:dark:text-white'
+                                : 'bg-slate-200/10 text-slate-400 dark:text-slate-900 group-hover:bg-slate-200/20 hover:dark:text-white'
                             }`}>
                               {activeSlot === slot ? 'AKTIF' : 'TIDAK AKTIF'}
                             </div>
