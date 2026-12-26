@@ -182,7 +182,7 @@ export const VideoTutorialSection = () => {
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  md:w-full px-2.5 md:px-0 w-max cursor-pointer active:scale-[0.98] !mt-2.5 py-2 md:py-2.5 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 border border-white/10 text-white font-black text-[10px] md:text-xs rounded-none flex items-center justify-center gap-1.5 transition-all"
+                  md:w-full px-2.5 md:px-0 w-max cursor-pointer active:scale-[0.98] !mt-2.5 py-2 md:py-3 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 border border-white/10 text-white font-black text-[10px] md:text-xs rounded-none flex items-center justify-center gap-1.5 transition-all"
                 >
                   <Play size={11} fill="white" className="md:flex hidden" />
                   Tonton Tutorial
