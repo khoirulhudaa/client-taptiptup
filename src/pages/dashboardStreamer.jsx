@@ -308,11 +308,11 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
   return (
     <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <SectionHeader icon={<Settings size={20} />} title={`Quick Nominal`} color="bg-red-600" />
-        <div className="gap-3 grid grid-cols-1 mt-5 md:grid-cols-2">
+        <div className="gap-3 grid mt-5 grid-cols-2">
         {amounts.map((amt, i) => (
           <div key={i} className="w-[100%] flex gap-3 items-center bg-slate-50 dark:bg-slate-800 md:p-0 rounded-none">
            <InputField
-            label={`Nominal ${i + 1}`}
+            label={`${i + 1}`}
             type="number"
             value={amt}
             aria-label={`Nominal ${i + 1}`}
@@ -4650,7 +4650,7 @@ const handleChangePin = async () => {
                             { key: 'overlayEnabled', label: 'Overlay OBS',  desc: 'Alert tidak muncul di OBS' },
                             { key: 'showTimestamp',  label: 'Waktu Dukungan',  desc: 'Waktu kapan dukungan diterima' },
                           ].map(({ key, label, desc }) => (
-                            <div key={key} className="w-full flex items-center justify-between p-4 px-5 bg-slate-50 dark:bg-slate-800 rounded-none  border border-slate-100 dark:border-slate-700">
+                            <div key={key} className="w-full flex items-center justify-between p-3 md:p-4 bg-slate-50 dark:bg-slate-800 rounded-none  border border-slate-100 dark:border-slate-700">
                               <div>
                                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">{label}</p>
                                 <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">{desc}</p>
@@ -4805,10 +4805,10 @@ const handleChangePin = async () => {
                     
                     <div id="tour-min-max-dukungan" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                         <SectionHeader icon={<BadgeDollarSign size={20} />} title={`Minimal Dukungan`} color="bg-red-600" />
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          <InputField label="Nominal Alert" value={settings.minDonate} onChange={v => upd('minDonate', v)} />
+                        <div className="grid grid-cols-2 gap-3">
+                          <InputField label="Alert" value={settings.minDonate} onChange={v => upd('minDonate', v)} />
 
-                          <InputField label="Nominal Req. Song" value={settings.songRequestMinAmount} onChange={v => upd('songRequestMinAmount', v)} placeholder="10.000" />
+                          <InputField label="Req. Song" value={settings.songRequestMinAmount} onChange={v => upd('songRequestMinAmount', v)} placeholder="10.000" />
 
                           {(settings.mediaTriggers?.length
                             ? settings.mediaTriggers
@@ -4816,7 +4816,7 @@ const handleChangePin = async () => {
                           ).map((trigger, i, list) => (
                             <InputField
                               key={i}
-                                label={list.length > 1 ? (['Medser Gambar', 'Medser Video'][i] ?? `Nominal Medser ${i}`) : 'Nominal Medser'}
+                                label={list.length > 1 ? (['Gambar', 'Video'][i] ?? `Nominal Medser ${i}`) : 'Nominal Medser'}
                               value={trigger.minAmount}
                               placeholder="50.000"
                               onChange={v => {
@@ -4862,7 +4862,7 @@ const handleChangePin = async () => {
                       <div className='mb-5'>
                         <SectionHeader icon={<Monitor size={20} className='relative left-[0.2px]' />} title={`URL Overlay`} color="bg-blue-500" />
                       </div>
-                      <div className="!mt-[21px] flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-3 py-4 rounded-none  border border-slate-100/10 mb-3">
+                      <div className="!mt-[21px] flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 py-3 p-1 md:px-3 rounded-none  border border-slate-100/10 mb-3">
                         <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-none flex items-center justify-center text-xl flex-shrink-0">💝</div>
                         <div className='flex-1 min-w-0'>
                           <label className="block text-[11px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">MY DONATE URL</label>
@@ -4886,18 +4886,18 @@ const handleChangePin = async () => {
                             </button>
                         </div>
                       </div>
-                      <div className="!mt-[21px] grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                      <div className="!mt-[21px] grid grid-cols-2 gap-3 mb-3">
                         {[
                           { label: 'URL ALERT - ALL SLOT', emoji: '🔔', url: user.overlayUrl },
                           { label: 'URL MEDIASHARE - OBS',      emoji: '🎬', url: `${window.location.origin}/overlay/${user.overlayToken}/mediashare` },
                           { label: 'URL VOICE NOTE - OBS',      emoji: '🎙️', url: `${window.location.origin}/overlay/${user.overlayToken}/voice` },
                           { label: 'URL COMBINED', emoji: '🧩', url: `${window.location.origin}/overlay/${user.overlayToken}/combined` }
                         ].map(({ label, emoji, url }) => (
-                          <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 p-4 px-3 rounded-none  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
+                          <div key={label} className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800/70 py-2 p-1 md:px-3 rounded-none  border-2 border-dashed border-slate-200 dark:border-slate-700 mb-3">
                             <div className="w-10 h-10 bg-white dark:bg-slate-700 rounded-none flex items-center justify-center text-xl flex-shrink-0">{emoji}</div>
                             <div className='flex-1 min-w-0 relative top-[3px]'>
                               <label className="block text-[11px] font-bold rounded-sm bg-slate-500/30 text-white w-max uppercase tracking-widest">{label}</label>
-                              <input readOnly value={url} aria-label={`URL ${label}`} className="w-[90%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis" />
+                              <input readOnly value={url} aria-label={`URL ${label}`} className="w-[98%] bg-transparent font-mono text-sm text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis" />
                             </div>
                             <div className="flex gap-3">
                               <button onClick={() => copyToClipboard(url)} className="
