@@ -20,7 +20,7 @@ const STATS = [
 
 const MODES = [
   { tag: "Nominal", title: "Ketik berapa saja", desc: "Penonton bebas menentukan jumlahnya", sample: "Rp 1.275.000" },
-  { tag: "Item / Gift", title: "Kirim hadiah", desc: "Diamond, Sushi, Roket, Mahkota, dan lainnya", sample: "💎 × 5" },
+  { tag: "Item / Gift", title: "Kirim hadiah", desc: "Diamond, Sushi, Kue susu dan lainnya", sample: "💎 × 500" },
 ];
 
 const FEATURES = [
