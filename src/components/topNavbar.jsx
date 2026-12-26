@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, ChevronRight, Expand, Eye, Shield,  EyeOff, HeadphonesIcon, LogOut, Moon, PanelLeftClose, PanelLeftOpen, SendHorizonal, Sun, Users, Wallet } from "lucide-react";
+import { AlertCircle, ChevronRight, Expand, Eye, EyeOff, HeadphonesIcon, LogOut, PanelLeftClose, SendHorizonal, Shield, Users, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import InboxBell from "./inboxBell";
@@ -25,29 +25,6 @@ const TAB_LABELS = {
   suggestions:   'Masukan Streamer',
   admin:         'Permintaan Penarikan',
 };
-
-// ─── Theme hook ───────────────────────────────────────────────────────────────
-
-const useTheme = () => {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('sawer-theme') || 'light';
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('sawer-theme', theme);
-  }, [theme]);
-
-  const toggle = () => setTheme(t => t === 'light' ? 'dark' : 'light');
-
-  return { theme, toggle };
-};
-
 
 /* ─── Animasi Fade Right untuk TopNavbar ─── */
 const navbarContainerVariants = {
@@ -76,96 +53,6 @@ const navbarItemVariants = {
   }
 };
 
-// ─── ThemeToggle button ───────────────────────────────────────────────────────
-
-const ThemeToggle = ({ theme, onToggle }) => {
-  const isDark = theme === 'dark';
-
-  return (
-    <motion.button
-      id="tour-theme-toggle"
-      onClick={onToggle}
-      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-       className="
-        text-slate-900 dark:text-white 
-        bg-slate-100 dark:bg-white/20
-        -translate-y-[3px] translate-x-[-3px]
-        [box-shadow:4px_6px_0_#f1f5f9]
-        dark:[box-shadow:4px_4px_0_#99a3b1]
-        hover:translate-y-0 hover:translate-x-0
-        hover:bg-slate-200 dark:hover:bg-slate-700
-        border border-slate-300
-        hover:[box-shadow:0_0_0_#f1f5f9]
-        dark:hover:[box-shadow:0_0_0_#94a3b8]
-        active:translate-y-[2px] active:translate-x-[2px]
-        active:[box-shadow:none]
-        active:bg-slate-300 dark:active:bg-slate-800
-      cursor-pointer relative h-[38px] w-[70px] rounded-lg border border-slate-200 dark:border-slate-300 flex items-center px-1 transition-all active:scale-[0.99] hover:brightness-95 overflow-hidden"
-    >
-      <motion.div
-        className="absolute inset-0 rounded-lg"
-        style={{
-          background: isDark
-            ? 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)'
-            : 'linear-gradient(135deg, #1e1b4b 0%, #1e1b4b 100%)',
-        }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
-      />
-
-      {isDark && (
-        <>
-          <span className="absolute top-1.5 right-3 w-0.5 h-0.5 bg-white rounded-lg opacity-80" />
-          <span className="absolute top-3 right-5 w-1 h-1 bg-white rounded-lg opacity-60" />
-          <span className="absolute bottom-2 right-2 w-0.5 h-0.5 bg-white rounded-lg opacity-70" />
-        </>
-      )}
-
-      {!isDark && (
-        <span className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 opacity-30">
-          <svg viewBox="0 0 16 16" fill="#f59e0b">
-            <circle cx="8" cy="8" r="4" />
-          </svg>
-        </span>
-      )}
-
-      <motion.div
-        className="relative z-10 w-7 h-7 rounded-lg shadow-sm flex items-center justify-center"
-        animate={{ x: isDark ? 30 : 0 }}
-        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-        style={{
-          background: isDark ? '#1e1b4b' : 'white',
-          border: isDark ? '1px solid #4338ca' : '1px solid #e2e8f0',
-        }}
-      >
-        <AnimatePresence mode="wait">
-          {isDark ? (
-            <motion.div
-              key="moon"
-              initial={{ rotate: -30, opacity: 0, scale: 0.7 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: 30, opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Moon size={13} className="text-blue-300" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="sun"
-              initial={{ rotate: 30, opacity: 0, scale: 0.7 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: -30, opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Sun size={13} className="text-amber-400" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </motion.button>
-  );
-};
-
 // ─── TopNavbar ─────────────────────────────────────────────────────────────────
 
 // ─── TopNavbar ─────────────────────────────────────────────────────────────────
@@ -175,7 +62,6 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showTransfer, setShowTransfer]           = useState(false);
   const [currentBalance, setCurrentBalance]       = useState(user?.balance ?? 0);
-  const { theme, toggle } = useTheme();
   const [adminMode, setAdminMode] = useState(() => {
     return localStorage.getItem('adminMode') === 'true';
   });
@@ -237,7 +123,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
 
   return (
     <>
-      <div className={`hidden md:flex sticky top-0 ${navbar ? 'z-[1]' : 'z-[2]'} w-full bg-white dark:bg-transparent backdrop-blur-md border-b border-slate-100 dark:border-slate-300/60 px-4 py-4 flex items-center justify-between gap-4`}>
+      <div className={`hidden md:flex sticky top-0 ${navbar ? 'z-[1]' : 'z-[2]'} w-full bg-white dark:bg-transparent backdrop-blur-md border-b border-slate-100 dark:border-slate-300/60 px-3 py-4 flex items-center justify-between gap-4`}>
 
         {/* Kiri: Breadcrumb */}
         <div className="md:hidden 2xl:flex items-center gap-3 min-w-0">
@@ -253,7 +139,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               hover:[box-shadow:0_0_0_#f1f5f9]
               dark:hover:[box-shadow:0_0_0_#94a3b8]
               active:translate-y-[2px] active:translate-x-[2px]
-              active:[box-shadow:none] rounded-lg px-2 cursor-pointer
+              active:[box-shadow:none] rounded-none px-2 cursor-pointer
               flex md:hidden 2xl:flex text-md font-bold h-[40px] flex items-center justify-center text-slate-400 dark:text-white whitespace-nowrap">Dashboard</span>
             <ChevronRight size={16} className="text-slate-400 dark:text-slate-400 flex-shrink-0" />
             <span className="text-md font-bold text-slate-700 dark:text-slate-200 truncate">
@@ -291,7 +177,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-            rounded-lg cursor-pointer flex-shrink-0 h-[40px] border border-slate-200/80 dark:border-slate-300 w-max px-2 mx-[1px] flex items-center justify-center gap-1 text-slate-500 dark:text-slate-400 hover:brightness-110 transition-all"
+            rounded-none cursor-pointer flex-shrink-0 h-[40px] border border-slate-200/80 dark:border-slate-300 w-max px-2 mx-[1px] flex items-center justify-center gap-1 text-slate-500 dark:text-slate-400 hover:brightness-110 transition-all"
           >
             <AnimatePresence mode="wait">
               {isCollapsed ? (
@@ -325,7 +211,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-            hidden sm:flex items-center h-[40px] gap-0 rounded-lg border border-slate-200/80 dark:border-slate-300 overflow-hidden"
+            hidden sm:flex items-center h-[40px] gap-0 rounded-none border border-slate-200/80 dark:border-slate-300 overflow-hidden"
           >
             {/* Info saldo */}
             <div className="flex items-center gap-2 px-3.5 py-2 border-r border-slate-200/80 dark:border-slate-500">
@@ -344,7 +230,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               </span>
               <button
                 onClick={handleShowBalance}
-                className="cursor-pointer p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-blue-600 transition-all hover:bg-blue-50 dark:hover:bg-blue-950/40"
+                className="cursor-pointer p-2 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-blue-600 transition-all hover:bg-blue-50 dark:hover:bg-blue-950/40"
               >
                 {showBalance ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -365,11 +251,6 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
             </button>
           </motion.div>
 
-          {/* Theme toggle (navbar) */}
-          {/* <motion.div variants={navbarItemVariants}>
-            <ThemeToggle theme={theme} onToggle={toggle} />
-          </motion.div> */}
-
           {/* Bantuan */} 
           <motion.button
             id="tour-help"
@@ -389,7 +270,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer h-[40px] active:scale-[0.99] flex items-center gap-2 px-3.5 rounded-lg border font-bold text-md transition-all ${
+              cursor-pointer h-[40px] active:scale-[0.99] flex items-center gap-2 px-3.5 rounded-none border font-bold text-md transition-all ${
               activeTab === 'contact'
                 ? 'bg-slate-300 dark:bg-slate-700 text-white'
                 : 'text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-300'
@@ -421,7 +302,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer hover:brightness-90 h-[38px] active:scale-[0.99] relative flex items-center gap-2 px-3.5 py-3 rounded-lg font-bold text-md overflow-hidden"
+            cursor-pointer hover:brightness-90 h-[38px] active:scale-[0.99] relative flex items-center gap-2 px-3.5 py-3 rounded-none font-bold text-md overflow-hidden"
             style={{
               background: 'linear-gradient(90deg, #0f0c29, #302b63, #24243e, #0f0c29)',
               backgroundSize: '300% 100%',
@@ -459,14 +340,14 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer h-[38.4px] flex items-center gap-2 rounded-lg px-1.5 py-3 transition-all active:scale-[0.99]"
+              cursor-pointer h-[38.4px] flex items-center gap-2 rounded-none px-1.5 py-3 transition-all active:scale-[0.99]"
             >
-              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-md flex-shrink-0">
+              <div className="w-8 h-8 rounded-none bg-blue-600 flex items-center justify-center text-white font-bold text-md flex-shrink-0">
                 {user?.profilePicture ? (
                   <img
                     src={user.profilePicture}
                     alt={user.username}
-                    className="w-full h-full object-cover rounded-lg"
+                    className="w-full h-full object-cover rounded-none"
                     onError={(e) => {
                       e.target.style.display = 'none';
                       e.target.parentElement.innerHTML = user.username?.charAt(0).toUpperCase() || '?';
@@ -493,7 +374,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8, scale: 0.95 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-3 w-56 bg-white dark:bg-slate-900 rounded-lg shadow-xl border border-slate-100 dark:border-slate-300 overflow-hidden z-20"
+                    className="absolute right-0 top-full mt-3 w-56 bg-white dark:bg-slate-900 rounded-none shadow-xl border border-slate-100 dark:border-slate-300 overflow-hidden z-20"
                   >
                     {/* Saldo mobile */}
                     <div className="sm:hidden px-4 py-3 border-b border-slate-50 dark:border-slate-800">
@@ -512,20 +393,12 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                       </button>
                     </div>
 
-                    {/* Theme toggle (dropdown — animated dimatikan supaya tidak stuck invisible) */}
-                    <div className="px-4 py-3 border-b border-slate-50 dark:border-slate-800 flex items-center justify-between">
-                      <span className="text-md text-slate-500 dark:text-slate-400 font-bold">
-                        {theme === 'dark' ? 'Mode Gelap' : 'Mode Terang'}
-                      </span>
-                      <ThemeToggle theme={theme} onToggle={toggle} animated={false} />
-                    </div>
-
                     <div className="p-1 space-y-1 z-[9999]">
                       <button
                         onClick={onProfile}
-                        className="cursor-pointer w-full flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold rounded-lg text-md transition-all active:scale-[0.99]"
+                        className="cursor-pointer w-full flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold rounded-none text-md transition-all active:scale-[0.99]"
                       >
-                        <div className="w-5.5 h-5.5 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-[10px]">
+                        <div className="w-5.5 h-5.5 rounded-none bg-blue-600 flex items-center justify-center text-white font-bold text-[10px]">
                           {user.username.charAt(0).toUpperCase()}
                         </div>
                         Profil saya
@@ -535,7 +408,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                           <div className="w-[92%] mx-auto h-[0.5px] bg-slate-100 dark:bg-slate-800" />
                           <button
                             onClick={handleAdminMode}
-                            className={`cursor-pointer w-full flex items-center gap-3 px-4 py-2.5 font-bold rounded-lg text-md transition-all active:scale-[0.99]
+                            className={`cursor-pointer w-full flex items-center gap-3 px-4 py-2.5 font-bold rounded-none text-md transition-all active:scale-[0.99]
                             ${
                               adminMode
                                 ? 'text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
@@ -550,7 +423,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                       <div className="w-[92%] mx-auto h-[0.5px] bg-slate-100 dark:bg-slate-800" />
                       <button
                         onClick={() => { setShowLogout(false); setShowLogoutConfirm(true); }}
-                        className="cursor-pointer ml-[1.3px] relative w-full flex items-center gap-3 px-3 py-2.5 text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-bold rounded-lg text-md transition-all active:scale-[0.99]"
+                        className="cursor-pointer ml-[1.3px] relative w-full flex items-center gap-3 px-3 py-2.5 text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 font-bold rounded-none text-md transition-all active:scale-[0.99]"
                       >
                         <LogOut size={19} />
                         Keluar
@@ -592,7 +465,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-4 md:p-6 z-[9999] shadow-2xl text-center"
             >
-              <div className="w-20 h-20 mx-auto mb-6 bg-red-100 dark:bg-red-950/40 text-red-600 rounded-lg flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-6 bg-red-100 dark:bg-red-950/40 text-red-600 rounded-none flex items-center justify-center">
                 <AlertCircle size={40} />
               </div>
               <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">Konfirmasi Keluar</h3>
