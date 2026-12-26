@@ -1,6 +1,6 @@
 // components/instantTests.jsx
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Loader2, Music, Pause, Play, Search, Send, Video, X, Zap } from 'lucide-react';
+import { CheckCircle2, Loader2, Music, Pause, Play, Search, Send, Trash, Video, X, Zap } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import api from '../lib/axiosInstance';
@@ -327,8 +327,8 @@ export const InstantTestSong = () => {
                 <p className="text-[11px] text-slate-400 font-bold truncate">{selected.artist}</p>
               </div>
               <button onClick={clearSelected} aria-label="Hapus pilihan"
-                className="cursor-pointer p-2 text-slate-400 hover:bg-red-600 hover:text-white">
-                <X size={14} />
+                className="cursor-pointer text-slate-400 hover:bg-red-600 active:scale-[0.95] hover:text-white">
+                <Trash size={30} className='bg-red-500 text-white cursor-pointer hover:bg-red-600 p-[6px]' />
               </button>
             </div>
             <div onClick={seek} className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full cursor-pointer overflow-hidden">
