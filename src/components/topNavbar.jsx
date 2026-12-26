@@ -138,7 +138,8 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               border border-slate-300
               hover:[box-shadow:0_0_0_#f1f5f9]
               dark:hover:[box-shadow:0_0_0_#94a3b8]
-              active:translate-y-[2px] active:translate-x-[2px]
+              hover:bg-slate-500/10
+              active:scale-[0.99]
               active:[box-shadow:none] rounded-none px-2 cursor-pointer
               flex md:hidden 2xl:flex text-md font-bold h-[40px] flex items-center justify-center text-slate-400 dark:text-white whitespace-nowrap">Dashboard</span>
             <ChevronRight size={16} className="text-slate-400 dark:text-slate-400 flex-shrink-0" />

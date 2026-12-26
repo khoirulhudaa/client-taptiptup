@@ -13,8 +13,8 @@ const FEES = [
 ];
 
 const STATS = [
-  { value: "3,5%", label: "Potongan per dukungan" },
   { value: "Rp 1rb", label: "Minimal dukungan" },
+  { value: "3,5%", label: "Potongan per dukungan" },
   { value: "Rp 4rb", label: "Biaya penarikan" },
 ];
 
