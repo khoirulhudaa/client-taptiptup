@@ -33,7 +33,7 @@ const StatusBadge = ({ status }) => {
   };
   const s = map[status] || map.idle;
   return (
-    <span className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${s.color}`}>
+    <span className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[10px] font-black uppercase tracking-widest ${s.color}`}>
       {s.label}
     </span>
   );
@@ -147,7 +147,7 @@ const OBSAddModal = ({ isOpen, onClose, obsStatus, sceneName, overlayToken, orig
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.92, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          className="bg-white dark:bg-slate-900 w-full max-w-full h-max overflow-hidden rounded-xl flex flex-col border border-slate-200 dark:border-slate-700 shadow-2xl"
+          className="bg-white dark:bg-slate-900 w-full max-w-full h-max overflow-hidden rounded-none flex flex-col border border-slate-200 dark:border-slate-700 shadow-2xl"
           onClick={e => e.stopPropagation()}
         >
 
@@ -199,7 +199,7 @@ const OBSAddModal = ({ isOpen, onClose, obsStatus, sceneName, overlayToken, orig
                           active:translate-y-[2px] active:translate-x-[2px]
                           active:[box-shadow:none]
                           active:bg-slate-300 dark:active:bg-slate-800
-                          w-full rounded-xl flex items-center gap-3 px-3 py-2.5 border transition-all text-left ${
+                          w-full rounded-none flex items-center gap-3 px-3 py-2.5 border transition-all text-left ${
                           result === 'success' ? 'border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30' :
                           result === 'exists'  ? 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20' :
                           result === 'error'   ? 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20' :
@@ -266,7 +266,7 @@ const OBSAddModal = ({ isOpen, onClose, obsStatus, sceneName, overlayToken, orig
                   dark:hover:[box-shadow:0_0_0_#94a3b8]
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
-                  rounded-xl cursor-pointer w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-black text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
+                  rounded-none cursor-pointer w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-black text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
                 >
                   {adding ? (
                     <><Loader2 size={15} className="animate-spin" /> Menambahkan...</>
@@ -290,7 +290,7 @@ const OBSAddModal = ({ isOpen, onClose, obsStatus, sceneName, overlayToken, orig
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                   active:bg-slate-300 dark:active:bg-slate-800
-                  rounded-xl cursor-pointer hover:bg-slate-100/10 w-full py-3 border border-slate-100/10 disabled:opacity-50 text-white font-black text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
+                  rounded-none cursor-pointer hover:bg-slate-100/10 w-full py-3 border border-slate-100/10 disabled:opacity-50 text-white font-black text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
                 >
                   {adding ? (
                     <><Loader2 size={15} className="animate-spin" /> Menambahkan...</>
@@ -411,7 +411,7 @@ export const OBSConnectPanel = ({ overlayToken }) => {
   return (
     <>
       {/* ── Panel Utama ── */}
-      <div className="bg-slate-800/60 dark:bg-slate-900/80 border border-slate-700 dark:border-slate-700 rounded-xl p-4 space-y-4">
+      <div className="bg-slate-800/60 dark:bg-slate-900/80 border border-slate-700 dark:border-slate-700 rounded-none p-4 space-y-4">
 
         {/* Header row */}
         <div className="flex items-center justify-between border-b border-slate-100/20 pb-4">
@@ -431,7 +431,7 @@ export const OBSConnectPanel = ({ overlayToken }) => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="rounded-xl flex items-center gap-2 px-3 py-2 bg-emerald-950/40 border border-emerald-800/50"
+              className="rounded-none flex items-center gap-2 px-3 py-2 bg-emerald-950/40 border border-emerald-800/50"
             >
               <Wifi size={12} className="text-emerald-400 flex-shrink-0" />
               <p className="text-[11px] font-bold text-emerald-300">
@@ -461,8 +461,8 @@ export const OBSConnectPanel = ({ overlayToken }) => {
           <div className="space-y-2.5">
             <div className="md:grid md:grid-cols-5 space-y-2.5 md:space-y-0 md:gap-2.5">
               {/* Port */}
-              <div className="col-span-1 rounded-xl flex p-[3px] pl-[4px] items-center bg-slate-700/50 border border-slate-600 overflow-hidden focus-within:border-blue-500 transition-all">
-                <div className="rounded-xl px-2.5 py-3.5 text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-600 bg-slate-700/80 flex-shrink-0">
+              <div className="col-span-1 rounded-none flex p-[3px] pl-[4px] items-center bg-slate-700/50 border border-slate-600 overflow-hidden focus-within:border-blue-500 transition-all">
+                <div className="rounded-none px-2.5 py-3.5 text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-600 bg-slate-700/80 flex-shrink-0">
                   Port
                 </div>
                 <input
@@ -475,8 +475,8 @@ export const OBSConnectPanel = ({ overlayToken }) => {
               </div>
 
               {/* Password */}
-              <div className="col-span-4 rounded-xl flex p-[3px] pl-[4px] items-center bg-slate-700/50 border border-slate-600 overflow-hidden focus-within:border-blue-500 transition-all">
-                <div className="rounded-xl px-2.5 py-3.5 text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-600 bg-slate-700/80 flex-shrink-0">
+              <div className="col-span-4 rounded-none flex p-[3px] pl-[4px] items-center bg-slate-700/50 border border-slate-600 overflow-hidden focus-within:border-blue-500 transition-all">
+                <div className="rounded-none px-2.5 py-3.5 text-[10px] font-black text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-600 bg-slate-700/80 flex-shrink-0">
                   Password
                 </div>
                 <input
@@ -513,7 +513,7 @@ export const OBSConnectPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer rounded-xl active:scale-[0.99] w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] rounded-xl"
+              cursor-pointer rounded-none active:scale-[0.99] w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] rounded-none"
             >
               {status === 'connecting' ? (
                 <><Loader2 size={13} className="animate-spin" /> Menghubungkan...</>
@@ -542,7 +542,7 @@ export const OBSConnectPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer active:scale-[0.99] py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] rounded-xl"
+              cursor-pointer active:scale-[0.99] py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] rounded-none"
             >
               <Plus size={13} /> Tambah ke OBS
             </button>
@@ -561,7 +561,7 @@ export const OBSConnectPanel = ({ overlayToken }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer active:scale-[0.99] py-3.5 bg-slate-700 hover:bg-slate-600 text-slate-300 font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] rounded-xl"
+              cursor-pointer active:scale-[0.99] py-3.5 bg-slate-700 hover:bg-slate-600 text-slate-300 font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] rounded-none"
             >
               <WifiOff size={13} className='mr-[1px]' /> Disconnect
             </button>
