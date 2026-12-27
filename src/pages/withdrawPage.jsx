@@ -583,7 +583,7 @@
 //                   <>
 //                     <div className="w-px h-3 bg-white/40" />
 //                     <span className="text-amber-200">
-//                       ⏳ Menunggu 2 hari:{' '}
+//                       ⏳Menunggu 2 hari:{' '}
 //                       <span className="font-bold text-amber-100">Rp {pendingBalance.toLocaleString('id-ID')}</span>
 //                     </span>
 //                   </>
@@ -1341,20 +1341,24 @@ const WithdrawActions = ({ wd, now, onEdit, onDelete }) => {
 };
 
 const EditWithdrawModal = ({ wd, availableBalance, loading, error, onClose, onSave }) => {
-  const [form, setForm] = useState({
-    paymentMethod: wd.paymentMethod || 'BANK',
-    channelCode: wd.channelCode,
+  const [form, setForm] = useState(() => {
+  const paymentMethod = CHANNELS[wd.paymentMethod] ? wd.paymentMethod : 'BANK';
+  return {
+    paymentMethod,
+    channelCode: CHANNELS[paymentMethod].includes(wd.channelCode) ? wd.channelCode : '',
     accountNumber: wd.accountNumber,
     accountName: wd.accountName,
     amount: String(wd.amount),
     totpCode: '',
-  });
+  };
+});
   const set = (patch) => setForm(prev => ({ ...prev, ...patch }));
 
   const amount = Number(form.amount) || 0;
   // Nominal lama sudah dipotong dari saldo, jadi boleh dipakai lagi
   const maxAmount = Math.min(MAX_TARIK, availableBalance + Number(wd.amount));
-  const valid = amount >= MIN_TARIK && amount <= maxAmount &&
+  const valid = form.channelCode &&
+    amount >= MIN_TARIK && amount <= maxAmount &&
     form.accountNumber.trim() && form.accountName.trim() && form.totpCode.length === 6;
 
   return (
@@ -1364,10 +1368,12 @@ const EditWithdrawModal = ({ wd, availableBalance, loading, error, onClose, onSa
 
         <select className={fieldClass} value={form.paymentMethod}
           onChange={e => set({ paymentMethod: e.target.value, channelCode: CHANNELS[e.target.value][0] })}>
+          <option value="" disabled>Pilih Metode</option>
           <option value="BANK">Transfer Bank</option>
           <option value="EWALLET">E-Wallet</option>
         </select>
         <select className={fieldClass} value={form.channelCode} onChange={e => set({ channelCode: e.target.value })}>
+          <option value="" disabled>Pilih bank / e-wallet</option>
           {CHANNELS[form.paymentMethod]?.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <input className={fieldClass} placeholder="No. Rekening / HP" value={form.accountNumber}
@@ -1470,7 +1476,7 @@ const ConfirmWithdrawModal = ({ isOpen, onClose, onConfirm, formData, netAmount,
                 onClick={onConfirm}
                 className="rounded-none cursor-pointer active:scale-[0.99] flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all active:scale-[0.98]"
               >
-                Lanjut ke PIN
+                Lanjut Verifikasi 2FA
               </button>
             </div>
           </div>
@@ -1483,6 +1489,7 @@ const ConfirmWithdrawModal = ({ isOpen, onClose, onConfirm, formData, netAmount,
 export const WithdrawPage = () => {
   const queryClient = useQueryClient();
   const [method, setMethod] = useState('BANK');
+  const idempotencyRef = useRef(null);
   const [formData, setFormData] = useState({
     amount: '', formattedAmount: '', channelCode: 'BCA', accountNumber: '', accountName: '',
   });
@@ -1557,7 +1564,11 @@ export const WithdrawPage = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['profile'] });
       queryClient.invalidateQueries({ queryKey: ['withdrawHistory'] });
-      setFormData({ amount: '', formattedAmount: '', channelCode: 'BCA', accountNumber: '', accountName: '' });
+      setFormData({
+        amount: '', formattedAmount: '',
+        channelCode: method === 'BANK' ? 'BCA' : 'DANA',
+        accountNumber: '', accountName: '',
+      });
       setShowTotpModal(false);
       setTotpCode('');
       setTotpError('');
@@ -1656,7 +1667,8 @@ export const WithdrawPage = () => {
   }, [isLocked, lockTimeLeft]);
   
   const WITHDRAW_FEE = 4000;
-  const amt = parseFloat(pendingWithdrawData?.amount || formData.amount) || 0;
+  // const amt = parseFloat(pendingWithdrawData?.amount || formData.amount) || 0;
+  const amt = parseFloat(formData.amount) || 0;
   const netAmount = Math.max(0, amt - WITHDRAW_FEE);
 
   const handlePinInput = (index, value) => {
@@ -1785,6 +1797,7 @@ export const WithdrawPage = () => {
   };
 
   const handleConfirmWithdraw = () => {
+    idempotencyRef.current = uuidv4();
     setShowConfirmModal(false);
     setShowTotpModal(true);
     setTotpCode('');
@@ -1824,16 +1837,17 @@ export const WithdrawPage = () => {
 
     setIsSubmitting(true);
     setTotpError("");
-
+    
     try {
       await withdrawMutation.mutateAsync({
         amount: formData.amount,
         paymentMethod: method === 'EWALLET' ? 'EWALLET' : 'BANK',
         channelCode: formData.channelCode,
+        idempotencyKey: idempotencyRef.current,
         accountNumber: formData.accountNumber,
         accountName: formData.accountName,
         totpCode: totpCode,
-        idempotencyKey: uuidv4(), // ← UUID unik per klik tombol
+        // idempotencyKey: uuidv4(), // ← UUID unik per klik tombol
       });
     } catch (err) {
       setTotpError(err.response?.data?.message || "Kode Google Authenticator salah");
@@ -1945,7 +1959,7 @@ export const WithdrawPage = () => {
                   <>
                     <div className="w-px h-3 bg-white/40" />
                     <span className="text-amber-200">
-                      ⏳ Menunggu 2 hari:{' '}
+                      ⏳ Menunggu 3 hari:{' '}
                       <span className="font-bold text-amber-100">Rp {pendingBalance.toLocaleString('id-ID')}</span>
                     </span>
                   </>
