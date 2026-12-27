@@ -439,7 +439,7 @@ const GhostAlertPage = () => {
               type="text"
               value={form.donorName}
               onChange={(e) => setForm({ ...form, donorName: e.target.value })}
-              className="w-full p-4 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 focus:bg-white dark:focus:bg-slate-800 outline-none font-bold text-sm text-slate-700 dark:text-slate-200 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
+              className="w-full p-3.5 px-4 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 focus:bg-white dark:focus:bg-slate-800 outline-none font-bold text-sm text-slate-700 dark:text-slate-200 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
               placeholder="Nama yang muncul di overlay..."
             />
           </div>
@@ -518,7 +518,7 @@ const GhostAlertPage = () => {
                   key={mt.value}
                   type="button"
                   onClick={() => setForm({ ...form, mediaType: mt.value })}
-                  className={`cursor-pointer py-2 rounded-none font-bold text-xs transition-all border-2 ${
+                  className={`cursor-pointer py-3.5 rounded-none font-bold text-xs transition-all border-2 ${
                     form.mediaType === mt.value
                       ? 'bg-rose-600 border-rose-600 text-white'
                       : 'bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-rose-200 dark:hover:border-rose-700 hover:text-rose-600 dark:hover:text-rose-400'
