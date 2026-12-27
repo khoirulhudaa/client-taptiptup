@@ -161,7 +161,7 @@ export const MediaShareControl = ({ overlayToken }) => {
           </span>
         </div>
 
-        <div className="space-y-1.5 grid grid-cols-1 md:grid-cols-3 gap-x-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-2 gap-y-1.5">
           {shortcuts.map(({ label, url, icon }, idx) => {
             const copied = copiedIdx === idx;
             return (
