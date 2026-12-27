@@ -559,10 +559,10 @@ const loadYouTubeApi = () => {
   return youTubeApiPromise;
 };
 
-const YouTubePlayer = ({ src, start = 0, onEnded, onProgress }) => {
+const YouTubePlayer = ({ src, start = 0, onEnded, onProgress, onError }) => {
   const containerRef = useRef(null);
   const callbacksRef = useRef({});
-  callbacksRef.current = { onEnded, onProgress };
+  callbacksRef.current = { onEnded, onProgress, onError };
 
   useEffect(() => {
     let player;
@@ -583,6 +583,7 @@ const YouTubePlayer = ({ src, start = 0, onEnded, onProgress }) => {
       if (cancelled) return;
       player = new YT.Player(iframe, {
         events: {
+          onError: () => callbacksRef.current.onError?.(),
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.ENDED) callbacksRef.current.onEnded?.();
           },
@@ -640,15 +641,11 @@ const MediaShareOverlay = () => {
   const dismissTimerRef     = useRef(null);
   const alertIdRef          = useRef(0);
   const videoRemainingRef   = useRef(100); // sisa video dalam persen
-
-  // Tutup mediashare. `id` mencegah video lama menutup donasi yang baru masuk.
-  const closeAlert = useCallback((id) => {
-    if (id !== alertIdRef.current) return;
-    clearInterval(progressIntervalRef.current);
-    clearTimeout(dismissTimerRef.current);
-    audioRef.current?.pause();
-    setAlert(null);
-  }, []);
+  const queueRef            = useRef([]);    // donasi yang menunggu giliran
+  const busyRef             = useRef(false); // true selama ada yang tayang
+  const nextTimerRef        = useRef(null);
+  const errorTimerRef       = useRef(null);
+  const seenIdsRef          = useRef(new Set());
 
   const loadActiveConfig = useCallback(async (source = 'initial') => {
     try {
@@ -676,41 +673,74 @@ const MediaShareOverlay = () => {
     loadActiveConfig('initial');
   }, [token, loadActiveConfig]);
 
-  const handleMediaDonation = useCallback((data) => {
-    console.log(`[MediaShare] 📥 Media Donation Diterima!`, data.donorName, 'Rp', data.amount);
-    if (configRef.current?.overlayEnabled === false) return;
+  // Tampilkan donasi berikutnya di antrean
+  const playNext = useCallback(() => {
+    if (configRef.current?.overlayEnabled === false) queueRef.current = [];
+    const data = queueRef.current.shift();
+    if (!data) {
+      busyRef.current = false;
+      return;
+    }
+    busyRef.current = true;
 
-    const donationWithTime = { ...data, receivedAt: data.receivedAt || new Date().toISOString() };
     const id = ++alertIdRef.current;
     videoRemainingRef.current = 100;
-    setAlert({ ...donationWithTime, _alertId: id });
+    setAlert({ ...data, _alertId: id });
     setProgress(100);
     setMediaError(false);
 
-    const soundToPlay = data.soundUrl || configRef.current?.soundUrl;
-    if (soundToPlay && audioRef.current) {
-      audioRef.current.src = soundToPlay;
-      audioRef.current.play().catch(() => {});
-    }
-
-    const duration = calculateMediaShareDuration(configRef.current, Number(donationWithTime.amount));
-
-    if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
-    if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+    // video diblokir cukup tampil sebentar supaya tidak menahan antrean
+    const paid = calculateMediaShareDuration(configRef.current, Number(data.amount));
+    const duration = data.videoBlocked ? Math.min(paid, 10000) : paid;
 
     const startTime = Date.now();
     progressIntervalRef.current = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const paidRemaining = Math.max(0, 100 - (elapsed / duration) * 100);
       // bar mengikuti mana yang habis duluan: durasi donasi atau videonya
-      const remaining = Math.min(paidRemaining, videoRemainingRef.current);
-      setProgress(remaining);
+      setProgress(Math.min(paidRemaining, videoRemainingRef.current));
       if (paidRemaining <= 0) clearInterval(progressIntervalRef.current);
     }, 40);
 
     // batas maksimal sesuai nominal; video yang lebih pendek menutup lebih dulu
     dismissTimerRef.current = setTimeout(() => closeAlert(id), duration);
-  }, [closeAlert]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Tutup yang sedang tayang lalu lanjut. `id` mencegah video lama menutup donasi baru.
+  const closeAlert = useCallback((id) => {
+    if (id !== alertIdRef.current || !busyRef.current) return;
+    alertIdRef.current += 1; // abaikan event susulan dari video ini
+    clearInterval(progressIntervalRef.current);
+    clearTimeout(dismissTimerRef.current);
+    clearTimeout(errorTimerRef.current);
+    audioRef.current?.pause();
+    setAlert(null);
+    nextTimerRef.current = setTimeout(playNext, 600); // tunggu animasi keluar
+  }, [playNext]);
+
+  const handleMediaDonation = useCallback((data) => {
+    console.log(`[MediaShare] 📥 Media Donation Diterima!`, data.donorName, 'Rp', data.amount);
+    if (configRef.current?.overlayEnabled === false) return;
+
+    // abaikan kiriman ganda untuk donasi yang sama
+    if (data._queueId) {
+      if (seenIdsRef.current.has(data._queueId)) return;
+      seenIdsRef.current.add(data._queueId);
+    }
+
+    queueRef.current.push(data);
+    if (!busyRef.current) playNext();
+  }, [playNext]);
+
+  // Suara notifikasi diputar setelah elemen <audio> pasti sudah ada
+  useEffect(() => {
+    if (!alert || !audioRef.current) return;
+    const soundToPlay = alert.soundUrl || configRef.current?.soundUrl;
+    if (soundToPlay) {
+      audioRef.current.src = soundToPlay;
+      audioRef.current.play().catch(() => {});
+    }
+  }, [alert]);
 
   // ==================== ABLY (ganti Socket.io) ====================
   useEffect(() => {
@@ -731,7 +761,7 @@ const MediaShareOverlay = () => {
         const res = await fetch(`${API_URL}/api/overlay/pending-queue/${mediaChannelName}?events=new-media-donation`);
         const data = await res.json();
         if (!cancelled && Array.isArray(data.items) && data.items.length > 0) {
-          handleMediaDonation(data.items[data.items.length - 1].data); // ambil yang terbaru saja
+          data.items.forEach((item) => handleMediaDonation(item.data)); // semua masuk antrean
         }
       } catch (err) {
         console.error('[MediaShare] Gagal ambil pending-queue:', err);
@@ -758,6 +788,10 @@ const MediaShareOverlay = () => {
       clearInterval(polling);
       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
       if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+      clearTimeout(nextTimerRef.current);
+      clearTimeout(errorTimerRef.current);
+      queueRef.current = [];
+      busyRef.current = false;
     };
   }, [token, loadActiveConfig, handleMediaDonation]);
 
@@ -833,6 +867,12 @@ const MediaShareOverlay = () => {
       const handleProgress = (percent) => {
         if (alertId === alertIdRef.current) videoRemainingRef.current = Math.max(0, percent);
       };
+      // media gagal dimuat: lanjut ke antrean berikutnya setelah 5 detik
+      const handleError = () => {
+        setMediaError(true);
+        clearTimeout(errorTimerRef.current);
+        errorTimerRef.current = setTimeout(() => closeAlert(alertId), 5000);
+      };
       const handleTimeUpdate = (e) => {
         const { currentTime, duration } = e.currentTarget;
         if (Number.isFinite(duration) && duration > 0) handleProgress(100 - (currentTime / duration) * 100);
@@ -841,23 +881,23 @@ const MediaShareOverlay = () => {
       return (
         <div style={{ width: '100%', aspectRatio: t === 'tiktok' ? '9/16' : '16/9', overflow: 'hidden', background: '#000', borderBottom: mediaLine, position: 'relative', zIndex: 2 }}>
           {t === 'youtube' && embedUrl && (
-            <YouTubePlayer key={`${alertId}-${embedUrl}`} src={embedUrl} start={Math.floor(alert.startTime || 0)} onEnded={handleEnded} onProgress={handleProgress} />
+            <YouTubePlayer key={`${alertId}-${embedUrl}`} src={embedUrl} start={Math.floor(alert.startTime || 0)} onEnded={handleEnded} onProgress={handleProgress} onError={handleError} />
           )}
           {t === 'tiktok' && (() => {
             const streamUrl = `${API_URL}/api/midtrans/tiktok-stream?url=${encodeURIComponent(alert.mediaUrl)}`;
             return (
               <video key={streamUrl} src={streamUrl} autoPlay muted={false} playsInline
                 onEnded={handleEnded} onTimeUpdate={handleTimeUpdate}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={() => setMediaError(true)} />
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
             );
           })()}
           {t === 'video' && (
             <video ref={videoRef} src={alert.mediaUrl} autoPlay muted playsInline
               onEnded={handleEnded} onTimeUpdate={handleTimeUpdate}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={() => setMediaError(true)} />
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
           )}
           {t === 'image' && (
-            <img src={alert.mediaUrl} alt="media" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={() => setMediaError(true)} />
+            <img src={alert.mediaUrl} alt="media" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
           )}
         </div>
       );
@@ -1008,7 +1048,7 @@ const MediaShareOverlay = () => {
       <AnimatePresence>
         {alert && (
           <motion.div
-            key={alert.receivedAt || Date.now()}
+            key={alert._alertId}
             initial={anim.initial}
             animate={anim.animate}
             exit={anim.exit}
