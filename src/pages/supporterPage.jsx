@@ -545,7 +545,7 @@ const SupporterNavbar = ({ onOpenAuth, authPayload, profile, onLogout, theme, to
   );
 };
 
-const MAX_SONG_SECONDS = 60 * 60; // 60 menit
+const MAX_SONG_SECONDS = 10 * 60; // 10 menit
 
 const SongRequestSection = ({ minAmount, songData, setSongData, songUrl, setSongUrl }) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -682,7 +682,7 @@ const SongRequestSection = ({ minAmount, songData, setSongData, songUrl, setSong
         return d > 0 && d <= MAX_SONG_SECONDS;
       });
       setSearchResults(tracks);
-      if (tracks.length === 0) setError('Tidak ada lagu yang ditemukan dengan durasi maksimal 60 menit');
+      if (tracks.length === 0) setError('Tidak ada lagu yang ditemukan dengan durasi maksimal 10 menit');
     } catch (err) {
       setError(err.response?.data?.message || 'Gagal mencari lagu');
     } finally {
