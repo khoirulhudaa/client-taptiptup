@@ -1353,16 +1353,6 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
             {/* <h4 className="font-black text-lg">Media share</h4> */}
             <div className="flex flex-col gap-3">
               <div>
-                {/* <label className="text-xs font-black text-slate-400 block mb-1.5">Durasi Dasar (detik)</label> */}
-                <InputField
-                  label="Detik"
-                  type="number"
-                  value={settings.mediaShareBaseDuration || ''}
-                  onChange={v => onChange('mediaShareBaseDuration', v === '' ? '' : Number(v))}
-                  inputClassName="text-center"
-                />
-              </div>
-              <div>
                 <div className="md:flex items-center gap-3">
                   <div className='w-full'>
                     {/* <label className="text-xs font-black text-slate-400 block mb-1.5">Tambahan tiap Rp</label> */}
@@ -1411,11 +1401,11 @@ const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly 
 
             {!alertOnly && (
               <div className="flex justify-between items-center">
-                <span className='text-sm'>Rp 50.000</span>
+                <span className='text-sm'>
+                  Rp {((Number(settings.mediaShareExtraPerAmount) || 10000) * 10).toLocaleString('id-ID')}
+                </span>
                 <span className="text-slate-900 text-sm dark:text-white">
-                  {(Number(settings.mediaShareBaseDuration) || 15) + 
-                  Math.floor(50000 / (Number(settings.mediaShareExtraPerAmount) || 10000)) * 
-                  (Number(settings.mediaShareExtraDuration) || 2)} detik
+                  {Number(settings.mediaShareExtraDuration ?? 10) * 10} detik
                 </span>
               </div>
             )}
