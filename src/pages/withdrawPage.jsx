@@ -1915,8 +1915,8 @@ export const WithdrawPage = () => {
 
         {/* ── Balance Card ── */}
         <div className="bg-blue-600 py-7 w-full !mt-5 mx-auto rounded-none p-4 md:p-6 text-white relative overflow-hidden">
-          <div className="relative z-[2]">
-            <div className="flex flex-col items-start gap-3 mb-2">
+          <div className="relative z-[2] w-max">
+            <div className="flex w-max flex-col items-start gap-3 mb-2">
               <p className="text-blue-100 font-bold uppercase tracking-widest text-xs">Saldo Bisa Ditarik</p>
               <div className='flex w-max items-center'>
                 <h1 className="text-3xl font-black flex items-center">
@@ -1950,8 +1950,8 @@ export const WithdrawPage = () => {
               </div>
             </div>
             {showBalance && (
-              <div className="flex flex-wrap items-center gap-3 mt-2 text-xs">
-                <span className="text-blue-200">
+              <div className="flex flex-wrap w-max items-center gap-3 mt-2 text-xs">
+                <span className="text-blue-200 w-max">
                   Total masuk:{' '}
                   <span className="font-bold text-white">Rp {totalWallet.toLocaleString('id-ID')}</span>
                 </span>
@@ -1966,7 +1966,7 @@ export const WithdrawPage = () => {
                 )}
               </div>
             )}
-            <p className="text-blue-200 text-xs font-medium mt-2">
+            <p className="text-blue-200 text-xs w-max font-medium mt-2">
               Penarikan diproses dalam 1×24 jam hari kerja
             </p>
           </div>
