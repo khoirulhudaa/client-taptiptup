@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
 import { InstantTestAlert, InstantTestMediaShare, InstantTestSong, useSaveToast } from '../components/instantTest';
 import SaveToast from '../components/saveToast';
+import IntegrationPage from './integrationPage';
 import { ExternalLink } from 'lucide-react'; // atau gabungkan ke import lucide yang sudah ada
 import { useAutoSave } from '../hooks/useAutoSave';
 import {
@@ -3825,7 +3826,7 @@ const handleChangePin = async () => {
     if (tabFromUrl && [
       'settings','alertSettings','mediaSettings','history','wallet','community',
       'feeConfig','myDonations','profile','poll','subathon','milestones',
-      'leaderboard','contact','ghostAlert','admin', 'songSettings'
+      'leaderboard','contact','ghostAlert','admin', 'songSettings', 'integration'
     ].includes(tabFromUrl)) {
       setActiveTab(tabFromUrl);
     }
@@ -4140,6 +4141,7 @@ const handleChangePin = async () => {
     marquee: 'Marquee Donor',
     ipBlacklist:      'IP Blacklist',
     songSettings: 'Song Request',
+    integration:   'Integrasi',
     mediaSettings: 'Media share',
     donatePageConfig: 'Halaman Dukungan',
     store: 'Toko OBS',
@@ -5977,6 +5979,12 @@ const handleChangePin = async () => {
                   <LeaderboardSettings overlayToken={user?.overlayToken} settings={settings} />
                   {/* <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                   </div> */}
+                </motion.div>
+              )}
+
+               {activeTab === 'integration' && (
+                <motion.div key="integration" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                  <IntegrationPage />
                 </motion.div>
               )}
 

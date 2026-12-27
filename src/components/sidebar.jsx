@@ -10,6 +10,7 @@ import {
   MessageSquare,
   Mic,
   Music,
+  Plug,
   QrCode,
   ReceiptText,
   Shield,
@@ -133,12 +134,12 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
   const hideForSuperAdmin = [
     'alertSettings','mediaSettings','voiceSettings','store','songSettings',
     'history','marquee','wallet','donatePageConfig','qrConfig','poll',
-    'feeConfig','subathon','milestones','leaderboard'
+    'feeConfig','subathon','milestones','leaderboard','integration'
   ];
 
   const hideForAdminMode = [
     'alertSettings','mediaSettings','voiceSettings','store','songSettings','donatePageConfig',
-    'history','wallet','poll','marquee','qrConfig','feeConfig','subathon','milestones','leaderboard'
+    'history','wallet','poll','marquee','qrConfig','feeConfig','subathon','milestones','leaderboard','integration'
   ];
 
   const handleAdminMode = () => {
@@ -183,8 +184,9 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
     {
       groupLabel: 'Konfigurasi',
       items: [
-        { id: 'donatePageConfig', label: 'Donasi', icon: <Heart size={20} /> },
+        { id: 'integration',      label: 'Discord', icon: <Plug size={20} /> }, // ← TAMBAH
         { id: 'feeConfig',        label: 'Biaya',  icon: <ReceiptText size={20} /> },
+        { id: 'donatePageConfig', label: 'Donasi', icon: <Heart size={20} /> },
       ]
     },
     ...(isSuperAdmin ? [{
