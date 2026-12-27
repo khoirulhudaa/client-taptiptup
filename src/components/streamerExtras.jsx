@@ -859,7 +859,7 @@ export const SubathonManager = ({ overlayToken }) => {
               key={jam}
               type="button"
               onClick={() => setPendingAdd(jam * 3600)}
-              className="cursor-pointer py-3 rounded-xl border-2 text-xs font-black transition-all active:scale-[0.97] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+              className="cursor-pointer py-3 rounded-xl border-2 text-xs font-black transition-all active:scale-[0.97] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-black hover:border-blue-600 hover:bg-[#A5F3FC] hover:!text-black"
             >
               +{jam} jam
             </button>
