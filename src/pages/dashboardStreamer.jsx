@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
 import { InstantTestAlert, InstantTestMediaShare, InstantTestSong, useSaveToast } from '../components/instantTest';
 import SaveToast from '../components/saveToast';
+import { ExternalLink } from 'lucide-react'; // atau gabungkan ke import lucide yang sudah ada
 import { useAutoSave } from '../hooks/useAutoSave';
 import {
   AlertCircle,
@@ -2394,6 +2395,33 @@ const getDonationItemDisplay = (donation) => {
 
 // ─── HistoryPage ──────────────────────────────────────────────────────────────
 
+
+const isWebUrl = (url) => /^https?:\/\//i.test(url || '');
+
+const actionBtn = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+
+const MediaButton = ({ url }) => (
+  <a href={url} target="_blank" rel="noopener noreferrer" className={actionBtn}>
+    <ExternalLink size={13} /> Buka Media
+  </a>
+);
+
+const getDonationType = (d) => {
+  if (d.isMediaShare) return { label: 'Media Share', color: 'bg-violet-600' };
+  if (d.songData?.videoId) return { label: 'Lagu', color: 'bg-emerald-600' };
+  if (d.voiceUrl) return { label: 'Voice', color: 'bg-amber-600' };
+  return { label: 'Alert', color: 'bg-blue-600' };
+};
+
+const TypeBadge = ({ donation }) => {
+  const { label, color } = getDonationType(donation);
+  return (
+    <span className={`inline-block px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-white ${color}`}>
+      {label}
+    </span>
+  );
+};
+
 const HistoryPage = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
@@ -2691,20 +2719,12 @@ const HistoryPage = () => {
                         return (
                           <tr key={item._id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-all">
                             <td className="px-5 md:px-8 py-5">
+                               <TypeBadge donation={item} />
                               <p className="font-black text-slate-700 dark:text-slate-200 text-sm">
                                 {item.donorName || 'Anonim'}
                               </p>
                               {showEmails && item.donorEmail && (
                                 <p className="text-xs text-slate-400 mt-0.5">{item.donorEmail}</p>
-                              )}
-                            </td>
-                            <td className="px-5 md:px-8 py-5">
-                              {item.donorIp ? (
-                                <span className="font-mono text-[11px] text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-1 rounded-none">
-                                  {item.donorIp}
-                                </span>
-                              ) : (
-                                <span className="text-slate-300 dark:text-slate-600 text-xs">-</span>
                               )}
                             </td>
                             <td className="px-5 md:px-8 py-5">
@@ -2723,31 +2743,39 @@ const HistoryPage = () => {
                                 </p>
                               )}
                             </td>
+                            <td className="px-5 md:px-8 py-5">
+                              {item.donorIp ? (
+                                <span className="font-mono text-[11px] text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-1 rounded-none">
+                                  {item.donorIp}
+                                </span>
+                              ) : (
+                                <span className="text-slate-300 dark:text-slate-600 text-xs">-</span>
+                              )}
+                            </td>
                             <td className="px-5 md:px-8 py-5 max-w-[220px]">
                               <p className="text-slate-400 dark:text-slate-400 text-sm font-medium italic line-clamp-2">
                                 {item.message || '-'}
                               </p>
                             </td>
                             <td className="px-5 md:px-8 py-5 text-center">
-                              <button
-                                onClick={() => replayDonation(item._id)}
-                                disabled={isReplaying}
-                                className={`cursor-pointer active:scale-[0.99] inline-flex items-center gap-1.5 px-4 py-3 rounded-none  text-xs font-black transition-all ${isReplaying ? 'text-slate-400 cursor-not-allowed' : 'text-blue-500 hover:text-blue-300'}`}
-                              >
-                                {isReplaying ? (
-                                  <><Loader2 size={14} className="animate-spin" /> Replay...</>
-                                ) : (
-                                  <><Video size={15} /> Replay</>
-                                )}
+                              <button onClick={() => replayDonation(item._id)} disabled={isReplaying} className={actionBtn}>
+                                {isReplaying ? <Loader2 size={13} className="animate-spin" /> : <Video size={13} />}
+                                Replay
                               </button>
                             </td>
                             <td className="px-5 md:px-8 py-5">
+                              {isWebUrl(item.mediaUrl) ? <MediaButton url={item.mediaUrl} /> : <span className="text-slate-300 text-xs">-</span>}
+                            </td>
+                            {/* <td className="px-5 md:px-8 py-5">
                               {item.mediaUrl ? (
                                 <a href={item.mediaUrl} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline flex items-center gap-1 text-sm">
                                   <ImageIcon size={14} /> Lihat
                                 </a>
                               ) : <span className="text-slate-300 text-xs">-</span>}
-                            </td>
+                            </td> */}
+                            {/* <td className="px-5 md:px-8 py-5 max-w-[260px]">
+                              {isWebUrl(item.mediaUrl) ? <MediaButton url={item.mediaUrl} /> : <span className="text-slate-300 text-xs">-</span>}
+                            </td> */}
                             <td className="px-5 md:px-8 py-5">
                               <span className={`px-3 py-1 rounded-none  text-[11px] font-black ${item.status === 'PAID' ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
                                 {item.status}
@@ -2789,11 +2817,12 @@ const HistoryPage = () => {
                                 <p className="text-xs text-slate-400 mt-1 truncate">{item.donorEmail}</p>
                               )}
                             </div>
-                            <p className="text-[11px] relative mt-[2.4px] flex items-center gap-1 flex-shrink-0">
+                            <div className="text-[11px] relative mt-[4px] flex items-center gap-1.5 flex-shrink-0">
+                              <TypeBadge donation={item} />
                               <span className="font-mono text-slate-400 dark:text-white bg-slate-100 dark:bg-slate-500/50 px-2 py-0.5 rounded-none">
                                 {item.donorIp || 'NO-IP'}
                               </span>
-                            </p>
+                            </div>
                           </div>
                           
                           <div className='h-[60px]'>
@@ -2835,14 +2864,13 @@ const HistoryPage = () => {
                                 <ImageIcon size={18} />
                               </a>
                             )} */}
-                            <button
-                              onClick={() => replayDonation(item._id)}
-                              disabled={isReplaying}
-                              className={`flex relative mt-[1.3px] items-center gap-1.5 font-black text-blue-500 hover:text-blue-300 cursor-pointer active:scale-[0.99] transition-all ${isReplaying ? 'opacity-50 cursor-not-allowed' : ''}`}
-                            >
-                              {isReplaying ? <Loader2 size={18} className="animate-spin" /> : <Video className='relative top-[-1px]' size={20} />}
-                              Replay
-                            </button>
+                            <div className="flex items-center gap-2">
+                              {isWebUrl(item.mediaUrl) && <MediaButton url={item.mediaUrl} />}
+                              <button onClick={() => replayDonation(item._id)} disabled={isReplaying} className={actionBtn}>
+                                {isReplaying ? <Loader2 size={13} className="animate-spin" /> : <Video size={13} />}
+                                Replay
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
