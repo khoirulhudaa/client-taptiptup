@@ -1334,7 +1334,8 @@ const WithdrawActions = ({ wd, now, onEdit, onDelete }) => {
       <button onClick={() => onDelete(wd)} className={`${wdBtn} bg-red-500 hover:bg-red-600`}>
         <Trash2 size={13} /> Hapus
       </button>
-      <span className="text-[10px] font-bold text-slate-400">{Math.min(30, Math.ceil(left / 60000))} mnt lagi</span>
+      <div className='w-[1px] h-[24px] bg-slate-200'></div>
+      <div className={`${wdBtn} !cursor-default active:scale-[1] bg-slate-100/10`}>{Math.min(30, Math.ceil(left / 60000))} mnt lagi</div>
     </div>
   );
 };
