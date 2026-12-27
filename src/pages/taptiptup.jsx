@@ -672,7 +672,7 @@ const MENU = [
   ["biaya", "Biaya"],
   ["cara-dukung", "Cara Dukung"],
   ["overlay", "Overlay"],
-  ["streamer", "Streamer"]
+  ["streamer", "Streamer"],
   ["fitur", "Fitur"],
   ["saran", "Saran"],
 ];
