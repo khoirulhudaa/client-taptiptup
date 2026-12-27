@@ -572,6 +572,8 @@ const YouTubePlayer = ({ src, start = 0, onEnded, onProgress, onError }) => {
     // iframe dibuat manual supaya tidak bentrok dengan render React
     const iframe = document.createElement('iframe');
     const url = new URL(src);
+    url.searchParams.delete('loop');       
+    url.searchParams.delete('playlist');
     url.searchParams.set('enablejsapi', '1');
     url.searchParams.set('origin', window.location.origin);
     iframe.src = url.toString();
