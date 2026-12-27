@@ -595,7 +595,8 @@ export const SubathonManager = ({ overlayToken }) => {
   const [subBgColor, setSubBgColor] = useState('0f0f19');
   const [subLabelColor, setSubLabelColor] = useState('ffffff');
   const [addHours, setAddHours] = useState('');
-  const [addMinutes, setAddMinutes] = useState('1');
+  const [addMinutes, setAddMinutes] = useState('');
+  const [pendingAdd, setPendingAdd] = useState(0); // detik yang menunggu konfirmasi, 0 = modal tertutup
   const manualAdd = Number(addHours) * 3600 + Number(addMinutes) * 60;
 
   const dirtyRef = useRef(false); // true = ada perubahan belum disimpan
@@ -689,6 +690,17 @@ export const SubathonManager = ({ overlayToken }) => {
 
     if (confirmAction === 'pause') pauseMutation.mutate({ currentSeconds: displaySeconds }, options);
     if (confirmAction === 'reset') resetMutation.mutate(undefined, options);
+  };
+
+  const confirmAdd = () => {
+    addTimeMutation.mutate(pendingAdd, {
+      onSuccess: () => {
+        setPendingAdd(0);
+        setAddHours('');
+        setAddMinutes('');
+      },
+      onError: (e) => alert(e.response?.data?.message || 'Gagal menambah waktu'),
+    });
   };
 
   const save = () => {
@@ -788,7 +800,7 @@ export const SubathonManager = ({ overlayToken }) => {
       </div>
 
       {/* Kontrol Utama */}
-      <div className="grid grid-cols-3 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <button
           onClick={() => isRunning ? setConfirmAction('pause') : startMutation.mutate()}
           disabled={startMutation.isPending || pauseMutation.isPending}
@@ -830,26 +842,6 @@ export const SubathonManager = ({ overlayToken }) => {
           <RotateCcw size={20} />
           Reset
         </button>
-        <button
-          onClick={() => addTimeMutation.mutate(manualAdd)}
-          disabled={addTimeMutation.isPending || manualAdd <= 0}
-          className="
-            text-slate-900 dark:text-white 
-
-            -translate-y-[3px] translate-x-[-3px]
-            [box-shadow:4px_6px_0_#f1f5f9]
-            dark:[box-shadow:4px_4px_0_#99a3b1]
-            hover:bg-slate-200 dark:hover:bg-slate-700
-            border border-slate-300
-            hover:[box-shadow:0_0_0_#f1f5f9]
-            dark:hover:[box-shadow:0_0_0_#94a3b8]
-            active:translate-y-[2px] active:translate-x-[2px]
-            active:[box-shadow:none]
-            active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] flex justify-center md:flex-col items-center gap-1.5 md:gap-3 py-3 md:py-4 rounded-xl font-black text-sm bg-blue-600 hover:bg-blue-700 text-white transition-all disabled:opacity-60">
-          <Plus size={20} />
-          Waktu
-        </button>
       </div>
 
       {/* Tambah waktu manual */}
@@ -866,15 +858,10 @@ export const SubathonManager = ({ overlayToken }) => {
             <button
               key={jam}
               type="button"
-              onClick={() => setAddHours(String(jam))}
-              aria-pressed={Number(addHours) === jam}
-              className={`cursor-pointer py-2 rounded-xl border-2 text-xs font-black transition-all active:scale-[0.97] ${
-                Number(addHours) === jam
-                  ? 'border-blue-600 bg-blue-600 text-white'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'
-              }`}
+              onClick={() => setPendingAdd(jam * 3600)}
+              className="cursor-pointer py-3 rounded-xl border-2 text-xs font-black transition-all active:scale-[0.97] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
             >
-              {jam} jam
+              +{jam} jam
             </button>
           ))}
         </div>
@@ -897,19 +884,18 @@ export const SubathonManager = ({ overlayToken }) => {
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-[10px] text-slate-400 font-bold">
-            Isi durasinya, lalu tekan tombol "+ Waktu" di atas.
-            {localTimer.maxSeconds ? ` Maksimal total ${formatSeconds(localTimer.maxSeconds)}.` : ''}
-          </p>
-          <button
-            type="button"
-            onClick={() => { setAddHours(''); setAddMinutes(''); }}
-            className="cursor-pointer text-xs font-black text-slate-400 hover:text-red-500"
-          >
-            Kosongkan
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setPendingAdd(manualAdd)}
+          disabled={manualAdd <= 0 || addTimeMutation.isPending}
+          className="cursor-pointer w-full py-3.5 rounded-xl font-black text-sm text-white bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <Plus size={16} /> Tambah Waktu
+        </button>
+
+        {localTimer.maxSeconds ? (
+          <p className="text-[10px] text-slate-400 font-bold">Maksimal total {formatSeconds(localTimer.maxSeconds)}.</p>
+        ) : null}
       </div>
 
       {/* Konfigurasi */}
@@ -1134,6 +1120,21 @@ export const SubathonManager = ({ overlayToken }) => {
         loading={pauseMutation.isPending || resetMutation.isPending}
         onConfirm={handleConfirm}
         onCancel={() => setConfirmAction(null)}
+      />
+
+      <ConfirmModal
+        open={pendingAdd > 0}
+        title="Tambah waktu?"
+        message={`Tambah ${formatSeconds(pendingAdd)} ke timer. Perkiraan total menjadi ${formatSeconds(
+          localTimer.maxSeconds
+            ? Math.min(displaySeconds + pendingAdd, localTimer.maxSeconds)
+            : displaySeconds + pendingAdd
+        )}.`}
+        confirmLabel="Ya, Tambah"
+        confirmClass="bg-blue-600 hover:bg-blue-700"
+        loading={addTimeMutation.isPending}
+        onConfirm={confirmAdd}
+        onCancel={() => setPendingAdd(0)}
       />
     </div>
   );
