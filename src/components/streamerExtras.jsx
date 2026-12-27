@@ -587,7 +587,6 @@ export const SubathonManager = ({ overlayToken }) => {
   const queryClient = useQueryClient();
   const [localTimer, setLocalTimer] = useState(null);
   const [confirmAction, setConfirmAction] = useState(null); // 'pause' | 'reset' | null
-  const [manualAdd, setManualAdd] = useState(60);
   const [displaySeconds, setDisplaySeconds] = useState(0);
   const [saved, setSaved] = useState(false);
   const [subCopied, setSubCopied] = useState(false);
@@ -595,6 +594,9 @@ export const SubathonManager = ({ overlayToken }) => {
   const [subTimerColor, setSubTimerColor] = useState('ffffff');
   const [subBgColor, setSubBgColor] = useState('0f0f19');
   const [subLabelColor, setSubLabelColor] = useState('ffffff');
+  const [addHours, setAddHours] = useState('');
+  const [addMinutes, setAddMinutes] = useState('1');
+  const manualAdd = Number(addHours) * 3600 + Number(addMinutes) * 60;
 
   const dirtyRef = useRef(false); // true = ada perubahan belum disimpan
 
@@ -830,7 +832,7 @@ export const SubathonManager = ({ overlayToken }) => {
         </button>
         <button
           onClick={() => addTimeMutation.mutate(manualAdd)}
-          disabled={addTimeMutation.isPending}
+          disabled={addTimeMutation.isPending || manualAdd <= 0}
           className="
             text-slate-900 dark:text-white 
 
@@ -850,19 +852,63 @@ export const SubathonManager = ({ overlayToken }) => {
         </button>
       </div>
 
-      {/* Slider tambah waktu manual */}
-      <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-5 border border-slate-100 dark:border-slate-700 space-y-3">
+      {/* Tambah waktu manual */}
+      <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-5 border border-slate-100 dark:border-slate-700 space-y-4">
         <div className="flex items-center justify-between">
-          <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Tambah Waktu Manual</label>
-          <span className="font-black text-blue-600 dark:text-blue-400 text-sm">{formatSeconds(manualAdd)}</span>
+          <span className={LABEL}>Tambah Waktu Manual</span>
+          <span className="font-black text-blue-600 dark:text-blue-400 text-sm font-mono">
+            +{formatSeconds(manualAdd)}
+          </span>
         </div>
-        <input
-          type="range" min={30} max={3600} step={30} value={manualAdd}
-          onChange={e => setManualAdd(Number(e.target.value))}
-          className="w-full accent-blue-600"
-        />
-        <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-400 font-bold">
-          <span>30 detik</span><span>30 menit</span><span>1 jam</span>
+
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+          {[1, 3, 5, 10, 12, 24].map((jam) => (
+            <button
+              key={jam}
+              type="button"
+              onClick={() => setAddHours(String(jam))}
+              aria-pressed={Number(addHours) === jam}
+              className={`cursor-pointer py-2 rounded-xl border-2 text-xs font-black transition-all active:scale-[0.97] ${
+                Number(addHours) === jam
+                  ? 'border-blue-600 bg-blue-600 text-white'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'
+              }`}
+            >
+              {jam} jam
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            ['Jam', addHours, setAddHours],
+            ['Menit', addMinutes, setAddMinutes],
+          ].map(([label, value, setValue]) => (
+            <InputField
+              key={label}
+              label={label}
+              type="text"
+              inputMode="numeric"
+              maxLength={3}
+              placeholder="0"
+              value={value}
+              onChange={(v) => setValue(v.replace(/\D/g, ''))}
+            />
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[10px] text-slate-400 font-bold">
+            Isi durasinya, lalu tekan tombol "+ Waktu" di atas.
+            {localTimer.maxSeconds ? ` Maksimal total ${formatSeconds(localTimer.maxSeconds)}.` : ''}
+          </p>
+          <button
+            type="button"
+            onClick={() => { setAddHours(''); setAddMinutes(''); }}
+            className="cursor-pointer text-xs font-black text-slate-400 hover:text-red-500"
+          >
+            Kosongkan
+          </button>
         </div>
       </div>
 

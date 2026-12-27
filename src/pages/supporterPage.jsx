@@ -545,6 +545,8 @@ const SupporterNavbar = ({ onOpenAuth, authPayload, profile, onLogout, theme, to
   );
 };
 
+const MAX_SONG_SECONDS = 60 * 60; // 60 menit
+
 const SongRequestSection = ({ minAmount, songData, setSongData, songUrl, setSongUrl }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
@@ -582,7 +584,10 @@ const SongRequestSection = ({ minAmount, songData, setSongData, songUrl, setSong
         ytPlayerRef.current = null;
       }
 
-      ytPlayerRef.current = new window.YT.Player(playerRef.current, {
+      const mount = document.createElement('div');
+      playerRef.current.replaceChildren(mount);
+
+      ytPlayerRef.current = new window.YT.Player(mount, {
         videoId: songData.videoId,
         playerVars: {
           autoplay: 0,
@@ -666,11 +671,18 @@ const SongRequestSection = ({ minAmount, songData, setSongData, songUrl, setSong
     if (!searchQuery.trim()) return;
     setLoading(true);
     setError('');
+    setSearchResults([]);
     try {
       const res = await axios.get(`${BASE_URL}/api/midtrans/youtube-search`, {
         params: { q: searchQuery.trim() }
       });
-      setSearchResults(res.data.tracks || []);
+      // Hanya lagu yang durasinya diketahui dan maksimal 60 menit
+      const tracks = (res.data.tracks || []).filter((t) => {
+        const d = Number(t.duration);
+        return d > 0 && d <= MAX_SONG_SECONDS;
+      });
+      setSearchResults(tracks);
+      if (tracks.length === 0) setError('Tidak ada lagu yang ditemukan dengan durasi maksimal 60 menit');
     } catch (err) {
       setError(err.response?.data?.message || 'Gagal mencari lagu');
     } finally {
