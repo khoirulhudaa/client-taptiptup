@@ -260,7 +260,7 @@ const AuthModal = ({ isOpen, onClose, defaultTab = 'login', onAuthSuccess }) => 
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
-  const [registerForm, setRegisterForm] = useState({ username: '', email: '', password: '' });
+  const [registerForm, setRegisterForm] = useState({ username: '', email: '', password: '', securityPin: '' });
 
   useEffect(() => { setTab(defaultTab); setError(''); setSuccess(''); }, [defaultTab, isOpen]);
   useEffect(() => {
@@ -285,15 +285,20 @@ const AuthModal = ({ isOpen, onClose, defaultTab = 'login', onAuthSuccess }) => 
 
   const handleRegister = async () => {
     setError('');
-    if (!registerForm.username || !registerForm.email || !registerForm.password)
-      return setError('Semua field wajib diisi.');
-    if (registerForm.password.length < 6) return setError('Password minimal 6 karakter.');
+    setSuccess('');
+    const { username, email, password, securityPin } = registerForm;
+
+    if (!username || !email || !password || !securityPin) return setError('Semua field wajib diisi.');
+    if (password.length < 6) return setError('Password minimal 6 karakter.');
+    if (!/^\d{4}$/.test(securityPin)) return setError('PIN keamanan harus 4 digit angka.');
+
     setLoading(true);
     try {
       await axios.post(`${BASE_URL}/api/auth/register`, registerForm);
-      setSuccess('Registrasi berhasil! Cek email untuk verifikasi PIN, lalu login.');
+      setSuccess('Registrasi berhasil! Silakan login.');
       setTab('login');
-      setLoginForm({ email: registerForm.email, password: '' });
+      setLoginForm({ email, password: '' });
+      setRegisterForm({ username: '', email: '', password: '', securityPin: '' });
     } catch (err) {
       setError(err.response?.data?.message || 'Registrasi gagal. Coba lagi.');
     } finally { setLoading(false); }
@@ -404,6 +409,20 @@ const AuthModal = ({ isOpen, onClose, defaultTab = 'login', onAuthSuccess }) => 
                           {showPass ? <EyeOff size={14} /> : <Eye size={14} />}
                         </button>
                       </div>
+                      <div className="relative">
+                        <Lock size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-600" />
+                        <input
+                          type="password"
+                          inputMode="numeric"
+                          autoComplete="off"
+                          maxLength={4}
+                          placeholder="PIN keamanan (4 digit)"
+                          value={registerForm.securityPin}
+                          onChange={(e) => setRegisterForm({ ...registerForm, securityPin: e.target.value.replace(/\D/g, '').slice(0, 4) })}
+                          onKeyDown={(e) => e.key === 'Enter' && handleRegister()}
+                          className="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-500/50 focus:border-blue-300 rounded-xl text-sm font-bold text-slate-700 dark:text-white outline-none transition-all" />
+                      </div>
+                      <p className="text-[11px] text-slate-400 font-medium ml-1">PIN ini dipakai kalau kamu lupa password.</p>
                       <motion.button whileTap={{ scale: 0.97 }} onClick={handleRegister} disabled={loading}
                         className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-violet-600 text-white rounded-xl font-black text-sm disabled:opacity-60 flex items-center justify-center gap-2 transition-all hover:brightness-110">
                         {loading ? <><Loader2 size={15} className="animate-spin" /> Mendaftar...</> : '🎉 Buat Akun Gratis'}
