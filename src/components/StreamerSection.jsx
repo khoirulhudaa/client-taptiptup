@@ -10,7 +10,8 @@ function StreamerCard({ streamer, isCopy }) {
 
   return (
     <Link
-      to={`/@${streamer.username}`}
+      to={`/donate/${streamer.username}`}
+      target="_blank"
       className="ttx-str-card"
       // salinan untuk efek looping disembunyikan dari keyboard & pembaca layar
       aria-hidden={isCopy || undefined}
