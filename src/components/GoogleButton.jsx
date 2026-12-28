@@ -1,6 +1,6 @@
 import { FcGoogle } from 'react-icons/fc';
 
-const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+const CLIENT_ID = "907148081746-8htlmaerbrtcubkou97ablflq24cei82.apps.googleusercontent.com";
 
 export const GOOGLE_STATE_KEY = 'google_oauth_state';
 
