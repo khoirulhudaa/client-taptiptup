@@ -997,16 +997,16 @@ export default function LandingModern() {
         </div>
     </section>
 
+    <div id="overlay">
+      <OverlayCustomizer />
+    </div>
+    
     <div className="ttx-has-dots">
       <Patches name="statement" />
       <StreamerSection />
     </div>
 
-      <div id="overlay">
-        <OverlayCustomizer />
-      </div>
-
-      <section id="fitur" className="ttx-section ttx-center ttx-has-dots">
+    <section id="fitur" className="ttx-section ttx-center ttx-has-dots">
         <Patches name="fitur" />
         <Reveal>
           <small>Fitur</small>
