@@ -30,7 +30,7 @@ export default function GoogleButton({ onError }) {
     <button type="button" className="ttxa-btn active:scale-[0.99]" onClick={handleClick} style={{ gap: 10 }}>
       <FcGoogle size={18} aria-hidden />
       <span className='relative top-[2px]'>
-        Lanjutkan dengan Google
+        Masuk dengan Google
       </span>
     </button>
   );

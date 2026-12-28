@@ -717,8 +717,8 @@ const SecurityModal = ({ show, onClose }) => (
 // ─── Panel kiri (gaya hero landing) ────────────────────────────────────────────
 const LeftPanel = () => (
   <aside className="ttxa-left">
-    <img className="ttxa-media" src="/gold.gif" alt="" />
-    <div className="ttxa-shade" />
+    <img className="ttxa-media" src="/img3.png" alt="" />
+    {/* <div className="ttxa-shade" /> */}
     <div className="ttxa-left-content">
       <Link to="/" className="ttxa-logo">
         <img src="/jellyfish.png" alt="logo-taptiptup" />
