@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import SuggestionForm from "../components/FormSuggestion";
 import WhatsAppChannel from "../components/WhatsAppChannel";
 import InstagramSection from "../components/InstagramSection";
-import StreamerSection from "../components/StreamerSection";
 
 // Cek berkala di situs resmi tiap platform sebelum dipublikasikan
 const FEES = [
@@ -999,11 +998,6 @@ export default function LandingModern() {
 
     <div id="overlay">
       <OverlayCustomizer />
-    </div>
-    
-    <div className="ttx-has-dots">
-      <Patches name="statement" />
-      <StreamerSection />
     </div>
 
     <section id="fitur" className="ttx-section ttx-center ttx-has-dots">
