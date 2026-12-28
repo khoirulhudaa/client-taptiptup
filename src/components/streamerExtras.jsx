@@ -1314,7 +1314,12 @@ const TierGrid = ({ tiers, onChange }) => {
   const update = (i, key, val) =>
     onChange(tiers.map((t, idx) => idx === i ? { ...t, [key]: val === '' ? null : Number(val) } : t));
   const remove = (i) => onChange(tiers.filter((_, idx) => idx !== i));
-  const add = () => onChange([...tiers, { amount: null, hours: 0, minutes: 1, seconds: 0 }]);
+  // const add = () => onChange([...tiers, { amount: null, hours: 0, minutes: 1, seconds: 0 }]);
+  const add = () => {
+    if (list.length >= 4) return;
+    markDirty();
+    setLocal([...list, { title: '', targetAmount: 1000000, order: list.length, period: 'alltime' }]);
+  };
   const input = 'w-full min-w-0 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500';
 
   return (
@@ -1613,6 +1618,7 @@ export const MilestonesManager = ({ overlayToken }) => {
       <div className='md:w-full w-[100vw] p-4 md:p-6 mx-auto space-y-3 bg-white dark:bg-slate-900 rounded-none shadow-sm border border-slate-100 dark:border-slate-800'>
         <button
           onClick={add}
+          disabled={list.length >= 4}
           className="
             text-slate-900 dark:text-white 
             -translate-y-[3px] translate-x-[-3px]
@@ -1623,12 +1629,13 @@ export const MilestonesManager = ({ overlayToken }) => {
               hover:translate-y-0 hover:translate-x-00
               border border-slate-300
               hover:[box-shadow:0_0_0_#f1f5f9]
+              disabled:opacity-50
               dark:hover:[box-shadow:0_0_0_#94a3b8]
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
           cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-green-200 dark:border-green-800 text-green-600 dark:text-green-400 rounded-none font-black text-sm hover:border-green-400 dark:hover:border-green-600 hover:bg-green-50 dark:hover:bg-green-950/30 transition-all flex items-center justify-center gap-3">
-          <Plus size={16} /> Tambah Milestone
+          <Plus size={16} /> {list.length >= 4 ? 'Maksimal 4 Milestone' : 'Tambah Milestone'} Tambah Milestone
         </button>
 
         {list.length > 0 && (
@@ -1728,7 +1735,7 @@ export const MilestonesManager = ({ overlayToken }) => {
                       {
                         key: 'miles1', label: 'Miles 1', Component: Miles1, 
                         props: { 
-                          displayList: list.slice(0, 3).map(m => {
+                          displayList: list.slice(0, 4).map(m => {
                             const key = m.period === 'since' && m.periodSince
                               ? `since::${m.periodSince}`
                               : (m.period || 'alltime');
@@ -1742,7 +1749,7 @@ export const MilestonesManager = ({ overlayToken }) => {
                       { 
                         key: 'miles2', label: 'Miles 2', Component: Miles2, 
                         props: { 
-                          displayList: list.slice(0, 2).map(m => {
+                          displayList: list.slice(0, 4).map(m => {
                             const key = m.period === 'since' && m.periodSince
                               ? `since::${m.periodSince}`
                               : (m.period || 'alltime');
