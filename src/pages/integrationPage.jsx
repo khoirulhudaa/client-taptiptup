@@ -153,7 +153,7 @@ const IntegrationPage = () => {
         </p>
       )}
 
-      <p className="text-[11px] font-medium text-slate-400">Jangan bagikan URL webhook. Siapa pun yang punya URL itu bisa mengirim pesan ke channel kamu.</p>
+      <p className="text-[11px] font-medium md:text-left text-center text-slate-400">Jangan bagikan URL webhook kepada orang lain</p>
 
       <SaveToast
         open={notice.open}
