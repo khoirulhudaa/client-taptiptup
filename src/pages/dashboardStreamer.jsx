@@ -2,11 +2,6 @@ import { useWindowSize } from '@react-hook/window-size';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
-import { InstantTestAlert, InstantTestMediaShare, InstantTestSong, useSaveToast } from '../components/instantTest';
-import SaveToast from '../components/saveToast';
-import IntegrationPage from './integrationPage';
-import { ExternalLink } from 'lucide-react'; // atau gabungkan ke import lucide yang sudah ada
-import { useAutoSave } from '../hooks/useAutoSave';
 import {
   AlertCircle,
   BadgeDollarSign,
@@ -14,8 +9,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
-  Copy,
-  Eye,
+  Copy, ExternalLink, Eye,
   EyeOff,
   Grid,
   HeadphonesIcon,
@@ -37,10 +31,7 @@ import {
   Play,
   Plus,
   RefreshCw,
-  Save,
-  Search,
-  Send,
-  Settings,
+  Save, Settings,
   ShieldCheck,
   Sun,
   Timer,
@@ -52,9 +43,8 @@ import {
   Users2,
   Verified,
   Video,
-  X,
-  Zap
-} from 'lucide-react';
+  X
+} from 'lucide-react'; // atau gabungkan ke import lucide yang sudah ada
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast';
@@ -62,17 +52,21 @@ import { useSearchParams } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import AudioManager from '../components/AudioManager';
 import Badge from '../components/badge';
+import DashboardHero from '../components/dashboardHero';
 import DonationItemsEditor from '../components/donationItems'; // widget OBS
 import InboxBell, { InboxPage } from '../components/inboxBell';
+import { InstantTestAlert, InstantTestMediaShare, InstantTestSong, useSaveToast } from '../components/instantTest';
 import MaintenanceScreen from '../components/MaintenanceScreen';
 import { MediaShareControl } from '../components/mediaShareController';
 import OBSConnectPanel from '../components/obsInject';
 import OnboardingTour from '../components/onboardingTour';
 import LoadingOverlay from '../components/overlayLoading';
+import SaveToast from '../components/saveToast';
 import Sidebar from '../components/sidebar';
 import { LeaderboardSettings, MilestonesManager, PollManager, SubathonManager } from '../components/streamerExtras';
 import { TopNavbar } from '../components/topNavbar';
 import { ALERT_PRESETS } from '../constants/alertPresets';
+import { useAutoSave } from '../hooks/useAutoSave';
 import { useMaintenance } from '../hooks/useMaintenance';
 import { useTheme } from '../hooks/useTheme';
 import api from '../lib/axiosInstance';
@@ -83,6 +77,7 @@ import DonatePageConfig from './donateConfig';
 import DonationTerminal from './DonationTerminal';
 import { FeeConfigPage } from './feeConfig';
 import GhostAlertPage from './ghotAlert';
+import IntegrationPage from './integrationPage';
 import IpBlacklistPage from './ipBlack';
 import { YouTubeLivePreview2 } from './livePreview';
 import MaintenancePage from './maintenancePage';
@@ -97,7 +92,6 @@ import { VideoTutorialSection } from './videoTutorial';
 import VoiceSettingsPage from './voiceSetting';
 import { WhatsAppPage } from './whatsappPage';
 import { WithdrawPage } from './withdrawPage';
-import DashboardHero from '../components/dashboardHero';
 
 // ─── API ──────────────────────────────────────────────────────────────────────
 const fetchBadges = async () => (await api.get('/api/midtrans/badges')).data;

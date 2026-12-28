@@ -505,6 +505,7 @@ import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { useObsLive } from '../hooks/useObsLive'; // di bagian import
 import { TaptipAlertCard, TAPTIP_WRAPPER_STYLE } from '../components/taptiptupAlertCard';
 import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
 
@@ -529,9 +530,11 @@ const getAlertDuration = (config) => (Number(config?.alertBaseDuration) || 12) *
 
 const OverlayAlert = () => {
   const { token } = useParams();
+  useObsLive(token, API_BASE);
   const [alert, setAlert]       = useState(null);
   const [config, setConfig]     = useState(null);
   const [progress, setProgress] = useState(100);
+
 
   const configRef           = useRef(null);
   const progressIntervalRef = useRef(null);

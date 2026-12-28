@@ -476,6 +476,7 @@ import * as Ably from 'ably';
 import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useObsLive } from '../hooks/useObsLive'; // di bagian import
 import { useParams } from 'react-router-dom';
 import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
 import { TaptipAlertCard, TAPTIP_WRAPPER_STYLE } from '../components/taptiptupAlertCard';
@@ -630,6 +631,7 @@ const renderAmountOrItem = (alert, hl, style = {}) => {
 
 const MediaShareOverlay = () => {
   const { token } = useParams();
+  useObsLive(token, API_URL); // di file ini namanya API_URL
   const videoRef = useRef(null);
 
   const [alert, setAlert]       = useState(null);
