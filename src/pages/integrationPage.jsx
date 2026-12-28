@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Plug, Save, Send, Tras
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import api from '../lib/axiosInstance';
+import SaveToast from '../components/saveToast';
 
 const ENDPOINT = '/api/integrations/discord';
 const QUERY_KEY = ['discordIntegration'];
@@ -17,6 +18,9 @@ const IntegrationPage = () => {
   const queryClient = useQueryClient();
   const [url, setUrl] = useState('');
   const [showUrl, setShowUrl] = useState(false);
+  const [notice, setNotice] = useState({ open: false, title: '', message: '' });
+  const showNotice = (title, message) => setNotice({ open: true, title, message });
+  const closeNotice = () => setNotice((n) => ({ ...n, open: false }));
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: QUERY_KEY,
@@ -28,15 +32,15 @@ const IntegrationPage = () => {
     onSuccess: (result) => {
       queryClient.setQueryData(QUERY_KEY, result);
       setUrl('');
-      toast.success('Tersimpan');
       setShowUrl(false);
+      showNotice('Tersimpan', 'Integrasi Discord diperbarui');
     },
     onError,
   });
 
   const test = useMutation({
     mutationFn: async () => (await api.post(`${ENDPOINT}/test`)).data,
-    onSuccess: (result) => toast.success(result.message),
+    onSuccess: (result) => showNotice('Tes Berhasil!', result.message),
     onError,
     onSettled: () => queryClient.invalidateQueries({ queryKey: QUERY_KEY }),
   });
@@ -45,7 +49,7 @@ const IntegrationPage = () => {
     mutationFn: async () => (await api.delete(ENDPOINT)).data,
     onSuccess: (result) => {
       queryClient.setQueryData(QUERY_KEY, result);
-      toast.success('Integrasi diputus');
+      showNotice('Integrasi Diputus', 'Webhook Discord sudah dihapus');
     },
     onError,
   });
@@ -151,6 +155,12 @@ const IntegrationPage = () => {
 
       <p className="text-[11px] font-medium text-slate-400">Jangan bagikan URL webhook. Siapa pun yang punya URL itu bisa mengirim pesan ke channel kamu.</p>
 
+      <SaveToast
+        open={notice.open}
+        onClose={closeNotice}
+        title={notice.title}
+        message={notice.message}
+      />
     </div>
   );
 };
