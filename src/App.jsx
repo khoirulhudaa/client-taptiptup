@@ -273,6 +273,7 @@ function App() {
           <Route path="/login"    element={<PublicOnlyRoute><Auth /></PublicOnlyRoute>} />
           <Route path="/register" element={<PublicOnlyRoute><Auth /></PublicOnlyRoute>} />
           <Route path="/auth/reset-password" element={<Auth />} />
+          <Route path="/auth/google/callback" element={<Auth />} />
 
           <Route path="/dashboard" element={<ProtectedRoute><DashboardStreamer /></ProtectedRoute>} />
           <Route path="/reset-password/:token" element={<ResetPassword />} />
