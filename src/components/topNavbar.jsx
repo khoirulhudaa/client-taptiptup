@@ -529,6 +529,8 @@ import LevelBadge from "./levelBadge";
 import { TransferModal } from "./transferModal";
 import { StreamingModeProvider } from "./streamingMode";
 
+const API_BASE = 'https://server-taptiptup.web.id';
+
 const TAB_LABELS = {
   settings:      'Editor Overlay',
   alertSettings: 'Alert OBS',
@@ -584,6 +586,7 @@ const navbarItemVariants = {
 export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, navbar, isCollapsed, setIsCollapsed }) => {
   const [showLogout, setShowLogout]               = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isLive, setIsLive] = useState(false);
   const [showTransfer, setShowTransfer]           = useState(false);
   const [currentBalance, setCurrentBalance]       = useState(user?.balance ?? 0);
   const [adminMode, setAdminMode] = useState(() => {
@@ -594,6 +597,25 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
     const saved = localStorage.getItem('showBalance');
     return saved === 'true';
   });
+
+  useEffect(() => {
+    const checkStatus = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/stream/status`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        setIsLive(data.isLive);
+      } catch (err) {
+        console.error('[StreamStatus]', err);
+      }
+    };
+
+    checkStatus();
+    const interval = setInterval(checkStatus, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     setCurrentBalance(user?.balance ?? 0);
@@ -649,24 +671,26 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
     <StreamingModeProvider>
       <div className={`hidden md:flex sticky top-0 ${navbar ? 'z-[1]' : 'z-[2]'} w-full bg-white dark:bg-transparent backdrop-blur-md border-b border-slate-100 dark:border-slate-300/60 px-3 md:pr-[12.5px] py-4 flex items-center justify-between gap-4`}>
 
-        {/* Kiri: Breadcrumb */}
+       {/* Kiri: Status stream + active tab */}
         <div className="md:hidden 2xl:flex items-center gap-3 min-w-0">
           <div className="flex ml-[2.9px] items-center gap-1.5 min-w-0 pl-[5.8px]">
-            <span 
-              onClick={() => setActiveTab('settings')}
-              className="
-              -translate-y-[3px] translate-x-[-3px]
-              [box-shadow:4px_6px_0_#f1f5f9]
-              dark:[box-shadow:4px_4px_0_#99a3b1]
-              hover:translate-y-0 hover:translate-x-0
-              border border-slate-300
-              hover:[box-shadow:0_0_0_#f1f5f9]
-              dark:hover:[box-shadow:0_0_0_#94a3b8]
-              hover:bg-slate-500/10
-              active:scale-[0.99]
-              active:[box-shadow:none] rounded-none px-2 cursor-pointer
-              flex md:hidden 2xl:flex text-md font-bold h-[40px] flex items-center justify-center text-slate-400 dark:text-white whitespace-nowrap">Dashboard</span>
-            <ChevronRight size={16} className="text-slate-400 dark:text-slate-400 flex-shrink-0" />
+            <span
+              className={`
+                -translate-y-[3px] translate-x-[-3px]
+                [box-shadow:4px_6px_0_#f1f5f9]
+                dark:[box-shadow:4px_4px_0_#99a3b1]
+                border border-slate-300 rounded-none px-3
+                flex items-center justify-center gap-2 h-[40px]
+                text-md font-bold whitespace-nowrap
+                ${isLive ? 'text-red-500' : 'text-slate-400 dark:text-white'}
+              `}
+            >
+              <span className={`w-2 h-2 rounded-none ${isLive ? 'bg-red-500 animate-pulse' : 'bg-slate-400'}`} />
+              {isLive ? 'On stream' : 'Off stream'}
+            </span>
+
+            <ChevronRight size={16} className="text-slate-400 flex-shrink-0" />
+
             <span className="text-md font-bold text-slate-700 dark:text-slate-200 truncate">
               {TAB_LABELS[activeTab] || activeTab}
             </span>
