@@ -322,7 +322,7 @@ const AuthModal = ({ isOpen, onClose, defaultTab = 'login', onAuthSuccess }) => 
             transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
             className="fixed inset-0 z-[101] flex items-center justify-center px-4 pointer-events-none"
           >
-            <div className="relative overflow-hidden w-full md:max-w-md max-w-lg bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-blue-100 dark:border-slate-500/50 pointer-events-auto">
+            <div className="relative overflow-hidden w-full md:max-w-lg bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-blue-100 dark:border-slate-500/50 pointer-events-auto">
               <div className="relative h-1.5 bg-gradient-to-r from-blue-400 via-violet-500 to-purple-500" />
               <div className="p-7 space-y-5">
                 <div className="flex items-center justify-between">
