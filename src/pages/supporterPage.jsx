@@ -2260,7 +2260,7 @@ const SupporterPage = () => {
       const payload = {
         amount:       Math.round(Number(form.amount)),     // nominal input
         donorName: form.isAnonymous ? 'Anonim' : form.donorName || 'Anonim',
-        message: activeTab === 'song' ? '-' : form.message,
+        message: form.message.trim() || '-',
         userId:       streamer._id,
         email: form.email ? form.email : 'anoanim@gmail.com',
         mediaUrl:     hasMedia ? mediaUrl.trim() : null,
@@ -2723,7 +2723,7 @@ const SupporterPage = () => {
 
             <div className='my-3'>
               {/* Message */}
-              {activeTab !== 'voice' && activeTab !== 'song' && (
+              {activeTab !== 'voice' && (
                 <TextareaField
                   label="Pesan"
                   value={form.message}
@@ -2736,7 +2736,7 @@ const SupporterPage = () => {
             </div>
 
             {/* GIF Recommendation */}
-            {activeTab !== 'voice' && overlaySetting?.giphyOnDonate !== false && (
+            {activeTab !== 'voice' && activeTab !== 'song' && overlaySetting?.giphyOnDonate !== false && (
               <GifRecommendation
                 message={form.message}
                 onSelect={(gifUrl) => {
