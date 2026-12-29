@@ -7,7 +7,7 @@ import { useParams } from 'react-router-dom';
 const BASE_URL = 'https://server-taptiptup.web.id';
 const BASE_WIDTH = 600;
 
-const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600 }) => {
+const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, variant = 'miles1' }) => {
   const tc = textcolor ? `#${textcolor}` : '#ffffff';
   const bg = bgcolor ? `#${bgcolor}` : '#0f0f19';
   const bar = color ? `#${color}` : '#6366f1';
@@ -38,19 +38,34 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600 }) => 
     <div style={{ width, fontFamily: "'Inter','Segoe UI',sans-serif" }}>
       <div style={{ width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})` }}>
         <div style={{ width: BASE_WIDTH - 8, boxSizing: 'border-box', background: bg, color: tc, borderRadius: 12, padding: 20, border: '2px solid #000', boxShadow: '6px 6px 0 #000' }}>
-          <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 14, ...ellipsis }}>
+          <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 14, textAlign: variant === 'miles2' ? 'center' : 'left', ...ellipsis }}>
             {active.reached ? '✅ ' : ''}{active.title}
           </div>
-          <Bar pct={active.pct} height={32} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 24, fontWeight: 800 }}>
-            <span>{active.pct}%</span>
-            <span>Rp {rp(active.current)} / {rp(active.targetAmount)}</span>
-          </div>
+          {variant === 'miles2' ? (
+            <>
+              <div style={{ position: 'relative', height: 36, background: track, borderRadius: 8, overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${active.pct}%`, background: active.reached ? '#10b981' : bar, transition: 'width 1s ease' }} />
+                <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 800 }}>
+                  {active.reached ? 'Tercapai! ✓' : `${active.pct}%`}
+                </span>
+              </div>
+              <div style={{ marginTop: 12, fontSize: 24, fontWeight: 800, textAlign: 'center' }}>
+                Rp {rp(active.current)} / {rp(active.targetAmount)}
+              </div>
+            </>
+          ) : (
+            <>
+              <Bar pct={active.pct} height={32} />
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 24, fontWeight: 800 }}>
+                <span>{active.pct}%</span>
+                <span>Rp {rp(active.current)} / {rp(active.targetAmount)}</span>
+              </div>
+            </>
+          )}
           {others.length > 0 && (
             <div style={{ display: 'grid', gridTemplateColumns: `repeat(${others.length}, minmax(0, 1fr))`, gap: 12, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.12)' }}>
               {others.map((m, i) => (
                 <div key={`${m._id || ''}-${i}`}>
-                  {/* <Bar item={m} height={6} /> */}
                   <Bar pct={m.pct} height={6} />
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 6, fontSize: 16, fontWeight: 700, opacity: 0.75 }}>
                     <span style={ellipsis}>{m.title}</span>
@@ -170,40 +185,7 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600 }) => 
 // ── Widget utama ───────────────────────────────────────────
 
 export const Miles1 = (props) => <MilesMulti {...props} variant="miles1" />;
-export const Miles2 = ({ displayList, color, bgcolor, textcolor, width = 600 }) => {
-  const tc = textcolor ? `#${textcolor}` : '#ffffff';
-  const fill = color ? `#${color}` : '#6366f1';
-  const rp = (n) => Number(n || 0).toLocaleString('id-ID');
-
-  return (
-    <div style={{ width, fontFamily: "'Inter','Segoe UI',sans-serif" }}>
-      <div style={{ width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})`, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        {displayList.slice(0, 4).map((m, i) => {
-          const current = Number(m.currentAmount) || 0;
-          const achieved = m.reached ?? current >= m.targetAmount;
-          const pct = m.progress ?? (m.targetAmount > 0 ? Math.min(100, Math.round((current / m.targetAmount) * 100)) : 0);
-
-          return (
-            <div key={`${m._id || ''}-${i}`} style={{ width: BASE_WIDTH - 8, boxSizing: 'border-box', background: bgcolor ? `#${bgcolor}` : '#0f0f19', color: tc, borderRadius: 12, padding: 20, border: '2px solid #000', boxShadow: '6px 6px 0 #000', textAlign: 'center' }}>
-              <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 14 }}>
-                {achieved ? '✅ ' : ''}{m.title}
-              </div>
-              <div style={{ position: 'relative', height: 36, background: `${tc}33`, borderRadius: 8, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${pct}%`, background: achieved ? '#10b981' : fill, transition: 'width 1s ease' }} />
-                <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 800 }}>
-                  {achieved ? 'Tercapai! ✓' : `${pct}%`}
-                </span>
-              </div>
-              <div style={{ marginTop: 12, fontSize: 24, fontWeight: 800 }}>
-                Rp {rp(current)} / {rp(m.targetAmount)}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
+export const Miles2 = (props) => <MilesMulti {...props} variant="miles2" />;
 
 const MilestonesWidget = () => {
   const { token } = useParams();
