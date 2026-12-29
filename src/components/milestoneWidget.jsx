@@ -39,7 +39,7 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
       <div style={{ width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})` }}>
         <div style={{ width: BASE_WIDTH - 8, boxSizing: 'border-box', background: bg, color: tc, borderRadius: 12, padding: 20, border: '2px solid #000', boxShadow: '6px 6px 0 #000' }}>
           <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 14, textAlign: variant === 'miles2' ? 'center' : 'left', ...ellipsis }}>
-            {active.reached ? '✅ ' : ''}{active.title}
+            {active.title}
           </div>
           {variant === 'miles2' ? (
             <>
@@ -55,7 +55,13 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
             </>
           ) : (
             <>
-              <Bar pct={active.pct} height={32} />
+              {active.reached ? (
+                <div style={{ height: 32, background: '#10b981', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
+                  Tercapai! ✓
+                </div>
+              ) : (
+                <Bar pct={active.pct} height={32} />
+              )}
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 24, fontWeight: 800 }}>
                 <span>{active.pct}%</span>
                 <span>Rp {rp(active.current)} / {rp(active.targetAmount)}</span>
@@ -66,7 +72,12 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
             <div style={{ display: 'grid', gridTemplateColumns: `repeat(${others.length}, minmax(0, 1fr))`, gap: 12, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.12)' }}>
               {others.map((m, i) => (
                 <div key={`${m._id || ''}-${i}`}>
-                  <Bar pct={m.pct} height={6} />
+                  <div style={{ position: 'relative', height: 28, background: track, borderRadius: 7, overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${m.pct}%`, background: bar, transition: 'width 1s ease' }} />
+                    <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: others.length > 2 ? 12 : 14, fontWeight: 800, whiteSpace: 'nowrap', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                      Rp {rp(m.current)} / {rp(m.targetAmount)}
+                    </span>
+                  </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 6, fontSize: 16, fontWeight: 700, opacity: 0.75 }}>
                     <span style={ellipsis}>{m.title}</span>
                     <span>{m.reached ? '✓' : `${m.pct}%`}</span>
