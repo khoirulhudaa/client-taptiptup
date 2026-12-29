@@ -50,7 +50,8 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600 }) => 
             <div style={{ display: 'grid', gridTemplateColumns: `repeat(${others.length}, minmax(0, 1fr))`, gap: 12, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.12)' }}>
               {others.map((m, i) => (
                 <div key={`${m._id || ''}-${i}`}>
-                  <Bar item={m} height={6} />
+                  {/* <Bar item={m} height={6} /> */}
+                  <Bar pct={m.pct} height={6} />
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 6, fontSize: 16, fontWeight: 700, opacity: 0.75 }}>
                     <span style={ellipsis}>{m.title}</span>
                     <span>{m.reached ? '✓' : `${m.pct}%`}</span>
