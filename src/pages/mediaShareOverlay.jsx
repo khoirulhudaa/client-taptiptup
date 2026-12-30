@@ -953,6 +953,9 @@ const MediaShareOverlay = () => {
       const mainChannel = ably.channels.get(token);
 
       channel.subscribe('new-media-donation', (message) => handleMediaDonation(message.data));
+      channel.subscribe('mediashare-control', ({ data }) => {
+        if (data?.action === 'skip') closeAlert(alertIdRef.current);
+      });
       mainChannel.subscribe('overlay-control', ({ data }) => {
         if (data.target === 'mediashare') applyPause(data.paused);
       });
@@ -976,7 +979,7 @@ const MediaShareOverlay = () => {
       queueRef.current = [];
       busyRef.current = false;
     };
-  }, [token, loadActiveConfig, handleMediaDonation, applyPause]);
+  }, [token, loadActiveConfig, handleMediaDonation, applyPause, closeAlert]);
 
   if (!config) return null;
   if (config.overlayEnabled === false) {

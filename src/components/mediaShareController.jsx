@@ -39,19 +39,18 @@ export const MediaShareControl = ({ overlayToken }) => {
 
   const sendControl = async (action, vol) => {
     try {
-      await api.post('/api/midtrans/mediashare/control', {
-        action,
-        volume: vol ?? volume,
-      });
+      await api.post('/api/midtrans/mediashare/control', { action, volume: vol ?? volume });
+      return true;
     } catch (err) {
       pushStatus('Gagal: ' + (err.response?.data?.message || err.message));
+      return false;
     }
   };
 
   const handleSkip = async () => {
     setSkipping(true);
-    await sendControl('skip');
-    pushStatus('Skip terkirim — alert ditutup di OBS');
+    const ok = await sendControl('skip');
+    if (ok) pushStatus('Skip terkirim');
     setTimeout(() => setSkipping(false), 800);
   };
 
@@ -59,9 +58,8 @@ export const MediaShareControl = ({ overlayToken }) => {
     const val = Number(v);
     setVolume(val);
     clearTimeout(volTimeout.current);
-    volTimeout.current = setTimeout(() => {
-      sendControl('volume', val);
-      pushStatus(`Volume diset ke ${val}%`);
+    volTimeout.current = setTimeout(async () => {
+      if (await sendControl('volume', val)) pushStatus(`Volume diset ke ${val}%`);
     }, 200);
   };
 
