@@ -16,7 +16,7 @@ const formatSeconds = (s) => {
 };
 
 // ── Subath 1 (default) ─────────────────────────────────────
-export const Subath1 = ({ timer, displaySeconds, timerColor, bgColor, labelColor }) => {
+export const Subath1 = ({ timer, displaySeconds, timerColor, bgColor, labelColor, children }) => {
   const progressPct = timer.initialSeconds > 0
     ? Math.min(100, (displaySeconds / timer.initialSeconds) * 100) : 0;
   const progressColor = progressPct > 50 ? '#22c55e' : progressPct > 20 ? '#f59e0b' : '#ef4444';
@@ -46,12 +46,13 @@ export const Subath1 = ({ timer, displaySeconds, timerColor, bgColor, labelColor
           <div style={{ height: '100%', width: `${progressPct}%`, background: progressColor, transition: 'width 1s linear, background 0.5s' }} />
         </div>
       )}
+      {children}
     </div>
   );
 };
 
 // ── Subath 2 (LCD digital merah) ───────────────────────────
-export const Subath2 = ({ displaySeconds, isRunning, timerColor, bgColor, labelColor }) => {
+export const Subath2 = ({ displaySeconds, isRunning, timerColor, bgColor, labelColor, children }) => {
   const time = formatSeconds(displaySeconds);
 
   return (
@@ -90,6 +91,8 @@ export const Subath2 = ({ displaySeconds, isRunning, timerColor, bgColor, labelC
             )}
           </div>
         </div>
+        {/* width 0 + minWidth 100%: tombol mengikuti lebar timer, tidak melebarkan kartu */}
+        {children && <div style={{ width: 0, minWidth: '100%', boxSizing: 'border-box', paddingRight: 9, marginTop: 14 }}>{children}</div>}
       </div>
     </>
   );
@@ -161,20 +164,21 @@ const SubathonWidget = () => {
 
   if (!timer) return null;
 
+  const controls = (
+    <SubathonControls token={token} apiUrl={BASE_URL} isRunning={timer.isRunning}
+      onUpdated={(t) => { setTimer(t); setDisplaySeconds(remaining(t)); }} />
+  );
+
   return (
     <>
       <style>{`
         html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
       `}</style>
-      <div style={{ position: 'relative', display: theme === 'subath2' ? 'inline-block' : 'block' }}>
-        {theme === 'subath2'
-          ? <Subath2 displaySeconds={displaySeconds} isRunning={timer.isRunning} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor} />
-          : <Subath1 timer={timer} displaySeconds={displaySeconds} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor} />
-        }
-        <SubathonControls token={token} apiUrl={BASE_URL}
-          onUpdated={(t) => { setTimer(t); setDisplaySeconds(remaining(t)); }} />
-      </div>
+      {theme === 'subath2'
+        ? <Subath2 displaySeconds={displaySeconds} isRunning={timer.isRunning} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor}>{controls}</Subath2>
+        : <Subath1 timer={timer} displaySeconds={displaySeconds} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor}>{controls}</Subath1>
+      }
     </>
   );
 };

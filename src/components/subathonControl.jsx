@@ -1,8 +1,8 @@
 import axios from 'axios';
-import { Settings, X } from 'lucide-react';
+import { Pause, Play, Settings } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-// true selama mouse bergerak (misal di jendela Interact OBS), lalu hilang sendiri
+// true selama mouse bergerak, lalu hilang sendiri (masih dipakai songOverlay)
 export const useMouseActive = (ms = 3000) => {
   const [active, setActive] = useState(false);
   useEffect(() => {
@@ -23,44 +23,45 @@ const btn = {
   padding: '7px 0', fontSize: 12, fontWeight: 700, cursor: 'pointer',
 };
 
-export default function SubathonControls({ token, apiUrl, onUpdated }) {
+// dirender DI DALAM kartu timer, selalu tampil
+export default function SubathonControls({ token, apiUrl, isRunning, onUpdated }) {
   const [open, setOpen] = useState(false);
   const [minutes, setMinutes] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const active = useMouseActive();
 
-  const adjust = async (seconds) => {
-    if (!seconds || busy) return;
+  const send = async (action, body) => {
+    if (busy) return;
     setBusy(true);
     setError('');
     try {
-      const res = await axios.post(`${apiUrl}/api/subathon/public/${token}/adjust`, { seconds });
+      const res = await axios.post(`${apiUrl}/api/subathon/public/${token}/${action}`, body);
       onUpdated(res.data);
     } catch (err) {
-      setError(err.response?.data?.message || 'Gagal mengubah waktu');
+      setError(err.response?.data?.message || 'Gagal mengubah timer');
     } finally {
       setBusy(false);
     }
   };
 
-  if (!open) {
-    return (
-      <button type="button" onClick={() => setOpen(true)} aria-label="Atur waktu"
-        style={{ ...btn, position: 'absolute', top: 8, right: 8, width: 30, height: 30, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: active ? 1 : 0, transition: 'opacity .2s' }}>
-        <Settings size={15} />
-      </button>
-    );
-  }
+  const adjust = (seconds) => { if (seconds) send('adjust', { seconds }); };
 
   const custom = Math.round(Number(minutes) * 60);
 
   return (
-    <div style={{ position: 'absolute', inset: 0, overflowY: 'auto', background: 'rgba(9,9,11,.96)', borderRadius: 16, padding: 10, color: '#fff', fontFamily: "'Inter',sans-serif", display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, fontWeight: 700 }}>
-        <span>Atur Waktu</span>
-        <button type="button" onClick={() => setOpen(false)} aria-label="Tutup" style={{ ...btn, border: 0, background: 'transparent', padding: 0 }}><X size={16} /></button>
+    <div style={{ marginTop: 6, color: '#fff', fontFamily: "'Inter','Segoe UI',sans-serif", display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ display: 'flex', gap: 6 }}>
+        <button type="button" disabled={busy} onClick={() => send(isRunning ? 'pause' : 'start')}
+          style={{ ...btn, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: isRunning ? '#f59e0b' : '#22c55e', border: 0 }}>
+          {isRunning ? <Pause size={14} /> : <Play size={14} />}
+          {isRunning ? 'Pause' : 'Start'}
+        </button>
+        <button type="button" onClick={() => setOpen(!open)} aria-label="Atur waktu" aria-expanded={open}
+          style={{ ...btn, width: 34, padding: 0, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: open ? '#3f3f46' : btn.background }}>
+          <Settings size={15} />
+        </button>
       </div>
+      {open && (<>
       {[1, -1].map((sign) => (
         <div key={sign} style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
           {[1, 5, 10, 30].map((m) => (
@@ -73,10 +74,11 @@ export default function SubathonControls({ token, apiUrl, onUpdated }) {
       ))}
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 6 }}>
         <input type="number" min="0" value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="Menit"
-          style={{ ...btn, cursor: 'text', padding: '7px 8px', minWidth: 0 }} />
+          style={{ ...btn, cursor: 'text', padding: '7px 8px', width: '100%', minWidth: 0, boxSizing: 'border-box' }} />
         <button type="button" disabled={busy} onClick={() => adjust(custom)} style={btn}>Tambah</button>
         <button type="button" disabled={busy} onClick={() => adjust(-custom)} style={btn}>Kurang</button>
       </div>
+      </>)}
       {error && <div style={{ fontSize: 11, color: '#f87171' }}>{error}</div>}
     </div>
   );

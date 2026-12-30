@@ -1584,7 +1584,7 @@ export const MilestonesManager = ({ overlayToken }) => {
               active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
           cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-green-200 dark:border-green-800 text-green-600 dark:text-green-400 rounded-none font-black text-sm hover:border-green-400 dark:hover:border-green-600 hover:bg-green-50 dark:hover:bg-green-950/30 transition-all flex items-center justify-center gap-3">
-          <Plus size={16} /> {list.length >= 4 ? 'Maksimal 4 Milestone' : 'Tambah Milestone'} Tambah Milestone
+          <Plus size={16} /> {list.length >= 4 ? 'Maksimal 4 Milestone' : 'Tambah Milestone'}
         </button>
 
         {list.length > 0 && (
