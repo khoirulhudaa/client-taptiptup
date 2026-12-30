@@ -6,11 +6,13 @@ import { nextRotation, playWinSound, startSpinSound, WheelFace } from './wheelFa
 
 const BASE_URL = 'https://server-taptiptup.web.id';
 const RESULT_MS = 5000;
+const getScale = () => Math.min(window.innerWidth / 600, window.innerHeight / 700) || 1;
 
 const WheelWidget = () => {
   const { token } = useParams();
   const [wheels, setWheels] = useState([]);
   const [queue, setQueue] = useState([]);
+  const [scale, setScale] = useState(getScale);
   const [activeId, setActiveId] = useState(null);
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
@@ -72,6 +74,13 @@ const WheelWidget = () => {
     || wheels.find(w => w._id === (only || activeId))
     || (only ? null : wheels[0]);
 
+  useEffect(() => {
+    const resize = () => setScale(getScale());
+    resize();
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
+
   if (!shown) return null;
 
   return (
@@ -80,7 +89,7 @@ const WheelWidget = () => {
         html, body { margin: 0 !important; background: transparent !important; overflow: hidden !important; }
         @keyframes pop { from { transform: scale(0.4); opacity: 0 } 70% { transform: scale(1.1) } to { transform: scale(1); opacity: 1 } }
       `}</style>
-      <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, fontFamily: "'Inter', 'Segoe UI', sans-serif", color: '#fff' }}>
+      <div style={{ position: 'fixed', top: '50%', left: '50%', width: 600, height: 700, transform: `translate(-50%, -50%) scale(${scale})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, fontFamily: "'Inter', 'Segoe UI', sans-serif", color: '#fff' }}>
         <div style={{ padding: '8px 26px', borderRadius: 99, background: '#14112b', border: `3px solid ${shown.style?.frameColor || '#f5b301'}`, fontSize: 22, fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1 }}>
           {shown.name}
         </div>

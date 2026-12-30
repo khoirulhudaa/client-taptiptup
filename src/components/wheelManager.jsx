@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Disc3, Palette, Plus, Trash2, Upload, X } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import api from '../lib/axiosInstance';
 import SaveToast from './saveToast';
 import { DEFAULT_STYLE, getLampStyle, nextRotation, playWinSound, startSpinSound, WheelFace } from './wheelFace';
@@ -190,27 +190,69 @@ const StylePanel = ({ items, style, onChange, notify }) => {
   );
 };
 
+// samakan dengan validasi server, supaya data belum lengkap tidak dikirim
+const getInvalid = ({ name, type, items }) => {
+  if (!name.trim()) return 'Nama wheel wajib diisi';
+  if (items.some(i => !i.label.trim())) return 'Semua label wajib diisi';
+  // if (type === 'time' && items.some(i => !i.seconds)) return 'Waktu tidak boleh 0';
+  return '';
+};  
+
 const WheelEditor = ({ wheel, token, notify }) => {
   const queryClient = useQueryClient();
   const [form, setForm] = useState(() => ({ ...wheel, style: { ...DEFAULT_STYLE, ...wheel.style } }));
   const [showStyle, setShowStyle] = useState(false);
-  const [dirty, setDirty] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState('');
+  const obsUrl = `${window.location.origin}/widget/${token}/wheel?wheel=${wheel._id}`;
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['wheels'] });
+  const copyObsUrl = () => navigator.clipboard.writeText(obsUrl)
+    .then(() => notify('Tersalin', `Link OBS ${wheel.name} disalin`))
+    .catch(() => notify('Gagal menyalin', 'Salin link secara manual', 'error'));
+  
+  const [saved, setSaved] = useState(form);
+  const dirty = form !== saved;
+  const invalid = getInvalid(form);
 
-  const change = (next) => { setForm(next); setDirty(true); };
+  const change = setForm;
   const setItem = (i, patch) => change({ ...form, items: form.items.map((x, n) => n === i ? { ...x, ...patch } : x) });
+  const isMinus = (item) => item.minus ?? item.seconds < 0;
+
   const setTime = (i, key, value) => {
-    const t = { ...split(form.items[i].seconds), [key]: Math.max(0, Number(value) || 0) };
-    setItem(i, { seconds: t.h * 3600 + t.m * 60 + t.s });
+    const item = form.items[i];
+    const t = { ...split(Math.abs(item.seconds)), [key]: Math.max(0, Number(value) || 0) };
+    const total = t.h * 3600 + t.m * 60 + t.s;
+    setItem(i, { minus: isMinus(item), seconds: isMinus(item) ? -total : total });
   };
 
+  // perbarui cache supaya pindah tab tidak menampilkan data lama
+  const updateCache = (data) => queryClient.setQueryData(['wheels'],
+    list => list?.map(w => w._id === data._id ? data : w));
+
   const save = useMutation({
-    mutationFn: () => api.put(`/api/wheels/${wheel._id}`, form),
-    onSuccess: () => { setDirty(false); refresh(); notify('Tersimpan', `${form.name} diperbarui`); },
+    mutationFn: (data) => api.put(`/api/wheels/${wheel._id}`, data),
+    onSuccess: (res, data) => {
+      setSaved(data);
+      updateCache(res.data);
+      notify('Tersimpan', `${data.name} diperbarui`);
+    },
     onError: (e) => notify('Gagal menyimpan', errorText(e), 'error'),
   });
+
+  useEffect(() => {
+    // tunggu request sebelumnya selesai, dan jangan ulangi data yang baru gagal
+    if (!dirty || invalid || save.isPending || (save.isError && save.variables === form)) return;
+    const timer = setTimeout(() => save.mutate(form), 1000);
+    return () => clearTimeout(timer);
+  }, [form, saved, save.isPending]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // kalau pindah tab sebelum 1 detik, tetap disimpan
+  const latest = useRef();
+  latest.current = { form, dirty, invalid };
+  useEffect(() => () => {
+    const { form, dirty, invalid } = latest.current;
+    if (dirty && !invalid) api.put(`/api/wheels/${wheel._id}`, form).then(res => updateCache(res.data)).catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const remove = useMutation({
     mutationFn: () => api.delete(`/api/wheels/${wheel._id}`),
     onSuccess: () => { notify('Terhapus', `${wheel.name} dihapus`); refresh(); },
@@ -265,6 +307,20 @@ const WheelEditor = ({ wheel, token, notify }) => {
           <input className={input} value={form.name} maxLength={40} onChange={e => change({ ...form, name: e.target.value })} />
         </label>
 
+        {form.type === 'time' && (
+          <label className="w-28 text-[10px] font-black text-slate-400">
+            <div className='mb-1'>JENIS</div>
+            <select className={input} value={isMinus(item) ? 'minus' : 'plus'}
+              onChange={e => {
+                const minus = e.target.value === 'minus';
+                setItem(i, { minus, seconds: (minus ? -1 : 1) * Math.abs(item.seconds) });
+              }}>
+              <option value="plus">+ Tambah</option>
+              <option value="minus">− Kurang</option>
+            </select>
+          </label>
+        )}
+
         {form.items.map((item, i) => (
           <div key={i} className="flex flex-wrap mb-3 items-end gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
             <label className="flex-1 min-w-32 text-[10px] font-black text-slate-400">
@@ -278,7 +334,7 @@ const WheelEditor = ({ wheel, token, notify }) => {
                 <div className='mb-1'>
                   {label}
                 </div>
-                <input type="number" min="0" className={input} value={split(item.seconds)[key]} onChange={e => setTime(i, key, e.target.value)} />
+                <input type="number" min="0" className={input} value={split(Math.abs(item.seconds))[key]} onChange={e => setTime(i, key, e.target.value)} />
               </label>
             ))}
             <label className="w-20 text-[10px] font-black text-slate-400">
@@ -300,17 +356,26 @@ const WheelEditor = ({ wheel, token, notify }) => {
           <button type="button" className={`${boxBtn} bg-violet-600 hover:bg-violet-700`} onClick={() => setShowStyle(!showStyle)}>
             <Palette size={16} /> {showStyle ? 'Tutup Pengaturan' : 'Atur Tampilan'}
           </button>
-          <button type="button" className={`${boxBtn} bg-blue-600 hover:bg-blue-700`} disabled={!dirty || save.isPending} onClick={() => save.mutate()}>
-            {save.isPending ? 'Menyimpan...' : 'Simpan'}
+          <button type="button" className={`${boxBtn} bg-blue-600 hover:bg-blue-700`} disabled={!dirty || !!invalid || save.isPending} onClick={() => save.mutate(form)}>
+            {save.isPending ? 'Menyimpan...' : dirty ? 'Simpan' : 'Tersimpan'}
           </button>
-          <button type="button" className={`${boxBtn} bg-green-600 hover:bg-green-700`} disabled={dirty || spinning} onClick={spin}>
-            {spinning ? 'Berputar...' : dirty ? 'Simpan dulu' : 'Spin Sekarang'}
+          <button type="button" className={`${boxBtn} bg-green-600 hover:bg-green-700`} disabled={dirty || spinning || save.isPending} onClick={spin}>
+            {spinning ? 'Berputar...' : invalid ? 'Lengkapi dulu' : dirty ? 'Menunggu simpan' : 'Spin Sekarang'}
           </button>
           <button type="button" className={`${boxBtn} col-span-2 md:col-span-1 bg-red-500 hover:bg-red-600`}
             onClick={() => window.confirm('Hapus wheel ini?') && remove.mutate()}>
             <Trash2 size={16} /> Hapus
           </button>
         </div>
+
+        {dirty && invalid && <p className="mt-2 text-xs font-bold text-amber-500">Belum tersimpan: {invalid}</p>}
+
+        {token && (
+          <div className="flex gap-3 items-center mt-3 bg-slate-500/20 p-3">
+            <input readOnly value={obsUrl} className="flex-1 min-w-0 bg-transparent font-mono text-xs font-bold text-blue-500 outline-none" />
+            <button type="button" className={`${btn} bg-blue-600`} onClick={copyObsUrl}>Salin</button>
+          </div>
+        )}
       </div>
 
 
