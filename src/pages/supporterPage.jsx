@@ -1,5 +1,7 @@
 import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useMaintenance } from '../hooks/useMaintenance';
+import { containsLink } from '../lib/antiLink';
 import {
   AtSign,
   Bell,
@@ -24,7 +26,6 @@ import { Link, useParams } from 'react-router-dom';
 import MaintenanceScreen from '../components/MaintenanceScreen';
 import { getSupporterTheme, SupporterDecor } from '../components/supporterThemes';
 import { VoiceRecorder } from '../components/voiceOver';
-import { useMaintenance } from '../hooks/useMaintenance';
 import { useTheme } from '../hooks/useTheme';
 import './dashboardTheme.css';
 
@@ -2074,13 +2075,27 @@ const SupporterPage = () => {
       if (document.hidden) return;
       try {
         const { data } = await axios.get(`${BASE_URL}/api/overlay/public/${cleanUsername}`);
+        // const next = data?.overlaySetting?.supporterTheme || 'default';
+        // setStreamer((prev) => {
+        //   if (!prev) return prev;
+        //   const current = prev.overlaySetting || prev.OverlaySetting || {};
+        //   // hanya tema yang diganti, supaya isian form donatur tidak terganggu
+        //   if ((current.supporterTheme || 'default') === next) return prev;
+        //   const updated = { ...current, supporterTheme: next };
+
         const next = data?.overlaySetting?.supporterTheme || 'default';
+        const nextAlertLink = !!data?.overlaySetting?.antiLinkAlert;
+        const nextMediaLink = !!data?.overlaySetting?.antiLinkMediaShare;
         setStreamer((prev) => {
           if (!prev) return prev;
           const current = prev.overlaySetting || prev.OverlaySetting || {};
-          // hanya tema yang diganti, supaya isian form donatur tidak terganggu
-          if ((current.supporterTheme || 'default') === next) return prev;
-          const updated = { ...current, supporterTheme: next };
+          // hanya tema & anti link yang diganti, supaya isian form donatur tidak terganggu
+          if (
+            (current.supporterTheme || 'default') === next &&
+            !!current.antiLinkAlert === nextAlertLink &&
+            !!current.antiLinkMediaShare === nextMediaLink
+          ) return prev;
+          const updated = { ...current, supporterTheme: next, antiLinkAlert: nextAlertLink, antiLinkMediaShare: nextMediaLink };
           return { ...prev, overlaySetting: updated, OverlaySetting: updated };
         });
       } catch {
@@ -2341,6 +2356,11 @@ const SupporterPage = () => {
   const maxDonate  = overlaySetting?.maxDonate  || 10000000;
   // Minimal nominal agar dukungan dihitung sebagai suara (fallback ke minDonate)
   const minVoteAmount = overlaySetting?.minVoteAmount || minDonate;
+  // Anti Link: hanya dicek kalau streamer mengaktifkannya (Media Share & Alert punya toggle sendiri)
+  const antiLinkOn = activeTab === 'mediashare'
+    ? !!overlaySetting?.antiLinkMediaShare
+    : !!overlaySetting?.antiLinkAlert;
+  const messageHasLink = antiLinkOn && activeTab !== 'voice' && containsLink(form.message);
 
   if (maintenance?.supporter) return (
     <MaintenanceScreen title="Halaman dukungan - maintenance" subtitle="Sementara kamu tidak bisa mengirim dukungan. Coba lagi beberapa saat lagi." />
@@ -2369,6 +2389,7 @@ const SupporterPage = () => {
     if (ytBlockedReason) return true;
     if (!form.amount || form.amount < minDonate) return true;
     if (!form.message.trim() && activeTab !== 'voice' && activeTab !== 'song') return true;
+    if (messageHasLink) return true;   // ← tambah
 
     // Validasi nama kalau belum login
     if (!isLoggedIn && !form.isAnonymous) {
@@ -2729,11 +2750,25 @@ const SupporterPage = () => {
                   value={form.message}
                   rows={4}
                   onChange={(v) => setForm({ ...form, message: v })}
+                  className={messageHasLink ? '!border-red-400 dark:!border-red-500' : ''}
                   inputClassName="min-h-[90px]"
                   placeholder="......................"
                 />
               )}
-            </div>
+              <AnimatePresence>
+                {messageHasLink && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    className="flex items-start gap-2 mt-2.5 px-3.5 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-[11px] font-bold text-red-600 dark:text-red-400"
+                  >
+                    <X size={13} className="flex-shrink-0 mt-px" />
+                    <span>Pesan tidak boleh berisi link (http, www, atau nama domain seperti .com / .id). Hapus link untuk melanjutkan.</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+          </div>
 
             {/* GIF Recommendation */}
             {activeTab !== 'voice' && activeTab !== 'song' && overlaySetting?.giphyOnDonate !== false && (

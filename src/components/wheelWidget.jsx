@@ -17,6 +17,7 @@ const WheelWidget = () => {
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState(null);
+  const [sending, setSending] = useState(false);
 
   // ?wheel=<id> untuk menampilkan satu wheel tertentu saja
   const only = new URLSearchParams(window.location.search).get('wheel');
@@ -81,6 +82,19 @@ const WheelWidget = () => {
     return () => window.removeEventListener('resize', resize);
   }, []);
 
+  const spin = async () => {
+    if (sending || current) return;
+    setSending(true);
+    try {
+      // hasilnya datang lewat Ably 'wheel-spin', jadi animasi tidak perlu dipicu di sini
+      await axios.post(`${BASE_URL}/api/wheels/public/${token}/spin/${shown._id}`);
+    } catch (e) {
+      console.warn('[wheel] spin gagal', e.response?.data?.message || e.message);
+    } finally {
+      setSending(false);
+    }
+  };
+
   if (!shown) return null;
 
   return (
@@ -93,7 +107,20 @@ const WheelWidget = () => {
         <div style={{ padding: '8px 26px', borderRadius: 99, background: '#14112b', border: `3px solid ${shown.style?.frameColor || '#f5b301'}`, fontSize: 22, fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1 }}>
           {shown.name}
         </div>
-        <WheelFace items={shown.items} style={shown.style} rotation={rotation} spinning={spinning} spinRef={spinRef} />
+        <div style={{ position: 'relative', width: 500 }}>
+          <WheelFace items={shown.items} style={shown.style} rotation={rotation} spinning={spinning} spinRef={spinRef} size="min(100%, 500px)" />
+          <button
+            type="button"
+            aria-label="Spin wheel"
+            onClick={spin}
+            disabled={sending || !!current}
+            style={{
+              position: 'absolute', top: '50%', left: '50%', width: '24%', height: '24%',
+              transform: 'translate(-50%, -50%)', borderRadius: '50%', border: 'none',
+              background: 'transparent', cursor: 'pointer', zIndex: 10,
+            }}
+          />
+        </div>
         <div style={{ height: 72, display: 'flex', alignItems: 'center' }}>
           {result && (
             <div style={{ padding: '12px 34px', borderRadius: 18, background: 'linear-gradient(135deg, #fff3b0, #f5b301)', color: '#14112b', fontSize: 30, fontWeight: 900, boxShadow: '0 8px 30px rgba(245,179,1,0.55)', animation: 'pop 0.45s ease-out' }}>

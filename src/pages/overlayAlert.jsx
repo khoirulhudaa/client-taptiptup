@@ -43,6 +43,21 @@
 //   const audioRef     = useRef(null);
 //   if (!audioRef.current) audioRef.current = new Audio();
 //   const dismissTimerRef     = useRef(null);
+//   const pausedRef           = useRef(false);
+//   const ttsAudioRef         = useRef(null);
+//   const playNextRef         = useRef(null);
+
+//   // Pause / lanjut: hentikan durasi, suara, dan antrean
+//   const applyPause = useCallback((paused) => {
+//     if (pausedRef.current === paused) return;
+//     pausedRef.current = paused;
+//     [audioRef.current, ttsAudioRef.current].forEach((a) => {
+//       if (!a) return;
+//       if (paused) a.pause();
+//       else if (a.src && !a.ended) a.play().catch(() => {});
+//     });
+//     if (!paused && !busyRef.current) playNextRef.current?.();
+//   }, []);
 
 //   const speakDonation = useCallback(async (donation) => {
 //     const config = configRef.current;
@@ -69,10 +84,13 @@
 //       const audio = new Audio(url);
 //       audio.volume = config.ttsEnabled ? (config.ttsVolume || 1.0) : 0;
 
+//       ttsAudioRef.current = audio;
+
 //       return new Promise((resolve) => {
 //         audio.onended = () => { URL.revokeObjectURL(url); resolve(); };
 //         audio.onerror = () => { URL.revokeObjectURL(url); resolve(); };
-//         audio.play().catch(() => resolve());
+//         // kalau sedang di-pause, diputar saat dilanjutkan
+//         if (!pausedRef.current) audio.play().catch(() => resolve());
 //       });
 //     } catch (err) {
 //       console.error('[TTS]', err);
@@ -94,12 +112,13 @@
 //         const resB = await axios.get(`${API_BASE}/api/overlay/config/${token}?slot=${activeSlot}&t=${timestamp}`);
 //         finalConfig = resB.data;
 //       }
+//       applyPause(!!resA.data?.alertPaused);
 //       setConfig(finalConfig);
 //       configRef.current = finalConfig;
 //     } catch (err) {
 //       console.error('[Overlay] Failed to load config:', err);
 //     }
-//   }, [token]);
+//   }, [token, applyPause]);
 
 //   useEffect(() => {
 //     if (!token) return;
@@ -137,29 +156,32 @@
 //     if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
 //     if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
 
-//     const startTime = Date.now();
-//     progressIntervalRef.current = setInterval(() => {
-//       const elapsed = Date.now() - startTime;
-//       const remaining = Math.max(0, 100 - (elapsed / baseDurationMs) * 100);
-//       setProgress(remaining);
-//       if (remaining <= 0) clearInterval(progressIntervalRef.current);
-//     }, 50);
+//     let elapsed = 0;
+//     let last = Date.now();
+//     progressIntervalRef.current = setInterval(async () => {
+//       const now = Date.now();
+//       if (!pausedRef.current) elapsed += now - last; // waktu pause tidak dihitung
+//       last = now;
+//       setProgress(Math.max(0, 100 - (elapsed / baseDurationMs) * 100));
+//       if (elapsed < baseDurationMs) return;
 
-//     dismissTimerRef.current = setTimeout(async () => {
+//       clearInterval(progressIntervalRef.current);
 //       await ttsPromise;
 //       setAlert(null);
 //       setProgress(100);
 //       nextTimerRef.current = setTimeout(done, 600); // tunggu animasi keluar
-//     }, baseDurationMs);
+//     }, 50);
 //   }, [speakDonation]);
 
 //   // ==================== ANTRIAN ====================
 //   const playNext = useCallback(() => {
+//     if (pausedRef.current) { busyRef.current = false; return; } // tahan antrean
 //     const data = queueRef.current.shift();
 //     if (!data) { busyRef.current = false; return; }
 //     busyRef.current = true;
 //     showDonation(data, playNext);
 //   }, [showDonation]);
+//   playNextRef.current = playNext;
 
 //   const enqueue = useCallback((data) => {
 //     if (configRef.current?.overlayEnabled === false) return;
@@ -198,6 +220,9 @@
 //       channel = ably.channels.get(token);
 
 //       channel.subscribe('new-donation', (message) => enqueue(message.data));
+//       channel.subscribe('overlay-control', ({ data }) => {
+//         if (data.target === 'alert') applyPause(data.paused);
+//       });
 //       channel.subscribe('settings-updated', () => loadActiveConfig('realtime'));
 //       ably.connection.on('connected', () => loadActiveConfig('reconnect'));
 //     }
@@ -217,8 +242,9 @@
 //       queueRef.current = [];
 //       busyRef.current = false;
 //       audioRef.current.pause();
+//       ttsAudioRef.current?.pause();
 //     };
-//   }, [token, loadActiveConfig, enqueue]);
+//   }, [token, loadActiveConfig, enqueue, applyPause]);
 
 //   if (!config) return null;
 //   if (config.overlayEnabled === false) {
@@ -543,6 +569,7 @@ import { useParams } from 'react-router-dom';
 import { useObsLive } from '../hooks/useObsLive'; // di bagian import
 import { TaptipAlertCard, TAPTIP_WRAPPER_STYLE } from '../components/taptiptupAlertCard';
 import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
+import { stripLinks } from '../lib/antiLink';
 
 const API_BASE = 'https://server-taptiptup.web.id';
 
@@ -663,7 +690,9 @@ const OverlayAlert = () => {
   }, [token, loadActiveConfig]);
 
   const showDonation = useCallback(async (data, done) => {
-    const donationWithTime = { ...data, receivedAt: data.receivedAt || new Date().toISOString() };
+    // Anti Link: link di pesan dihapus sebelum tampil dan sebelum dibacakan TTS
+    const message = configRef.current?.antiLinkAlert ? stripLinks(data.message) : data.message;
+    const donationWithTime = { ...data, message, receivedAt: data.receivedAt || new Date().toISOString() };
     setAlert(donationWithTime);
     setProgress(100);
 
