@@ -28,6 +28,7 @@ import AuthSuperAdmin from './pages/authSuperAdmin';
 import MarqueeWidget from './components/marqueeWidget';
 import TermsConditions from './pages/terms';
 import SongOverlay from './components/songOverlay';
+import SongAlertOverlay from './components/songAlertOverlay';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -148,7 +149,6 @@ function App() {
           <Route path="/login-superAdmin" element={<AuthSuperAdmin />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsConditions />} />
-          <Route path="/overlay/:token/now-playing" element={<SongOverlay />} />
 
           <Route path="/login"    element={<PublicOnlyRoute><Auth /></PublicOnlyRoute>} />
           <Route path="/register" element={<PublicOnlyRoute><Auth /></PublicOnlyRoute>} />
@@ -169,6 +169,8 @@ function App() {
           <Route path="/widget/:token/leaderboard" element={<LeaderboardWidget />} />
           <Route path="/widget/:token/wheel" element={<WheelWidget />} />
           <Route path="/widget/:token/milestones"  element={<MilestonesWidget />} />
+          <Route path="/overlay/:token/song-alert" element={<SongAlertOverlay />} />
+          <Route path="/overlay/:token/now-playing" element={<SongOverlay />} />
           <Route path="/widget/:token/qrcode"      element={<QrCodeWidget />} />
           <Route path="/widget/:token/marquee" element={<MarqueeWidget />} />
           <Route path="/poll/:username" element={<PollDonatePage />} />

@@ -2,6 +2,7 @@ import * as Ably from 'ably';
 import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import SubathonControls from './subathonControl';
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -166,10 +167,14 @@ const SubathonWidget = () => {
         html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
       `}</style>
-      {theme === 'subath2'
-        ? <Subath2 displaySeconds={displaySeconds} isRunning={timer.isRunning} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor} />
-        : <Subath1 timer={timer} displaySeconds={displaySeconds} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor} />
-      }
+      <div style={{ position: 'relative', display: theme === 'subath2' ? 'inline-block' : 'block' }}>
+        {theme === 'subath2'
+          ? <Subath2 displaySeconds={displaySeconds} isRunning={timer.isRunning} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor} />
+          : <Subath1 timer={timer} displaySeconds={displaySeconds} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor} />
+        }
+        <SubathonControls token={token} apiUrl={BASE_URL}
+          onUpdated={(t) => { setTimer(t); setDisplaySeconds(remaining(t)); }} />
+      </div>
     </>
   );
 };

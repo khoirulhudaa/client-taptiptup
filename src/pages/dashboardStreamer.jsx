@@ -5177,13 +5177,6 @@ const handleChangePin = async () => {
                     </div>
 
                     <div className='bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3'>
-                      {/* <InputField
-                        label="Min. Nominal"
-                        type="number"
-                        placeholder="10.000"
-                        value={settings.songRequestMinAmount}
-                        onChange={v => upd('songRequestMinAmount', v === '' ? '' : Number(v))}
-                      /> */}
                       <div>
                         <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block mb-2">
                           Volume Player ({settings.songRequestVolume ?? 80}%)
@@ -5264,7 +5257,7 @@ const handleChangePin = async () => {
                           <Copy size={15} />
                         </button>
                       </div>
-                      <div className="w-full flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none">
+                      {/* <div className="w-full flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none">
                       <div className="flex-1 min-w-0">
                         <p className="text-[12px] font-bold text-slate-700 dark:text-white">Stream Deck — Skip Lagu</p>
                         <input
@@ -5294,8 +5287,38 @@ const handleChangePin = async () => {
                             cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 dark:hover:bg-blue-800text-white rounded-none transition-all flex-shrink-0">
                         <Copy size={15} />
                       </button>
+                      </div> */}
+                      <div
+                        className="flex justify-center flex-shrink-0 my-2 md:my-0"
+                        title="Sangat disarankan dipasang bersamaan"
+                      >
+                        <span className="w-max h-max rounded-full text-white flex items-center justify-center">
+                          <Plus size={20} strokeWidth={2} aria-label="dipasang bersamaan dengan" />
+                        </span>
+                      </div>
+                      <div className="w-full flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[12px] font-bold text-slate-700 dark:text-white">URL Alert Request Lagu - OBS</p>
+                          <input
+                            readOnly
+                            value={`${window.location.origin}/overlay/${user.overlayToken}/song-alert`}
+                            aria-label="URL Alert Request Lagu"
+                            className="w-[95%] bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none overflow-hidden text-ellipsis"
+                          />
+                        </div>
+                        <button
+                          onClick={() => copyToClipboard(
+                            `${window.location.origin}/overlay/${user.overlayToken}/song-alert`,
+                            'Alert Request Lagu'
+                          )}
+                          aria-label="Salin URL Alert Request Lagu"
+                          className="cursor-pointer active:scale-[0.99] p-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-600 text-slate-900 dark:text-white border border-slate-300 rounded-none transition-all flex-shrink-0"
+                        >
+                          <Copy size={15} />
+                        </button>
                       </div>
                     </div>
+
 
                     {/* Tombol Skip Lagu Sekarang */}
                   <div className='w-full md:flex items-center gap-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
