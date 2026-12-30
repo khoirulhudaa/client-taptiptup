@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import api from '../lib/axiosInstance';
 import SaveToast from './saveToast';
 import { VoiceRecorder } from './voiceOver';
+import { OverlayPauseButton } from './overlayPauseButton';
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
 export const useSaveToast = () => {
@@ -41,13 +42,14 @@ const Header = ({ icon, title, color = 'bg-blue-600' }) => (
   </div>
 );
 
-const SendButton = ({ sending, disabled, onClick, label }) => (
-  <div className="w-full">
-    <button onClick={onClick} disabled={sending || disabled} className={BIG_BTN}>
+const SendButton = ({ sending, disabled, onClick, label, extra }) => (
+  <div className="w-full flex gap-3">
+    <button onClick={onClick} disabled={sending || disabled} className={`${BIG_BTN} flex-1 min-w-0`}>
       {sending
         ? <><Loader2 size={18} className="animate-spin" /> Mengirim...</>
         : <><Send size={18} /> {label}</>}
     </button>
+    {extra}
   </div>
 );
 
@@ -106,7 +108,8 @@ export const InstantTestAlert = ({ overlayToken, user, copyToClipboard }) => {
   return (
     <div className={CARD}>
       <Header icon={<Zap size={20} />} title="Testing Alert" />
-      <SendButton sending={sending} disabled={!overlayToken} onClick={sendTest} label="Kirim Test ke OBS Sekarang" />
+      <SendButton sending={sending} disabled={!overlayToken} onClick={sendTest} label="Kirim Test ke OBS Sekarang"
+        extra={<OverlayPauseButton target="alert" />} />
       <LinkBox label="Link OBS Alert" url={user.overlayUrl} onCopy={() => copyToClipboard(user.overlayUrl, 'URL OBS Alert')} />
       <LastSent time={lastSent} label="Test terakhir dikirim" />
       {toastNode}
@@ -148,7 +151,8 @@ export const InstantTestMediaShare = ({ overlayToken, user, copyToClipboard }) =
   return (
     <div className={CARD}>
       <Header icon={<Video size={20} />} title="Testing Medshare" />
-      <SendButton sending={sending} disabled={!overlayToken} onClick={sendTest} label="Kirim Test ke OBS Sekarang" />
+      <SendButton sending={sending} disabled={!overlayToken} onClick={sendTest} label="Kirim Test ke OBS Sekarang"
+        extra={<OverlayPauseButton target="mediashare" />} />
       <LinkBox label="Link OBS Mediashare" url={url} onCopy={() => copyToClipboard(url, 'URL OBS Mediashare')} />
       <LastSent time={lastSent} label="MediaShare berhasil dikirim" />
       {toastNode}

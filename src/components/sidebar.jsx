@@ -7,6 +7,7 @@ import {
   LogOut,
   Mail,
   Megaphone,
+  Disc3,
   MessageSquare,
   Mic,
   Music,
@@ -134,7 +135,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
   const hideForSuperAdmin = [
     'alertSettings','mediaSettings','voiceSettings','store','songSettings',
     'history','marquee','wallet','donatePageConfig','qrConfig','poll',
-    'feeConfig','subathon','milestones','leaderboard','integration'
+    'feeConfig','subathon','milestones','leaderboard','integration','wheel'
   ];
 
   const hideForAdminMode = [
@@ -167,6 +168,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
       groupLabel: 'Interaksi',
       items: [
         { id: 'poll',        label: 'Polling',   icon: <Vote size={20} /> },
+        { id: 'wheel',       label: 'Wheel',     icon: <Disc3 size={20} /> },
         { id: 'subathon',    label: 'Subathon',  icon: <Timer size={20} /> },
         { id: 'milestones',  label: 'Target',    icon: <TrendingUp size={20} /> },
         { id: 'leaderboard', label: 'Peringkat', icon: <Trophy size={20} /> },
