@@ -84,11 +84,8 @@ function Footer() {
       <div className="ttx-foot-row">
         <a href="#top" className="ttx-logo">
           <img src="/jellyfish.png" alt="" />
-          TAPTIPTUP
+          TAPTIPTUP BY PT TAPTIPTUP DIGITAL NUSANTARA
         </a>
-        {/* <nav className="ttx-foot-nav" aria-label="Jelajah">
-          {MENU.slice(1).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav> */}
       </div>
 
       <div className="ttx-foot-row ttx-foot-main">

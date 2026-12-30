@@ -2,9 +2,10 @@
 // import axios from 'axios';
 // import { AnimatePresence, motion } from 'framer-motion';
 // import { useCallback, useEffect, useRef, useState } from 'react';
+// import { useObsLive } from '../hooks/useObsLive'; // di bagian import
 // import { useParams } from 'react-router-dom';
-// import { SEASONAL_WRAPPER_STYLE, SeasonalAlertCard, isSeasonalTheme } from '../components/seasonalThemes';
-// import { TAPTIP_WRAPPER_STYLE, TaptipAlertCard } from '../components/taptiptupAlertCard';
+// import { SeasonalAlertCard, SEASONAL_WRAPPER_STYLE, isSeasonalTheme } from '../components/seasonalThemes';
+// import { TaptipAlertCard, TAPTIP_WRAPPER_STYLE } from '../components/taptiptupAlertCard';
 
 // const API_URL = 'https://server-taptiptup.web.id';
 
@@ -40,17 +41,17 @@
 //   const watchMatch = url.match(/youtube\.com\/watch\?v=([\w-]+)/);
 //   if (watchMatch) {
 //     const id = watchMatch[1];
-//     return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&controls=0&loop=1&playlist=${id}${start}`;
+//     return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&controls=0${start}`;
 //   }
 //   const shortMatch = url.match(/youtu\.be\/([\w-]+)/);
 //   if (shortMatch) {
 //     const id = shortMatch[1];
-//     return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&controls=0&loop=1&playlist=${id}${start}`;
+//     return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&controls=0${start}`;
 //   }
 //   const shortsMatch = url.match(/youtube\.com\/shorts\/([\w-]+)/);
 //   if (shortsMatch) {
 //     const id = shortsMatch[1];
-//     return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&controls=0&loop=1&playlist=${id}${start}`;
+//     return `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&controls=0${start}`;
 //   }
 //   return null;
 // };
@@ -70,13 +71,80 @@
 //   return 'image';
 // };
 
+// // ==================== YOUTUBE PLAYER (deteksi video selesai) ====================
+// let youTubeApiPromise;
+// const loadYouTubeApi = () => {
+//   if (window.YT?.Player) return Promise.resolve(window.YT);
+//   if (youTubeApiPromise) return youTubeApiPromise;
+//   youTubeApiPromise = new Promise((resolve) => {
+//     const previous = window.onYouTubeIframeAPIReady;
+//     window.onYouTubeIframeAPIReady = () => { previous?.(); resolve(window.YT); };
+//     const script = document.createElement('script');
+//     script.src = 'https://www.youtube.com/iframe_api';
+//     document.head.appendChild(script);
+//   });
+//   return youTubeApiPromise;
+// };
+
+// const YouTubePlayer = ({ src, start = 0, onEnded, onProgress, onError }) => {
+//   const containerRef = useRef(null);
+//   const callbacksRef = useRef({});
+//   callbacksRef.current = { onEnded, onProgress, onError };
+
+//   useEffect(() => {
+//     let player;
+//     let ticker;
+//     let cancelled = false;
+
+//     // iframe dibuat manual supaya tidak bentrok dengan render React
+//     const iframe = document.createElement('iframe');
+//     const url = new URL(src);
+//     url.searchParams.delete('loop');       
+//     url.searchParams.delete('playlist');
+//     url.searchParams.set('enablejsapi', '1');
+//     url.searchParams.set('origin', window.location.origin);
+//     iframe.src = url.toString();
+//     iframe.allow = 'autoplay; encrypted-media';
+//     iframe.style.cssText = 'display:block;border:none;width:100%;height:100%';
+//     containerRef.current.appendChild(iframe);
+
+//     loadYouTubeApi().then((YT) => {
+//       if (cancelled) return;
+//       player = new YT.Player(iframe, {
+//         events: {
+//           onError: () => callbacksRef.current.onError?.(),
+//           onStateChange: (e) => {
+//             if (e.data === YT.PlayerState.ENDED) callbacksRef.current.onEnded?.();
+//           },
+//         },
+//       });
+//       ticker = setInterval(() => {
+//         const total = player.getDuration?.();
+//         const current = player.getCurrentTime?.();
+//         if (total > start && current >= start) {
+//           callbacksRef.current.onProgress?.(((total - current) / (total - start)) * 100);
+//         }
+//       }, 250);
+//     });
+
+//     return () => {
+//       cancelled = true;
+//       clearInterval(ticker);
+//       player?.destroy?.();
+//       iframe.remove();
+//     };
+//   }, [src, start]);
+
+//   return <div ref={containerRef} style={{ width: '100%', height: '100%' }} />;
+// };
+
 // const calculateMediaShareDuration = (config, amount) => {
 //   if (!config || !amount || amount <= 0) return 15000;
-//   const base = Number(config.mediaShareBaseDuration) || 15;
 //   const perAmount = Number(config.mediaShareExtraPerAmount) || 10000;
-//   const extraDur = Number(config.mediaShareExtraDuration) || 10;
-//   const extras = perAmount > 0 ? Math.floor(amount / perAmount) : 0;
-//   return (base + extras * extraDur) * 1000;
+//   const seconds = Number(config.mediaShareExtraDuration ?? 10);
+//   // minimal dihitung 1 kelipatan supaya donasi kecil tidak langsung tertutup
+//   const units = Math.max(1, Math.floor(amount / perAmount));
+//   return units * seconds * 1000;
 // };
 
 // const renderAmountOrItem = (alert, hl, style = {}) => {
@@ -89,6 +157,7 @@
 
 // const MediaShareOverlay = () => {
 //   const { token } = useParams();
+//   useObsLive(token, API_URL); // di file ini namanya API_URL
 //   const videoRef = useRef(null);
 
 //   const [alert, setAlert]       = useState(null);
@@ -100,6 +169,13 @@
 //   const configRef           = useRef(null);
 //   const progressIntervalRef = useRef(null);
 //   const dismissTimerRef     = useRef(null);
+//   const alertIdRef          = useRef(0);
+//   const videoRemainingRef   = useRef(100); // sisa video dalam persen
+//   const queueRef            = useRef([]);    // donasi yang menunggu giliran
+//   const busyRef             = useRef(false); // true selama ada yang tayang
+//   const nextTimerRef        = useRef(null);
+//   const errorTimerRef       = useRef(null);
+//   const seenIdsRef          = useRef(new Set());
 
 //   const loadActiveConfig = useCallback(async (source = 'initial') => {
 //     try {
@@ -127,39 +203,74 @@
 //     loadActiveConfig('initial');
 //   }, [token, loadActiveConfig]);
 
-//   const handleMediaDonation = useCallback((data) => {
-//     console.log(`[MediaShare] 📥 Media Donation Diterima!`, data.donorName, 'Rp', data.amount);
-//     if (configRef.current?.overlayEnabled === false) return;
+//   // Tampilkan donasi berikutnya di antrean
+//   const playNext = useCallback(() => {
+//     if (configRef.current?.overlayEnabled === false) queueRef.current = [];
+//     const data = queueRef.current.shift();
+//     if (!data) {
+//       busyRef.current = false;
+//       return;
+//     }
+//     busyRef.current = true;
 
-//     const donationWithTime = { ...data, receivedAt: data.receivedAt || new Date().toISOString() };
-//     setAlert(donationWithTime);
+//     const id = ++alertIdRef.current;
+//     videoRemainingRef.current = 100;
+//     setAlert({ ...data, _alertId: id });
 //     setProgress(100);
 //     setMediaError(false);
 
-//     const soundToPlay = data.soundUrl || configRef.current?.soundUrl;
-//     if (soundToPlay && audioRef.current) {
-//       audioRef.current.src = soundToPlay;
-//       audioRef.current.play().catch(() => {});
-//     }
-
-//     const duration = calculateMediaShareDuration(configRef.current, Number(donationWithTime.amount));
-
-//     if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
-//     if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+//     // video diblokir cukup tampil sebentar supaya tidak menahan antrean
+//     const paid = calculateMediaShareDuration(configRef.current, Number(data.amount));
+//     const duration = data.videoBlocked ? Math.min(paid, 10000) : paid;
 
 //     const startTime = Date.now();
 //     progressIntervalRef.current = setInterval(() => {
 //       const elapsed = Date.now() - startTime;
-//       const remaining = Math.max(0, 100 - (elapsed / duration) * 100);
-//       setProgress(remaining);
-//       if (remaining <= 0) clearInterval(progressIntervalRef.current);
+//       const paidRemaining = Math.max(0, 100 - (elapsed / duration) * 100);
+//       // bar mengikuti mana yang habis duluan: durasi donasi atau videonya
+//       setProgress(Math.min(paidRemaining, videoRemainingRef.current));
+//       if (paidRemaining <= 0) clearInterval(progressIntervalRef.current);
 //     }, 40);
 
-//     dismissTimerRef.current = setTimeout(() => {
-//       setAlert(null);
-//       setProgress(100);
-//     }, duration);
-//   }, []);
+//     // batas maksimal sesuai nominal; video yang lebih pendek menutup lebih dulu
+//     dismissTimerRef.current = setTimeout(() => closeAlert(id), duration);
+//   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+//   // Tutup yang sedang tayang lalu lanjut. `id` mencegah video lama menutup donasi baru.
+//   const closeAlert = useCallback((id) => {
+//     if (id !== alertIdRef.current || !busyRef.current) return;
+//     alertIdRef.current += 1; // abaikan event susulan dari video ini
+//     clearInterval(progressIntervalRef.current);
+//     clearTimeout(dismissTimerRef.current);
+//     clearTimeout(errorTimerRef.current);
+//     audioRef.current?.pause();
+//     setAlert(null);
+//     nextTimerRef.current = setTimeout(playNext, 600); // tunggu animasi keluar
+//   }, [playNext]);
+
+//   const handleMediaDonation = useCallback((data) => {
+//     console.log(`[MediaShare] 📥 Media Donation Diterima!`, data.donorName, 'Rp', data.amount);
+//     if (configRef.current?.overlayEnabled === false) return;
+
+//     // abaikan kiriman ganda untuk donasi yang sama
+//     if (data._queueId) {
+//       if (seenIdsRef.current.has(data._queueId)) return;
+//       seenIdsRef.current.add(data._queueId);
+//     }
+
+//     queueRef.current.push(data);
+//     if (!busyRef.current) playNext();
+//   }, [playNext]);
+
+//   // Suara notifikasi diputar setelah elemen <audio> pasti sudah ada
+//   useEffect(() => {
+//     if (!alert || !audioRef.current) return;
+//     const soundToPlay = alert.soundUrl || configRef.current?.soundUrl;
+//     if (soundToPlay) {
+//       audioRef.current.src = soundToPlay;
+//       audioRef.current.play().catch(() => {});
+//     }
+//   }, [alert]);
 
 //   // ==================== ABLY (ganti Socket.io) ====================
 //   useEffect(() => {
@@ -173,17 +284,20 @@
 //       // Channel mediashare terpisah dari channel utama — token diberi suffix -mediashare
 //       // sama seperti room Socket.io lama.
 //       const mediaChannelName = `${token}-mediashare`;
+//       await loadActiveConfig('init');
+//       if (cancelled) return;
 
 //       try {
 //         const res = await fetch(`${API_URL}/api/overlay/pending-queue/${mediaChannelName}?events=new-media-donation`);
 //         const data = await res.json();
 //         if (!cancelled && Array.isArray(data.items) && data.items.length > 0) {
-//           handleMediaDonation(data.items[data.items.length - 1].data); // ambil yang terbaru saja
+//           data.items.forEach((item) => handleMediaDonation(item.data)); // semua masuk antrean
 //         }
 //       } catch (err) {
 //         console.error('[MediaShare] Gagal ambil pending-queue:', err);
 //       }
 
+//       if (cancelled) return;
 //       ably = new Ably.Realtime({ authUrl: `${API_URL}/api/overlay/ably-token?token=${token}` });
 //       channel = ably.channels.get(mediaChannelName);
 //       const mainChannel = ably.channels.get(token);
@@ -204,6 +318,10 @@
 //       clearInterval(polling);
 //       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
 //       if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+//       clearTimeout(nextTimerRef.current);
+//       clearTimeout(errorTimerRef.current);
+//       queueRef.current = [];
+//       busyRef.current = false;
 //     };
 //   }, [token, loadActiveConfig, handleMediaDonation]);
 
@@ -274,24 +392,42 @@
 //         ? getYouTubeEmbedUrl(alert.mediaUrl, alert.startTime || 0)
 //         : t === 'tiktok' ? getTikTokEmbedUrl(alert.mediaUrl) : null;
 
+//       const alertId = alert._alertId;
+//       const handleEnded = () => closeAlert(alertId);
+//       const handleProgress = (percent) => {
+//         if (alertId === alertIdRef.current) videoRemainingRef.current = Math.max(0, percent);
+//       };
+//       // media gagal dimuat: lanjut ke antrean berikutnya setelah 5 detik
+//       const handleError = () => {
+//         setMediaError(true);
+//         clearTimeout(errorTimerRef.current);
+//         errorTimerRef.current = setTimeout(() => closeAlert(alertId), 5000);
+//       };
+//       const handleTimeUpdate = (e) => {
+//         const { currentTime, duration } = e.currentTarget;
+//         if (Number.isFinite(duration) && duration > 0) handleProgress(100 - (currentTime / duration) * 100);
+//       };
+
 //       return (
 //         <div style={{ width: '100%', aspectRatio: t === 'tiktok' ? '9/16' : '16/9', overflow: 'hidden', background: '#000', borderBottom: mediaLine, position: 'relative', zIndex: 2 }}>
 //           {t === 'youtube' && embedUrl && (
-//             <iframe key={embedUrl} src={embedUrl} width="100%" height="100%" frameBorder="0" allow="autoplay; encrypted-media" allowFullScreen style={{ display: 'block', border: 'none' }} />
+//             <YouTubePlayer key={`${alertId}-${embedUrl}`} src={embedUrl} start={Math.floor(alert.startTime || 0)} onEnded={handleEnded} onProgress={handleProgress} onError={handleError} />
 //           )}
 //           {t === 'tiktok' && (() => {
 //             const streamUrl = `${API_URL}/api/midtrans/tiktok-stream?url=${encodeURIComponent(alert.mediaUrl)}`;
 //             return (
-//               <video key={streamUrl} src={streamUrl} autoPlay loop muted={false} playsInline
-//                 style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={() => setMediaError(true)} />
+//               <video key={streamUrl} src={streamUrl} autoPlay muted={false} playsInline
+//                 onEnded={handleEnded} onTimeUpdate={handleTimeUpdate}
+//                 style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
 //             );
 //           })()}
 //           {t === 'video' && (
-//             <video ref={videoRef} src={alert.mediaUrl} autoPlay loop muted
-//               style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={() => setMediaError(true)} />
+//             <video ref={videoRef} src={alert.mediaUrl} autoPlay muted playsInline
+//               onEnded={handleEnded} onTimeUpdate={handleTimeUpdate}
+//               style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
 //           )}
 //           {t === 'image' && (
-//             <img src={alert.mediaUrl} alt="media" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={() => setMediaError(true)} />
+//             <img src={alert.mediaUrl} alt="media" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
 //           )}
 //         </div>
 //       );
@@ -442,7 +578,7 @@
 //       <AnimatePresence>
 //         {alert && (
 //           <motion.div
-//             key={alert.receivedAt || Date.now()}
+//             key={alert._alertId}
 //             initial={anim.initial}
 //             animate={anim.animate}
 //             exit={anim.exit}
@@ -560,8 +696,16 @@ const loadYouTubeApi = () => {
   return youTubeApiPromise;
 };
 
-const YouTubePlayer = ({ src, start = 0, onEnded, onProgress, onError }) => {
+const YouTubePlayer = ({ src, start = 0, paused, onEnded, onProgress, onError }) => {
   const containerRef = useRef(null);
+  const playerRef = useRef(null);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  useEffect(() => {
+    if (paused) playerRef.current?.pauseVideo?.();
+    else playerRef.current?.playVideo?.();
+  }, [paused]);
   const callbacksRef = useRef({});
   callbacksRef.current = { onEnded, onProgress, onError };
 
@@ -586,8 +730,14 @@ const YouTubePlayer = ({ src, start = 0, onEnded, onProgress, onError }) => {
       if (cancelled) return;
       player = new YT.Player(iframe, {
         events: {
+          onReady: () => {
+            playerRef.current = player;
+            if (pausedRef.current) player.pauseVideo();
+          },
           onError: () => callbacksRef.current.onError?.(),
           onStateChange: (e) => {
+            // autoplay bisa mulai belakangan, tahan lagi kalau sedang pause
+            if (e.data === YT.PlayerState.PLAYING && pausedRef.current) player.pauseVideo();
             if (e.data === YT.PlayerState.ENDED) callbacksRef.current.onEnded?.();
           },
         },
@@ -604,6 +754,7 @@ const YouTubePlayer = ({ src, start = 0, onEnded, onProgress, onError }) => {
     return () => {
       cancelled = true;
       clearInterval(ticker);
+      playerRef.current = null;
       player?.destroy?.();
       iframe.remove();
     };
@@ -650,6 +801,27 @@ const MediaShareOverlay = () => {
   const nextTimerRef        = useRef(null);
   const errorTimerRef       = useRef(null);
   const seenIdsRef          = useRef(new Set());
+  const [paused, setPaused] = useState(false);
+  const pausedRef           = useRef(false);
+  const playNextRef         = useRef(null);
+  const boxRef              = useRef(null);
+
+  const applyPause = useCallback((next) => {
+    if (pausedRef.current === next) return;
+    pausedRef.current = next;
+    setPaused(next);
+    if (!next && !busyRef.current) playNextRef.current?.();
+  }, []);
+
+  // Pause / lanjut video dan suara yang sedang tayang
+  useEffect(() => {
+    const media = [audioRef.current, ...(boxRef.current?.querySelectorAll('video') || [])];
+    media.forEach((m) => {
+      if (!m) return;
+      if (paused) m.pause();
+      else if (m.getAttribute('src') && !m.ended) m.play().catch(() => {});
+    });
+  }, [paused]);
 
   const loadActiveConfig = useCallback(async (source = 'initial') => {
     try {
@@ -665,12 +837,13 @@ const MediaShareOverlay = () => {
         const resB = await axios.get(`${API_URL}/api/overlay/config/${token}?slot=${activeSlot}&t=${timestamp}`);
         finalConfig = resB.data;
       }
+      applyPause(!!resA.data?.mediasharePaused);
       setConfig(finalConfig);
       configRef.current = finalConfig;
     } catch (err) {
       console.error('[MediaShare] Failed to load config:', err);
     }
-  }, [token]);
+  }, [token, applyPause]);
 
   useEffect(() => {
     if (!token) return;
@@ -680,6 +853,7 @@ const MediaShareOverlay = () => {
   // Tampilkan donasi berikutnya di antrean
   const playNext = useCallback(() => {
     if (configRef.current?.overlayEnabled === false) queueRef.current = [];
+    if (pausedRef.current) { busyRef.current = false; return; } // tahan antrean
     const data = queueRef.current.shift();
     if (!data) {
       busyRef.current = false;
@@ -697,17 +871,18 @@ const MediaShareOverlay = () => {
     const paid = calculateMediaShareDuration(configRef.current, Number(data.amount));
     const duration = data.videoBlocked ? Math.min(paid, 10000) : paid;
 
-    const startTime = Date.now();
+    let elapsed = 0;
+    let last = Date.now();
     progressIntervalRef.current = setInterval(() => {
-      const elapsed = Date.now() - startTime;
+      const now = Date.now();
+      if (!pausedRef.current) elapsed += now - last; // waktu pause tidak dihitung
+      last = now;
       const paidRemaining = Math.max(0, 100 - (elapsed / duration) * 100);
       // bar mengikuti mana yang habis duluan: durasi donasi atau videonya
       setProgress(Math.min(paidRemaining, videoRemainingRef.current));
-      if (paidRemaining <= 0) clearInterval(progressIntervalRef.current);
+      // batas maksimal sesuai nominal; video yang lebih pendek menutup lebih dulu
+      if (elapsed >= duration) closeAlert(id);
     }, 40);
-
-    // batas maksimal sesuai nominal; video yang lebih pendek menutup lebih dulu
-    dismissTimerRef.current = setTimeout(() => closeAlert(id), duration);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tutup yang sedang tayang lalu lanjut. `id` mencegah video lama menutup donasi baru.
@@ -721,6 +896,7 @@ const MediaShareOverlay = () => {
     setAlert(null);
     nextTimerRef.current = setTimeout(playNext, 600); // tunggu animasi keluar
   }, [playNext]);
+  playNextRef.current = playNext;
 
   const handleMediaDonation = useCallback((data) => {
     console.log(`[MediaShare] 📥 Media Donation Diterima!`, data.donorName, 'Rp', data.amount);
@@ -742,7 +918,7 @@ const MediaShareOverlay = () => {
     const soundToPlay = alert.soundUrl || configRef.current?.soundUrl;
     if (soundToPlay) {
       audioRef.current.src = soundToPlay;
-      audioRef.current.play().catch(() => {});
+      if (!pausedRef.current) audioRef.current.play().catch(() => {});
     }
   }, [alert]);
 
@@ -777,6 +953,9 @@ const MediaShareOverlay = () => {
       const mainChannel = ably.channels.get(token);
 
       channel.subscribe('new-media-donation', (message) => handleMediaDonation(message.data));
+      mainChannel.subscribe('overlay-control', ({ data }) => {
+        if (data.target === 'mediashare') applyPause(data.paused);
+      });
       mainChannel.subscribe('settings-updated', () => loadActiveConfig('realtime'));
       ably.connection.on('connected', () => loadActiveConfig('reconnect'));
     }
@@ -797,7 +976,7 @@ const MediaShareOverlay = () => {
       queueRef.current = [];
       busyRef.current = false;
     };
-  }, [token, loadActiveConfig, handleMediaDonation]);
+  }, [token, loadActiveConfig, handleMediaDonation, applyPause]);
 
   if (!config) return null;
   if (config.overlayEnabled === false) {
@@ -885,18 +1064,20 @@ const MediaShareOverlay = () => {
       return (
         <div style={{ width: '100%', aspectRatio: t === 'tiktok' ? '9/16' : '16/9', overflow: 'hidden', background: '#000', borderBottom: mediaLine, position: 'relative', zIndex: 2 }}>
           {t === 'youtube' && embedUrl && (
-            <YouTubePlayer key={`${alertId}-${embedUrl}`} src={embedUrl} start={Math.floor(alert.startTime || 0)} onEnded={handleEnded} onProgress={handleProgress} onError={handleError} />
+            <YouTubePlayer paused={paused} key={`${alertId}-${embedUrl}`} src={embedUrl} start={Math.floor(alert.startTime || 0)} onEnded={handleEnded} onProgress={handleProgress} onError={handleError} />
           )}
           {t === 'tiktok' && (() => {
             const streamUrl = `${API_URL}/api/midtrans/tiktok-stream?url=${encodeURIComponent(alert.mediaUrl)}`;
             return (
               <video key={streamUrl} src={streamUrl} autoPlay muted={false} playsInline
+                onPlay={(e) => { if (pausedRef.current) e.currentTarget.pause(); }}
                 onEnded={handleEnded} onTimeUpdate={handleTimeUpdate}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
             );
           })()}
           {t === 'video' && (
             <video ref={videoRef} src={alert.mediaUrl} autoPlay muted playsInline
+              onPlay={(e) => { if (pausedRef.current) e.currentTarget.pause(); }}
               onEnded={handleEnded} onTimeUpdate={handleTimeUpdate}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={handleError} />
           )}
@@ -1047,7 +1228,7 @@ const MediaShareOverlay = () => {
   );
 
   return (
-    <div style={{ width: '480px', height: 'max-content', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', overflow: 'hidden' }}>
+    <div ref={boxRef} style={{ width: '480px', height: 'max-content', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', overflow: 'hidden' }}>
       <audio ref={audioRef} />
       <AnimatePresence>
         {alert && (
