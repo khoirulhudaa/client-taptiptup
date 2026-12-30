@@ -56,7 +56,7 @@ export default function DiscordHero({ active }) {
           src="/bird.png"
           alt=""
           draggable={false}
-          className="absolute right-16 pointer-events-none w-28 sm:w-40 md:w-[50] max-h-[200px] scale-[1.5] shrink-0 self-end object-contain object-bottom select-none"
+          className="absolute right-15 top-6 pointer-events-none w-24 sm:w-40  md:flex w-[500px] max-h-[200px] scale-[1.4] shrink-0 self-end object-contain object-bottom select-none"
           initial={reduce ? false : { opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
