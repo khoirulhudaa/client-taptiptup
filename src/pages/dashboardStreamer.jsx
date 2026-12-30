@@ -5194,7 +5194,7 @@ const handleChangePin = async () => {
 
 
                     <div className="mt-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
                         <ColorInput
                           id="color-songBgColor"
                           label="Warna Background"
