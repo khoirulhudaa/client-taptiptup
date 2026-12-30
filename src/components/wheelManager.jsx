@@ -3,7 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import api from '../lib/axiosInstance';
 
-const input = 'w-full min-w-0 bg-slate-100 dark:bg-slate-800 p-3 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none';
+const input = 'w-full h-11 min-w-0 bg-slate-100 dark:bg-slate-800 p-3 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none';
 const btn = 'cursor-pointer px-4 py-3 text-xs font-black text-white disabled:opacity-60';
 const apiError = (e) => alert(e.response?.data?.message || 'Gagal memproses');
 
@@ -64,10 +64,10 @@ const WheelEditor = ({ wheel, token }) => {
   return (
     <div className="bg-white dark:bg-slate-900 p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
       <div className="flex gap-3">
-        <input className={input} value={form.name} maxLength={40} onChange={e => change({ ...form, name: e.target.value })} />
-        <span className="self-center whitespace-nowrap text-[10px] font-black uppercase text-slate-400">
+        <label className="block w-full text-[10px] font-black uppercase text-slate-400">
           {form.type === 'time' ? 'Wheel Waktu' : 'Wheel Biasa'}
-        </span>
+          <input className={input} value={form.name} maxLength={40} onChange={e => change({ ...form, name: e.target.value })} />
+        </label>
       </div>
 
       {form.items.map((item, i) => (
@@ -86,8 +86,13 @@ const WheelEditor = ({ wheel, token }) => {
             PELUANG
             <input type="number" min="1" className={input} value={item.weight} onChange={e => setItem(i, { weight: e.target.value })} />
           </label>
-          <button type="button" disabled={form.items.length <= 2} className="cursor-pointer p-3 text-red-400 disabled:opacity-30"
-            onClick={() => change({ ...form, items: form.items.filter((_, n) => n !== i) })}>
+          <button
+            type="button"
+            aria-label="Hapus pilihan"
+            disabled={form.items.length <= 2}
+            className="cursor-pointer h-11 w-11 flex-shrink-0 flex items-center justify-center bg-red-500 hover:bg-red-600 text-white disabled:opacity-30 disabled:cursor-not-allowed"
+            onClick={() => change({ ...form, items: form.items.filter((_, n) => n !== i) })}
+          >
             <Trash2 size={16} />
           </button>
         </div>

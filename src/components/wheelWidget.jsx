@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = "https://server-taptiptup.web.id";
 const COLORS = ['#6366f1', '#f59e0b', '#10b981', '#ef4444', '#06b6d4', '#ec4899', '#8b5cf6', '#f97316'];
 const RESULT_MS = 5000;
 
