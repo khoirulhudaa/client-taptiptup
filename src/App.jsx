@@ -125,7 +125,7 @@ function App() {
       </div>
     );
   }
-  
+
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster

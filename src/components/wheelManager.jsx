@@ -238,12 +238,14 @@ const WheelEditor = ({ wheel, token }) => {
   );
 };
 
-export const WheelManager = ({ overlayToken }) => {
+export const WheelManager = ({ overlayToken: tokenProp }) => {
   const queryClient = useQueryClient();
-  const { data: wheels = [] } = useQuery({
-    queryKey: ['wheels'],
-    queryFn: async () => (await api.get('/api/wheels')).data,
+  const { data: profile } = useQuery({
+    queryKey: ['wheelProfile'],
+    queryFn: async () => (await api.get('/api/overlay/settings')).data,
+    enabled: !tokenProp,
   });
+  const overlayToken = tokenProp || profile?.User?.overlayToken;
 
   const create = useMutation({
     mutationFn: (type) => api.post('/api/wheels', {
