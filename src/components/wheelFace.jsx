@@ -7,7 +7,6 @@ export const DEFAULT_STYLE = {
   textColor: '#ffffff',
   frame: 'metal',
   frameColor: '#f5b301',
-  lamps: true,
   lampColor: '#fffdf0',
   pointer: 'arrow',
   pointerColor: '#ef4444',
@@ -23,6 +22,9 @@ export const DEFAULT_STYLE = {
   winSoundUrl: '',
   volume: 70,
 };
+
+// data lama hanya punya `lamps: true/false`
+export const getLampStyle = (style) => style?.lampStyle || (style?.lamps === false ? 'none' : 'dots');
 
 export const EASING = {
   smooth: 'cubic-bezier(0.12, 0.75, 0.1, 1)',
@@ -87,6 +89,7 @@ export const WheelFace = ({ items, style, rotation = 0, spinning = false, spinRe
   const s = { ...DEFAULT_STYLE, ...style };
   const id = useId().replace(/:/g, '');
   const shape = SHAPES[s.shape] || SHAPES.circle;
+  const lampStyle = getLampStyle(style);
   const slices = toSlices(items);
   const colors = s.colors?.length ? s.colors : DEFAULT_STYLE.colors;
   const fontSize = items.length > 10 ? 12 : items.length > 6 ? 14 : 16;
@@ -142,7 +145,8 @@ export const WheelFace = ({ items, style, rotation = 0, spinning = false, spinRe
         </g>
       </g>
 
-      {s.lamps && s.frame !== 'none' && Array.from({ length: 24 }, (_, i) => {
+      {/* lampu titik: berkedip bergantian */}
+      {lampStyle === 'dots' && s.frame !== 'none' && Array.from({ length: 24 }, (_, i) => {
         // bentuk bersudut: lampu sedikit ke dalam supaya tetap di bingkai
         const [x, y] = point(i * 15, s.shape === 'circle' ? 191 : 181);
         return (
@@ -150,6 +154,18 @@ export const WheelFace = ({ items, style, rotation = 0, spinning = false, spinRe
             style={{ animation: `wheelLamp ${spinning ? 0.35 : 1.4}s ${i % 2 ? (spinning ? 0.175 : 0.7) : 0}s infinite` }} />
         );
       })}
+
+      {/* lampu sambung: garis cahaya yang berlari mengelilingi bingkai */}
+      {lampStyle === 'chase' && s.frame !== 'none' && (
+        <g fill="none" stroke={s.lampColor} strokeLinecap="round">
+          <path d={shape.path(s.shape === 'circle' ? 191 : 186)} strokeWidth="5" strokeOpacity="0.2" />
+          <path d={shape.path(s.shape === 'circle' ? 191 : 186)} strokeWidth="6" pathLength="100" strokeDasharray="17 16.333"
+            style={{
+              filter: `drop-shadow(0 0 4px ${s.lampColor}) drop-shadow(0 0 9px ${s.lampColor})`,
+              animation: `wheelChase ${spinning ? 0.45 : 1.8}s linear infinite`,
+            }} />
+        </g>
+      )}
 
       <circle cx="200" cy="200" r="38" fill={frameFill} stroke={s.frameColor} strokeWidth="3" />
       <circle cx="200" cy="200" r="29" fill={s.centerColor} />
@@ -162,7 +178,8 @@ export const WheelFace = ({ items, style, rotation = 0, spinning = false, spinRe
       )}
 
       <Pointer type={s.pointer} color={s.pointerColor} />
-      <style>{`@keyframes wheelLamp { 0%,49% { opacity: 1 } 50%,100% { opacity: 0.25 } }`}</style>
+      <style>{`@keyframes wheelLamp { 0%,49% { opacity: 1 } 50%,100% { opacity: 0.25 } }
+        @keyframes wheelChase { to { stroke-dashoffset: -33.333 } }`}</style>
     </svg>
   );
 };
