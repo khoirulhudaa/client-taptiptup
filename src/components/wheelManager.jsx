@@ -349,23 +349,25 @@ const WheelEditor = ({ wheel, token, notify }) => {
           </div>
         ))}
 
-        <div className="grid grid-cols-2 mt-2 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 mt-2 md:grid-cols-3 gap-2.5">
           <button type="button" disabled={form.items.length >= 16} className={`${boxBtn} bg-blue-600 hover:bg-blue-700`}
             onClick={() => change({ ...form, items: [...form.items, { label: '', seconds: form.type === 'time' ? 60 : 0, weight: 1 }] })}>
             <Plus size={16} /> Tambah Pilihan
           </button>
-          <button type="button" className={`${boxBtn} bg-violet-600 hover:bg-violet-700`} onClick={() => setShowStyle(!showStyle)}>
-            <Palette size={16} /> {showStyle ? 'Tutup Pengaturan' : 'Atur Tampilan'}
-          </button>
           <button type="button" className={`${boxBtn} bg-blue-600 hover:bg-blue-700`} disabled={!dirty || !!invalid || save.isPending} onClick={() => save.mutate(form)}>
             {save.isPending ? 'Menyimpan...' : dirty ? 'Simpan' : 'Tersimpan'}
-          </button>
-          <button type="button" className={`${boxBtn} bg-green-600 hover:bg-green-700`} disabled={dirty || spinning || save.isPending} onClick={spin}>
-            {spinning ? 'Berputar...' : invalid ? 'Lengkapi dulu' : dirty ? 'Menunggu simpan' : 'Spin Sekarang'}
           </button>
           <button type="button" className={`${boxBtn} col-span-2 md:col-span-1 bg-red-500 hover:bg-red-600`}
             onClick={() => window.confirm('Hapus wheel ini?') && remove.mutate()}>
             <Trash2 size={16} /> Hapus
+          </button>
+        </div>
+         <div className="grid grid-cols-2 mt-2 md:grid-cols-2 gap-2.5">
+          <button type="button" className={`${boxBtn} bg-violet-600 hover:bg-violet-700`} onClick={() => setShowStyle(!showStyle)}>
+            <Palette size={16} /> {showStyle ? 'Tutup Pengaturan' : 'Atur Tampilan'}
+          </button>
+          <button type="button" className={`${boxBtn} bg-green-600 hover:bg-green-700`} disabled={dirty || spinning || save.isPending} onClick={spin}>
+            {spinning ? 'Berputar...' : invalid ? 'Lengkapi dulu' : dirty ? 'Menunggu simpan' : 'Spin Sekarang'}
           </button>
         </div>
 
