@@ -4,6 +4,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import api from '../lib/axiosInstance';
 import SaveToast from '../components/saveToast';
+import DiscordHero from '../components/discordHero';
 
 const ENDPOINT = '/api/integrations/discord';
 const QUERY_KEY = ['discordIntegration'];
@@ -74,13 +75,7 @@ const IntegrationPage = () => {
 
   return (
     <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
-      <div className="flex items-center gap-3">
-        <div className="bg-indigo-600 p-3 text-black shadow-lg"><Plug size={20} /></div>
-        <div>
-          <h3 className="text-sm md:text-xl font-black text-slate-800 dark:text-slate-100">Integrasi Discord</h3>
-          <p className="text-xs font-medium text-slate-400">Setiap dukungan yang sudah dibayar dikirim ke channel Discord kamu.</p>
-        </div>
-      </div>
+      <DiscordHero active={data.connected && data.enabled} />
 
       <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
         <p className="text-xs font-black text-slate-700 dark:text-slate-200 mb-2">Cara mendapatkan URL webhook</p>
