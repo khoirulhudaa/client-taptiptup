@@ -307,20 +307,6 @@ const WheelEditor = ({ wheel, token, notify }) => {
           <input className={input} value={form.name} maxLength={40} onChange={e => change({ ...form, name: e.target.value })} />
         </label>
 
-        {form.type === 'time' && (
-          <label className="w-28 text-[10px] font-black text-slate-400">
-            <div className='mb-1'>JENIS</div>
-            <select className={input} value={isMinus(item) ? 'minus' : 'plus'}
-              onChange={e => {
-                const minus = e.target.value === 'minus';
-                setItem(i, { minus, seconds: (minus ? -1 : 1) * Math.abs(item.seconds) });
-              }}>
-              <option value="plus">+ Tambah</option>
-              <option value="minus">− Kurang</option>
-            </select>
-          </label>
-        )}
-
         {form.items.map((item, i) => (
           <div key={i} className="flex flex-wrap mb-3 items-end gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
             <label className="flex-1 min-w-32 text-[10px] font-black text-slate-400">
@@ -329,6 +315,21 @@ const WheelEditor = ({ wheel, token, notify }) => {
               </div>
               <input className={input} value={item.label} maxLength={30} onChange={e => setItem(i, { label: e.target.value })} />
             </label>
+
+            {form.type === 'time' && (
+              <label className="w-28 text-[10px] font-black text-slate-400">
+                <div className='mb-1'>JENIS</div>
+                <select className={input} value={isMinus(item) ? 'minus' : 'plus'}
+                  onChange={e => {
+                    const minus = e.target.value === 'minus';
+                    setItem(i, { minus, seconds: (minus ? -1 : 1) * Math.abs(item.seconds) });
+                  }}>
+                  <option value="plus">Tambah</option>
+                  <option value="minus">Kurang</option>
+                </select>
+              </label>
+            )}
+
             {form.type === 'time' && [['h', 'JAM'], ['m', 'MNT'], ['s', 'DTK']].map(([key, label]) => (
               <label key={key} className="w-16 text-[10px] font-black text-slate-400">
                 <div className='mb-1'>
