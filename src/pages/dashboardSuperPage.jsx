@@ -1,13 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import {
-    Activity, AlertTriangle, ArrowUpRight,
-    ChartBar,
-    Clock, Coins, DollarSign,
-    HandFist,
-    Loader,
-    RefreshCw, Server, Shield, TrendingUp,
-    Trophy, Users, Wallet
+  Activity,
+  ChartBar,
+  Clock, Coins, DollarSign,
+  RefreshCw, Server,
+  TrendingUp,
+  Trophy, Users, Wallet
 } from 'lucide-react';
 import api from '../lib/axiosInstance';
 

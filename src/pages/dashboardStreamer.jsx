@@ -91,6 +91,7 @@ import { SuggestionsAdmin } from './suggestionAdmin';
 import { ContactPage } from './support';
 import { VideoTutorialSection } from './videoTutorial';
 import VoiceSettingsPage from './voiceSetting';
+import ReportPage from './reportPage';
 import { WhatsAppPage } from './whatsappPage';
 import { WithdrawPage } from './withdrawPage';
 
@@ -5097,6 +5098,8 @@ const handleChangePin = async () => {
                   <IpBlacklistPage />
                 </motion.div>
               )}
+
+              {activeTab === 'report' && (isSuperAdmin || isStreamerSuper) && <ReportPage />}
 
               {/* ══════════════════════ ALERT SETTINGS ══════════════════════ */}
               {activeTab === 'alertSettings' && (

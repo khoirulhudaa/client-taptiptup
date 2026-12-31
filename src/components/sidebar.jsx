@@ -200,6 +200,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         { id: 'terminal',        label: 'Riwayat',    icon: <Terminal size={20} /> },
         { id: 'maintenance',     label: 'Perbaikan',  icon: <ShieldAlert size={20} /> },
         { id: 'announcements',   label: 'Informasi',  icon: <Megaphone size={20} /> },
+        { id: 'report',          label: 'Laporan',    icon: <ReceiptText size={20} /> },
       ]
     }] : [])
   ];
@@ -398,6 +399,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                     { id: 'terminal',        label: 'Riwayat',    icon: <Terminal size={20} /> },
                     { id: 'maintenance',     label: 'Perbaikan',  icon: <ShieldAlert size={20} /> },
                     { id: 'announcements',   label: 'Informasi',  icon: <Megaphone size={20} /> },
+                    { id: 'report',          label: 'Laporan',    icon: <ReceiptText size={20} /> },
                   ].map((item) => (
                     <motion.button
                       key={item.id}
