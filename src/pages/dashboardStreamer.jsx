@@ -1040,7 +1040,7 @@ const QrCodeCard = ({ username }) => {
   const [copied, setCopied] = useState(false);
   const copy = () => { navigator.clipboard.writeText(donateUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan QR ini di stream / sosmed. Scan langsung ke halaman dukungan kamu.</p>
       <div className="flex flex-col items-start gap-3">
         <div className="p-4 bg-white rounded-none border-4 border-slate-900 shadow-xl inline-block">
@@ -5476,33 +5476,33 @@ const handleChangePin = async () => {
               {/* ══════════════════════ PROFILE ══════════════════════ */}
               {activeTab === 'profile' && (
                 <motion.div key="profile" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="space-y-3 pb-0">
-                  <div className="relative bg-slate-900/70 backdrop-blur-sm rounded-none  pt-8 pb-7 md:pl-7 pr-8 shadow-sm border border-slate-100 dark:border-slate-800 px-8 py-0 text-white relative overflow-hidden">
-                    <div className="relative z-2 flex flex-col md:flex-row items-center gap-3">
-                      <div className="rounded-none w-26 h-26 mt-[-1.6px] mx-auto rounded-none overflow-hidden bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white text-5xl font-black shadow-lg border-4 border-white dark:border-slate-900">
+                  <div className="relative bg-slate-900/70 backdrop-blur-sm rounded-none pt-6 pl-5 md:pt-6 md:pl-6 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 px-8 py-0 text-white relative overflow-hidden">
+                    <div className="relative z-2 flex flex-col md:flex-row md:items-center items-start gap-3">
+                      <div className="rounded-none w-26 h-26 mt-[-1.6px] mx-0 rounded-none overflow-hidden bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white text-5xl font-black shadow-lg border !border-white">
                         {profileForm.profilePicture || user?.profilePicture ? (
                           <img src={profileForm.profilePicture || user?.profilePicture} alt={user.username} className="w-full h-full object-cover"
                             onError={(e) => { e.target.style.display = 'none'; const parent = e.target.parentElement; if (parent) parent.innerHTML = (user.username?.charAt(0) || '?').toUpperCase(); }} />
                         ) : (user.username?.charAt(0) || '?').toUpperCase()}
                       </div>
-                      <div className="flex-1 text-center md:text-left md:block flex flex-col jsutify-center items-center space-y-3">
-                        <div className="flex flex-wrap items-center justify-center md:justify-between gap-3">
+                      <div className="flex-1 text-left md:text-left md:block flex flex-col jsutify-center items-start space-y-3">
+                        <div className="relative mt-[3px] flex flex-wrap items-center justify-center md:justify-between gap-3">
                           <div className='flex items-center gap-3'>
                             <h2 className="text-3xl font-black text-white tracking-tighter">@{user.username}</h2> <Verified className='relative top-[3.9px] text-blue-400' />
                           </div>
                         </div>
                         <div className="w-max px-4 md:flex hidden py-3 relative bg-green-100 relative top-1 text-green-600 rounded-none text-[11px] font-black uppercase tracking-widest border border-green-200">Verified Creator</div>
-                        <p className="text-slate-200 font-medium text-sm">{user.email}</p>
+                        {/* <p className="text-slate-200 font-medium text-sm">{user.email}</p> */}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex w-full flex-wrap gap-2 justify-center md:justify-start bg-gradient-to-r from-slate-50/50 to-blue-50/30 dark:from-slate-900/50 dark:to-blue-900/20 p-3 py-3 border border-slate-100/20 dark:border-slate-700/50 backdrop-blur-sm rounded-none shadow-sm">
+                  <div className="flex w-full flex-wrap gap-2 justify-start bg-gradient-to-r from-slate-50/50 to-blue-50/30 dark:from-slate-900/50 dark:to-blue-900/20 p-4 md:p-6 py-3 border border-slate-100/20 dark:border-slate-700/50 backdrop-blur-sm rounded-none shadow-sm">
                     {['10k','50k','100k','500k','1jt'].map(name => (
                       <Badge key={name} type="streamer" name={name} active={profileData?.user?.donationMilestones?.[name] || false} />
                     ))}
                   </div>
 
-                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
                     <SectionHeader icon={<User size={18} />} title="Profil Publik" color="bg-blue-500" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-10">
                       <div className="md:col-span-2">
@@ -5600,7 +5600,7 @@ const handleChangePin = async () => {
                     </div>
                   </div>
                   <QrCodeCard username={user.username} />
-                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
+                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
                     <SectionHeader icon={<ShieldCheck size={18} />} title="Ubah PIN Keamanan" color="bg-amber-500" />
                     {/* <span className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
                       PIN digunakan untuk konfirmasi transfer saldo. Pastikan tidak membagikannya ke siapapun.
@@ -5707,7 +5707,7 @@ const handleChangePin = async () => {
                       </button>
                   </div>
                      {/* HAPUS AKUN */}
-                    <div id="tour-hapus-akun" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 pb-4.5 md:pb-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-500/20 space-y-3">
+                    <div id="tour-hapus-akun" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 pb-4.5 md:pb-6 md:p-6 shadow-sm border border-slate-100 dark:border-slate-500/20 space-y-3">
                       <SectionHeader icon={<Trash2 size={18} />} title="Hapus Akun" color="bg-red-500" />
                     
                       <div className="space-y-3">
