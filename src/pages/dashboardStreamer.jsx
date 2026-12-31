@@ -4373,9 +4373,6 @@ const handleChangePin = async () => {
             </div>
           </a>
           <div className="flex items-center gap-3">
-            <button onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="h-[40px] cursor-pointer active:scale-[0.99] flex items-center gap-3 px-3 rounded-none  border bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700">
-              {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-            </button>
             <button onClick={() => setActiveTab('contact')} aria-label="Bantuan & Kontak" className={`h-[40px] cursor-pointer active:scale-[0.99] flex items-center gap-3 px-3 rounded-none border shadow-none font-medium text-md transition-all ${activeTab === 'contact' ? 'bg-slate-800 dark:bg-slate-700 text-white border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700'}`}>
               <HeadphonesIcon size={14} />
             </button>
@@ -4383,6 +4380,23 @@ const handleChangePin = async () => {
               <Users size={16} className="relative z-10 text-white" />
             </button>
             <InboxBell setActiveTab={setActiveTab} />
+            <button
+              onClick={() => setActiveTab('profile')}
+              aria-label="Profil saya"
+              className={`h-[40px] w-[40px] cursor-pointer active:scale-[0.99] flex items-center justify-center rounded-none border overflow-hidden ${
+                activeTab === 'profile'
+                  ? 'bg-slate-800 dark:bg-slate-700 border-transparent'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              {user?.profilePicture ? (
+                <img src={user.profilePicture} alt={user.username} className="w-full h-full object-cover" />
+              ) : (
+                <span className="w-full h-full flex items-center justify-center bg-blue-600 text-white text-sm font-black">
+                  {user?.username?.charAt(0).toUpperCase() || '?'}
+                </span>
+              )}
+            </button>
             <button onClick={() => setIsSidebarOpen(true)} aria-label="Buka navigasi" className="h-[40px] cursor-pointer active:scale-[0.99] p-2 bg-white dark:bg-slate-800 rounded-none  text-slate-600 dark:text-slate-400">
               <Menu size={24} />
             </button>
