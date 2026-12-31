@@ -100,7 +100,7 @@ export const ContactPage = () => {
       <div className="space-y-8 mt-6">
 
         {/* ── Platform Section ── */}
-        <motion.div {...fadeUp(0.1)} className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <motion.div {...fadeUp(0.1)} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 overflow-hidden">
 
           <div className="p-4 md:p-6 border-b border-slate-50 dark:border-slate-800">
             <div className="flex items-start gap-3">
@@ -159,7 +159,7 @@ export const ContactPage = () => {
         </motion.div>
 
         {/* ── FAQ Quick ── */}
-        <motion.div {...fadeUp(0.15)} className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 p-4 md:p-6">
+        <motion.div {...fadeUp(0.15)} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 p-4 md:p-6">
           <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-5">Pertanyaan Umum</p>
           <div className="space-y-3">
             {[

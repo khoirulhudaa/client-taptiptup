@@ -60,7 +60,7 @@ const QrConfigSkeleton = () => (
       <div className="xl:col-span-8 space-y-4">
 
         {/* Ukuran & Padding */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
           <div className="flex items-center gap-4">
             <SkeletonBox className="w-11 h-11 rounded-none flex-shrink-0" />
             <SkeletonBox className="w-40 h-6" />
@@ -76,7 +76,7 @@ const QrConfigSkeleton = () => (
         </div>
 
         {/* Warna */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
           <SkeletonBox className="w-16 h-3" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[...Array(3)].map((_, i) => (
@@ -89,7 +89,7 @@ const QrConfigSkeleton = () => (
         </div>
 
         {/* Preset */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-4">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-4">
           <SkeletonBox className="w-24 h-3" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[...Array(4)].map((_, i) => (
@@ -99,7 +99,7 @@ const QrConfigSkeleton = () => (
         </div>
 
         {/* Opsi Tampilan */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
           <SkeletonBox className="w-28 h-3 mb-4" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[...Array(3)].map((_, i) => (
@@ -117,11 +117,11 @@ const QrConfigSkeleton = () => (
 
       {/* Preview skeleton */}
       <div className="xl:col-span-4 space-y-4">
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-4">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-4">
           <SkeletonBox className="w-20 h-3" />
           <SkeletonBox className="w-full min-h-[360px]" />
         </div>
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
           <SkeletonBox className="w-28 h-3" />
           <SkeletonBox className="w-full h-12" />
           <SkeletonBox className="w-40 h-3" />
@@ -445,7 +445,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
         <div className="xl:col-span-8 space-y-5">
 
           {/* Ukuran & Padding */}
-          <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+          <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
             {/* Header */}
             <div className="flex items-center gap-4">
                 <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg flex-shrink-0">
@@ -466,7 +466,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
           </div>
 
           {/* Warna */}
-          <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+          <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Warna</p>
             <div className='w-full grid gap-3 grid-cols-1 md:grid-cols-2'>
                 <ColorRow label="Warna QR (gelap)" value={cfg.darkColor} onChange={v => upd('darkColor', v)} />
@@ -479,7 +479,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
           </div>
 
              {/* Preset Cepat */}
-          <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800">
+          <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800">
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Preset Cepat</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
               {[
@@ -520,7 +520,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
           </div>
 
           {/* Opsi Tampilan */}
-            <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
+            <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-4">Opsi Tampilan</p>
             <div className='w-full grid md:grid-cols-2 grid-cols-1 gap-3'>
                 <Toggle label="Bayangan (Box Shadow)" desc="Efek shadow di sekitar card" value={cfg.boxShadow} onChange={v => upd('boxShadow', v)} />
@@ -615,7 +615,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
         {/* ── Preview ── */}
         <div className="xl:col-span-4 z-[2] self-start relative top-0">
             {/* Live Preview */}
-            <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800">
+            <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800">
               <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-5">Preview Live</p>
               <div
                 className="flex items-center justify-center rounded-none min-h-[360px]"
@@ -626,7 +626,7 @@ const QrConfigPage = ({ overlayToken, username }) => {
             </div>
 
             {/* URL Widget OBS */}
-            <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none mt-4 p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
+            <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none mt-4 p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-3">
               <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">URL Widget OBS</p>
               <div className="flex justify-between items-center gap-3 bg-slate-100 dark:bg-slate-800 rounded-none p-3">
                 <p className="flex-1 max-w-[74%] font-mono text-xs text-blue-500 dark:text-blue-400 truncate">{widgetUrl}</p>

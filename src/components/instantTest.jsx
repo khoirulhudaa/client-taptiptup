@@ -32,7 +32,7 @@ const SHADOW = `text-slate-900 dark:text-white -translate-y-[3px] translate-x-[-
 const BIG_BTN = `${SHADOW} w-full py-4 bg-slate-900/70 dark:bg-slate-700 hover:brightness-90 text-white
   font-black text-sm flex items-center justify-center gap-3 disabled:opacity-60`;
 
-const CARD = `md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs
+const CARD = `md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs
   border border-slate-100 dark:border-slate-800 space-y-4`;
 
 const Header = ({ icon, title, color = 'bg-blue-600' }) => (

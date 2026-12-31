@@ -126,7 +126,7 @@ export const SuggestionsManager = () => {
       </AnimatePresence>
 
       {/* Header */}
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm md:flex flex-col hidden rounded-none p-4 md:p-6 md:rounded-none md:border border-slate-100 dark:border-slate-800 text-white relative overflow-hidden">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 md:flex flex-col hidden rounded-none p-4 md:p-6 md:rounded-none md:border border-slate-100 dark:border-slate-800 text-white relative overflow-hidden">
         <div className="relative">
           <div className="flex items-center gap-3 mb-2">
             <MessageCircle size={20} />
@@ -138,7 +138,7 @@ export const SuggestionsManager = () => {
       </div>
 
       {/* Form Kirim Saran */}
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rouded-none rounded-none md:rounded-none md:border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rouded-none rounded-none md:rounded-none md:border border-slate-100 dark:border-slate-800 overflow-hidden">
         <button
           onClick={() => setShowForm(!showForm)}
           className="w-full flex items-center justify-between px-4 md:px-6 py-5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
@@ -245,7 +245,7 @@ export const SuggestionsManager = () => {
       </div>
 
       {/* Riwayat Saran */}
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 overflow-hidden">
         <div className="px-4 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>
             <p className="font-black text-slate-700 dark:text-slate-200">Riwayat Saran</p>

@@ -931,6 +931,13 @@ export default function LandingModern() {
   return (
     <div ref={rootRef} className="ttx" onTouchStart={() => {}}>
       <style>{CSS}</style>
+
+
+      <picture className="ttx-bg" aria-hidden="true">
+        <source media="(max-width: 768px)" srcSet="/uburmobile.png" />
+        <img src="/uburlaptop.png" alt="" />
+      </picture>
+
       <Nav />
       <Hero />
 
@@ -1264,4 +1271,9 @@ html{scroll-behavior:smooth}
   .ttx .ttx-foot-actions{margin-top:8px}
   .ttx .ttx-foot-actions a{padding:11px 18px;font-size:13px;border-radius:9px}
 }
+.ttx{isolation:isolate}
+.ttx-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+.ttx-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.6}
+.ttx-bg::after{content:"";position:absolute;inset:0;background:#0008}
+.ttx .ttx-shade{background:linear-gradient(#0006,#0003 55%,#0000)}
 `;

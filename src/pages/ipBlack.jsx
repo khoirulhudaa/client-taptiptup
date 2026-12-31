@@ -411,7 +411,7 @@ const IpBlacklistPage = () => {
   return (
     <div className="space-y-5 pb-0 w-full">
       {/* ── Header Card ── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+      <div className="bg-white/30 dark:bg-slate-900/60 rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 bg-red-600 rounded-none flex items-center justify-center text-white shadow-lg">
             <Shield size={20} className='relative top-[-1.5px]' />
@@ -458,7 +458,7 @@ const IpBlacklistPage = () => {
       </div>
 
       {/* ── Tab Content ── */}
-      <div className="md:bg-white/30 dark:md:bg-slate-900/60 backdrop-blur-sm md:rounded-none px-4 md:p-6 md:shadow-xs md:border border-slate-100 dark:border-slate-800">
+      <div className="md:bg-white/30 dark:md:bg-slate-900/60 md:rounded-none px-4 md:p-6 md:shadow-xs md:border border-slate-100 dark:border-slate-800">
         <AnimatePresence mode="wait">
           {activeTab === 'list' ? (
             <motion.div

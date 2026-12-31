@@ -106,7 +106,7 @@ const StoreManager = ({ overlayToken }) => {
 
   return (
     <div className="space-y-6 pb-0">
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-4">
             <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg"><StoreIcon size={20} /></div>
             <div>
@@ -129,7 +129,7 @@ const StoreManager = ({ overlayToken }) => {
 
             return (
               
-            <div key={i} className="md:border-2 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+            <div key={i} className="md:border-2 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
       
               {/* Upload Gambar */}
               <div className="mb-4">

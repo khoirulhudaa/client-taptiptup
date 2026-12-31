@@ -118,12 +118,14 @@ const fetchBannedWords = async () => (await api.get('/api/banned-words')).data;
 const saveBannedWords  = async (d) => (await api.put('/api/banned-words', d)).data;
 const fetchMilestones  = async () => (await api.get('/api/milestones')).data;
 const saveMilestones   = async (d) => (await api.put('/api/milestones', { milestones: d })).data;
-const fetchDiscover    = async ({ page = 1, search = '' } = {}) => {
-  const params = new URLSearchParams({ page, limit: 12, search });
+const fetchDiscover = async ({ page = 1, limit = 10, search = '' } = {}) => {
+  const params = new URLSearchParams({ page, limit, search });
   return (await api.get(`/api/follows/discover?${params}`)).data;
 };
-const fetchMyFollowers  = async (userId) => (await api.get(`/api/follows/${userId}/followers`)).data;
-const fetchMyFollowing  = async (userId) => (await api.get(`/api/follows/${userId}/following`)).data;
+const fetchMyFollowers = async (userId, page, limit) =>
+  (await api.get(`/api/follows/${userId}/followers?${new URLSearchParams({ page, limit })}`)).data;
+const fetchMyFollowing = async (userId, page, limit) =>
+  (await api.get(`/api/follows/${userId}/following?${new URLSearchParams({ page, limit })}`)).data;
 const toggleFollowApi   = async (userId) => (await api.post(`/api/follows/${userId}/toggle`, {})).data;
 const fetchPublicProfile = async (username) => (await api.get(`/api/overlay/public/${username}`)).data;
 const APP_URL = window.location.origin;
@@ -306,7 +308,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
   };
 
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
         <SectionHeader icon={<Settings size={20} />} title={`Quick Nominal`} color="bg-red-600" />
         <div className="gap-3 grid mt-5 grid-cols-2">
         {amounts.map((amt, i) => (
@@ -373,7 +375,7 @@ const QuickAmountsEditor = ({ amounts = [], onChange, saveSettingsMutation, sett
 
 const InstantTestAlertSkeleton = () => {
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none animate-pulse" />
@@ -413,7 +415,7 @@ const InstantTestAlertSkeleton = () => {
 
 const InstantTestMediaShareSkeleton = () => {
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xl border border-slate-100 dark:border-slate-800 space-y-3">
       {/* Header */}
       <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
         <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none animate-pulse" />
@@ -496,7 +498,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
           className="fixed inset-0 bg-black/70 backdrop-blur-md z-[300] flex items-center justify-center p-4"
           onClick={onClose}>
           <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }}
-            className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-8 text-center max-w-sm w-full"
+            className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-8 text-center max-w-sm w-full"
             onClick={e => e.stopPropagation()}>
             <p className="text-red-500 text-4xl mb-4">⚠️</p>
             <p className="font-black text-xl">Gagal memuat profil</p>
@@ -525,12 +527,12 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[999999999999999] flex items-center justify-center p-4 overflow-y-auto"
+        className="fixed inset-0 bg-black/80 z-[999999999999999] flex items-center justify-center p-4 overflow-y-auto"
         onClick={onClose}
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0 }}
-          className="z-[999999] mt-auto md:mt-0 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none  min-h-[60vh] max-h-[90vh] pb-4 md:h-max overflow-y-auto max-w-5xl w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 relative"
+          className="z-[999999] mt-auto md:mt-0 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none  min-h-[60vh] max-h-[90vh] pb-4 md:h-max overflow-y-auto max-w-5xl w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 relative"
           onClick={e => e.stopPropagation()}
         >
           <div className="h-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 relative">
@@ -542,7 +544,7 @@ const StreamerProfileModal = ({ username, currentUserId, onClose }) => {
           <div className="flex flex-col md:flex-row">
             <div className="md:w-[40%] p-6 md:p-8 md:border-r border-slate-50 dark:border-slate-800/50 flex flex-col justify-between">
               <div className="relative mt-0 md:mt-0 mb-4">
-                <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none  ml-[-5px] mb-4 shadow-xl inline-block">
+                <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none  ml-[-5px] mb-4 shadow-xl inline-block">
                   <div className="w-24 h-24 md:w-28 md:h-28 rounded-none  bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-4xl font-black text-blue-600 border-4 border-white dark:border-slate-900 overflow-hidden">
                     {streamer?.profilePicture ? (
                       <img src={streamer.profilePicture} alt={username} className="w-full h-full object-cover" />
@@ -702,7 +704,7 @@ const BannedWordsEditor = ({ saveSettingsMutation, settings, activeSlot }) => {
   ];
 
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
       <SectionHeader icon={<ShieldCheck size={20} />} title="Filter Kata Terlarang" color="bg-red-500" />
       <div className="space-y-3">
         {/* <label className="block text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Aksi saat kata terlarang terdeteksi</label> */}
@@ -833,7 +835,7 @@ const MilestonesEditor = () => {
   const upd    = (i, key, val) => setLocal(list.map((m, idx) => idx === i ? { ...m, [key]: val } : m));
 
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
       <SectionHeader icon={<TrendingUp size={20} />} title="Milestones" color="bg-green-500" />
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan progress target dukungan di halaman publik kamu.</p>
       {isLoading ? <div className="text-slate-400 text-sm font-bold animate-pulse">Memuat...</div> : (
@@ -1040,7 +1042,7 @@ const QrCodeCard = ({ username }) => {
   const [copied, setCopied] = useState(false);
   const copy = () => { navigator.clipboard.writeText(donateUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
       <p className="text-xs text-slate-400 dark:text-slate-400 font-medium">Tampilkan QR ini di stream / sosmed. Scan langsung ke halaman dukungan kamu.</p>
       <div className="flex flex-col items-start gap-3">
         <div className="p-4 bg-white rounded-none border-4 border-slate-900 shadow-xl inline-block">
@@ -1069,7 +1071,7 @@ const LeaderboardCard = ({ stats }) => {
   if (!topDonors.length) return null;
   const medals = ['🥇', '🥈', '🥉'];
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none  pb-1.5 shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none  pb-1.5 shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
       <div className="px-4 md:px-6 py-5 dark:border-slate-800 flex items-center gap-3">
         <div className="w-9 h-9 bg-amber-500 rounded-none flex items-center justify-center text-lg">🏆</div>
         <div><p className="font-black text-slate-800 dark:text-slate-100">Leaderboard Donor</p><p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium">Semua waktu</p></div>
@@ -1123,7 +1125,7 @@ const AdminWithdrawalPage = () => {
       <AnimatePresence>
           {showApproveModal && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed z-[99999] inset-0 bg-black/70 h-screen backdrop-blur-md z-[200] flex items-center justify-center p-4" onClick={() => setShowApproveModal(false)}>
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none max-w-md w-full p-8 text-center border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none max-w-md w-full p-8 text-center border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
                 <div className="w-20 h-20 mx-auto mb-6 bg-green-100 dark:bg-green-950/40 rounded-none flex items-center justify-center text-5xl">✅</div>
                 <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Konfirmasi Approve</h3>
                 <p className="text-slate-600 dark:text-slate-400 mb-8">Apakah Anda yakin sudah mentransfer dana ke streamer ini?</p>
@@ -1140,7 +1142,7 @@ const AdminWithdrawalPage = () => {
         <AnimatePresence>
           {showRejectModal && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/70 backdrop-blur-md z-[200] flex items-center justify-center p-4" onClick={() => setShowRejectModal(false)}>
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none max-w-md w-full p-8 border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none max-w-md w-full p-8 border border-slate-100 dark:border-slate-800" onClick={e => e.stopPropagation()}>
                 <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2 text-center">Tolak Penarikan</h3>
                 <p className="text-slate-600 dark:text-slate-400 text-center mb-6">Berikan alasan penolakan (opsional)</p>
                 <textarea value={rejectNote} onChange={e => setRejectNote(e.target.value)} placeholder="Contoh: Rekening tidak valid..." className="w-full h-32 p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-none  focus:border-red-400 outline-none resize-y font-medium" />
@@ -1176,7 +1178,7 @@ const AdminWithdrawalPage = () => {
           </button>
         ))}
       </div>
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm w-[91vw] mx-auto md:w-full rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none w-[91vw] mx-auto md:w-full rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
         <div className="hidden md:flex items-center justify-between px-4 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
           <div>
             <p className="text-xs font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">{statusFilter ? `Request ${statusFilter}` : 'Semua Request'}</p>
@@ -1233,7 +1235,7 @@ const AdminWithdrawalPage = () => {
 
 const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-8 animate-pulse">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-8 animate-pulse">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="bg-slate-200 dark:bg-slate-700 w-11 h-11 rounded-none" />
@@ -1317,7 +1319,7 @@ const DurationSettingsSkeleton = ({ alertOnly = false, mediaOnly = false }) => {
 
 const DurationSettings = ({ settings, onChange, saveSettingsMutation, alertOnly = false, mediaOnly = false, activeSlot }) => {
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-3 md:space-y-5">
       <SectionHeader
         icon={<Timer size={18} />}
         title={mediaOnly ? 'Durasi Medshare' : alertOnly ? 'Durasi Alert' : 'Pengaturan Durasi'}
@@ -2235,7 +2237,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
     <AnimatePresence>
       {isFullscreen && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed w-[100%] right-0 inset-0 z-[999999999] bg-black flex flex-col">
-          <div className="flex items-center justify-between py-3 md:py-4 bg-black/80 backdrop-blur-sm border-b border-white/10 flex-shrink-0">
+          <div className="flex items-center justify-between py-3 md:py-4 bg-black/80 border-b border-white/10 flex-shrink-0">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 bg-red-500 rounded-none  animate-pulse" />
               <span className="text-white font-black text-sm tracking-wide">LIVE PREVIEW</span>
@@ -2327,7 +2329,7 @@ export const YouTubeLivePreview = ({ settings, username, testFullScreen, onPrevi
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
                 cursor-pointer flex-1 py-3 text-xs font-black rounded-none transition-all 
-              ${previewMode === tab.id ? 'bg-white/30 dark:bg-blue-600 backdrop-blur-sm text-slate-800 dark:text-slate-100 shadow-sm' : 'bg-slate-900 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
+              ${previewMode === tab.id ? 'bg-white/30 dark:bg-blue-600 text-slate-800 dark:text-slate-100 shadow-sm' : 'bg-slate-900 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
               {tab.label}
             </button>
           ))}
@@ -2526,7 +2528,7 @@ const HistoryPage = () => {
 
   return (
     <div className="space-y-5 pb-0">
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-0 shadow-xs md:border-none border border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-0 shadow-xs md:border-none border border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: 'Total Semua Waktu', value: statsLoading ? '...' : maskAmount(stats?.allTime?.total || 0), sub: `${stats?.allTime?.count || 0} dukungan`, color: 'bg-blue-600', icon: '❤️' },
           { label: 'Bulan Ini', value: statsLoading ? '...' : maskAmount(stats?.thisMonth?.total || 0), sub: `${stats?.thisMonth?.count || 0} dukungan`, color: 'bg-violet-500', icon: '📅' },
@@ -2544,7 +2546,7 @@ const HistoryPage = () => {
 
       {stats && <LeaderboardCard stats={stats} />}
 
-      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none  shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none  shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800 gap-3">
           <div>
             <p className="text-xs font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Riwayat Dukungan</p>
@@ -2974,10 +2976,29 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
   const [search, setSearch]     = useState('');
   const [searchInput, setSearchInput] = useState('');
   const [viewingProfile, setViewingProfile] = useState(null);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const keep = (prev) => prev;
 
-  const { data: discoverData,  isLoading: discoverLoading  } = useQuery({ queryKey: ['discover', search],           queryFn: () => fetchDiscover({ search }),        enabled: subTab === 'discover' });
-  const { data: followersData, isLoading: followersLoading } = useQuery({ queryKey: ['myFollowers', currentUserId], queryFn: () => fetchMyFollowers(currentUserId),  enabled: subTab === 'followers' && !!currentUserId });
-  const { data: followingData, isLoading: followingLoading } = useQuery({ queryKey: ['myFollowing', currentUserId], queryFn: () => fetchMyFollowing(currentUserId),  enabled: subTab === 'following' && !!currentUserId });
+  const { data: discoverData, isLoading: discoverLoading } = useQuery({ queryKey: ['discover', search, page, limit], queryFn: () => fetchDiscover({ search, page, limit }), enabled: subTab === 'discover', placeholderData: keep });
+  const { data: followersData, isLoading: followersLoading } = useQuery({ queryKey: ['myFollowers', currentUserId, page, limit], queryFn: () => fetchMyFollowers(currentUserId, page, limit), enabled: subTab === 'followers' && !!currentUserId, placeholderData: keep });
+  const { data: followingData, isLoading: followingLoading } = useQuery({ queryKey: ['myFollowing', currentUserId, page, limit], queryFn: () => fetchMyFollowing(currentUserId, page, limit), enabled: subTab === 'following' && !!currentUserId, placeholderData: keep });
+
+  const activeData = { discover: discoverData, followers: followersData, following: followingData }[subTab];
+  const activeLoading = { discover: discoverLoading, followers: followersLoading, following: followingLoading }[subTab];
+  const allUsers = activeData?.users || [];
+  // kalau backend mengirim semua data sekaligus, potong di frontend
+  const clientPaged = allUsers.length > limit;
+  const total = clientPaged ? allUsers.length : (activeData?.pagination?.total ?? allUsers.length);
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const pageUsers = clientPaged ? allUsers.slice((page - 1) * limit, page * limit) : allUsers;
+
+  // mundur otomatis kalau halaman aktif jadi kosong (mis. setelah unfollow)
+  useEffect(() => {
+    if (activeData && page > totalPages) setPage(totalPages);
+  }, [activeData, page, totalPages]);
+
+  const doSearch = () => { setSearch(searchInput); setPage(1); };
 
   const toggleMutation = useMutation({
     mutationFn: toggleFollowApi,
@@ -3020,7 +3041,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
     return (
       <div className="grid grid-cols-1 md:mt-0 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {users.map(u => (
-          <div key={u._id} className="md:bg-white/30 dark:md:bg-slate-900/60 md:backdrop-blur-sm rounded-none p-4 md:p-6 md:mb-0 mb-0 border-b-slate-100/20 border border-slate-100 dark:border-slate-700 md:shadow-sm flex flex-col gap-3 hover:shadow-md hover:border-slate-200 dark:hover:border-slate-700 transition-all">
+          <div key={u._id} className="md:bg-white/30 dark:md:bg-slate-900/30 md:rounded-none p-4 md:p-6 md:mb-0 mb-0 border-b-slate-100/20 border border-slate-100 dark:border-slate-700 md:shadow-sm flex flex-col gap-3 hover:shadow-md hover:border-slate-200 dark:hover:border-slate-700 transition-all">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-none  bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-black text-xl flex-shrink-0 shadow-lg">
                 {
@@ -3088,7 +3109,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
   };
 
   return (
-    <div className="space-y-3 pb-0 min-h-[90vh] md:bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm shadow-sm md:border-none border border-slate-100 dark:border-slate-800 md:p-0 p-4 px-0">
+    <div className="space-y-3 pb-0 min-h-[90vh] md:bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none shadow-sm md:border-none border border-slate-100 dark:border-slate-800 md:p-0 p-4 px-0">
       {viewingProfile && (
         <StreamerProfileModal username={viewingProfile} currentUserId={currentUserId} onClose={() => setViewingProfile(null)} onFollow={null} />
       )}
@@ -3102,7 +3123,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
         </div>
       </div>
 
-      <div className="flex md:hidden mb-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+      <div className="flex md:hidden mb-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-3">
           <div>
@@ -3122,7 +3143,7 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
 
       <div className="gap-3.5 grid grid-cols-3 md:grid-cols-5 mb-5 mt-5 md:px-0 px-4">
         {subTabs.map(t => (
-          <button key={t.id} onClick={() => setSubTab(t.id)}
+          <button key={t.id} onClick={() => { setSubTab(t.id); setPage(1); }}
             className={`
             text-slate-900 dark:text-white 
             -translate-y-[3px] translate-x-[-3px]
@@ -3141,10 +3162,10 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
         ))}
         {subTab === 'discover' && (
           <div className="flex gap-3.5">
-            <input value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && setSearch(searchInput)}
+           <input value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && doSearch()}
               placeholder="Cari username streamer..."
               className="flex-1 bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-300 rounded-none px-5 py-3 font-bold text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-blue-400 transition-all" />
-            <button onClick={() => setSearch(searchInput)} className="
+            <button onClick={doSearch}  className="
             text-slate-900 dark:text-white 
             -translate-y-[3px] translate-x-[-3px]
             [box-shadow:4px_6px_0_#f1f5f9]
@@ -3161,10 +3182,36 @@ const CommunityPage = ({ currentUserId, onFollowAction }) => {
         )}
       </div>
 
-      <div className='md:px-0 px-4'>
-        {subTab === 'discover'  && renderUsers(discoverData?.users,  discoverLoading,  true)}
-        {subTab === 'followers' && renderUsers(followersData?.users, followersLoading, false)}
-        {subTab === 'following' && renderUsers(followingData?.users, followingLoading, true)}
+      <div className="md:px-0 px-4">
+        {renderUsers(pageUsers, activeLoading)}
+
+        {!activeLoading && total > 0 && (
+          <div className="w-full flex flex-wrap items-center justify-between gap-3 mt-5 p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60">
+            <label className="flex items-center gap-2 text-xs font-bold text-slate-400">
+              Per halaman
+              <select
+                value={limit}
+                onChange={e => { setLimit(Number(e.target.value)); setPage(1); }}
+                className="px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-black outline-none cursor-pointer"
+              >
+                {[10, 20, 30, 50].map(n => <option key={n} value={n}>{n}</option>)}
+              </select>
+              <span>dari {total} streamer</span>
+            </label>
+
+            <div className="flex items-center gap-3">
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1}
+                className="px-4 py-2 bg-blue-600 text-white text-xs font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                ← Sebelumnya
+              </button>
+              <span className="text-xs font-black text-slate-400">{page} / {totalPages}</span>
+              <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page >= totalPages}
+                className="px-4 py-2 bg-blue-600 text-white text-xs font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                Berikutnya →
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -3275,7 +3322,7 @@ const TTSSection = ({ settings, upd, saveSettingsMutation, api, activeSlot }) =>
   };
 
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-5">
        <div className="flex items-center gap-3 mb-6">
         <div className="p-3 w-11 h-11 bg-rose-500 rounded-none  flex items-center justify-center text-white shadow-lg"><Mic size={20} /></div>
         <div>
@@ -4183,7 +4230,7 @@ const handleChangePin = async () => {
     
     return (
       <>
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-8">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-8">
           <audio ref={previewAudioRef} />
           <SectionHeader icon={<Music size={20} />} title="Pengaturan Suara Alert" color="bg-gradient-to-r from-emerald-500 to-blue-500" />
           <div className="md:p-5 md:bg-slate-50 md:dark:bg-slate-800/50 rounded-none  md:border border-slate-200 dark:border-slate-700">
@@ -4251,11 +4298,11 @@ const handleChangePin = async () => {
     <>
       <div className="flex min-h-screen bg-[#F8FAFC] dark:bg-slate-950 font-sans pb-0 text-slate-900 dark:text-slate-100">
 
-        {/* Latar belakang: public/glass.jpg, brightness 40% */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-1 bg-[url('/glass.jpg')] bg-cover bg-center brightness-[0.1]"
-        />
+        {/* Latar belakang ubur-ubur: laptop & mobile */}
+        <picture aria-hidden="true" className="pointer-events-none fixed top-0 left-0 w-full h-lvh z-[1]">
+          <source media="(max-width: 768px)" srcSet="/uburmobile.png" />
+          <img src="/uburlaptop2.png" alt="" className="block w-full h-full object-cover object-center opacity-[7%]" />
+        </picture>
         {showOverlay && <LoadingOverlay onDone={() => setShowOverlay(false)} />}
 
         {/* <img src="/glass.jpg" className='opacity-[10%] fixed top-0 left-0 w-screen h-screen z-[1]'  alt='glass-img'></img> */}
@@ -4544,7 +4591,7 @@ const handleChangePin = async () => {
                <section className={`space-y-5 ${showPreviewPanel ? 'xl:col-span-12' : 'xl:col-span-12'}`}>
                     <DashboardHero onUseTheme={(theme) => upd('theme', theme)} />
                     {/* Konfigurasi Alert */}
-                    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+                    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center justify-between gap-3">
                         <SectionHeader icon={<Settings size={20} />} title="Konfigurasi Utama" color="bg-blue-600" />
                         {
@@ -4731,7 +4778,7 @@ const handleChangePin = async () => {
                     </div>
 
                     
-                    <div id="tour-tema-visual" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
+                    <div id="tour-tema-visual" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                       <SectionHeader icon={<Palette size={20} />} title={`Tema visual`} color="bg-cyan-600" />
                       
                      <YouTubeLivePreview2
@@ -4843,7 +4890,7 @@ const handleChangePin = async () => {
                       />
                     </div>
                     
-                    <div id="tour-min-max-dukungan" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
+                    <div id="tour-min-max-dukungan" className="md:col-span-2 px-4 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 md:py-6 py-3 md:py-4 md:px-6 space-y-3">
                         <SectionHeader icon={<BadgeDollarSign size={20} />} title={`Minimal Dukungan`} color="bg-red-600" />
                         <div className="grid grid-cols-2 gap-3">
                           <InputField label="Alert" value={settings.minDonate} onChange={v => upd('minDonate', v)} />
@@ -4898,7 +4945,7 @@ const handleChangePin = async () => {
                     <QuickAmountsEditor amounts={settings.quickAmounts || DEFAULT_SETTINGS.quickAmounts} onChange={v => upd('quickAmounts', v)} saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
 
                     {/* OBS URLs */}
-                    <div id="tour-overlay-url" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 md:pb-2.5 shadow-xs border border-slate-100 dark:border-slate-800">
+                    <div id="tour-overlay-url" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 md:pb-2.5 shadow-xs border border-slate-100 dark:border-slate-800">
                       <div className='mb-5'>
                         <SectionHeader icon={<Monitor size={20} className='relative left-[0.2px]' />} title={`URL Overlay`} color="bg-blue-500" />
                       </div>
@@ -4965,7 +5012,7 @@ const handleChangePin = async () => {
                     <BannedWordsEditor saveSettingsMutation={saveSettingsMutation} settings={settings} activeSlot={activeSlot} />
 
                     {/* GANTI OVERLAY TOKEN */}
-                    <div id="tour-ganti-token" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+                    <div id="tour-ganti-token" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                       <SectionHeader icon={<Link size={18} />} title="Ganti Overlay Token" color="bg-violet-500" />
                     
                       <div className="space-y-3">
@@ -5163,7 +5210,7 @@ const handleChangePin = async () => {
                   {profileLoading ? <InstantTestMediaShareSkeleton /> : <InstantTestMediaShare copyToClipboard={copyToClipboard} overlayToken={user.overlayToken} settings={settings} user={user}/>}
 
                   {/* Izin Media */}
-                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
+                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-7">
                     <SectionHeader icon={<ImageIcon size={20} />} title="Izinkan Donor Kirim Media" color="bg-purple-500" />
                     <MediaTriggersEditor saveSettingsMutation={saveSettingsMutation} settings={settings} triggers={settings.mediaTriggers || []} onChange={v => upd('mediaTriggers', v)} activeSlot={activeSlot} />
                   </div>
@@ -5187,11 +5234,11 @@ const handleChangePin = async () => {
 
               {activeTab === 'songSettings' && (
                 <motion.div key="songSettings" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 pb-0 w-full">
-                  <div className="backdrop-blur-sm rounded-none shadow-xs space-y-3">
+                  <div className="rounded-none shadow-xs space-y-3">
                     <InstantTestSong overlayToken={user.overlayToken} user={user} />
 
                     <div className="
-                    md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 px-[17px] md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 flex items-center justify-between"> 
+                    md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 px-[17px] md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 flex items-center justify-between"> 
                       <div>
                         <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Aktifkan Song Request</p>
                         <p className="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">Donor bisa request lagu</p>
@@ -5202,7 +5249,7 @@ const handleChangePin = async () => {
                       </button>
                     </div>
 
-                    <div className='md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3'>
+                    <div className='md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3'>
                       <div>
                         <label className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block mb-2">
                           Volume Player ({settings.songRequestVolume ?? 80}%)
@@ -5219,7 +5266,7 @@ const handleChangePin = async () => {
                     </div>
 
 
-                    <div className="mt-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
+                    <div className="mt-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-3">
                       <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
                         <ColorInput
                           id="color-songBgColor"
@@ -5260,7 +5307,7 @@ const handleChangePin = async () => {
                     </div>
 
 
-                    <div className='w-full md:flex items-center gap-3 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
+                    <div className='w-full md:flex items-center gap-3 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
                       <div className="w-full flex md:mb-0 mb-4 items-center gap-3 bg-slate-100 dark:bg-slate-800 p-4 rounded-none border-2 border-dashed border-slate-200 dark:border-slate-700">
                         <div className="flex-1 min-w-0 relative top-[3px]">
                           <label className="block text-[11px] font-bold w-max rounded-sm bg-slate-500/30 text-white uppercase tracking-widest">
@@ -5347,7 +5394,7 @@ const handleChangePin = async () => {
 
 
                     {/* Tombol Skip Lagu Sekarang */}
-                  <div className='w-full md:flex items-center gap-3 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
+                  <div className='w-full md:flex items-center gap-3 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800'>
                   <div className="w-full md:flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none">
                       <div className="flex-1">
                         <p className="text-[12px] font-bold text-slate-700 dark:text-white">Skip Lagu Sekarang</p>
@@ -5476,7 +5523,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ PROFILE ══════════════════════ */}
               {activeTab === 'profile' && (
                 <motion.div key="profile" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="space-y-3 pb-0">
-                  <div className="relative bg-slate-900/70 backdrop-blur-sm rounded-none pt-6 pl-5 md:pt-6 md:pl-6 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 px-8 py-0 text-white relative overflow-hidden">
+                  <div className="relative bg-slate-900/70 rounded-none pt-6 pl-5 md:pt-6 md:pl-6 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 px-8 py-0 text-white relative overflow-hidden">
                     <div className="relative z-2 flex flex-col md:flex-row md:items-center items-start gap-3">
                       <div className="rounded-none w-26 h-26 mt-[-1.6px] mx-0 rounded-none overflow-hidden bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white text-5xl font-black shadow-lg border !border-white">
                         {profileForm.profilePicture || user?.profilePicture ? (
@@ -5491,18 +5538,17 @@ const handleChangePin = async () => {
                           </div>
                         </div>
                         <div className="w-max px-4 md:flex hidden py-3 relative bg-green-100 relative top-1 text-green-600 rounded-none text-[11px] font-black uppercase tracking-widest border border-green-200">Verified Creator</div>
-                        {/* <p className="text-slate-200 font-medium text-sm">{user.email}</p> */}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex w-full flex-wrap gap-2 justify-start bg-gradient-to-r from-slate-50/50 to-blue-50/30 dark:from-slate-900/50 dark:to-blue-900/20 p-4 md:p-6 py-3 border border-slate-100/20 dark:border-slate-700/50 backdrop-blur-sm rounded-none shadow-sm">
+                  <div className="flex w-full flex-wrap gap-2 justify-start bg-gradient-to-r from-slate-50/50 to-blue-50/30 dark:from-slate-900/50 dark:to-blue-900/20 p-4 md:p-6 py-3 border border-slate-100/20 dark:border-slate-700/50 rounded-none shadow-sm">
                     {['10k','50k','100k','500k','1jt'].map(name => (
                       <Badge key={name} type="streamer" name={name} active={profileData?.user?.donationMilestones?.[name] || false} />
                     ))}
                   </div>
 
-                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
                     <SectionHeader icon={<User size={18} />} title="Profil Publik" color="bg-blue-500" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-10">
                       <div className="md:col-span-2">
@@ -5600,7 +5646,7 @@ const handleChangePin = async () => {
                     </div>
                   </div>
                   <QrCodeCard username={user.username} />
-                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
+                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800 space-y-1">
                     <SectionHeader icon={<ShieldCheck size={18} />} title="Ubah PIN Keamanan" color="bg-amber-500" />
                     {/* <span className="text-[11px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest block">
                       PIN digunakan untuk konfirmasi transfer saldo. Pastikan tidak membagikannya ke siapapun.
@@ -5707,7 +5753,7 @@ const handleChangePin = async () => {
                       </button>
                   </div>
                      {/* HAPUS AKUN */}
-                    <div id="tour-hapus-akun" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 pb-4.5 md:pb-6 md:p-6 shadow-sm border border-slate-100 dark:border-slate-500/20 space-y-3">
+                    <div id="tour-hapus-akun" className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 pb-4.5 md:pb-6 md:p-6 shadow-sm border border-slate-100 dark:border-slate-500/20 space-y-3">
                       <SectionHeader icon={<Trash2 size={18} />} title="Hapus Akun" color="bg-red-500" />
                     
                       <div className="space-y-3">
@@ -5968,7 +6014,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ POLL ══════════════════════ */}
               {activeTab === 'poll' && (
                 <motion.div key="poll" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+                  <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
                       <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
                       <div className="relative flex items-start justify-between gap-3">
                         <div>
@@ -5997,7 +6043,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ SUBATHON ══════════════════════ */}
               {activeTab === 'subathon' && (
                 <motion.div key="subathon" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                  <div className="mb-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+                  <div className="mb-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
                     <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #2e2f42 0%, transparent 50%)' }} />
                     <div className="relative flex items-start justify-between gap-3">
                       <div>
@@ -6022,7 +6068,7 @@ const handleChangePin = async () => {
               {activeTab === 'leaderboard' && (
                 <motion.div key="leaderboard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                   <LeaderboardSettings overlayToken={user?.overlayToken} settings={settings} />
-                  {/* <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
+                  {/* <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-5">
                   </div> */}
                 </motion.div>
               )}
@@ -6047,7 +6093,7 @@ const handleChangePin = async () => {
         </main>
 
         {isSidebarOpen && (
-          <div onClick={() => setIsSidebarOpen(true)} className="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-50 lg:hidden" />
+          <div onClick={() => setIsSidebarOpen(true)} className="fixed inset-0 bg-slate-900/20 z-50 lg:hidden" />
         )}
 
         {showUpgradeModal && (

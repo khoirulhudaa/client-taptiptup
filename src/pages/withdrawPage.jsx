@@ -617,7 +617,7 @@
 
 //         {/* ── Stats ringkas ── */}
 //         {withdrawals.length > 0 && (
-//           <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
+//           <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
 //             {[
 //               { label: 'Diproses', value: statsPending,    unit: 'request', color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-100 dark:bg-amber-950/30 border-amber-100 dark:border-amber-900' },
 //               { label: 'Diterima', value: `${statsCompleted.toLocaleString('id-ID')}`, unit: '', color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-950/30 border-green-100 dark:border-green-900' },
@@ -631,7 +631,7 @@
 //         )}
 
 //         {/* ── Form Penarikan ── */}
-//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
 //           <h2 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-3">
 //             <CreditCard className="text-blue-600" size={20} /> Ajukan Penarikan Dana
 //           </h2>
@@ -950,7 +950,7 @@
 //         </AnimatePresence>
 
 //         {/* ── Riwayat Withdrawal ── */}
-//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
 //           <div className="flex items-center justify-between px-5 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
 //             <div>
 //               <p className="font-black text-slate-800 dark:text-slate-100">Riwayat Penarikan</p>
@@ -1993,7 +1993,7 @@ export const WithdrawPage = () => {
 
         {/* ── Stats ringkas ── */}
         {withdrawals.length > 0 && (
-          <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
+          <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
             {[
               { label: 'Diproses', value: statsPending,    unit: 'request', color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-100 dark:bg-amber-950/30 border-amber-100 dark:border-amber-900' },
               { label: 'Diterima', value: `${statsCompleted.toLocaleString('id-ID')}`, unit: '', color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-950/30 border-green-100 dark:border-green-900' },
@@ -2326,7 +2326,7 @@ export const WithdrawPage = () => {
         </AnimatePresence>
 
         {/* ── Riwayat Withdrawal ── */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
           <div className="flex items-center justify-between px-5 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
             <div>
               <p className="font-black text-slate-800 dark:text-slate-100">Riwayat Penarikan</p>

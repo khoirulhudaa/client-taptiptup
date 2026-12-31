@@ -74,7 +74,7 @@ const IntegrationPage = () => {
   const button = 'flex items-center justify-center gap-2 px-4 py-3 text-sm font-black cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed';
 
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
       <DiscordHero active={data.connected && data.enabled} />
 
       <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
