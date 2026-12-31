@@ -625,7 +625,7 @@ const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
 .ttxa{min-height:100vh;display:grid;grid-template-columns:5fr 7fr;background:#000;color:#fff;-webkit-font-smoothing:antialiased}
 .ttxa,.ttxa *{font-family:'Space Grotesk',sans-serif;box-sizing:border-box;user-select:none;-webkit-user-select:none}
-.ttxa input{user-select:text;-webkit-user-select:text}
+.ttxa input{border-radius: 16px;user-select:text;-webkit-user-select:text}
 .ttxa button{cursor:pointer}
 .ttxa button:disabled{cursor:not-allowed}
 .ttxa small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a1a1aa}
@@ -637,7 +637,7 @@ const CSS = `
 .ttxa-left-content > div:nth-child(2){margin-top:auto}
 .ttxa .ttxa-logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:13px;color:#fff;text-decoration:none}
 .ttxa-logo img{width:40px;height:40px;object-fit:contain}
-.ttxa-logo span{letter-spacing:0;font-size:10px;padding:1px 5px;border-radius:0;height:max-content;display:flex;align-items:center;background:#a5f3fc;color:#000}
+.ttxa-logo span{letter-spacing:0;font-size:10px;padding:1px 5px;border-radius:16px;height:max-content;display:flex;align-items:center;background:#a5f3fc;color:#000}
 .ttxa h1{font-size:clamp(44px,6vw,40px);font-weight:500;letter-spacing:-.05em;line-height:1;margin:0}
 .ttxa-logo .p{font-size: 24px;position:relative;top:-6px;}
 .ttxa-left p{font-size:clamp(15px,1.4vw,19px);color:#d4d4d8;margin:16px 0 0;max-width:30ch}
@@ -651,23 +651,23 @@ const CSS = `
 .ttxa h2{font-size:clamp(40px,5vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:14px 0}
 .ttxa-heading p{color:#a1a1aa;line-height:1.7;margin:0;overflow-wrap:anywhere}
 
-.ttxa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0px;background:#ffffff0a;border-radius:0px;margin-bottom:24px}
-.ttxa-tabs button{padding:15px 10px;border:0;border-radius:0px;background:transparent;color:#a1a1aa;font-size:13px;transition:.2s}
-.ttxa-tabs button.is-active{background:#fff;color:#000;border-radius:0px;}
+.ttxa-tabs{border-radius: 16px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0px;background:#ffffff0a;border-radius:16pxpx;margin-bottom:24px}
+.ttxa-tabs button{border-radius: 16px;padding:15px 10px;border:0;border-radius:16pxpx;background:transparent;color:#a1a1aa;font-size:13px;transition:.2s}
+.ttxa-tabs button.is-active{background:#fff;color:#000;border-radius:16pxpx;}
 
 .ttxa form{display:flex;flex-direction:column;gap:18px}
 .ttxa-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ttxa-field{display:flex;flex-direction:column;gap:8px;min-width:0}
-.ttxa-input{display:flex;align-items:center;border:1px solid #3f3f46;background:#09090b;transition:border-color .2s}
+.ttxa-input{border-radius: 16px;display:flex;align-items:center;border:1px solid #3f3f46;background:#09090b;transition:border-color .2s}
 .ttxa-input:focus-within{border-color:#a5f3fc}
 .ttxa-input.has-error{border-color:#f87171}
-.ttxa-input input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:15px;padding:15px 14px}
+.ttxa-input input{border-radius: 16px;flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:15px;padding:15px 14px}
 .ttxa-input input::placeholder{color:#52525b}
 .ttxa-input input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #09090b inset;-webkit-text-fill-color:#fff}
 .ttxa-input button{border:0;background:transparent;color:#a1a1aa;padding:0 14px;display:flex}
 .ttxa-field em{font-style:normal;font-size:12px;color:#f87171}
 
-.ttxa .ttxa-btn{width:100%;display:flex;justify-content:center;align-items:center;min-height:50px;padding:14px 30px;border:1px solid #fff;background:#fff;color:#000;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.ttxa .ttxa-btn{border-radius: 16px;width:100%;display:flex;justify-content:center;align-items:center;min-height:50px;padding:14px 30px;border:1px solid #fff;background:#fff;color:#000;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
 .ttxa .ttxa-btn:hover:not(:disabled){background:transparent;color:#fff}
 .ttxa .ttxa-btn:disabled{background:transparent;border-color:#3f3f46;color:#71717a}
 .ttxa-link{align-self:flex-start;border:0;background:none;padding:0;color:#a5f3fc;font-size:13px}
@@ -700,7 +700,7 @@ const CSS = `
   .ttxa-box{max-width:none}
   .ttxa h2{font-size:clamp(32px,10vw,48px)}
   .ttxa-heading{margin-bottom:24px}
-  .ttxa-input input{font-size:16px}
+  .ttxa-input input{border-radius: 16px;font-size:16px}
 }
 @media(max-width:480px){
   .ttxa-row{grid-template-columns:minmax(0,1fr)}
