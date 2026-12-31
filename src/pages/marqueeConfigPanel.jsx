@@ -156,7 +156,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
     <div className="space-y-5 pb-6">
 
       {/* ── Mode: Top Donor vs Dukungan Terbaru ─────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
          <div className="flex items-center gap-4 pb-[2px]">
           <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg">
             <Monitor size={20} />
@@ -203,7 +203,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── Jumlah Item ───────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[2px]">
           <div className="bg-emerald-600 p-3 rounded-none text-white shadow-lg">
             <List size={20} />
@@ -244,7 +244,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── Tampilan Teks ─────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[0px]">
           <div className="bg-rose-500 p-3 rounded-none text-white shadow-lg">
             <Text size={20} />
@@ -322,7 +322,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── Background OBS ────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[2px]">
           <div className="bg-pink-500 p-3 rounded-none text-white shadow-lg">
             <Cog size={20} />
@@ -414,7 +414,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
       </div>
 
       {/* ── URL OBS ───────────────────────────────────────────── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
         <div className="flex items-center gap-4 pb-[2px]">
           <div className="bg-blue-500 p-3 rounded-none text-white shadow-lg">
             <Link2 size={20} />

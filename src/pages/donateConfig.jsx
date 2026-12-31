@@ -25,7 +25,7 @@
 //       animate={{ opacity: 1, y: 0 }}
 //       className="space-y-5 pb-0 w-full"
 //     >
-//       <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
+//       <div className="mb-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
 //           <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
 //           <div className="relative flex items-start justify-between gap-4">
 //           <div>
@@ -43,7 +43,7 @@
 //         </div>
 //       </div>
 //       {/* Header */}
-//       <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-6">
+//       <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-6">
 
 //         {/* Pilih tema halaman dukungan */}
 //         <div className="space-y-3">
@@ -222,7 +222,7 @@
 //       <AnimatePresence>
 //         {showCopyModal && (
 //           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/70 backdrop-blur-md z-[200] flex items-center justify-center p-4" onClick={() => setShowCopyModal(false)}>
-//             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-3xl md:max-w-sm max-w-md w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-500/40" onClick={e => e.stopPropagation()}>
+//             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-3xl md:max-w-sm max-w-md w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-500/40" onClick={e => e.stopPropagation()}>
 //               <div className="py-4 p-6 pb-6 text-center">
 //                 <div className="w-16 h-16 mx-auto mb-6 mt-1 md:mt-2 bg-green-100 dark:bg-blue-950/40 rounded-none  flex items-center justify-center">
 //                   <CheckCircle2 size={40} className="text-blue-600 dark:text-blue-400" />
@@ -283,7 +283,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
       animate={{ opacity: 1, y: 0 }}
       className="space-y-5 pb-0 w-full"
     >
-      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
+      <div className="mb-5 md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-5 text-white relative overflow-hidden">
           <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
           <div className="relative flex items-start justify-between gap-4">
           <div>
@@ -301,7 +301,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
         </div>
       </div>
       {/* Header */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-6">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-6">
 
         {/* Pilih tema halaman dukungan */}
         <div className="space-y-3">
@@ -480,7 +480,7 @@ const DonatePageConfig = ({ settings, upd, saveSettingsMutation, activeSlot, use
       <AnimatePresence>
         {showCopyModal && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/70 backdrop-blur-md z-[200] flex items-center justify-center p-4" onClick={() => setShowCopyModal(false)}>
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-3xl md:max-w-sm max-w-md w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-500/40" onClick={e => e.stopPropagation()}>
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-3xl md:max-w-sm max-w-md w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-500/40" onClick={e => e.stopPropagation()}>
               <div className="py-4 p-6 pb-6 text-center">
                 <div className="w-16 h-16 mx-auto mb-6 mt-1 md:mt-2 bg-green-100 dark:bg-blue-950/40 rounded-none  flex items-center justify-center">
                   <CheckCircle2 size={40} className="text-blue-600 dark:text-blue-400" />

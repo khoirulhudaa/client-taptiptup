@@ -669,7 +669,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
 
   return (
     <StreamingModeProvider>
-      <div className={`hidden md:flex sticky top-0 ${navbar ? 'z-[1]' : 'z-[2]'} w-full bg-white dark:bg-transparent backdrop-blur-md border-b border-slate-100 dark:border-slate-300/60 px-3 md:pr-[12.5px] py-4 flex items-center justify-between gap-4`}>
+      <div className={`hidden md:flex sticky top-0 ${navbar ? 'z-[1]' : 'z-[2]'} w-full md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm border-b border-slate-100 dark:border-slate-300/60 px-3 md:pr-[12.5px] py-4 flex items-center justify-between gap-4`}>
 
        {/* Kiri: Status stream + active tab */}
         <div className="md:hidden 2xl:flex items-center gap-3 min-w-0">

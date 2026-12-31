@@ -2462,8 +2462,29 @@ const SupporterPage = () => {
   <>
     <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} defaultTab={authModalTab} onAuthSuccess={handleAuthSuccess} />
     <SupporterNavbar onOpenAuth={openAuth} authPayload={authPayload} profile={authProfile} onLogout={handleLogout} theme={theme} toggleTheme={toggleTheme} streamerUsername={streamer?.username} streamerProfilePicture={streamer?.profilePicture} />
+      {/* Background GIF gold, brightness 40% */}
+     <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-1 bg-black"
+      >
+        <div className="absolute inset-0 bg-[url('/gold2.gif')] bg-cover brightness-[0.4] bg-center opacity-10" />
+      </div>
 
-    <div className="relative min-h-screen bg-gradient-to-br from-blue-50 via-blue-50 to-violet-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex justify-center items-start p-4 md:p-6 font-sans pt-20 md:pt-24">
+      {/* <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-1 bg-black"
+      >
+        <video
+          src="/live3.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="h-full w-full object-cover opacity-10 brightness-[0.4]"
+        />
+      </div> */}
+
+    <div className="relative z-[22] min-h-screen flex justify-center items-start p-4 md:p-6 font-sans pt-20 md:pt-24">
 
       <SupporterDecor theme={season} />
 

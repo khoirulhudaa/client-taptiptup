@@ -263,7 +263,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         id="tour-sidebar-group"
         className={`
           fixed lg:sticky top-0 left-0 h-[100dvh] lg:h-screen overflow-y-auto overflow-x-hidden
-          bg-white/5 dark:bg-slate-900
+          md:bg-white/30 md:dark:bg-slate-900/35 rounded-none backdrop-blur-sm
           border-r border-slate-100 dark:border-slate-800
           py-4 z-[99999] lg:z-[1] flex flex-col
           transition-all duration-300 ease-in-out

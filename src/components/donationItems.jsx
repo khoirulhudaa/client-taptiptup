@@ -392,7 +392,7 @@ const DonationItemsEditor = ({
   const sortedPreview = [...localItems].filter(i => i.name && i.price > 0).sort((a, b) => a.price - b.price);
 
   return (
-    <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-3 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-4.5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-3 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800 space-y-4.5">
 
       {/* Header */}
       <div className="flex items-start justify-between gap-4">

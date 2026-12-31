@@ -45,7 +45,7 @@ import api from '../lib/axiosInstance';
     }));
 
     return (
-        <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none backdrop-blur-sm rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
          <div className="!mb-6 flex items-center gap-4">
             <div className="bg-purple-500 p-3 rounded-none text-white shadow-lg">
                 <Timer size={20} />

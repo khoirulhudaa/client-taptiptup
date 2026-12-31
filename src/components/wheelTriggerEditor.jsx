@@ -8,6 +8,10 @@ export default function TriggerEditor({ type, triggers, onChange }) {
   const set = (i, patch) => onChange(triggers.map((t, n) => n === i ? { ...t, ...patch } : t));
   if (!triggers.length) return null;
 
+  // lebar kolom disamakan dengan baris pilihan supaya input Nominal sejajar dengan input Label
+  // wheel waktu: Jumlah Spin = Jenis + Jam, Hasil = Mnt + Dtk + Peluang
+  const spinWidth = type === 'time' ? 'w-24 md:w-46' : 'w-20';
+
   return (
     <div className="my-3 space-y-2">
       <p className={field}>SPIN OTOMATIS DARI NOMINAL DONASI (harus sama persis)</p>
@@ -20,7 +24,7 @@ export default function TriggerEditor({ type, triggers, onChange }) {
             <input type="number" min="1000" className={input} value={t.amount}
               onChange={e => set(i, { amount: e.target.value === '' ? '' : Number(e.target.value) })} />
           </label>
-          <label className={`${field} w-24`}>
+          <label className={`${field} ${spinWidth}`}>
             <div className='mb-1'>
               JUMLAH SPIN
             </div>
@@ -28,7 +32,7 @@ export default function TriggerEditor({ type, triggers, onChange }) {
               onChange={e => set(i, { spins: e.target.value === '' ? '' : Math.min(10, Number(e.target.value)) })} />
           </label>
           {type === 'time' && (
-            <label className={`${field} w-40`}>
+            <label className={`${field} w-40 md:w-56`}>
               <div className='mb-1'>
                 HASIL
               </div>
@@ -40,7 +44,7 @@ export default function TriggerEditor({ type, triggers, onChange }) {
             </label>
           )}
           <button type="button" aria-label="Hapus nominal"
-            className="cursor-pointer h-11 w-11 flex items-center justify-center bg-red-500 hover:bg-red-600 text-white"
+            className="cursor-pointer h-11 w-11 flex-shrink-0 flex items-center justify-center bg-red-500 hover:bg-red-600 text-white"
             onClick={() => onChange(triggers.filter((_, n) => n !== i))}>
             <Trash2 size={16} />
           </button>
