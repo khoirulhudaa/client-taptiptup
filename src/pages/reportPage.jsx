@@ -3,6 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { downloadWord } from '../utils/wordReport';
+import ReconcileUpload from '../components/ReconcileUpload';
 import api from '../lib/axiosInstance';
 
 const rp = (n) => `Rp ${Number(n || 0).toLocaleString('id-ID')}`;
@@ -52,32 +54,56 @@ export default function ReportPage() {
     ['balances.csv', `saldo_${month}.csv`, 'Saldo kreator'],
     ['backup.json', `backup_${new Date().toISOString().slice(0, 10)}.json`, 'Backup semua data'],
   ];
+  const card = 'p-4 md:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800';
 
   return (
-    <div className="max-w-3xl space-y-4 p-4 md:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100">
-      <h2 className="text-xl font-black">Laporan keuangan</h2>
-      <p className="text-sm text-slate-500">PT TAPTIPTUP DIGITAL NUSANTARA</p>
-      <label className="flex items-center gap-3 text-sm font-bold">
-        Bulan
-        <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)}
-          className="px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
-      </label>
+    <div className="w-full space-y-4 p-4 md:p-6 text-slate-900 dark:text-slate-100">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-black">Laporan keuangan</h2>
+          <p className="text-sm text-slate-500">PT TAPTIPTUP DIGITAL NUSANTARA</p>
+        </div>
+        <label className="flex items-center gap-3 text-sm font-bold">
+          Bulan
+          <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)}
+            className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+        </label>
+      </header>
+
       {isError && <p className="text-sm text-red-500">Ringkasan gagal dimuat. Muat ulang halaman.</p>}
-      <dl className="divide-y divide-slate-200 dark:divide-slate-800">
-        {rows ? rows.map(([label, value, sub]) => (
-          <div key={label} className="flex justify-between gap-4 py-3">
-            <dt className="text-sm">{label}{sub && <span className="block text-xs text-slate-500">{sub}</span>}</dt>
-            <dd className="font-black tabular-nums whitespace-nowrap">{value}</dd>
+      {!rows && !isError && <p className="text-sm text-slate-500">Memuat ringkasan…</p>}
+
+      {rows && (
+        <dl className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {rows.map(([label, value, sub]) => (
+            <div key={label} className={`${card} flex flex-col`}>
+              <dt className="text-sm text-slate-500">{label}</dt>
+              <dd className="mt-auto pt-2 text-2xl font-black tabular-nums">{value}</dd>
+              <dd className="h-4 text-xs text-slate-500">{sub}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div className="grid lg:grid-cols-2 gap-4">
+        <section className={`${card} space-y-3`}>
+          <h3 className="font-black">Unduh laporan</h3>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {files.map(([path, name, label]) => (
+              <button key={path} disabled={!!busy} onClick={() => download(path, name)}
+                className="flex items-center justify-center gap-2 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-black cursor-pointer disabled:opacity-50">
+                <Download size={16} /> {busy === path ? 'Mengunduh…' : label}
+              </button>
+            ))}
           </div>
-        )) : !isError && <p className="py-3 text-sm text-slate-500">Memuat ringkasan…</p>}
-      </dl>
-      <div className="grid sm:grid-cols-2 gap-3">
-        {files.map(([path, name, label]) => (
-          <button key={path} disabled={!!busy} onClick={() => download(path, name)}
-            className="flex items-center justify-center gap-2 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-black cursor-pointer disabled:opacity-50">
-            <Download size={16} /> {busy === path ? 'Mengunduh…' : label}
+          <button disabled={!data || !!busy} onClick={() => downloadWord(data, month).catch(() => toast.error('Gagal membuat Word'))}
+            className="w-full flex items-center justify-center gap-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer disabled:opacity-50">
+            <Download size={16} /> Laporan Word
           </button>
-        ))}
+        </section>
+        <div className={`${card} min-w-0`}>
+          <ReconcileUpload />
+        </div>
       </div>
     </div>
   );

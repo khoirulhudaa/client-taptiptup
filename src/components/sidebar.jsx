@@ -140,7 +140,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
 
   const hideForAdminMode = [
     'alertSettings','mediaSettings','voiceSettings','store','songSettings','donatePageConfig',
-    'history','wallet','poll','marquee','qrConfig','feeConfig','subathon','milestones','leaderboard','integration'
+    'history','wallet','poll','marquee','qrConfig','feeConfig','subathon','milestones','leaderboard','integration', 'wheel'
   ];
 
   const handleAdminMode = () => {

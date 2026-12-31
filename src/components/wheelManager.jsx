@@ -446,6 +446,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Disc3, Palette, Plus, Trash2, Upload, X } from 'lucide-react';
 import { useRef, useState, useEffect } from 'react';
 import api from '../lib/axiosInstance';
+import TriggerEditor from './wheelTriggerEditor';
+import TestDonation from './wheelTestDonation';
 import SaveToast from './saveToast';
 import { DEFAULT_STYLE, getLampStyle, nextRotation, playWinSound, startSpinSound, WheelFace } from './wheelFace';
 
@@ -635,12 +637,17 @@ const StylePanel = ({ items, style, onChange, notify }) => {
 };
 
 // samakan dengan validasi server, supaya data belum lengkap tidak dikirim
-const getInvalid = ({ name, type, items }) => {
+const getInvalid = ({ name, type, items, triggers = [] }) => {
   if (!name.trim()) return 'Nama wheel wajib diisi';
   if (items.some(i => !i.label.trim())) return 'Semua label wajib diisi';
-  // if (type === 'time' && items.some(i => !i.seconds)) return 'Waktu tidak boleh 0';
+  if (triggers.some(t => !(t.amount >= 1000) || !t.spins)) return 'Lengkapi nominal (min. Rp 1.000) dan jumlah spin';
+  if (new Set(triggers.map(t => t.amount)).size !== triggers.length) return 'Nominal tidak boleh sama';
+  if (type === 'time' && triggers.some(t =>
+    (t.mode === 'plus' && !items.some(i => i.seconds > 0)) ||
+    (t.mode === 'minus' && !items.some(i => i.seconds < 0))
+  )) return 'Belum ada pilihan waktu yang sesuai hasil +/−';
   return '';
-};  
+};
 
 const WheelEditor = ({ wheel, token, notify }) => {
   const queryClient = useQueryClient();
@@ -804,29 +811,35 @@ const WheelEditor = ({ wheel, token, notify }) => {
           </div>
         ))}
 
-        <div className="grid grid-cols-2 mt-2 md:grid-cols-3 gap-2.5">
+                <TriggerEditor type={form.type} triggers={form.triggers || []}
+          onChange={triggers => change({ ...form, triggers })} />
+
+        <div className="grid grid-cols-3 mt-2 gap-2.5">
           <button type="button" disabled={form.items.length >= 16} className={`${boxBtn} bg-blue-600 hover:bg-blue-700`}
             onClick={() => change({ ...form, items: [...form.items, { label: '', seconds: form.type === 'time' ? 60 : 0, weight: 1 }] })}>
             <Plus size={16} /> Tambah Pilihan
           </button>
-          <button type="button" className={`${boxBtn} bg-blue-600 hover:bg-blue-700`} disabled={!dirty || !!invalid || save.isPending} onClick={() => save.mutate(form)}>
+          <button type="button" disabled={(form.triggers?.length || 0) >= 10} className={`${boxBtn} bg-amber-500 hover:bg-amber-600`}
+            onClick={() => change({ ...form, triggers: [...(form.triggers || []), { amount: '', spins: 1, mode: 'any' }] })}>
+            <Plus size={16} /> Tambah Nominal
+          </button>
+          <button type="button" className={`${boxBtn} bg-slate-600 hover:bg-slate-500`} disabled={!dirty || !!invalid || save.isPending} onClick={() => save.mutate(form)}>
             {save.isPending ? 'Menyimpan...' : dirty ? 'Simpan' : 'Tersimpan'}
           </button>
-          <button type="button" className={`${boxBtn} col-span-2 md:col-span-1 bg-red-500 hover:bg-red-600`}
-            onClick={() => window.confirm('Hapus wheel ini?') && remove.mutate()}>
-            <Trash2 size={16} /> Hapus
-          </button>
-        </div>
-         <div className="grid grid-cols-2 mt-2 md:grid-cols-2 gap-2.5">
+
           <button type="button" className={`${boxBtn} bg-violet-600 hover:bg-violet-700`} onClick={() => setShowStyle(!showStyle)}>
             <Palette size={16} /> {showStyle ? 'Tutup Pengaturan' : 'Atur Tampilan'}
           </button>
           <button type="button" className={`${boxBtn} bg-green-600 hover:bg-green-700`} disabled={dirty || spinning || save.isPending} onClick={spin}>
             {spinning ? 'Berputar...' : invalid ? 'Lengkapi dulu' : dirty ? 'Menunggu simpan' : 'Spin Sekarang'}
           </button>
+          <button type="button" className={`${boxBtn} bg-red-500 hover:bg-red-600`}
+            onClick={() => window.confirm('Hapus wheel ini?') && remove.mutate()}>
+            <Trash2 size={16} /> Hapus
+          </button>
         </div>
 
-        {dirty && invalid && <p className="mt-2 text-xs font-bold text-amber-500">Belum tersimpan: {invalid}</p>}
+        {dirty && invalid && <p className="mt-4 text-xs font-bold text-amber-500">Belum tersimpan: {invalid}</p>}
 
         {token && (
           <div className="flex gap-3 items-center mt-3 bg-slate-500/20 p-3">
@@ -893,6 +906,7 @@ export const WheelManager = ({ overlayToken: tokenProp }) => {
     <div className="space-y-5">
       <SaveToast key={toast.id} {...toast} onClose={() => setToast(t => ({ ...t, open: false }))} />
       {wheels.map(w => <WheelEditor key={w._id} wheel={w} token={overlayToken} notify={notify} />)}
+      <TestDonation wheels={wheels} notify={notify} />
       <div className="grid grid-cols-2 gap-3 bg-white dark:bg-slate-900 p-4 md:p-6 border border-slate-100 dark:border-slate-800">
         <button type="button" className={`${btn} bg-blue-600`} disabled={create.isPending} onClick={() => create.mutate('time')}>+ Wheel Waktu</button>
         <button type="button" className={`${btn} bg-violet-600`} disabled={create.isPending} onClick={() => create.mutate('basic')}>+ Wheel Biasa</button>
@@ -901,7 +915,6 @@ export const WheelManager = ({ overlayToken: tokenProp }) => {
         <input readOnly value={url} className="flex-1 bg-transparent font-mono text-xs font-bold text-blue-500 outline-none truncate" />
         <button type="button" className={`${btn} bg-blue-600`} onClick={copyUrl}>Salin</button>
       </div>
-      <p className="text-[11px] text-slate-400">Browser Source OBS disarankan 600×700.</p>
     </div>
   );
 };
