@@ -71,13 +71,13 @@ const IntegrationPage = () => {
   const busy = save.isPending || test.isPending || remove.isPending;
   const trimmedUrl = url.trim();
   const isInvalid = trimmedUrl !== '' && !WEBHOOK_REGEX.test(trimmedUrl);
-  const button = 'flex items-center justify-center gap-2 px-4 py-3 text-sm font-black cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed';
+  const button = 'rounded-[16px] flex items-center justify-center gap-2 px-4 py-3 text-sm font-black cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed';
 
   return (
-    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
+    <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
       <DiscordHero active={data.connected && data.enabled} />
 
-      <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+      <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-[16px] border border-slate-200 dark:border-slate-700">
         <p className="text-xs font-black text-slate-700 dark:text-slate-200 mb-2">Cara mendapatkan URL webhook</p>
         <ol className="list-decimal ml-4 space-y-1 text-xs font-medium text-slate-500 dark:text-slate-400">
           <li>Di Discord, buka pengaturan channel tujuan.</li>
@@ -126,7 +126,7 @@ const IntegrationPage = () => {
           <input type={showUrl ? 'text' : 'password'} autoComplete="off" value={url} onChange={(e) => setUrl(e.target.value)}
             aria-label="URL webhook Discord" aria-invalid={isInvalid}
             placeholder={data.connected ? 'Tempel URL baru untuk mengganti' : 'https://discord.com/api/webhooks/...'}
-            className={`w-full p-3 pr-11 bg-slate-100 dark:bg-slate-800 border-2 outline-none text-sm font-bold text-slate-900 dark:text-slate-100 ${
+            className={`w-full rounded-[16px] p-3 pr-11 bg-slate-100 dark:bg-slate-800 border-2 outline-none text-sm font-bold text-slate-900 dark:text-slate-100 ${
               isInvalid ? 'border-red-500' : 'border-slate-100 dark:border-slate-700 focus:border-blue-500'}`} />
           <button type="button" onClick={() => setShowUrl((v) => !v)}
             aria-label={showUrl ? 'Sembunyikan URL' : 'Tampilkan URL'}

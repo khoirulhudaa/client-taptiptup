@@ -49,7 +49,7 @@
 // // const ADMIN_FEE = 0;
 
 // const InputField = ({ label, ...props }) => (
-//   <div className="w-full flex pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
+//   <div className="w-full flex pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
 //     <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
 //       {label}
 //     </div>
@@ -76,7 +76,7 @@
 //           animate={{ opacity: 1, scale: 1, y: 0 }}
 //           exit={{ opacity: 0, scale: 0.92, y: 16 }}
 //           transition={{ duration: 0.2 }}
-//           className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-none shadow-2xl overflow-hidden"
+//           className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-[16px] shadow-2xl overflow-hidden"
 //         >
 //           <div className="p-7 flex flex-col items-center text-center gap-3">
 //             <div className={`w-14 h-14 flex items-center justify-center rounded-full
@@ -101,7 +101,7 @@
 
 //             <button
 //               onClick={onClose}
-//               className="rounded-none cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white font-black text-sm transition-all active:scale-[0.98]"
+//               className="rounded-[16px] cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white font-black text-sm transition-all active:scale-[0.98]"
 //             >
 //               Mengerti
 //             </button>
@@ -272,7 +272,7 @@
 //             initial={{ opacity: 0, scale: 0.9, y: 20 }}
 //             animate={{ opacity: 1, scale: 1, y: 0 }}
 //             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-//             className="bg-white dark:bg-slate-900 w-[99%] md:max-w-lg rounded-none shadow-2xl overflow-hidden"
+//             className="bg-white dark:bg-slate-900 w-[99%] md:max-w-lg rounded-[16px] shadow-2xl overflow-hidden"
 //           >
 //             <div className="p-4 md:p-8 text-center space-y-6">
 //               <div className="w-16 h-16 mx-auto bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center rounded-full">
@@ -286,7 +286,7 @@
 //                 </p>
 //               </div>
 
-//               <div className="bg-slate-50 dark:bg-slate-800 p-5 text-left rounded-none space-y-3 text-sm">
+//               <div className="bg-slate-50 dark:bg-slate-800 p-5 text-left rounded-[16px] space-y-3 text-sm">
 //                 <div className="flex justify-between">
 //                   <span className="text-slate-500">Metode</span>
 //                   <span className="font-bold">{method === 'BANK' ? 'Transfer Bank' : `E-Wallet ${formData.channelCode}`}</span>
@@ -310,13 +310,13 @@
 //               <div className="flex gap-3 pt-4">
 //                 <button
 //                   onClick={onClose}
-//                   className="rounded-none cursor-pointer active:scale-[0.99] flex-1 py-3.5 border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+//                   className="rounded-[16px] cursor-pointer active:scale-[0.99] flex-1 py-3.5 border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
 //                 >
 //                   Batal
 //                 </button>
 //                 <button
 //                   onClick={onConfirm}
-//                   className="rounded-none cursor-pointer active:scale-[0.99] flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all active:scale-[0.98]"
+//                   className="rounded-[16px] cursor-pointer active:scale-[0.99] flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all active:scale-[0.98]"
 //                 >
 //                   Lanjut ke PIN
 //                 </button>
@@ -538,7 +538,7 @@
 //         <AlertModal modal={alertModal} onClose={closeAlert} />
 
 //         {/* ── Balance Card ── */}
-//         <div className="bg-blue-600 py-7 w-full !mt-5 mx-auto rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+//         <div className="bg-blue-600 py-7 w-full !mt-5 mx-auto rounded-[16px] p-4 md:p-6 text-white relative overflow-hidden">
 //           <div className="relative z-[2]">
 //             <div className="flex flex-col items-start gap-3 mb-2">
 //               <p className="text-blue-100 font-bold uppercase tracking-widest text-xs">Saldo Bisa Ditarik</p>
@@ -567,7 +567,7 @@
 //                       active:translate-y-[2px] active:translate-x-[2px]
 //                       active:[box-shadow:none]
 //                     active:bg-slate-300 dark:active:bg-slate-800
-//                   relative bg-white top-[0px] ml-3 cursor-pointer active:scale-[0.98] flex items-center gap-1 bg-blue-500/40 hover:bg-white/90 border border-blue-400/40 rounded-none px-2 py-0.5 text-[10px] font-black text-slate-900 transition-all active:scale-95"
+//                   relative bg-white top-[0px] ml-3 cursor-pointer active:scale-[0.98] flex items-center gap-1 bg-blue-500/40 hover:bg-white/90 border border-blue-400/40 rounded-[16px] px-2 py-0.5 text-[10px] font-black text-slate-900 transition-all active:scale-95"
 //                 >
 //                   {showBalance ? <EyeOff size={16} /> : <Eye size={16} />}
 //                 </button>
@@ -598,7 +598,7 @@
 
 //         {/* ── Banner saldo tidak cukup ── */}
 //         {availableBalance < MIN_SALDO && (
-//           <div className="flex items-center gap-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-none px-5 py-4">
+//           <div className="flex items-center gap-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-[16px] px-5 py-4">
 //             <p className="text-amber-500 text-lg flex-shrink-0">
 //               <AlertCircle size={17} /> 
 //             </p>
@@ -617,13 +617,13 @@
 
 //         {/* ── Stats ringkas ── */}
 //         {withdrawals.length > 0 && (
-//           <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
+//           <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
 //             {[
 //               { label: 'Diproses', value: statsPending,    unit: 'request', color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-100 dark:bg-amber-950/30 border-amber-100 dark:border-amber-900' },
 //               { label: 'Diterima', value: `${statsCompleted.toLocaleString('id-ID')}`, unit: '', color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-950/30 border-green-100 dark:border-green-900' },
 //               { label: 'Ditolak',  value: statsFailed,     unit: 'request', color: 'text-red-500 dark:text-red-400',    bg: 'bg-red-100 dark:bg-red-950/30 border-red-100 dark:border-red-900' },
 //             ].map(s => (
-//               <div key={s.label} className={`${s.bg} justify-center items-center md:justify-normalp border rounded-none px-4 py-3 md:px-4 md:py-4 flex items-center text-center`}>
+//               <div key={s.label} className={`${s.bg} justify-center items-center md:justify-normalp border rounded-[16px] px-4 py-3 md:px-4 md:py-4 flex items-center text-center`}>
 //                 <p className={`font-black text-sm ${s.color}`}>{s.value} <span className="text-xs font-bold relative -top-[0.3px]">{s.label}</span></p>
 //               </div>
 //             ))}
@@ -631,7 +631,7 @@
 //         )}
 
 //         {/* ── Form Penarikan ── */}
-//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
 //           <h2 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-3">
 //             <CreditCard className="text-blue-600" size={20} /> Ajukan Penarikan Dana
 //           </h2>
@@ -642,7 +642,7 @@
 //               { label: 'Maks. Tarik', value: `Rp 10.000.000` },
 //               { label: 'Biaya Layanan', value: 'Rp 4.000' },
 //             ].map(r => (
-//               <div key={r.label} className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-none p-3 text-center">
+//               <div key={r.label} className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-[16px] p-3 text-center">
 //                 <p className="font-black text-blue-600 dark:text-white text-sm">{r.value}</p>
 //                 <p className="text-[10px] text-slate-600 dark:text-slate-400 font-bold mt-0.5">{r.label}</p>
 //               </div>
@@ -671,7 +671,7 @@
 //                   active:translate-y-[2px] active:translate-x-[2px]
 //                   active:[box-shadow:none]
 //                 active:bg-slate-300 dark:active:bg-slate-800
-//                   cursor-pointer active:scale-[0.99] flex flex-col items-center gap-3 p-4 rounded-none border transition-all font-black text-sm ${
+//                   cursor-pointer active:scale-[0.99] flex flex-col items-center gap-3 p-4 rounded-[16px] border transition-all font-black text-sm ${
 //                   method === m.id
 //                     ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 shadow-lg shadow-blue-50 dark:shadow-none'
 //                     : 'border-slate-100 dark:border-slate-300 text-slate-400 dark:text-slate-500 hover:border-slate-200 dark:hover:border-slate-600'
@@ -687,7 +687,7 @@
 //                 <div className="flex flex-col gap-3">
 //                   {/* <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Pilih Bank</label> */}
 //                   <select
-//                     className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-none font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
+//                     className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-[16px] font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
 //                     value={formData.channelCode}
 //                     onChange={e => setFormData({ ...formData, channelCode: e.target.value })}>
 //                     <option value="BCA">BCA (Bank Central Asia)</option>
@@ -709,7 +709,7 @@
 //                 <div className="flex flex-col gap-3">
 //                   {/* <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Pilih E-Wallet</label> */}
 //                   <select
-//                     className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-none font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
+//                     className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-[16px] font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
 //                     value={formData.channelCode}
 //                     onChange={e => setFormData({ ...formData, channelCode: e.target.value })}>
 //                     {EWALLET_OPTIONS.map(o => (
@@ -736,7 +736,7 @@
 
 //             <div className="w-full flex flex-col gap-3">
 //               <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Nominal Penarikan (Rp)</label>
-//               <div className="w-full flex pl-[4px] items-center bg-slate-900 dark:bg-slate-950 border-2 border-slate-700 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
+//               <div className="w-full flex pl-[4px] items-center bg-slate-900 dark:bg-slate-950 border-2 border-slate-700 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
 //                 <div className="w-max px-4 py-4 text-[10px] rounded-lg font-black text-slate-400 uppercase tracking-widest whitespace-nowrap bg-slate-800/50">
 //                   Nominal (Rp)
 //                 </div>
@@ -755,7 +755,7 @@
 //               </div>
 
 //               {amt > 0 && (
-//                 <div className="bg-slate-50 dark:bg-slate-800/60 rounded-none border border-slate-500/20 p-4 space-y-2 text-sm">
+//                 <div className="bg-slate-50 dark:bg-slate-800/60 rounded-[16px] border border-slate-500/20 p-4 space-y-2 text-sm">
 //                   <div className="flex justify-between">
 //                     <span className="text-slate-500">Nominal penarikan</span>
 //                     <span>Rp {formatRupiah(amt)}</span>
@@ -789,16 +789,16 @@
 //                 active:translate-y-[2px] active:translate-x-[2px]
 //                 active:[box-shadow:none]
 //               active:bg-slate-300 dark:active:bg-slate-800
-//               cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-blue-600 text-white py-4 rounded-none font-black text-base hover:bg-blue-700 transition-all shadow-xl shadow-blue-100 dark:shadow-blue-900/20 flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
+//               cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-blue-600 text-white py-4 rounded-[16px] font-black text-base hover:bg-blue-700 transition-all shadow-xl shadow-blue-100 dark:shadow-blue-900/20 flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
 //               {withdrawMutation.isPending ? (
-//                 <><div className="w-5 h-5 border-4 border-white/30 border-t-white rounded-none animate-spin" /> Memproses...</>
+//                 <><div className="w-5 h-5 border-4 border-white/30 border-t-white rounded-[16px] animate-spin" /> Memproses...</>
 //               ) : (
 //                 <>{getSubmitLabel()} <ArrowRight size={18} className='relative top-[1px]' /></>
 //               )}
 //             </button>
 
 //             {withdrawMutation.isSuccess && (
-//               <div className="flex items-center gap-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-none px-5 py-4">
+//               <div className="flex items-center gap-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-[16px] px-5 py-4">
 //                 <CheckCircle2 size={18} className="text-green-500 flex-shrink-0" />
 //                 <div>
 //                   <p className="font-black text-green-700 dark:text-green-400 text-sm">Pengajuan berhasil dikirim!</p>
@@ -817,7 +817,7 @@
 //                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
 //                 animate={{ opacity: 1, scale: 1, y: 0 }}
 //                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
-//                 className="bg-white dark:bg-slate-900 w-full max-w-xl h-max rounded-none shadow-2xl overflow-hidden relative"
+//                 className="bg-white dark:bg-slate-900 w-full max-w-xl h-max rounded-[16px] shadow-2xl overflow-hidden relative"
 //               >
 //                 {/* Blue Overlay saat Locked */}
 //                 {isLocked && (
@@ -864,7 +864,7 @@
 //                         onChange={(e) => handlePinInput(i, e.target.value)}
 //                         onKeyDown={(e) => handlePinKeyDown(i, e)}
 //                         disabled={isLocked}
-//                       className={`w-14 h-14 ${showPin ? 'pb-1' : 'pb-2'} text-center text-3xl font-black border-2 bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:border-blue-500 rounded-none outline-none`}
+//                       className={`w-14 h-14 ${showPin ? 'pb-1' : 'pb-2'} text-center text-3xl font-black border-2 bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:border-blue-500 rounded-[16px] outline-none`}
 //                       />
 //                     ))}
 //                   </div>
@@ -893,7 +893,7 @@
 //                     </button>
 //                   </div>
 //                   {pinError && (
-//                     <div className="flex w-max mx-auto items-center text-center justify-center gap-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 p-3 rounded-none">
+//                     <div className="flex w-max mx-auto items-center text-center justify-center gap-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 p-3 rounded-[16px]">
 //                       <AlertCircle size={16} className="text-red-500" />
 //                       <p className="text-sm font-medium text-red-600 dark:text-red-400">{pinError}</p>
 //                     </div>
@@ -950,13 +950,13 @@
 //         </AnimatePresence>
 
 //         {/* ── Riwayat Withdrawal ── */}
-//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+//         <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
 //           <div className="flex items-center justify-between px-5 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
 //             <div>
 //               <p className="font-black text-slate-800 dark:text-slate-100">Riwayat Penarikan</p>
 //               <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">{pagination.total || 0} total request</p>
 //             </div>
-//             <div className="flex gap-1.5 rounded-none overflow-hidden">
+//             <div className="flex gap-1.5 rounded-[16px] overflow-hidden">
 //                 <button
 //                   onClick={() => setViewMode('table')}
 //                   className={`px-4 py-1 flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 text-xs cursor-pointer font-black transition-all ${viewMode === 'table' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-500 hover:border-slate-500 rounded-full'}`}
@@ -976,7 +976,7 @@
 
 //           {historyLoading ? (
 //               <div className="flex items-center justify-center py-16 text-slate-400 dark:text-slate-500 font-bold gap-3">
-//                 <div className="w-5 h-5 border-4 border-slate-200 dark:border-slate-700 border-t-blue-600 rounded-none animate-spin" /> 
+//                 <div className="w-5 h-5 border-4 border-slate-200 dark:border-slate-700 border-t-blue-600 rounded-[16px] animate-spin" /> 
 //                 Memuat riwayat...
 //               </div>
 //             ) : withdrawals.length === 0 ? (
@@ -991,7 +991,7 @@
 //                 {withdrawals.map((wd) => {
 //                   const cfg = STATUS_CONFIG[wd.status] || STATUS_CONFIG.PENDING;
 //                   return (
-//                     <div key={wd._id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none p-3 hover:shadow-md transition-all">
+//                     <div key={wd._id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[16px] p-3 hover:shadow-md transition-all">
 //                       <div className="flex justify-between items-start mb-4">
 //                         <div>
 //                           <p className="text-xl font-medium text-slate-800 dark:text-slate-100">
@@ -1001,7 +1001,7 @@
 //                             {wd.channelCode} {wd.accountNumber}
 //                           </p>
 //                         </div>
-//                         <span className={`relative top-1 flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-black ${cfg.className}`}>
+//                         <span className={`relative top-1 flex items-center gap-1.5 px-3 py-1 rounded-[16px] text-xs font-black ${cfg.className}`}>
 //                           {cfg.icon} {cfg.label}
 //                         </span>
 //                       </div>
@@ -1074,7 +1074,7 @@
 //                             <p className="font-mono font-bold text-slate-600 dark:text-slate-300 text-sm">{wd.accountNumber}</p>
 //                           </td>
 //                           <td className="px-5 md:px-8 py-5 text-center">
-//                             <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-[10px] font-black ${cfg.className}`}>
+//                             <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] text-[10px] font-black ${cfg.className}`}>
 //                               {cfg.icon} {cfg.label}
 //                             </span>
 //                           </td>
@@ -1098,7 +1098,7 @@
 //             <button
 //               onClick={() => setHistoryPage(p => Math.max(1, p - 1))}
 //               disabled={historyPage === 1}
-//               className="px-4 py-2 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+//               className="px-4 py-2 rounded-[16px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
 //               ← Sebelumnya
 //             </button>
 //             <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
@@ -1107,7 +1107,7 @@
 //             <button
 //               onClick={() => setHistoryPage(p => Math.min(pagination.totalPages, p + 1))}
 //               disabled={historyPage === pagination.totalPages}
-//               className="px-4 py-2 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+//               className="px-4 py-2 rounded-[16px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
 //               Berikutnya →
 //             </button>
 //           </div>
@@ -1116,7 +1116,7 @@
 //         <AnimatePresence>
 //           {showConfirmModal && (
 //             <div className="fixed inset-0 z-[999998] flex items-center justify-center bg-black/70 backdrop-blur-md">
-//               <motion.div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-none p-8 text-center">
+//               <motion.div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-[16px] p-8 text-center">
 //                 <AlertTriangle size={40} className="mx-auto text-amber-500 mb-4" />
 //                 <p className="font-black text-xl">Konfirmasi Penarikan</p>
 //                 <div className="mt-6 bg-slate-50 dark:bg-slate-800 p-5 text-left text-sm space-y-2">
@@ -1125,8 +1125,8 @@
 //                   <div className="flex justify-between font-bold text-emerald-600 border-t pt-2"><span>Diterima</span><span>Rp {netAmount.toLocaleString('id-ID')}</span></div>
 //                 </div>
 //                 <div className="flex gap-3 mt-8">
-//                   <button onClick={() => setShowConfirmModal(false)} className="flex-1 py-3 rounded-none border font-bold">Batal</button>
-//                   <button onClick={handleConfirmWithdraw} className="flex-1 py-3 bg-blue-600 rounded-none text-white font-bold">Lanjut Verifikasi 2FA</button>
+//                   <button onClick={() => setShowConfirmModal(false)} className="flex-1 py-3 rounded-[16px] border font-bold">Batal</button>
+//                   <button onClick={handleConfirmWithdraw} className="flex-1 py-3 bg-blue-600 rounded-[16px] text-white font-bold">Lanjut Verifikasi 2FA</button>
 //                 </div>
 //               </motion.div>
 //             </div>
@@ -1137,14 +1137,14 @@
 //         <AnimatePresence>
 //           {showTotpModal && (
 //             <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/70 backdrop-blur-md">
-//               <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-none p-8">
+//               <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-[16px] p-8">
 //                 <div className="text-center">
 //                   <ShieldCheck size={48} className="mx-auto text-blue-600 mb-4" />
 //                   <p className="font-black text-xl">Verifikasi Google Authenticator</p>
 //                   <p className="text-sm text-slate-500 mt-1">Masukkan 6 digit kode dari aplikasi Google Authenticator kamu</p>
 //                 </div>
 
-//                 <div className="mt-8 flex justify-center text-center pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
+//                 <div className="mt-8 flex justify-center text-center pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
 //                   <input
 //                     type="text"
 //                     maxLength={6}
@@ -1161,8 +1161,8 @@
 //                 {totpError && <p className="text-red-400 text-center mt-3 text-sm">{totpError}</p>}
 
 //                 <div className="flex gap-3 mt-8">
-//                   <button onClick={() => { setShowTotpModal(false); setTotpCode(''); setTotpError(''); }} className="cursor-pointer active:scale-[0.99] flex-1 py-4 rounded-none border font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
-//                   <button onClick={handleVerifyTOTP} disabled={isSubmitting || totpCode.length !== 6} className="cursor-pointer rounded-none active:scale-[0.99] flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black disabled:opacity-60">
+//                   <button onClick={() => { setShowTotpModal(false); setTotpCode(''); setTotpError(''); }} className="cursor-pointer active:scale-[0.99] flex-1 py-4 rounded-[16px] border font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
+//                   <button onClick={handleVerifyTOTP} disabled={isSubmitting || totpCode.length !== 6} className="cursor-pointer rounded-[16px] active:scale-[0.99] flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black disabled:opacity-60">
 //                     {isSubmitting ? 'Memverifikasi...' : 'Verifikasi'}
 //                   </button>
 //                 </div>
@@ -1239,7 +1239,7 @@ const MIN_SALDO = 20000;
 // const ADMIN_FEE = 0;
 
 const InputField = ({ label, ...props }) => (
-  <div className="w-full flex pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
+  <div className="w-full flex pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
     <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
       {label}
     </div>
@@ -1266,7 +1266,7 @@ const AlertModal = ({ modal, onClose }) => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 16 }}
           transition={{ duration: 0.2 }}
-          className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-none shadow-2xl overflow-hidden"
+          className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-[16px] shadow-2xl overflow-hidden"
         >
           <div className="p-7 flex flex-col items-center text-center gap-3">
             <div className={`w-14 h-14 flex items-center justify-center rounded-full
@@ -1291,7 +1291,7 @@ const AlertModal = ({ modal, onClose }) => {
 
             <button
               onClick={onClose}
-              className="rounded-none cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white font-black text-sm transition-all active:scale-[0.98]"
+              className="rounded-[16px] cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white font-black text-sm transition-all active:scale-[0.98]"
             >
               Mengerti
             </button>
@@ -1318,9 +1318,9 @@ const CHANNELS = {
   EWALLET: ['DANA', 'GOPAY', 'OVO', 'SHOPEEPAY', 'LINKAJA'],
 };
 
-const wdBtn = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 whitespace-nowrap text-white text-xs font-black rounded-none cursor-pointer active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed';
-const fieldClass = 'w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold text-sm rounded-none outline-none border-2 border-transparent focus:border-blue-500';
-const cancelBtn = 'flex-1 py-3 rounded-none border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer disabled:opacity-50';
+const wdBtn = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 whitespace-nowrap text-white text-xs font-black rounded-[16px] cursor-pointer active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+const fieldClass = 'w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold text-sm rounded-[16px] outline-none border-2 border-transparent focus:border-blue-500';
+const cancelBtn = 'flex-1 py-3 rounded-[16px] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer disabled:opacity-50';
 
 const WithdrawActions = ({ wd, now, onEdit, onDelete }) => {
   const left = EDIT_WINDOW_MS - (now - new Date(wd.createdAt).getTime());
@@ -1363,7 +1363,7 @@ const EditWithdrawModal = ({ wd, availableBalance, loading, error, onClose, onSa
 
   return (
     <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-      <div className="bg-white dark:bg-slate-900 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-none p-6 space-y-3">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[16px] p-6 space-y-3">
         <p className="font-black text-lg text-slate-800 dark:text-slate-100">Edit Penarikan</p>
 
         <select className={fieldClass} value={form.paymentMethod}
@@ -1405,7 +1405,7 @@ const EditWithdrawModal = ({ wd, availableBalance, loading, error, onClose, onSa
 
 const DeleteWithdrawModal = ({ wd, loading, onClose, onConfirm }) => (
   <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-    <div className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-none p-6 text-center space-y-4">
+    <div className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-[16px] p-6 text-center space-y-4">
       <p className="font-black text-lg text-slate-800 dark:text-slate-100">Hapus penarikan ini?</p>
       <p className="text-sm text-slate-500">
         Rp {formatRupiah(wd.amount)} ke {wd.channelCode} {wd.accountNumber}. Saldo akan dikembalikan.
@@ -1430,7 +1430,7 @@ const ConfirmWithdrawModal = ({ isOpen, onClose, onConfirm, formData, netAmount,
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="bg-white dark:bg-slate-900 w-[99%] md:max-w-lg rounded-none shadow-2xl overflow-hidden"
+          className="bg-white dark:bg-slate-900 w-[99%] md:max-w-lg rounded-[16px] shadow-2xl overflow-hidden"
         >
           <div className="p-4 md:p-8 text-center space-y-6">
             <div className="w-16 h-16 mx-auto bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center rounded-full">
@@ -1444,7 +1444,7 @@ const ConfirmWithdrawModal = ({ isOpen, onClose, onConfirm, formData, netAmount,
               </p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800 p-5 text-left rounded-none space-y-3 text-sm">
+            <div className="bg-slate-50 dark:bg-slate-800 p-5 text-left rounded-[16px] space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-slate-500">Metode</span>
                 <span className="font-bold">{method === 'BANK' ? 'Transfer Bank' : `E-Wallet ${formData.channelCode}`}</span>
@@ -1468,13 +1468,13 @@ const ConfirmWithdrawModal = ({ isOpen, onClose, onConfirm, formData, netAmount,
             <div className="flex gap-3 pt-4">
               <button
                 onClick={onClose}
-                className="rounded-none cursor-pointer active:scale-[0.99] flex-1 py-3.5 border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                className="rounded-[16px] cursor-pointer active:scale-[0.99] flex-1 py-3.5 border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
               >
                 Batal
               </button>
               <button
                 onClick={onConfirm}
-                className="rounded-none cursor-pointer active:scale-[0.99] flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all active:scale-[0.98]"
+                className="rounded-[16px] cursor-pointer active:scale-[0.99] flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all active:scale-[0.98]"
               >
                 Lanjut Verifikasi 2FA
               </button>
@@ -1914,7 +1914,7 @@ export const WithdrawPage = () => {
         )}
 
         {/* ── Balance Card ── */}
-        <div className="bg-blue-600 py-7 w-full !mt-5 mx-auto rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+        <div className="bg-blue-600 py-7 w-full !mt-5 mx-auto rounded-[16px] p-4 md:p-6 text-white relative overflow-hidden">
           <div className="relative z-[2] w-max">
             <div className="flex w-max flex-col items-start gap-3 mb-2">
               <p className="text-blue-100 font-bold uppercase tracking-widest text-xs">Saldo Bisa Ditarik</p>
@@ -1943,7 +1943,7 @@ export const WithdrawPage = () => {
                       active:translate-y-[2px] active:translate-x-[2px]
                       active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  relative bg-white top-[0px] ml-3 cursor-pointer active:scale-[0.98] flex items-center gap-1 bg-blue-500/40 hover:bg-white/90 border border-blue-400/40 rounded-none px-2 py-0.5 text-[10px] font-black text-slate-900 transition-all active:scale-95"
+                  relative bg-white top-[0px] ml-3 cursor-pointer active:scale-[0.98] flex items-center gap-1 bg-blue-500/40 hover:bg-white/90 border border-blue-400/40 rounded-[16px] px-2 py-0.5 text-[10px] font-black text-slate-900 transition-all active:scale-95"
                 >
                   {showBalance ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -1974,7 +1974,7 @@ export const WithdrawPage = () => {
 
         {/* ── Banner saldo tidak cukup ── */}
         {availableBalance < MIN_SALDO && (
-          <div className="flex items-center gap-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-none px-5 py-4">
+          <div className="flex items-center gap-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-[16px] px-5 py-4">
             <p className="text-amber-500 text-lg flex-shrink-0">
               <AlertCircle size={17} /> 
             </p>
@@ -1993,13 +1993,13 @@ export const WithdrawPage = () => {
 
         {/* ── Stats ringkas ── */}
         {withdrawals.length > 0 && (
-          <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-none p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
+          <div className="md:!bg-transparent md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-0 shadow-sm md:!border-none border border-slate-100 dark:border-slate-800 px-4 md:px-0 grid grid-cols-3 gap-3">
             {[
               { label: 'Diproses', value: statsPending,    unit: 'request', color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-100 dark:bg-amber-950/30 border-amber-100 dark:border-amber-900' },
               { label: 'Diterima', value: `${statsCompleted.toLocaleString('id-ID')}`, unit: '', color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-950/30 border-green-100 dark:border-green-900' },
               { label: 'Ditolak',  value: statsFailed,     unit: 'request', color: 'text-red-500 dark:text-red-400',    bg: 'bg-red-100 dark:bg-red-950/30 border-red-100 dark:border-red-900' },
             ].map(s => (
-              <div key={s.label} className={`${s.bg} justify-center items-center md:justify-normalp border rounded-none px-4 py-3 md:px-4 md:py-4 flex items-center text-center`}>
+              <div key={s.label} className={`${s.bg} justify-center items-center md:justify-normalp border rounded-[16px] px-4 py-3 md:px-4 md:py-4 flex items-center text-center`}>
                 <p className={`font-black text-sm ${s.color}`}>{s.value} <span className="text-xs font-bold relative -top-[0.3px]">{s.label}</span></p>
               </div>
             ))}
@@ -2007,7 +2007,7 @@ export const WithdrawPage = () => {
         )}
 
         {/* ── Form Penarikan ── */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rounded-none p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] p-4 md:p-6 shadow-sm border border-slate-100 dark:border-slate-800">
           <h2 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-3">
             <CreditCard className="text-blue-600" size={20} /> Ajukan Penarikan Dana
           </h2>
@@ -2018,7 +2018,7 @@ export const WithdrawPage = () => {
               { label: 'Maks. Tarik', value: `Rp 10.000.000` },
               { label: 'Biaya Layanan', value: 'Rp 4.000' },
             ].map(r => (
-              <div key={r.label} className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-none p-3 text-center">
+              <div key={r.label} className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-[16px] p-3 text-center">
                 <p className="font-black text-blue-600 dark:text-white text-sm">{r.value}</p>
                 <p className="text-[10px] text-slate-600 dark:text-slate-400 font-bold mt-0.5">{r.label}</p>
               </div>
@@ -2047,7 +2047,7 @@ export const WithdrawPage = () => {
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                 active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] flex flex-col items-center gap-3 p-4 rounded-none border transition-all font-black text-sm ${
+                  cursor-pointer active:scale-[0.99] flex flex-col items-center gap-3 p-4 rounded-[16px] border transition-all font-black text-sm ${
                   method === m.id
                     ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 shadow-lg shadow-blue-50 dark:shadow-none'
                     : 'border-slate-100 dark:border-slate-300 text-slate-400 dark:text-slate-500 hover:border-slate-200 dark:hover:border-slate-600'
@@ -2063,7 +2063,7 @@ export const WithdrawPage = () => {
                 <div className="flex flex-col gap-3">
                   {/* <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Pilih Bank</label> */}
                   <select
-                    className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-none font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
+                    className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-[16px] font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
                     value={formData.channelCode}
                     onChange={e => setFormData({ ...formData, channelCode: e.target.value })}>
                     <option value="BCA">BCA (Bank Central Asia)</option>
@@ -2085,7 +2085,7 @@ export const WithdrawPage = () => {
                 <div className="flex flex-col gap-3">
                   {/* <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Pilih E-Wallet</label> */}
                   <select
-                    className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-none font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
+                    className="w-full px-5 py-3 bg-slate-100 dark:bg-slate-800 border-1 border-slate-100 dark:border-slate-700 rounded-[16px] font-bold outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100"
                     value={formData.channelCode}
                     onChange={e => setFormData({ ...formData, channelCode: e.target.value })}>
                     {EWALLET_OPTIONS.map(o => (
@@ -2112,7 +2112,7 @@ export const WithdrawPage = () => {
 
             <div className="w-full flex flex-col gap-3">
               <label className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Nominal Penarikan (Rp)</label>
-              <div className="w-full flex pl-[4px] items-center bg-slate-900 dark:bg-slate-950 border-2 border-slate-700 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
+              <div className="w-full flex pl-[4px] items-center bg-slate-900 dark:bg-slate-950 border-2 border-slate-700 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
                 <div className="w-max px-4 py-4 text-[10px] rounded-lg font-black text-slate-400 uppercase tracking-widest whitespace-nowrap bg-slate-800/50">
                   Nominal (Rp)
                 </div>
@@ -2131,7 +2131,7 @@ export const WithdrawPage = () => {
               </div>
 
               {amt > 0 && (
-                <div className="bg-slate-50 dark:bg-slate-800/60 rounded-none border border-slate-500/20 p-4 space-y-2 text-sm">
+                <div className="bg-slate-50 dark:bg-slate-800/60 rounded-[16px] border border-slate-500/20 p-4 space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Nominal penarikan</span>
                     <span>Rp {formatRupiah(amt)}</span>
@@ -2165,16 +2165,16 @@ export const WithdrawPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-blue-600 text-white py-4 rounded-none font-black text-base hover:bg-blue-700 transition-all shadow-xl shadow-blue-100 dark:shadow-blue-900/20 flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
+              cursor-pointer active:scale-[0.99] hover:brightness-90 w-full bg-blue-600 text-white py-4 rounded-[16px] font-black text-base hover:bg-blue-700 transition-all shadow-xl shadow-blue-100 dark:shadow-blue-900/20 flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
               {withdrawMutation.isPending ? (
-                <><div className="w-5 h-5 border-4 border-white/30 border-t-white rounded-none animate-spin" /> Memproses...</>
+                <><div className="w-5 h-5 border-4 border-white/30 border-t-white rounded-[16px] animate-spin" /> Memproses...</>
               ) : (
                 <>{getSubmitLabel()} <ArrowRight size={18} className='relative top-[1px]' /></>
               )}
             </button>
 
             {withdrawMutation.isSuccess && (
-              <div className="flex items-center gap-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-none px-5 py-4">
+              <div className="flex items-center gap-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-[16px] px-5 py-4">
                 <CheckCircle2 size={18} className="text-green-500 flex-shrink-0" />
                 <div>
                   <p className="font-black text-green-700 dark:text-green-400 text-sm">Pengajuan berhasil dikirim!</p>
@@ -2193,7 +2193,7 @@ export const WithdrawPage = () => {
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="bg-white dark:bg-slate-900 w-full max-w-xl h-max rounded-none shadow-2xl overflow-hidden relative"
+                className="bg-white dark:bg-slate-900 w-full max-w-xl h-max rounded-[16px] shadow-2xl overflow-hidden relative"
               >
                 {/* Blue Overlay saat Locked */}
                 {isLocked && (
@@ -2240,7 +2240,7 @@ export const WithdrawPage = () => {
                         onChange={(e) => handlePinInput(i, e.target.value)}
                         onKeyDown={(e) => handlePinKeyDown(i, e)}
                         disabled={isLocked}
-                      className={`w-14 h-14 ${showPin ? 'pb-1' : 'pb-2'} text-center text-3xl font-black border-2 bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:border-blue-500 rounded-none outline-none`}
+                      className={`w-14 h-14 ${showPin ? 'pb-1' : 'pb-2'} text-center text-3xl font-black border-2 bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:border-blue-500 rounded-[16px] outline-none`}
                       />
                     ))}
                   </div>
@@ -2269,7 +2269,7 @@ export const WithdrawPage = () => {
                     </button>
                   </div>
                   {pinError && (
-                    <div className="flex w-max mx-auto items-center text-center justify-center gap-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 p-3 rounded-none">
+                    <div className="flex w-max mx-auto items-center text-center justify-center gap-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 p-3 rounded-[16px]">
                       <AlertCircle size={16} className="text-red-500" />
                       <p className="text-sm font-medium text-red-600 dark:text-red-400">{pinError}</p>
                     </div>
@@ -2326,13 +2326,13 @@ export const WithdrawPage = () => {
         </AnimatePresence>
 
         {/* ── Riwayat Withdrawal ── */}
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
           <div className="flex items-center justify-between px-5 md:px-6 py-5 border-b border-slate-100 dark:border-slate-800">
             <div>
               <p className="font-black text-slate-800 dark:text-slate-100">Riwayat Penarikan</p>
               <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">{pagination.total || 0} total request</p>
             </div>
-            <div className="flex gap-1.5 rounded-none overflow-hidden">
+            <div className="flex gap-1.5 rounded-[16px] overflow-hidden">
                 <button
                   onClick={() => setViewMode('table')}
                   className={`px-4 py-1 flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 text-xs cursor-pointer font-black transition-all ${viewMode === 'table' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-500 hover:border-slate-500 rounded-full'}`}
@@ -2352,7 +2352,7 @@ export const WithdrawPage = () => {
 
           {historyLoading ? (
               <div className="flex items-center justify-center py-16 text-slate-400 dark:text-slate-500 font-bold gap-3">
-                <div className="w-5 h-5 border-4 border-slate-200 dark:border-slate-700 border-t-blue-600 rounded-none animate-spin" /> 
+                <div className="w-5 h-5 border-4 border-slate-200 dark:border-slate-700 border-t-blue-600 rounded-[16px] animate-spin" /> 
                 Memuat riwayat...
               </div>
             ) : withdrawals.length === 0 ? (
@@ -2367,7 +2367,7 @@ export const WithdrawPage = () => {
                 {withdrawals.map((wd) => {
                   const cfg = STATUS_CONFIG[wd.status] || STATUS_CONFIG.PENDING;
                   return (
-                    <div key={wd._id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none p-3 hover:shadow-md transition-all">
+                    <div key={wd._id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[16px] p-3 hover:shadow-md transition-all">
                       <div className="flex justify-between items-start mb-4">
                         <div>
                           <p className="text-xl font-medium text-slate-800 dark:text-slate-100">
@@ -2377,7 +2377,7 @@ export const WithdrawPage = () => {
                             {wd.channelCode} {wd.accountNumber}
                           </p>
                         </div>
-                        <span className={`relative top-1 flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-black ${cfg.className}`}>
+                        <span className={`relative top-1 flex items-center gap-1.5 px-3 py-1 rounded-[16px] text-xs font-black ${cfg.className}`}>
                           {cfg.icon} {cfg.label}
                         </span>
                       </div>
@@ -2454,7 +2454,7 @@ export const WithdrawPage = () => {
                           </td>
                           <td className="px-5 md:px-8 py-5 text-center">
                             <div className="flex flex-col items-center gap-2">
-                              <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-[10px] font-black ${cfg.className}`}>
+                              <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] text-[10px] font-black ${cfg.className}`}>
                                 {cfg.icon} {cfg.label}
                               </span>
                               <WithdrawActions wd={wd} now={now} onEdit={openEdit} onDelete={setDeleting} />
@@ -2480,7 +2480,7 @@ export const WithdrawPage = () => {
             <button
               onClick={() => setHistoryPage(p => Math.max(1, p - 1))}
               disabled={historyPage === 1}
-              className="px-4 py-2 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+              className="px-4 py-2 rounded-[16px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
               ← Sebelumnya
             </button>
             <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
@@ -2489,7 +2489,7 @@ export const WithdrawPage = () => {
             <button
               onClick={() => setHistoryPage(p => Math.min(pagination.totalPages, p + 1))}
               disabled={historyPage === pagination.totalPages}
-              className="px-4 py-2 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+              className="px-4 py-2 rounded-[16px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
               Berikutnya →
             </button>
           </div>
@@ -2499,14 +2499,14 @@ export const WithdrawPage = () => {
         <AnimatePresence>
           {showTotpModal && (
             <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/70 backdrop-blur-md">
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-none p-8">
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-[16px] p-8">
                 <div className="text-center">
                   <ShieldCheck size={48} className="mx-auto text-blue-600 mb-4" />
                   <p className="font-black text-xl">Verifikasi Google Authenticator</p>
                   <p className="text-sm text-slate-500 mt-1">Masukkan 6 digit kode dari aplikasi Google Authenticator kamu</p>
                 </div>
 
-                <div className="mt-8 flex justify-center text-center pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
+                <div className="mt-8 flex justify-center text-center pl-[1.5px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 transition-all shadow-sm">
                   <input
                     type="text"
                     maxLength={6}
@@ -2523,8 +2523,8 @@ export const WithdrawPage = () => {
                 {totpError && <p className="text-red-400 text-center mt-3 text-sm">{totpError}</p>}
 
                 <div className="flex gap-3 mt-8">
-                  <button onClick={() => { setShowTotpModal(false); setTotpCode(''); setTotpError(''); }} className="cursor-pointer active:scale-[0.99] flex-1 py-4 rounded-none border font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
-                  <button onClick={handleVerifyTOTP} disabled={isSubmitting || totpCode.length !== 6} className="cursor-pointer rounded-none active:scale-[0.99] flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black disabled:opacity-60">
+                  <button onClick={() => { setShowTotpModal(false); setTotpCode(''); setTotpError(''); }} className="cursor-pointer active:scale-[0.99] flex-1 py-4 rounded-[16px] border font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
+                  <button onClick={handleVerifyTOTP} disabled={isSubmitting || totpCode.length !== 6} className="cursor-pointer rounded-[16px] active:scale-[0.99] flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black disabled:opacity-60">
                     {isSubmitting ? 'Memverifikasi...' : 'Verifikasi'}
                   </button>
                 </div>

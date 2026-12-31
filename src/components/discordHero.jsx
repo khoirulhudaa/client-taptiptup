@@ -12,7 +12,7 @@ export default function DiscordHero({ active }) {
 
   return (
     <section
-      className="relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden rounded-[16px]"
       // blurple Discord (#5865F2) ke navy gelap
       style={{ background: 'linear-gradient(115deg, #23272a 0%, #2c2f6b 35%, #404eed 70%, #5865f2 100%)', color: '#fff' }}
     >
@@ -45,7 +45,7 @@ export default function DiscordHero({ active }) {
           <p className="mt-3 text-xs md:text-sm font-medium leading-relaxed" style={{ color: '#e0e3ff' }}>
             Setiap dukungan yang sudah dibayar dikirim ke channel Discord kamu.
           </p>
-          <span className="mt-4 inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-black" style={{ background: '#fff', color: '#404eed' }}>
+          <span className="rounded-[16px] mt-4 inline-flex items-center gap-2 px-2.5 py-1.5 text-xs font-black" style={{ background: '#fff', color: '#404eed' }}>
             <span className="h-2 w-2 rounded-full" style={{ background: active ? '#23a55a' : '#80848e' }} />
             {active ? 'Terhubung' : 'Belum aktif'}
           </span>

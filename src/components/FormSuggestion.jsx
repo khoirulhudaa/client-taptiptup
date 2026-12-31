@@ -85,11 +85,6 @@ export default function SuggestionForm() {
     <section className="ttxf">
       <style>{CSS}</style>
 
-      <Reveal>
-        <small>Kami dengerin kamu</small>
-        <h2>Saran dan masukan</h2>
-      </Reveal>
-
       <Reveal delay={0.1} className="ttxf-wrap">
         {status === "success" ? (
           <div className="ttxf-panel ttxf-done" role="status">

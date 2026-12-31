@@ -83,15 +83,15 @@ function Footer() {
     <footer className="ttx-footer">
       <div className="ttx-foot-row">
         <a href="#top" className="ttx-logo">
-          <img src="/jellyfish.png" alt="" />
-          TAPTIPTUP BY PT TAPTIPTUP DIGITAL NUSANTARA
+          PT TAPTIPTUP DIGITAL NUSANTARA
         </a>
       </div>
 
       <div className="ttx-foot-row ttx-foot-main">
-        <p>Platform dukungan streamer asal Indonesia. <span>Lebih banyak yang sampai ke kamu</span></p>
+        <p>Platform dukungan streamer asal Indonesia. <span>Lebih banyak yang sampai ke kamu</span>
+        </p>
         <br />
-        <nav className="ttx-btn" aria-label="Akun">
+        <nav className="ttx-btn !cursor-pointer" aria-label="Akun">
           <Link to="/register">Daftar gratis sekarang</Link>
         </nav>
       </div>
@@ -659,6 +659,7 @@ function OverlayCustomizer() {
       <div className="ttx-center">
         <Link to="/register" className="ttx-btn ttx-btn-solid ttx-builder-cta">Mulai kustomisasi gratis</Link>
       </div>
+      <div className="ttx-beam" aria-hidden="true" />
     </section>
   );
 }
@@ -736,6 +737,7 @@ function Hero() {
 
   return (
     <section ref={ref} id="top" className="ttx-hero">
+      <div className="ttx-beam" aria-hidden="true" />
       {/* <motion.img className="ttx-hero-media" style={{ scale }} src="/gold.gif" alt="" /> */}
       <TwinkleDots />
        <div className="ttx-apps">
@@ -935,7 +937,7 @@ export default function LandingModern() {
 
       <picture className="ttx-bg" aria-hidden="true">
         <source media="(max-width: 768px)" srcSet="/uburmobile.png" />
-        <img src="/uburlaptop.png" alt="" />
+        <img src="/uburlaptop2.png" alt="" />
       </picture>
 
       <Nav />
@@ -956,6 +958,7 @@ export default function LandingModern() {
             </Reveal>
           ))}
         </div>
+        <div className="ttx-beam" aria-hidden="true" />
       </section>
 
       <section id="biaya" className="ttx-section ttx-has-dots">
@@ -978,6 +981,7 @@ export default function LandingModern() {
         <p className="ttx-note">
           Total TapTipTup lebih hemat daripada platform manapun saat ini. Ayo bergabung bersama Taptiptup, yeyy
         </p>
+        <div className="ttx-beam" aria-hidden="true" />
       </section>
 
       <section id="cara-dukung" className="ttx-section ttx-has-dots">
@@ -998,6 +1002,7 @@ export default function LandingModern() {
             </Reveal>
             ))}
         </div>
+        <div className="ttx-beam" aria-hidden="true" />
     </section>
 
     <div id="overlay">
@@ -1007,7 +1012,7 @@ export default function LandingModern() {
     <section id="fitur" className="ttx-section ttx-center ttx-has-dots">
         <Patches name="fitur" />
         <Reveal>
-          <small>Fitur</small>
+          <small>Fitur Fleksibel</small>
           <h2>Dibuat untuk fleksibel</h2>
         </Reveal>
         <div className="ttx-features">
@@ -1019,22 +1024,35 @@ export default function LandingModern() {
             </Reveal>
           ))}
         </div>
+        <div className="ttx-beam" aria-hidden="true" />
       </section>
 
-      <div className="ttx-has-dots">
+     <div className="ttx-has-dots">
         <Patches name="saluran" />
-        <WhatsAppChannel />
+        <div className="ttx-hang">
+          <WhatsAppChannel />
+        </div>
       </div>
 
-      <div className="ttx-has-dots">
+      <section className="ttx-section ttx-has-dots">
         <Patches name="instagram" />
-        <InstagramSection />
-      </div>
+        <Reveal className="ttx-center">
+          <small>Instagram official</small>
+          <h2>Ikuti Instagram kami</h2>
+        </Reveal>
+        <div className="ttx-hang"><InstagramSection /></div>
+      </section>
 
-      <div id="saran" className="ttx-has-dots">
+      <section id="saran" className="ttx-section ttx-has-dots">
         <Patches name="saran" />
-        <SuggestionForm C={{ lime: "#a5f3fc", text: "#ffffff", muted: "#a1a1aa", line: "#27272a", line2: "#3f3f46", bg: "#000000", bg2: "#09090b", bg3: "#18181b", dim: "#52525b" }} />
-      </div>
+        <Reveal className="ttx-center">
+          <small>Kami dengan saran & masukanmu</small>
+          <h2>Kirim masukanmu</h2>
+        </Reveal>
+        <div className="ttx-hang">
+          <SuggestionForm C={{ lime: "#a5f3fc", text: "#ffffff", muted: "#a1a1aa", line: "#27272a", line2: "#3f3f46", bg: "#000000", bg2: "#09090b", bg3: "#18181b", dim: "#52525b" }} />
+        </div>
+      </section>
 
       <Footer />
     </div>
@@ -1271,9 +1289,79 @@ html{scroll-behavior:smooth}
   .ttx .ttx-foot-actions{margin-top:8px}
   .ttx .ttx-foot-actions a{padding:11px 18px;font-size:13px;border-radius:9px}
 }
+.ttx .ttx-apps{z-index:1}
+.ttx .ttx-shade{z-index:2;pointer-events:none;background:linear-gradient(#0009,#0007 50%,#000c 82%,#000)}
+.ttx .ttx-hero-content{z-index:3}
 .ttx{isolation:isolate}
 .ttx-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
-.ttx-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.6}
-.ttx-bg::after{content:"";position:absolute;inset:0;background:#0008}
-.ttx .ttx-shade{background:linear-gradient(#0006,#0003 55%,#0000)}
+.ttx-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.1}
+
+@media(min-width:901px){
+  .ttx .ttx-stats{gap:12px;padding:10px;background:#27272a;border:1px solid #27272a;border-radius:37px}
+  .ttx .ttx-stats>*{padding:clamp(28px,4vw,56px) 16px;background:#000;border-radius:30px;text-align:center}
+  .ttx .ttx-stats strong{font-size:clamp(34px,5vw,72px);white-space:nowrap}
+  .ttx .ttx-stats>:nth-child(2){background:#fff;color:#000}
+  .ttx .ttx-stats>:nth-child(2) small{color:#000}
+}
+
+/* ── Balok + tali gantung ── */
+.ttx :is(.ttx-stats,.ttx-cards,.ttx-studio,.ttx-features,.ttx-hang){position:relative}
+
+/* balok */
+.ttx :is(.ttx-stats,.ttx-cards,.ttx-studio,.ttx-features,.ttx-hang)::before{
+  content:"";position:absolute;top:-52px;left:calc(50% - 50vw);width:100vw;height:18px;pointer-events:none;
+  box-shadow:0 6px 14px #000c;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 90px,#0003 90px 93px,transparent 93px 170px),
+    linear-gradient(#b7834f,#8b5e34 45%,#5c3a1e);
+}
+
+/* dua tali */
+.ttx :is(.ttx-stats,.ttx-cards,.ttx-studio,.ttx-features,.ttx-hang)::after{
+  --ring:radial-gradient(circle,#000 0 2px,#d4d4d8 2.5px 5px,transparent 5.5px);
+  --tali:repeating-linear-gradient(45deg,#d4d4d8 0 2px,#71717a 2px 4px);
+  content:"";position:absolute;top:-50px;left:32px;right:32px;height:64px;z-index:1;pointer-events:none;
+  background:
+    var(--ring) left top/14px 14px no-repeat,
+    var(--ring) right top/14px 14px no-repeat,
+    var(--ring) left bottom/14px 14px no-repeat,
+    var(--ring) right bottom/14px 14px no-repeat,
+    var(--tali) left 5px center/4px 50px no-repeat,
+    var(--tali) right 5px center/4px 50px no-repeat;
+}
+.ttx .ttx-stats{margin-top:96px}
+.ttx .ttx-tabs{margin-bottom:72px}
+
+/* bingkai untuk bagian tanpa card */
+.ttx .ttx-hang{margin:96px 4vw 40px;padding:10px;background:#27272a;border-radius:37px}
+.ttx .ttx-hang>*{background:#000;border-radius:30px;overflow:hidden}
+
+/* ── Jarak judul, balok, dan antar section ── */
+.ttx .ttx-section{padding-top:0px;padding-bottom:140px}
+.ttx :is(.ttx-stats,.ttx-cards,.ttx-studio,.ttx-features){margin-top:140px}
+.ttx .ttx-tabs{margin-bottom:0}
+.ttx .ttx-hang{margin:140px 4vw}
+
+@media(max-width:768px){
+  .ttx .ttx-section{padding-top:0px;padding-bottom:88px}
+  .ttx :is(.ttx-stats,.ttx-cards,.ttx-studio,.ttx-features){margin-top:112px}
+  .ttx .ttx-hang{margin:112px 4vw}
+}
+
+/* ── Samakan jarak section & non-section ── */
+.ttx{display:flow-root;--jarak:140px}
+.ttx .ttx-has-dots:not(.ttx-section){padding-top:var(--jarak);padding-bottom:var(--jarak)}
+.ttx .ttx-hang{margin:0 4vw}
+
+@media(max-width:768px){
+  .ttx{--jarak:76px}
+}
+
+.ttx .ttx-section>.ttx-hang{margin:140px 0 0}
+@media(max-width:768px){.ttx .ttx-section>.ttx-hang{margin-top:112px}}
+
+.ttx .ttx-has-dots:not(.ttx-section)>.ttx-hang{margin:0 6vw}
+
+
+
 `;

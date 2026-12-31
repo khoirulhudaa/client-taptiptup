@@ -143,7 +143,7 @@ export default function DashboardHero({ onUseTheme }) {
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
-        className="relative isolate overflow-hidden"
+        className="relative isolate overflow-hidden rounded-[16px]"
         style={{ background: '#09090b', border: '1px solid #27272a', color: '#fff' }}
       >
         <style>{`@keyframes hero-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
@@ -201,7 +201,7 @@ export default function DashboardHero({ onUseTheme }) {
               <button
                 type="button"
                 onClick={handleUseTheme}
-                className="group inline-flex cursor-pointer items-center gap-3 px-2 md:px-2.5 py-1.5 md:py-2 text-sm font-medium hover:brightness-75 active:scale-[0.98]"
+                className="group inline-flex cursor-pointer rounded-[12px] items-center gap-3 px-2 md:px-2.5 py-1.5 md:py-2 text-sm font-medium hover:brightness-75 active:scale-[0.98]"
                 style={{ background: slide.accent, color: '#09090b' }}
               >
                 Pakai tema ini

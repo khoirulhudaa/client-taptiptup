@@ -1,7 +1,7 @@
 // components/wheelTriggerEditor.jsx
 import { Trash2 } from 'lucide-react';
 
-const input = 'w-full h-11 min-w-0 bg-slate-100 dark:bg-slate-800 p-3 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none';
+const input = 'w-full h-11 min-w-0 bg-slate-100 rounded-[16px] dark:bg-slate-800 p-3 text-sm font-bold text-slate-900 dark:text-slate-100 outline-none';
 const field = 'text-[10px] font-black text-slate-400';
 
 export default function TriggerEditor({ type, triggers, onChange }) {

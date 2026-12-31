@@ -123,7 +123,7 @@ export const InboxBell = ({ setActiveTab }) => {
         active:translate-y-[2px] active:translate-x-[2px]
         active:[box-shadow:none]
         active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer h-[38px] w-[38px] flex items-center justify-center rounded-none border transition-all active:scale-[0.97] relative ${
+          cursor-pointer h-[38px] w-[38px] flex items-center justify-center rounded-[16px] border transition-all active:scale-[0.97] relative ${
           open
             ? 'bg-blue-600 border-blue-600 text-white'
             : 'bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-300 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -134,7 +134,7 @@ export const InboxBell = ({ setActiveTab }) => {
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-black flex items-center justify-center rounded-none"
+            className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-black flex items-center justify-center rounded-[16px]"
           >
             {unread > 9 ? '9+' : unread}
           </motion.span>
@@ -151,7 +151,7 @@ export const InboxBell = ({ setActiveTab }) => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.15 }}
-              className="absolute right-[-127%] top-full mt-4 w-[88vw] md:w-120 bg-white dark:bg-slate-900 rounded-none shadow-2xl border border-slate-100 dark:border-slate-500 overflow-hidden z-[9999]"
+              className="absolute right-[-127%] top-full mt-4 w-[88vw] md:w-120 bg-white dark:bg-slate-900 rounded-[16px] shadow-2xl border border-slate-100 dark:border-slate-500 overflow-hidden z-[9999]"
             >
               {/* Header */}
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
@@ -159,7 +159,7 @@ export const InboxBell = ({ setActiveTab }) => {
                   <Bell size={14} className="text-blue-500" />
                   <span className="font-black text-sm text-slate-700 dark:text-slate-200">Inbox</span>
                   {unread > 0 && (
-                    <span className="px-2 py-0.5 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-[10px] font-black rounded-none">
+                    <span className="px-2 py-0.5 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-[10px] font-black rounded-[16px]">
                       {unread} baru
                     </span>
                   )}
@@ -208,7 +208,7 @@ export const InboxBell = ({ setActiveTab }) => {
                           className="w-full text-left px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all cursor-pointer"
                         >
                           <div className="flex items-start gap-3">
-                            <div className={`w-7 h-7 rounded-none flex items-center justify-center flex-shrink-0 mt-0.5`}
+                            <div className={`w-7 h-7 rounded-[16px] flex items-center justify-center flex-shrink-0 mt-0.5`}
                               style={{ background: cfg.color + '20', color: cfg.color }}>
                               {cfg.icon}
                             </div>
@@ -218,14 +218,14 @@ export const InboxBell = ({ setActiveTab }) => {
                                   {ann.title}
                                 </p>
                                 {!ann.isRead && (
-                                  <span className="w-2 h-2 bg-blue-500 rounded-none flex-shrink-0 mt-1.5" />
+                                  <span className="w-2 h-2 bg-blue-500 rounded-[16px] flex-shrink-0 mt-1.5" />
                                 )}
                               </div>
                               <p className={`text-[11px] font-medium mt-0.5 ${isExpanded ? '' : 'line-clamp-2'} text-slate-500 dark:text-slate-400`}>
                                 {ann.description}
                               </p>
                               <div className="flex items-center justify-between mt-1.5">
-                                <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-none border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
+                                <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-[16px] border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
                                   {cfg.label}
                                 </span>
                                 <span className="text-[10px] text-slate-400 font-medium">{fmtDate(ann.createdAt)}</span>
@@ -246,7 +246,7 @@ export const InboxBell = ({ setActiveTab }) => {
                               <div className="px-4 pb-4 pt-3 space-y-3">
                                 {ann.imageUrl && (
                                   <img src={ann.imageUrl} alt={ann.title}
-                                    className="w-full max-h-40 object-cover rounded-none border border-slate-200 dark:border-slate-700" />
+                                    className="w-full max-h-40 object-cover rounded-[16px] border border-slate-200 dark:border-slate-700" />
                                 )}
                                 {ann.expiresAt && (
                                   <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium">
@@ -321,12 +321,12 @@ export const InboxPage = () => {
   return (
     <div className="space-y-5 pb-8">
       {/* Header */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
         <div className="relative flex items-start justify-between gap-3">
           <div>
              <div className="flex items-center gap-3">
-              <div className="bg-blue-600 p-3 rounded-none text-white shadow-lg">
+              <div className="bg-blue-600 p-3 rounded-[16px] text-white shadow-lg">
                   <Inbox size={20} />
               </div>
               <div>
@@ -354,7 +354,7 @@ export const InboxPage = () => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer flex-shrink-0 flex items-center gap-3 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-none font-black text-sm border border-white/20 transition-all active:scale-[0.97] disabled:opacity-60"
+              cursor-pointer flex-shrink-0 flex items-center gap-3 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-[16px] font-black text-sm border border-white/20 transition-all active:scale-[0.97] disabled:opacity-60"
             >
               <CheckCheck size={15} />
               {readAllMutation.isPending ? 'Memproses...' : 'Tandai semua dibaca'}
@@ -376,7 +376,7 @@ export const InboxPage = () => {
           dark:hover:[box-shadow:0_0_0_#94a3b8]
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
-          px-3 py-2 rounded-none text-[11px] font-black border transition-all cursor-pointer active:scale-[0.97] ${
+          px-3 py-2 rounded-[16px] text-[11px] font-black border transition-all cursor-pointer active:scale-[0.97] ${
             !typeFilter
               ? 'bg-blue-600 border-blue-600 text-white'
               : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300'
@@ -398,7 +398,7 @@ export const InboxPage = () => {
               active:translate-y-[2px] active:translate-x-[2px]
               active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            flex items-center gap-1.5 px-3 py-2 rounded-none text-[11px] font-black border transition-all cursor-pointer active:scale-[0.97] ${typeFilter === key ? `${cfg.bg} ${cfg.text} ${cfg.border}` : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300'}`}>
+            flex items-center gap-1.5 px-3 py-2 rounded-[16px] text-[11px] font-black border transition-all cursor-pointer active:scale-[0.97] ${typeFilter === key ? `${cfg.bg} ${cfg.text} ${cfg.border}` : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300'}`}>
             {cfg.icon} {cfg.label}
           </button>
         ))}
@@ -410,25 +410,25 @@ export const InboxPage = () => {
           {/* Cards */}
           <div className="space-y-3">
             {[1, 2, 3, 4].map((_, i) => (
-              <div key={i} className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none overflow-hidden">
+              <div key={i} className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] overflow-hidden">
                 {/* top accent */}
                 <div className="h-[3px] bg-slate-200 dark:bg-slate-700" />
                 <div className="p-4 md:p-5 flex items-start gap-3">
                   {/* icon */}
-                  <div className="w-10 h-10 flex-shrink-0 bg-slate-200 dark:bg-slate-700 rounded-none" />
+                  <div className="w-10 h-10 flex-shrink-0 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
                   {/* content */}
                   <div className="flex-1 space-y-2.5">
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1.5 flex-1">
-                        <div className="h-3.5 bg-slate-200 dark:bg-slate-700 rounded-none" style={{ width: `${55 + i * 8}%` }} />
-                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-none w-full" />
-                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-none" style={{ width: '70%' }} />
+                        <div className="h-3.5 bg-slate-200 dark:bg-slate-700 rounded-[16px]" style={{ width: `${55 + i * 8}%` }} />
+                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-[16px] w-full" />
+                        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-[16px]" style={{ width: '70%' }} />
                       </div>
-                      <div className="h-5 w-10 bg-slate-100 dark:bg-slate-800 rounded-none flex-shrink-0" />
+                      <div className="h-5 w-10 bg-slate-100 dark:bg-slate-800 rounded-[16px] flex-shrink-0" />
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="h-4 w-16 bg-slate-100 dark:bg-slate-800 rounded-none" />
-                      <div className="h-3 w-20 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                      <div className="h-4 w-16 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+                      <div className="h-3 w-20 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
                     </div>
                   </div>
                 </div>
@@ -437,7 +437,7 @@ export const InboxPage = () => {
           </div>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-20 text-center text-slate-400 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none">
+        <div className="py-20 text-center text-slate-400 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-[16px]">
           <Bell size={36} className="mx-auto mb-4 opacity-30" />
           <p className="font-black text-slate-500 text-lg">Tidak ada pengumuman</p>
           <p className="text-sm font-medium mt-1 text-slate-400">Nantikan informasi terbaru dari kami</p>
@@ -453,7 +453,7 @@ export const InboxPage = () => {
                 key={ann._id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: i * 0.05 } }}
-                className={`bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border rounded-none overflow-hidden shadow-sm transition-all ${
+                className={`bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border rounded-[16px] overflow-hidden shadow-sm transition-all ${
                   !ann.isRead
                     ? 'border-blue-200 dark:border-blue-900/50 shadow-blue-50 dark:shadow-none'
                     : 'border-slate-100 dark:border-slate-800'
@@ -468,7 +468,7 @@ export const InboxPage = () => {
                 >
                   <div className="flex items-start gap-3">
                     {/* Icon */}
-                    <div className={`w-10 h-10 rounded-none flex items-center justify-center flex-shrink-0`}
+                    <div className={`w-10 h-10 rounded-[16px] flex items-center justify-center flex-shrink-0`}
                       style={{ background: cfg.color + '20', color: cfg.color }}>
                       {cfg.icon}
                     </div>
@@ -482,7 +482,7 @@ export const InboxPage = () => {
                               {ann.title}
                             </h3>
                             {!ann.isRead && (
-                              <span className="w-2 h-2 bg-blue-500 rounded-none flex-shrink-0" />
+                              <span className="w-2 h-2 bg-blue-500 rounded-[16px] flex-shrink-0" />
                             )}
                           </div>
                           <p className={`text-xs md:text-sm font-medium ${isExpanded ? '' : 'line-clamp-1'} ${ann.isRead ? 'text-slate-400 dark:text-slate-500' : 'text-slate-600 dark:text-slate-400'}`}>
@@ -494,7 +494,7 @@ export const InboxPage = () => {
                           {ann.isRead ? (
                             <Check size={14} className="text-slate-300 dark:text-slate-600" />
                           ) : (
-                            <span className="px-2 py-1 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[9px] font-black rounded-none border border-blue-200 dark:border-blue-900">
+                            <span className="px-2 py-1 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[9px] font-black rounded-[16px] border border-blue-200 dark:border-blue-900">
                               BARU
                             </span>
                           )}
@@ -503,7 +503,7 @@ export const InboxPage = () => {
 
                       {/* Meta row */}
                       <div className="flex items-center gap-3 mt-2 flex-wrap">
-                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-none border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
+                        <span className={`text-[10px] font-black px-2 py-0.5 rounded-[16px] border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
                           {cfg.label}
                         </span>
                         <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">{fmtDate(ann.createdAt)}</span>
@@ -537,7 +537,7 @@ export const InboxPage = () => {
                           <img
                             src={ann.imageUrl}
                             alt={ann.title}
-                            className="w-full max-h-72 object-cover rounded-none border border-slate-200 dark:border-slate-700"
+                            className="w-full max-h-72 object-cover rounded-[16px] border border-slate-200 dark:border-slate-700"
                           />
                         )}
                         <div className="prose prose-sm dark:prose-invert max-w-none">
@@ -546,7 +546,7 @@ export const InboxPage = () => {
                           </p>
                         </div>
                         {ann.expiresAt && (
-                          <div className="flex items-center gap-3 px-4 py-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-none">
+                          <div className="flex items-center gap-3 px-4 py-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-[16px]">
                             <Clock size={14} className="text-amber-500 flex-shrink-0" />
                             <p className="text-xs font-bold text-amber-600 dark:text-amber-400">
                               Kadaluwarsa : {new Date(ann.expiresAt).toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}

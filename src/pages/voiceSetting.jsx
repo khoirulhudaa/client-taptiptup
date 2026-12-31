@@ -14,7 +14,7 @@ import api from '../lib/axiosInstance';
     const APP_URL = window.location.origin;
 
     const InputField = ({ label, ...props }) => (
-        <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-none overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
+        <div className="w-full flex pl-[3px] items-center bg-slate-100 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-[16px] overflow-hidden focus-within:border-blue-500 dark:focus-within:border-blue-500 transition-all shadow-sm">
             <div className="w-max px-3 py-3 rounded-lg text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest whitespace-nowrap border-r border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-700/50">
             {label}
             </div>
@@ -45,9 +45,9 @@ import api from '../lib/axiosInstance';
     }));
 
     return (
-        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
+        <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
          <div className="!mb-6 flex items-center gap-4">
-            <div className="bg-purple-500 p-3 rounded-none text-white shadow-lg">
+            <div className="bg-purple-500 p-3 rounded-[16px] text-white shadow-lg">
                 <Timer size={20} />
             </div>
             <div>
@@ -113,7 +113,7 @@ import api from '../lib/axiosInstance';
         </div>
 
         {/* Preview kalkulasi */}
-        <div className="mt-3 md:bg-slate-50 md:dark:bg-slate-800/70 md:p-3 md:rounded-none md:border border-dashed border-slate-200 dark:border-slate-700">
+        <div className="mt-3 md:bg-slate-50 md:dark:bg-slate-800/70 md:p-3 md:rounded-[16px] md:border border-dashed border-slate-200 dark:border-slate-700">
             <p className="font-black text-xs text-slate-400 dark:text-slate-500 mb-4 uppercase tracking-widest">
             Simulasi Durasi
             </p>
@@ -149,7 +149,7 @@ import api from '../lib/axiosInstance';
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.97] hover:brightness-90 w-full bg-violet-600 hover:bg-violet-700 text-white py-4 rounded-none font-black text-sm transition-all disabled:opacity-70 flex items-center justify-center gap-2 mt-3"
+            cursor-pointer active:scale-[0.97] hover:brightness-90 w-full bg-violet-600 hover:bg-violet-700 text-white py-4 rounded-[16px] font-black text-sm transition-all disabled:opacity-70 flex items-center justify-center gap-2 mt-3"
         >
             <Save size={20} />
             {saveSettingsMutation.isPending ? 'Menyimpan...' : 'Simpan Durasi Voice'}
@@ -206,19 +206,19 @@ import api from '../lib/axiosInstance';
     if(!localSettings) return (
         <div className="space-y-6 pb-6 w-full animate-pulse">
             {/* Info card */}
-            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 space-y-5">
+            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 space-y-5">
             <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-none flex-shrink-0" />
-                <div className="h-5 w-36 bg-slate-200 dark:bg-slate-700 rounded-none" />
+                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-[16px] flex-shrink-0" />
+                <div className="h-5 w-36 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[...Array(4)].map((_, i) => (
-                <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-none">
-                    <div className="w-6 h-6 bg-slate-200 dark:bg-slate-600 rounded-none flex-shrink-0" />
+                <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-[16px]">
+                    <div className="w-6 h-6 bg-slate-200 dark:bg-slate-600 rounded-[16px] flex-shrink-0" />
                     <div className="flex-1 space-y-1.5">
-                    <div className="h-3 bg-slate-200 dark:bg-slate-600 rounded-none w-3/4" />
-                    <div className="h-2.5 bg-slate-100 dark:bg-slate-700 rounded-none w-full" />
-                    <div className="h-2.5 bg-slate-100 dark:bg-slate-700 rounded-none w-5/6" />
+                    <div className="h-3 bg-slate-200 dark:bg-slate-600 rounded-[16px] w-3/4" />
+                    <div className="h-2.5 bg-slate-100 dark:bg-slate-700 rounded-[16px] w-full" />
+                    <div className="h-2.5 bg-slate-100 dark:bg-slate-700 rounded-[16px] w-5/6" />
                     </div>
                 </div>
                 ))}
@@ -226,72 +226,72 @@ import api from '../lib/axiosInstance';
             </div>
 
             {/* URL Overlay */}
-            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 space-y-5">
+            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 space-y-5">
             <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-none flex-shrink-0" />
-                <div className="h-5 w-28 bg-slate-200 dark:bg-slate-700 rounded-none" />
+                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-[16px] flex-shrink-0" />
+                <div className="h-5 w-28 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
             </div>
-            <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-none" />
-            <div className="h-2.5 w-4/5 bg-slate-100 dark:bg-slate-800 rounded-none" />
-            <div className="bg-slate-100 dark:bg-slate-800 p-5 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-none space-y-2">
-                <div className="h-2.5 w-20 bg-slate-200 dark:bg-slate-600 rounded-none" />
-                <div className="h-2.5 w-48 bg-slate-100 dark:bg-slate-700 rounded-none" />
-                <div className="h-3 w-72 bg-slate-200 dark:bg-slate-600 rounded-none mt-2" />
+            <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+            <div className="h-2.5 w-4/5 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+            <div className="bg-slate-100 dark:bg-slate-800 p-5 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-[16px] space-y-2">
+                <div className="h-2.5 w-20 bg-slate-200 dark:bg-slate-600 rounded-[16px]" />
+                <div className="h-2.5 w-48 bg-slate-100 dark:bg-slate-700 rounded-[16px]" />
+                <div className="h-3 w-72 bg-slate-200 dark:bg-slate-600 rounded-[16px] mt-2" />
             </div>
             </div>
 
             {/* Durasi settings */}
-            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 space-y-6">
+            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 space-y-6">
             <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-none flex-shrink-0" />
-                <div className="h-5 w-24 bg-slate-200 dark:bg-slate-700 rounded-none" />
+                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-[16px] flex-shrink-0" />
+                <div className="h-5 w-24 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
             </div>
-            <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-none" />
-            <div className="h-2.5 w-3/4 bg-slate-100 dark:bg-slate-800 rounded-none" />
+            <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+            <div className="h-2.5 w-3/4 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
             <div className="space-y-5">
-                <div className="h-2.5 w-32 bg-slate-200 dark:bg-slate-700 rounded-none" />
-                <div className="h-12 w-full bg-slate-100 dark:bg-slate-800 rounded-none" />
-                <div className="h-2.5 w-28 bg-slate-200 dark:bg-slate-700 rounded-none" />
+                <div className="h-2.5 w-32 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
+                <div className="h-12 w-full bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+                <div className="h-2.5 w-28 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
                 <div className="flex gap-3">
-                <div className="flex-1 h-12 bg-slate-100 dark:bg-slate-800 rounded-none" />
-                <div className="w-24 h-12 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                <div className="flex-1 h-12 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+                <div className="w-24 h-12 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
                 </div>
             </div>
-            <div className="bg-slate-50 dark:bg-slate-800/70 p-5 border border-dashed border-slate-200 dark:border-slate-700 rounded-none">
-                <div className="h-2.5 w-28 bg-slate-200 dark:bg-slate-600 rounded-none mb-4" />
+            <div className="bg-slate-50 dark:bg-slate-800/70 p-5 border border-dashed border-slate-200 dark:border-slate-700 rounded-[16px]">
+                <div className="h-2.5 w-28 bg-slate-200 dark:bg-slate-600 rounded-[16px] mb-4" />
                 <div className="flex flex-wrap gap-2">
                 {[...Array(5)].map((_, i) => (
-                    <div key={i} className="h-8 w-28 bg-slate-200 dark:bg-slate-700 rounded-none" />
+                    <div key={i} className="h-8 w-28 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
                 ))}
                 </div>
             </div>
-            <div className="h-12 w-full bg-slate-200 dark:bg-slate-700 rounded-none" />
+            <div className="h-12 w-full bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
             </div>
 
             {/* Test voice */}
-            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 space-y-5">
+            <div className="bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 space-y-5">
             <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-none flex-shrink-0" />
+                <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-[16px] flex-shrink-0" />
                 <div className="space-y-1.5">
-                <div className="h-4 w-24 bg-slate-200 dark:bg-slate-700 rounded-none" />
-                <div className="h-2.5 w-48 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                <div className="h-4 w-24 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
+                <div className="h-2.5 w-48 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
                 </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[...Array(3)].map((_, i) => (
                 <div key={i} className={`space-y-1.5 ${i === 2 ? 'md:col-span-2' : ''}`}>
-                    <div className="h-2.5 w-20 bg-slate-200 dark:bg-slate-700 rounded-none" />
-                    <div className="h-11 w-full bg-slate-100 dark:bg-slate-800 rounded-none" />
+                    <div className="h-2.5 w-20 bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
+                    <div className="h-11 w-full bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
                 </div>
                 ))}
             </div>
             <div className="flex flex-wrap gap-2">
                 {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-8 w-14 bg-slate-100 dark:bg-slate-800 rounded-none" />
+                <div key={i} className="h-8 w-14 bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
                 ))}
             </div>
-            <div className="h-24 w-full bg-slate-100 dark:bg-slate-800 rounded-none" />
-            <div className="h-12 w-full bg-slate-200 dark:bg-slate-700 rounded-none" />
+            <div className="h-24 w-full bg-slate-100 dark:bg-slate-800 rounded-[16px]" />
+            <div className="h-12 w-full bg-slate-200 dark:bg-slate-700 rounded-[16px]" />
             </div>
         </div>
         );

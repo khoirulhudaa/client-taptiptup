@@ -10,9 +10,10 @@ const BENEFITS = [
 
 export default function WhatsAppChannel() {
   return (
-    <section id="saluran" className="ttx-section">
+    <>
       <style>{CSS}</style>
       <motion.div
+        id="saluran"
         className="ttx-wa"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -20,7 +21,7 @@ export default function WhatsAppChannel() {
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="ttx-wa-main">
-          <h2>Gabung saluran WhatsApp kami</h2>
+          <h2>Gabung saluran<br />WhatsApp kami</h2>
           <p>Kabar resmi TapTipTup langsung di WhatsApp kamu.</p>
           <a className="ttx-wa-btn" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
             Ikuti saluran
@@ -36,14 +37,14 @@ export default function WhatsAppChannel() {
           ))}
         </ul>
       </motion.div>
-    </section>
+    </>
   );
 }
 
 const CSS = `
 .ttx-wa{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:10px;padding:10px;background:#27272a;border-radius:37px}
-.ttx-wa-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,55px);background:#25d366;color:#04210f;border-radius:30px}
-.ttx .ttx-wa-main h2{margin:0 0 16px;font-size:clamp(32px,4.6vw,60px)}
+.ttx-wa-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:start;padding:clamp(28px,5vw,30px);background:#25d366;color:#04210f;border-radius:30px}
+.ttx .ttx-wa-main h2{margin:0 0 16px;font-size:clamp(32px,4.6vw,60px);width: 50%:}
 .ttx-wa-main p{margin:0 0 32px;font-size:clamp(15px,1.6vw,19px);line-height:1.6}
 .ttx .ttx-wa-btn{position:relative;overflow:hidden;isolation:isolate;padding:14px 30px;border-radius:10px;background:black;color:#fff;font-weight:700;transition:background .2s,scale .1s ease;-webkit-tap-highlight-color:transparent}
 .ttx .ttx-wa-btn:hover{background:#09090b}
@@ -62,9 +63,13 @@ const CSS = `
 .ttx-wa-list p{margin:0;color:#a1a1aa;font-size:14px;line-height:1.6}
 @media(max-width:900px){
   .ttx-wa{grid-template-columns:minmax(0,1fr)}
-  .ttx .ttx-wa-main h2{margin:0 0 16px;font-size:26px !important;}
+  .ttx .ttx-wa-main h2{margin:0 0 20px;font-size:26px !important;line-height:1.35}
+  .ttx-wa-list{display:none}
   .ttx-wa-main{align-items:center;text-align:center}
-  .ttx-wa-list{text-align:center;display:none;}
 }
 @media(prefers-reduced-motion:reduce){.ttx-wa-btn,.ttx-wa-btn::before,.ttx-wa-btn::after{transition:none;animation:none!important}}
+
+.ttx .ttx-hang>.ttx-wa{padding:0;background:transparent}
+
+
 `;

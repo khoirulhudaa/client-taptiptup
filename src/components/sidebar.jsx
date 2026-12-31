@@ -76,7 +76,7 @@ const menuItemVariants = {
 
 const getBtnClass = (isActive, extraClass = '', spacing = 'mb-4') => {
   const base = `
-    cursor-pointer ${spacing} w-max md:w-full flex rounded-lg font-black text-sm select-none
+    cursor-pointer ${spacing} w-max md:w-full flex rounded-[16px] font-black text-sm select-none
     ${extraClass}
   `;
 
@@ -156,9 +156,9 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
       items: [
         { id: 'settings',      label: isSuperAdmin ? 'Statistik' : 'Overlay', icon: <Layout size={20} /> },
         { id: 'alertSettings', label: 'Alert',      icon: <ZapIcon size={20} /> },
-        { id: 'mediaSettings', label: 'Medser',     icon: <Video size={20} /> },
+        { id: 'mediaSettings', label: 'Mediashare',     icon: <Video size={20} /> },
         { id: 'songSettings',  label: 'Req-Song',   icon: <Music size={20} /> },
-        { id: 'marquee',       label: 'Marquee',    icon: <Users size={20} /> },
+        { id: 'marquee',       label: 'Running-text',    icon: <Users size={20} /> },
         { id: 'qrConfig',      label: 'QR Code',    icon: <QrCode size={20} /> },
         { id: 'voiceSettings', label: 'Voice',      icon: <Mic size={20} /> },
         { id: 'store',         label: 'Produk',     icon: <ShoppingBag size={20} /> },
@@ -230,9 +230,9 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full md:max-w-md bg-white dark:bg-slate-900 rounded-lg p-5 md:p-10 z-[9999] shadow-2xl text-center overflow-hidden border border-slate-100 dark:border-slate-800"
+              className="relative w-full md:max-w-md bg-white dark:bg-slate-900 rounded-[16px] p-5 md:p-10 z-[9999] shadow-2xl text-center overflow-hidden border border-slate-100 dark:border-slate-800"
             >
-              <div className="w-20 h-20 mx-auto mb-6 bg-red-100 dark:bg-red-950/40 text-red-600 rounded-lg flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-6 bg-red-100 dark:bg-red-950/40 text-red-600 rounded-[16px] flex items-center justify-center">
                 <AlertCircle size={40} />
               </div>
               <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Konfirmasi Keluar</h3>
@@ -242,13 +242,13 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
               <div className="flex flex-col gap-3">
                 <button
                   onClick={handleLogout}
-                  className="cursor-pointer active:scale-[0.99] hover:brightness-90 w-full py-3 md:py-4 bg-red-600 text-white rounded-lg font-black text-md md:text-lg shadow-xl shadow-red-200 dark:shadow-red-900/20 hover:bg-red-700"
+                  className="cursor-pointer active:scale-[0.99] hover:brightness-90 w-full py-3 md:py-4 bg-red-600 text-white rounded-[16px] font-black text-md md:text-lg shadow-xl shadow-red-200 dark:shadow-red-900/20 hover:bg-red-700"
                 >
                   Ya, Keluar
                 </button>
                 <button
                   onClick={() => setShowLogoutConfirm(false)}
-                  className="cursor-pointer active:scale-[0.99] hover:brightness-90 w-full py-3 md:py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg font-black text-md md:text-lg hover:bg-slate-200 dark:hover:bg-slate-700"
+                  className="cursor-pointer active:scale-[0.99] hover:brightness-90 w-full py-3 md:py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-[16px] font-black text-md md:text-lg hover:bg-slate-200 dark:hover:bg-slate-700"
                 >
                   Batal
                 </button>
@@ -263,7 +263,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         id="tour-sidebar-group"
         className={`
           fixed lg:sticky top-0 left-0 h-[100dvh] lg:h-screen overflow-y-auto overflow-x-hidden
-          md:bg-white/30 md:dark:bg-slate-900/35 rounded-none backdrop-blur-sm
+          md:bg-white/30 md:dark:bg-slate-900/35 rounded-[16px] backdrop-blur-sm
           border-r border-slate-100 dark:border-slate-800
           py-4 z-[99999] lg:z-[1] flex flex-col
           transition-all duration-300 ease-in-out
@@ -276,14 +276,14 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         <div className={`flex items-center justify-between gap-3 mb-8 md:mb-9 mt-[0px] px-2 ${isCollapsed ? 'lg:justify-center lg:px-1' : 'md:px-[8.5px]'}`}>
           {isCollapsed ? (
             <a href="/" className="lg:w-full">
-              <div className="w-11 lg:w-full h-11 lg:h-12 overflow-hidden bg-blue-600 border border-slate-300/80 rounded-lg flex items-center justify-center">
+              <div className="w-11 lg:w-full h-11 lg:h-12 overflow-hidden bg-blue-600 border border-slate-300/80 rounded-[16px] flex items-center justify-center">
                 <img src="/tttnews.png" alt="icon" className="w-[80%] lg:w-[40%]" />
               </div>
             </a>
           ) : (
             <a href="/">
               <div className="flex items-center gap-3">
-                <div className="mt-[-2px] w-10 h-10 bg-blue-600 border border-slate-300 rounded-lg flex items-center justify-center">
+                <div className="mt-[-2px] w-10 h-10 bg-blue-600 border border-slate-300 rounded-[16px] flex items-center justify-center">
                   <img src="/tttnews.png" alt="icon" className="w-[88%]" />
                 </div>
                 <h1 className="text-lg font-black tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap">TAPTIPTUP</h1>
@@ -302,10 +302,10 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                 aria-checked={superMode}
                 aria-label="Ganti mode admin atau streamer"
                 onClick={handleAdminMode}
-                className={`relative cursor-pointer w-16 h-8 rounded-lg transition-colors duration-200 ${superMode ? 'bg-blue-600' : 'bg-amber-600'}`}
+                className={`relative cursor-pointer w-16 h-8 rounded-[16px] transition-colors duration-200 ${superMode ? 'bg-blue-600' : 'bg-amber-600'}`}
               >
                 <motion.div
-                  className="absolute top-1 w-7 h-6 bg-white rounded-lg"
+                  className="absolute top-1 w-7 h-6 bg-white rounded-[16px]"
                   animate={{ left: superMode ? '32px' : '4px' }}
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />

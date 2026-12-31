@@ -23,15 +23,10 @@ const fade = {
 
 export default function InstagramSection() {
   return (
-    <section id="instagram" className="ttx-section">
+    <>
       <style>{CSS}</style>
 
-      <motion.div className="ttx-center" {...fade}>
-        <small>Instagram</small>
-        <h2>Ikuti keseruan kami</h2>
-      </motion.div>
-
-      <motion.div className="ttx-ig" {...fade}>
+       <motion.div id="instagram" className="ttx-ig" {...fade}>
         <div className="ttx-ig-panel ttx-ig-profile">
           <div className="ttx-ig-head">
             <span className="ttx-ig-ring">
@@ -70,7 +65,7 @@ export default function InstagramSection() {
           ))}
         </div>
       </motion.div>
-    </section>
+    </>
   );
 }
 
@@ -97,9 +92,10 @@ const CSS = `
 .ttx-ig-grid a{display:block;overflow:hidden;border-radius:22px}
 .ttx-ig-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:scale .4s ease}
 .ttx-ig-grid a:hover img{scale:1.04}
+.ttx .ttx-hang>.ttx-ig{padding:0;background:transparent}
 @media(max-width:900px){
-.ttx-ig{grid-template-columns:minmax(0,1fr)
+  .ttx-ig{grid-template-columns:minmax(0,1fr)}
+  .ttx-ig-grid{display:none}
 }
-.ttx-ig-grid{display:none;}
 @media(prefers-reduced-motion:reduce){.ttx-ig-btn,.ttx-ig-grid img{transition:none}}
 `;

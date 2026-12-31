@@ -78,7 +78,7 @@ export default function LevelBadge() {
         aria-label={label}
         title={label}
         className="
-          relative w-[68px] h-[40px] overflow-hidden rounded-none
+          relative w-[68px] h-[40px] overflow-hidden rounded-[12px]
           bg-slate-100 dark:bg-white/10
           border-2 border-t-0 border-slate-300
           -translate-y-[3px] translate-x-[-3px]
@@ -174,7 +174,7 @@ export default function LevelBadge() {
         title="Cara kerja level"
         aria-label="Cara kerja level"
         className="
-          cursor-pointer h-[40px] w-[40px] flex items-center justify-center rounded-none
+          cursor-pointer h-[40px] w-[40px] flex items-center justify-center rounded-[16px]
           text-slate-500 dark:text-white bg-slate-100 dark:bg-white/20
           border border-slate-300
           -translate-y-[3px] translate-x-[-3px]

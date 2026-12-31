@@ -20,7 +20,7 @@ const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru', eid
 // penanda tema yang sedang dipakai: centang di pojok kanan atas
 const ActiveMark = () => (
   <>
-    <span className="pointer-events-none absolute right-0 bottom-0 z-20 flex h-6 w-6 items-center justify-center rounded-none bg-emerald-500 text-white shadow-md">
+    <span className="pointer-events-none absolute right-0 bottom-0 z-20 flex h-6 w-6 items-center justify-center rounded-[16px] bg-emerald-500 text-white shadow-md">
       <Check size={14} strokeWidth={3} />
     </span>
   </>
@@ -809,7 +809,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 onPreviewModeChange?.(tab.id);
               }
             }}
-              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-none border transition-all ${
+              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-[16px] border transition-all ${
                 tabInUse(tab.id)
                   ? `bg-[#A5F3FC] text-black ${previewMode === tab.id ? 'border-white shadow-md' : 'border-transparent opacity-70 hover:opacity-100'}`
                   : previewMode === tab.id
@@ -865,7 +865,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
             className="flex flex-col gap-1.5 cursor-pointer text-left"
           >
             <div
-              className={`relative overflow-hidden rounded-none w-full h-[340px] shadow-xl transition-all border-2 ${isActive ? 'border-emerald-500' : 'border-slate-600 hover:border-slate-400'}`}
+              className={`relative overflow-hidden rounded-[16px] w-full h-[340px] shadow-xl transition-all border-2 ${isActive ? 'border-emerald-500' : 'border-slate-600 hover:border-slate-400'}`}
               style={{ aspectRatio: '16/9', background: '#000' }}
             >
             <div

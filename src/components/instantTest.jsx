@@ -27,12 +27,12 @@ const SHADOW = `text-slate-900 dark:text-white -translate-y-[3px] translate-x-[-
   hover:translate-y-0 hover:translate-x-0 border border-slate-300
   hover:[box-shadow:0_0_0_#f1f5f9] dark:hover:[box-shadow:0_0_0_#94a3b8]
   active:translate-y-[2px] active:translate-x-[2px] active:[box-shadow:none]
-  cursor-pointer active:scale-[0.99] rounded-none transition-all`;
+  cursor-pointer active:scale-[0.99] rounded-[16px] transition-all`;
 
 const BIG_BTN = `${SHADOW} w-full py-4 bg-slate-900/70 dark:bg-slate-700 hover:brightness-90 text-white
   font-black text-sm flex items-center justify-center gap-3 disabled:opacity-60`;
 
-const CARD = `md:bg-white/30 md:dark:bg-slate-900/60 rounded-none rounded-none p-4 md:p-6 shadow-xs
+const CARD = `md:bg-white/30 rounded-[16px] md:dark:bg-slate-900/60 p-4 md:p-6 shadow-xs
   border border-slate-100 dark:border-slate-800 space-y-4`;
 
 const Header = ({ icon, title, color = 'bg-blue-600' }) => (
@@ -61,7 +61,7 @@ const LastSent = ({ time, label }) => time && (
 );
 
 const LinkBox = ({ label, url, onCopy }) => (
-  <div className="flex items-center justify-between gap-3 bg-blue-50 dark:bg-blue-950/30 p-4 border border-blue-200 dark:border-blue-800">
+  <div className="flex items-center justify-between gap-3 bg-blue-50 rounded-[16px] dark:bg-blue-950/30 p-4 border border-blue-200 dark:border-blue-800">
     <div className="flex-1 min-w-0">
       <p className="text-[11px] font-black text-blue-400 dark:text-white uppercase tracking-widest mb-1">{label}</p>
       <input readOnly value={url} aria-label={label}
@@ -307,7 +307,7 @@ export const InstantTestSong = () => {
           {results.slice(0, 8).map((track) => (
             <button key={track.id} onClick={() => selectTrack(track)}
               className={`${SHADOW} flex gap-3 p-3 items-center text-left bg-slate-50 dark:bg-slate-800`}>
-              <img src={track.artworkUrl} alt="" className="w-12 h-12 rounded-lg object-cover shrink-0" />
+              <img src={track.artworkUrl} alt="" className="w-12 h-12 rounded-[16px] object-cover shrink-0" />
               <div className="flex-1 min-w-0">
                 <p className="font-bold truncate text-sm">{track.title}</p>
                 <p className="text-xs text-slate-400 truncate">
