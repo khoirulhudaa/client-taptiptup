@@ -115,14 +115,14 @@ const choice = (active) =>
 
 const PollManagerSkeleton = () => (
   <div className="space-y-5 animate-pulse">
-    <div className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 py-10 text-center">
-      <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-xl mx-auto mb-3" />
+    <div className="rounded-none border-2 border-dashed border-slate-200 dark:border-slate-700 py-10 text-center">
+      <div className="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-none mx-auto mb-3" />
       <div className="h-4 w-32 bg-slate-200 dark:bg-slate-700 rounded mx-auto" />
     </div>
-    <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-    <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl">
+    <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none" />
+    <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-none">
       <div className="h-3 w-40 bg-slate-200 dark:bg-slate-700 rounded mb-3" />
-      <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+      <div className="h-8 bg-slate-200 dark:bg-slate-700 rounded-none" />
     </div>
   </div>
 );
@@ -134,12 +134,12 @@ const PollSwitch = ({ checked, onChange, disabled }) => (
     aria-checked={checked}
     onClick={onChange}
     disabled={disabled}
-    className={`relative inline-flex h-7 w-14 flex-shrink-0 items-center rounded-xl transition-colors duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+    className={`relative inline-flex h-7 w-14 flex-shrink-0 items-center rounded-none transition-colors duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
       checked ? 'bg-green-500' : 'bg-slate-300 dark:bg-slate-600'
     }`}
   >
     <span
-      className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${
+      className={`inline-block h-5 w-5 transform rounded-none bg-white shadow-md transition-transform duration-300 ${
         checked ? 'translate-x-8' : 'translate-x-1'
       }`}
     />
@@ -244,7 +244,7 @@ export const PollManager = ({ overlayToken, username }) => {
     <div className="space-y-5 px-4 md:px-0">
       {/* Active Poll */}
       {activePoll ? (
-        <div className="mt-5 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div className="mt-5 bg-white dark:bg-slate-900 rounded-none shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
           <div className="flex items-center justify-between p-4 md:p-6 border-b border-slate-100 dark:border-slate-800 bg-green-50 dark:bg-green-950/30">
             <div className="flex items-center gap-3">
               <PollSwitch
@@ -261,7 +261,7 @@ export const PollManager = ({ overlayToken, username }) => {
             </div>
             <button
               onClick={() => { if (window.confirm('Hapus poll ini?')) deleteMutation.mutate(activePoll._id); }}
-              className="cursor-pointer active:scale-[0.99] p-1 text-red-400 hover:bg-red-200 dark:hover:bg-red-950/60 rounded-xl transition-all">
+              className="cursor-pointer active:scale-[0.99] p-1 text-red-400 hover:bg-red-200 dark:hover:bg-red-950/60 rounded-none transition-all">
               <Trash2 size={24} />
             </button>
           </div>
@@ -278,9 +278,9 @@ export const PollManager = ({ overlayToken, username }) => {
                       <span className="font-bold text-slate-700 dark:text-slate-300">{opt.text}</span>
                       <span className="font-black text-blue-600 dark:text-blue-400">{pct}% <span className="text-slate-400 dark:text-slate-400 font-medium text-xs">({opt.votes} votes)</span></span>
                     </div>
-                    <div className="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden">
+                    <div className="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-none overflow-hidden">
                       <motion.div
-                        className="h-full bg-blue-500 rounded-xl"
+                        className="h-full bg-blue-500 rounded-none"
                         initial={{ width: 0 }}
                         animate={{ width: `${pct}%` }}
                         transition={{ duration: 0.5 }}
@@ -294,7 +294,7 @@ export const PollManager = ({ overlayToken, username }) => {
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center">
+        <div className="rounded-none border-2 border-dashed border-slate-200 dark:border-slate-700 py-8 text-center">
           <p className="text-3xl mb-2">🗳️</p>
           <p className="font-black text-slate-500 dark:text-slate-400 text-sm">Tidak ada poll aktif</p>
           <p className="text-xs text-slate-400 dark:text-slate-400 font-medium mt-1">
@@ -320,7 +320,7 @@ export const PollManager = ({ overlayToken, username }) => {
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
         active:bg-slate-300 dark:active:bg-slate-800
-        cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 rounded-xl font-black text-sm hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-3">
+        cursor-pointer active:scale-[0.99] w-full py-3 border-2 border-dashed border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 rounded-none font-black text-sm hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all flex items-center justify-center gap-3">
         <Plus size={16} /> {showCreate ? 'Batal' : 'Buat Poll Baru'}
       </button>
 
@@ -330,10 +330,10 @@ export const PollManager = ({ overlayToken, username }) => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-100 dark:border-slate-700 space-y-5">
+            className="bg-slate-50 dark:bg-slate-800/50 rounded-none p-6 border border-slate-100 dark:border-slate-700 space-y-5">
 
             {activePoll && (
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-400">
+              <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-none text-xs font-bold text-amber-700 dark:text-amber-400">
                 ⚠️ Membuat poll baru akan menonaktifkan poll yang sedang aktif secara otomatis.
               </div>
             )}
@@ -372,22 +372,22 @@ export const PollManager = ({ overlayToken, username }) => {
             </div>
 
             {/* Toggle show results */}
-            <div className="flex items-center justify-between p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700">
+            <div className="flex items-center justify-between p-6 bg-white dark:bg-slate-800 rounded-none border border-slate-100 dark:border-slate-700">
               <div>
                 <p className="font-black text-slate-700 dark:text-slate-200 text-sm">Tampilkan Hasil di OBS</p>
                 <p className="text-[10px] text-slate-400 dark:text-slate-400 font-medium mt-0.5">Persentase vote terlihat live di widget OBS</p>
               </div>
               <button
                 onClick={() => setShowResults(!showResults)}
-                className={`relative inline-flex h-7 w-14 items-center rounded-xl transition-colors duration-300 cursor-pointer ${showResults ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
-                <span className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${showResults ? 'translate-x-8' : 'translate-x-1'}`} />
+                className={`relative inline-flex h-7 w-14 items-center rounded-none transition-colors duration-300 cursor-pointer ${showResults ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
+                <span className={`inline-block h-5 w-5 transform rounded-none bg-white shadow-md transition-transform duration-300 ${showResults ? 'translate-x-8' : 'translate-x-1'}`} />
               </button>
             </div>
 
             <button
               onClick={handleCreate}
               disabled={createMutation.isPending}
-              className="cursor-pointer active:scale-[0.99] w-full py-3 md:py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-70">
+              className="cursor-pointer active:scale-[0.99] w-full py-3 md:py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-none font-black text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-70">
               <Vote size={16} /> {createMutation.isPending ? 'Membuat...' : 'Mulai Poll Sekarang'}
             </button>
           </motion.div>
@@ -396,9 +396,9 @@ export const PollManager = ({ overlayToken, username }) => {
 
       {/* OBS Widget URL */}
       {overlayToken && (
-        <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700">
-          <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-2">Widget URL untuk OBS (420×300px)</p>
-          <div className="flex gap-3">
+        <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-none border border-slate-200 dark:border-slate-700">
+          <div className="flex gap-3 items-center justify-center">
+            <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Polling</p>
             <input readOnly value={`${window.location.origin}/widget/${overlayToken}/poll`}
               className="flex-1 bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none truncate" />
             <button onClick={() => {
@@ -418,7 +418,7 @@ export const PollManager = ({ overlayToken, username }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 ${pollCopied ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
+              cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 ${pollCopied ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
               {pollCopied ? <><CheckCircle2 size={12} /> Tersalin!</> : 'Salin'}
             </button>
           </div>
@@ -426,8 +426,8 @@ export const PollManager = ({ overlayToken, username }) => {
       )}
 
       {/* Link vote untuk donor — memakai username dari props (sebelumnya tertulis 'USERNAME') */}
-      {overlayToken && username && (
-        <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-6 rounded-xl border border-blue-200 dark:border-blue-800">
+      {/* {overlayToken && username && (
+        <div className="flex items-center justify-between bg-blue-50 dark:bg-blue-950/30 p-6 rounded-none border border-blue-200 dark:border-blue-800">
           <div className="min-w-0">
             <p className="text-[10px] font-black text-blue-400 dark:text-blue-500 uppercase tracking-widest mb-1">
               Link Vote untuk Donor
@@ -457,12 +457,12 @@ export const PollManager = ({ overlayToken, username }) => {
                 active:translate-y-[2px] active:translate-x-[2px]
                 active:[box-shadow:none]
               active:bg-slate-300 dark:active:bg-slate-800
-              cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 ${pollCopied2 ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
+              cursor-pointer active:scale-[0.99] cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 ${pollCopied2 ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
               {pollCopied2 ? <><CheckCircle2 size={12} /> Tersalin!</> : 'Salin'}
             </button>
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Riwayat Poll (poll nonaktif — bisa dihidupkan lagi) */}
       {closedPolls.length > 0 && (
@@ -473,7 +473,7 @@ export const PollManager = ({ overlayToken, username }) => {
             const total = getTotalVotes(poll);
             const winner = [...(data.options || [])].sort((a, b) => b.votes - a.votes)[0];
             return (
-              <div key={poll._id || poll.question || i} className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
+              <div key={poll._id || poll.question || i} className="bg-white dark:bg-slate-900 rounded-none p-6 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="font-black text-slate-700 dark:text-slate-200 text-sm truncate">{data.question}</p>
                   {winner && (
@@ -514,7 +514,7 @@ const SaveButton = ({ onClick, saved, loading }) => (
     type="button"
     onClick={onClick}
     disabled={loading}
-    className={`cursor-pointer w-full py-3.5 rounded-xl font-black text-sm text-white flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-70 ${
+    className={`cursor-pointer w-full py-3.5 rounded-none font-black text-sm text-white flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-70 ${
       saved ? 'bg-green-500' : 'bg-blue-600 hover:bg-blue-700'
     }`}
   >
@@ -563,7 +563,7 @@ const ConfirmModal = ({ open, title, message, confirmLabel, confirmClass, loadin
                 autoFocus
                 onClick={onCancel}
                 disabled={loading}
-                className="cursor-pointer py-3 rounded-xl text-sm font-black bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-60"
+                className="cursor-pointer py-3 rounded-none text-sm font-black bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-60"
               >
                 Batal
               </button>
@@ -571,7 +571,7 @@ const ConfirmModal = ({ open, title, message, confirmLabel, confirmClass, loadin
                 type="button"
                 onClick={onConfirm}
                 disabled={loading}
-                className={`cursor-pointer py-3 rounded-xl text-sm font-black text-white disabled:opacity-60 ${confirmClass}`}
+                className={`cursor-pointer py-3 rounded-none text-sm font-black text-white disabled:opacity-60 ${confirmClass}`}
               >
                 {loading ? 'Memproses...' : confirmLabel}
               </button>
@@ -723,26 +723,26 @@ export const SubathonManager = ({ overlayToken }) => {
 
   if (isLoading || !localTimer) {
     return (
-      <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-6 animate-pulse">
+      <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 animate-pulse">
         {/* Timer Display */}
-        <div className="rounded-xl px-8 py-10 text-center bg-slate-800 dark:bg-slate-700">
+        <div className="rounded-none px-8 py-10 text-center bg-slate-800 dark:bg-slate-700">
           <div className="h-4 w-32 bg-slate-600 rounded mx-auto mb-4" />
           <div className="h-16 w-64 bg-slate-600 rounded mx-auto mb-4" />
           <div className="h-3 w-24 bg-slate-600 rounded mx-auto" />
-          <div className="mt-5 h-2 bg-slate-600/50 rounded-xl overflow-hidden">
-            <div className="h-full w-1/2 bg-slate-500 rounded-xl" />
+          <div className="mt-5 h-2 bg-slate-600/50 rounded-none overflow-hidden">
+            <div className="h-full w-1/2 bg-slate-500 rounded-none" />
           </div>
         </div>
 
         {/* Kontrol */}
         <div className="grid grid-cols-3 gap-3">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-14 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+            <div key={i} className="h-14 bg-slate-200 dark:bg-slate-700 rounded-none" />
           ))}
         </div>
 
         {/* Slider */}
-        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-5 border border-slate-100 dark:border-slate-700 space-y-3">
+        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-none p-5 border border-slate-100 dark:border-slate-700 space-y-3">
           <div className="flex justify-between">
             <div className="h-3 w-36 bg-slate-200 dark:bg-slate-700 rounded" />
             <div className="h-3 w-16 bg-slate-200 dark:bg-slate-700 rounded" />
@@ -753,12 +753,12 @@ export const SubathonManager = ({ overlayToken }) => {
         {/* Konfigurasi */}
         <div className="space-y-5">
           <div className="h-3 w-32 bg-slate-200 dark:bg-slate-700 rounded" />
-          <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+          <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none" />
           <div className="grid grid-cols-2 gap-3">
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none" />
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-none" />
           </div>
-          <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-xl" />
+          <div className="h-14 bg-slate-200 dark:bg-slate-700 rounded-none" />
         </div>
       </div>
     );
@@ -771,9 +771,9 @@ export const SubathonManager = ({ overlayToken }) => {
   const progressColor = progressPct > 50 ? 'bg-green-500' : progressPct > 20 ? 'bg-amber-500' : 'bg-red-500';
 
   return (
-    <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-xl p-4 md:p-6">
+    <div className="space-y-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6">
       {/* Timer Display */}
-      <div className={`rounded-xl px-8 py-10 text-center relative overflow-hidden ${isRunning ? 'bg-blue-600' : 'bg-slate-800 dark:bg-slate-700'}`}>
+      <div className={`rounded-none px-8 py-10 text-center relative overflow-hidden ${isRunning ? 'bg-blue-600' : 'bg-slate-800 dark:bg-slate-700'}`}>
         <div className="relative z-10">
           <p className="text-white/60 text-xs font-black uppercase tracking-widest mb-3">
             {localTimer.title || 'Subathon Timer'}
@@ -786,9 +786,9 @@ export const SubathonManager = ({ overlayToken }) => {
             {isRunning ? <span className="text-green-300"> Berjalan</span> : <span className="text-slate-300"> Berhenti</span>}
           </p>
           {localTimer.mode === 'countdown' && (
-            <div className="mt-5 h-2 bg-white/20 rounded-xl overflow-hidden">
+            <div className="mt-5 h-2 bg-white/20 rounded-none overflow-hidden">
               <motion.div
-                className={`h-full rounded-xl ${progressColor}`}
+                className={`h-full rounded-none ${progressColor}`}
                 animate={{ width: `${progressPct}%` }}
                 transition={{ duration: 0.5 }}
               />
@@ -814,7 +814,7 @@ export const SubathonManager = ({ overlayToken }) => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-            cursor-pointer active:scale-[0.99] flex justify-center md:flex-col items-center gap-1.5 md:gap-3 py-3 md:py-4 rounded-xl font-black text-sm transition-all disabled:opacity-60 ${
+            cursor-pointer active:scale-[0.99] flex justify-center md:flex-col items-center gap-1.5 md:gap-3 py-3 md:py-4 rounded-none font-black text-sm transition-all disabled:opacity-60 ${
             isRunning ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-green-500 hover:bg-green-600 text-white'
           }`}>
           {isRunning ? <Pause size={20} /> : <Play size={20} />}
@@ -836,7 +836,7 @@ export const SubathonManager = ({ overlayToken }) => {
             active:translate-y-[2px] active:translate-x-[2px]
             active:[box-shadow:none]
             active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.99] flex justify-center md:flex-col items-center gap-1.5 md:gap-3 py-3 md:py-4 rounded-xl font-black text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all disabled:opacity-60">
+          cursor-pointer active:scale-[0.99] flex justify-center md:flex-col items-center gap-1.5 md:gap-3 py-3 md:py-4 rounded-none font-black text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all disabled:opacity-60">
           <RotateCcw size={20} />
           Reset
         </button>
@@ -852,7 +852,7 @@ export const SubathonManager = ({ overlayToken }) => {
       />
 
       {/* Konfigurasi */}
-      <div className="md:bg-white md:dark:bg-slate-900 rounded-xl md:p-6 md:border border-slate-100 dark:border-slate-800 space-y-5">
+      <div className="md:bg-white md:dark:bg-slate-900 rounded-none md:p-6 md:border border-slate-100 dark:border-slate-800 space-y-5">
         <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Konfigurasi Timer</p>
 
         <div className="space-y-1.5">
@@ -882,7 +882,7 @@ export const SubathonManager = ({ overlayToken }) => {
                   active:translate-y-[2px] active:translate-x-[2px]
                   active:[box-shadow:none]
                   active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] p-3 rounded-xl border-2 text-left font-black text-xs transition-all ${
+                  cursor-pointer active:scale-[0.99] p-3 rounded-none border-2 text-left font-black text-xs transition-all ${
                   localTimer.mode === m.id
                     ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
                     : 'border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
@@ -927,8 +927,8 @@ export const SubathonManager = ({ overlayToken }) => {
             </div>
             <button
               onClick={() => upd('autoAddEnabled', !localTimer.autoAddEnabled)}
-              className={`relative inline-flex h-7 w-14 items-center rounded-xl transition-colors duration-300 cursor-pointer ${localTimer.autoAddEnabled ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
-              <span className={`inline-block h-5 w-5 transform rounded-xl bg-white shadow-md transition-transform duration-300 ${localTimer.autoAddEnabled ? 'translate-x-8' : 'translate-x-1'}`} />
+              className={`relative inline-flex h-7 w-14 items-center rounded-none transition-colors duration-300 cursor-pointer ${localTimer.autoAddEnabled ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600'}`}>
+              <span className={`inline-block h-5 w-5 transform rounded-none bg-white shadow-md transition-transform duration-300 ${localTimer.autoAddEnabled ? 'translate-x-8' : 'translate-x-1'}`} />
             </button>
           </div>
 
@@ -943,7 +943,7 @@ export const SubathonManager = ({ overlayToken }) => {
             type="button"
             onClick={save}
             disabled={configMutation.isPending}
-            className={`cursor-pointer w-full py-3.5 rounded-xl font-black text-sm text-white flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-70 ${
+            className={`cursor-pointer w-full py-3.5 rounded-none font-black text-sm text-white flex items-center justify-center gap-3 transition-all active:scale-[0.99] disabled:opacity-70 ${
               saved ? 'bg-green-500' : 'bg-blue-600 hover:bg-blue-700'
             }`}
           >
@@ -953,7 +953,7 @@ export const SubathonManager = ({ overlayToken }) => {
         </div>
 
         {overlayToken && (
-          <div className="md:mt-0 mt-8 rounded-xl space-y-3">
+          <div className="md:mt-0 mt-8 rounded-none space-y-3">
             <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest">Widget URL OBS</p>
 
             {/* Color pickers */}
@@ -963,7 +963,7 @@ export const SubathonManager = ({ overlayToken }) => {
                 { label: 'Overlay', value: subBgColor, onChange: setSubBgColor, default: '0f0f19' },
                 { label: 'Label', value: subLabelColor, onChange: setSubLabelColor, default: 'ffffff' },
               ].map(({ label, value, onChange, default: def }) => (
-                <div key={label} className="w-full md:w-max flex items-center md:mb-0 mb-2.5 gap-3 px-3 py-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div key={label} className="w-full md:w-max flex items-center md:mb-0 mb-2.5 gap-3 px-3 py-3.5 bg-white dark:bg-slate-900 rounded-none border border-slate-200 dark:border-slate-700">
                   <input
                     type="color"
                     value={`#${value}`}
@@ -1010,7 +1010,7 @@ export const SubathonManager = ({ overlayToken }) => {
                 ].map(({ key, label, Component, props, scale }) => (
                   <div key={key} className="space-y-1">
                     <p className="text-[10px] mb-2.5 font-black text-slate-400 uppercase tracking-widest text-left">{label}</p>
-                    <div className="bg-slate-500/20 md:min-h-[250px] py-10 rounded-xl overflow-hidden relative flex justify-center items-center">
+                    <div className="bg-slate-500/20 md:min-h-[250px] py-10 rounded-none overflow-hidden relative flex justify-center items-center">
                       <div className={`flex justify-center items-center ${scale}`}>
                         <Component {...props} />
                       </div>
@@ -1023,7 +1023,7 @@ export const SubathonManager = ({ overlayToken }) => {
             
             <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
               {['subath1', 'subath2'].map(t => (
-                <div key={t} className="w-full justify-between flex gap-3 items-center bg-slate-500/20 px-3 p-3 rounded-xl">
+                <div key={t} className="w-full justify-between flex gap-3 items-center bg-slate-500/20 px-3 p-3 rounded-none">
                   <div className='flex items-center w-full'>
                     <span className="text-[12px] font-black text-slate-400 w-14 flex-shrink-0">{t === 'subath1' ? 'Subath 1' : 'Subath 2'}</span>
                     <input readOnly
@@ -1048,7 +1048,7 @@ export const SubathonManager = ({ overlayToken }) => {
                         active:translate-y-[2px] active:translate-x-[2px]
                         active:[box-shadow:none]
                         active:bg-slate-300 dark:active:bg-slate-800
-                      cursor-pointer active:scale-[0.98] px-3 py-3 rounded-xl text-xs font-black transition-all flex items-center gap-3.5 flex-shrink-0 ${
+                      cursor-pointer active:scale-[0.98] px-3 py-3 rounded-none text-xs font-black transition-all flex items-center gap-3.5 flex-shrink-0 ${
                       subCopied[t] ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'
                     }`}>
                     {subCopied[t] ? <><CheckCircle2 size={12} /> Tersalin!</> : 'Salin'}

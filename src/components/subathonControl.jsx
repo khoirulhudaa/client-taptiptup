@@ -19,7 +19,7 @@ export const useMouseActive = (ms = 3000) => {
 };
 
 const btn = {
-  background: '#18181b', color: '#fff', border: '1px solid #3f3f46', borderRadius: 8,
+  background: '#18181b', color: '#fff', border: '1px solid #3f3f46', borderRadius: 0,
   padding: '7px 0', fontSize: 12, fontWeight: 700, cursor: 'pointer',
 };
 

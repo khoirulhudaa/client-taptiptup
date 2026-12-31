@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { LeaderboardCard } from './leaderboardCard';
+import FitToScreen from './FitToScreen';
 
 const BASE_URL = 'https://server-taptiptup.web.id';
 
@@ -59,13 +60,15 @@ const LeaderboardWidget = () => {
   if (!loaded) return null;
 
   return (
-    <LeaderboardCard
-      key={animKey}
-      theme={theme}
-      title={settings.leaderboardTitle}
-      showAmount={settings.leaderboardShowAmount !== false}
-      donors={donors.slice(0, settings.leaderboardLimit || 10)}
-    />
+    <FitToScreen fill baseWidth={420} baseHeight={300}>
+      <LeaderboardCard
+        key={animKey}
+        theme={theme}
+        title={settings.leaderboardTitle}
+        showAmount={settings.leaderboardShowAmount !== false}
+        donors={donors.slice(0, settings.leaderboardLimit || 10)}
+      />
+    </FitToScreen>
   );
 };
 

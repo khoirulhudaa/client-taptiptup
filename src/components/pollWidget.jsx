@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import FitToScreen from './FitToScreen';
 // import { io } from 'socket.io-client';
 import * as Ably from 'ably'
 import axios from 'axios';
@@ -97,139 +98,15 @@ const PollWidget = () => {
     }} />
   );
 
-  const totalVotes = poll.options.reduce((s, o) => s + (o.votes || 0), 0);
+    const totalVotes = poll.options.reduce((s, o) => s + (o.votes || 0), 0);
   const getPercent = (votes) => totalVotes === 0 ? 0 : Math.round((votes / totalVotes) * 100);
   const maxVotes = Math.max(...poll.options.map(o => o.votes || 0), 1);
 
+  // patokan tinggi mengikuti jumlah opsi, supaya tidak terpotong
+  const baseHeight = 130 + poll.options.length * 42;
+
   return (
-    <div style={{
-      width: '100%',
-      minHeight: '100vh',
-      background: 'transparent',
-      display: 'flex',
-      alignItems: 'flex-start',
-      justifyContent: 'flex-start',
-      fontFamily: "'Inter', 'Segoe UI', sans-serif",
-      padding: 0,
-    }}>
-      <div
-        key={animKey}
-        style={{
-          background: 'rgba(15, 15, 25, 0.92)',
-          borderRadius: 0,
-          padding: '18px 20px',
-          width: '100%',
-          border: '1.5px solid rgba(255,255,255,0.08)',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-          animation: 'slideIn 0.4s ease-out',
-        }}
-      >
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <span style={{
-            width: 7, height: 7, borderRadius: '0',
-            background: '#6366f1',
-            display: 'inline-block',
-            animation: 'pulse 1.5s ease-in-out infinite',
-          }} />
-          <span style={{
-            fontSize: 9,
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            color: '#6366f1',
-          }}>
-            Poll Aktif
-          </span>
-          <span style={{ marginLeft: 'auto', fontSize: 9, color: 'rgba(255,255,255,0.3)', fontWeight: 600 }}>
-            {totalVotes} votes
-          </span>
-        </div>
-
-        {/* Pertanyaan */}
-        <p style={{
-          color: '#ffffff',
-          fontSize: 14,
-          fontWeight: 800,
-          margin: '0 0 14px 0',
-          lineHeight: 1.3,
-        }}>
-          {poll.question}
-        </p>
-
-        {/* Opsi */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {poll.options.map((opt, i) => {
-            const pct = getPercent(opt.votes);
-            const isLeading = opt.votes === maxVotes && opt.votes > 0;
-            const color = COLORS[i % COLORS.length];
-
-            return (
-              <div key={opt._id || i} style={{ position: 'relative' }}>
-                {/* Background bar */}
-                <div style={{
-                  position: 'absolute',
-                  top: 0, left: 0, bottom: 0,
-                  width: `${pct}%`,
-                  background: `${color}22`,
-                  borderRadius: 0,
-                  transition: 'width 0.6s ease',
-                  borderLeft: poll.showResults !== false ? `3px solid ${color}` : 'none',
-                }} />
-
-                {/* Content */}
-                <div style={{
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '9px 12px',
-                }}>
-                  <span style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    color: isLeading ? '#ffffff' : 'rgba(255,255,255,0.7)',
-                    flex: 1,
-                    minWidth: 0,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}>
-                    {isLeading && '👑 '}{opt.text}
-                  </span>
-
-                  {poll.showResults !== false && (
-                    <span style={{
-                      fontSize: 12,
-                      fontWeight: 900,
-                      color: color,
-                      flexShrink: 0,
-                    }}>
-                      {pct}%
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Footer */}
-        {poll.showResults === false && (
-          <p style={{
-            marginTop: 10,
-            fontSize: 9,
-            color: 'rgba(255,255,255,0.25)',
-            fontWeight: 600,
-            textAlign: 'center',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-          }}>
-            Hasil tersembunyi
-          </p>
-        )}
-      </div>
-
+    <>
       <style>{`
         @keyframes pulse {
           0%, 100% { opacity: 1; }
@@ -240,7 +117,85 @@ const PollWidget = () => {
           to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-    </div>
+
+      <FitToScreen fill baseWidth={420} baseHeight={baseHeight}>
+        <div
+          key={animKey}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            fontFamily: "'Inter', 'Segoe UI', sans-serif",
+            background: '#0f0f19',
+            padding: '18px 20px',
+            border: '1.5px solid rgba(255,255,255,0.08)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+            animation: 'slideIn 0.4s ease-out',
+          }}
+        >
+          {/* Header */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <span style={{ width: 7, height: 7, background: '#6366f1', display: 'inline-block', animation: 'pulse 1.5s ease-in-out infinite' }} />
+            <span style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6366f1' }}>
+              Poll Aktif
+            </span>
+            <span style={{ marginLeft: 'auto', fontSize: 9, color: 'rgba(255,255,255,0.3)', fontWeight: 600 }}>
+              {totalVotes} votes
+            </span>
+          </div>
+
+          {/* Pertanyaan */}
+          <p style={{ color: '#ffffff', fontSize: 14, fontWeight: 800, margin: '0 0 14px 0', lineHeight: 1.3 }}>
+            {poll.question}
+          </p>
+
+          {/* Opsi */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {poll.options.map((opt, i) => {
+              const pct = getPercent(opt.votes);
+              const isLeading = opt.votes === maxVotes && opt.votes > 0;
+              const color = COLORS[i % COLORS.length];
+              const show = poll.showResults !== false;
+
+              return (
+                <div key={opt._id || i} style={{ position: 'relative' }}>
+                  <div style={{
+                    position: 'absolute', top: 0, left: 0, bottom: 0,
+                    width: show ? `${pct}%` : 0,
+                    background: `${color}22`,
+                    transition: 'width 0.6s ease',
+                    borderLeft: show ? `3px solid ${color}` : 'none',
+                  }} />
+
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 12px' }}>
+                    <span style={{
+                      fontSize: 11, fontWeight: 700,
+                      color: isLeading && show ? '#ffffff' : 'rgba(255,255,255,0.7)',
+                      flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                    }}>
+                      {isLeading && show && '👑 '}{opt.text}
+                    </span>
+
+                    {show && (
+                      <span style={{ fontSize: 12, fontWeight: 900, color, flexShrink: 0 }}>
+                        {pct}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Footer */}
+          {poll.showResults === false && (
+            <p style={{ marginTop: 10, fontSize: 9, color: 'rgba(255,255,255,0.25)', fontWeight: 600, textAlign: 'center', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              Hasil tersembunyi
+            </p>
+          )}
+        </div>
+      </FitToScreen>
+    </>
   );
 };
 

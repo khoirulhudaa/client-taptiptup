@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import SubathonControls from './subathonControl';
+import FitToScreen from './FitToScreen';
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -25,11 +26,13 @@ export const Subath1 = ({ timer, displaySeconds, timerColor, bgColor, labelColor
   return (
     <div style={{
       background: bgColor ? `#${bgColor}` : '#0f0f19',
-      borderRadius: 20, padding: '16px 16px 14px 16px',
+      display: 'flex', flexDirection: 'column', justifyContent: 'center',
+      borderRadius: 0, padding: '16px 16px 14px 16px',
       minWidth: 280, fontFamily: "'Inter','Segoe UI',sans-serif",
       border: `2px solid ${isLow ? '#ef444460' : 'rgba(255,255,255,0.08)'}`,
       transition: 'border 0.5s, box-shadow 0.5s',
     }}>
+      <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }`}</style>
       <p style={{ color: labelColor ? `#${labelColor}` : 'white', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', margin: '0 0 6px 0' }}>
         {timer.title || 'Subathon Timer'}
       </p>
@@ -66,7 +69,8 @@ export const Subath2 = ({ displaySeconds, isRunning, timerColor, bgColor, labelC
       <div style={{
         display: 'inline-block',
         background: bgColor ? `#${bgColor}` : '#080808',
-        borderRadius: 16,
+        borderRadius: 6,
+        display: 'flex', flexDirection: 'column', justifyContent: 'center',
         padding: '14px 5px 20px 14px',
         width: 'max-content',
         border: '1.5px solid rgba(255,60,0,0.15)',
@@ -169,17 +173,15 @@ const SubathonWidget = () => {
       onUpdated={(t) => { setTimer(t); setDisplaySeconds(remaining(t)); }} />
   );
 
+  const isSub2 = theme === 'subath2';
+
   return (
-    <>
-      <style>{`
-        html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
-        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
-      `}</style>
-      {theme === 'subath2'
+    <FitToScreen fill baseWidth={isSub2 ? 260 : 300} baseHeight={isSub2 ? 200 : 180}>
+      {isSub2
         ? <Subath2 displaySeconds={displaySeconds} isRunning={timer.isRunning} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor}>{controls}</Subath2>
         : <Subath1 timer={timer} displaySeconds={displaySeconds} timerColor={timerColor} bgColor={bgColor} labelColor={labelColor}>{controls}</Subath1>
       }
-    </>
+    </FitToScreen>
   );
 };
 

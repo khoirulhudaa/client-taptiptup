@@ -3,11 +3,12 @@ import axios from 'axios';
 import { Target } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import FitToScreen from './FitToScreen';
 
 const BASE_URL = 'https://server-taptiptup.web.id';
 const BASE_WIDTH = 600;
 
-const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, variant = 'miles1' }) => {
+const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, variant = 'miles1', fill = false }) => {
   const tc = textcolor ? `#${textcolor}` : '#ffffff';
   const bg = bgcolor ? `#${bgcolor}` : '#0f0f19';
   const bar = color ? `#${color}` : '#6366f1';
@@ -35,9 +36,9 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
   );
 
   return (
-    <div style={{ width, fontFamily: "'Inter','Segoe UI',sans-serif" }}>
-      <div style={{ width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})` }}>
-        <div style={{ width: BASE_WIDTH - 8, boxSizing: 'border-box', background: bg, color: tc, borderRadius: 12, padding: 20, border: '2px solid #000', boxShadow: '6px 6px 0 #000' }}>
+    <div style={{ width: fill ? '100%' : width, fontFamily: "'Inter','Segoe UI',sans-serif" }}>
+      <div style={fill ? { width: '100%', height: '100%' } : { width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})` }}>
+        <div style={{ width: fill ? 'calc(100% - 8px)' : BASE_WIDTH - 8, height: fill ? 'calc(100% - 8px)' : undefined, display: 'flex', flexDirection: 'column', justifyContent: 'center', boxSizing: 'border-box', background: bg, color: tc, borderRadius: 12, padding: 20, border: '2px solid #000', boxShadow: '6px 6px 0 #000' }}>
           <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 14, textAlign: variant === 'miles2' ? 'center' : 'left', ...ellipsis }}>
             {active.title}
           </div>
@@ -56,11 +57,11 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
           ) : (
             <>
               {active.reached ? (
-                <div style={{ height: 32, background: '#10b981', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
-                  Tercapai! ✓
-                </div>
-              ) : (
-                <Bar pct={active.pct} height={32} />
+                  <div style={{ height: 32, background: '#10b981', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
+                    Tercapai! ✓
+                  </div>
+                ) : (
+                  Bar({ pct: active.pct, height: 32 })
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 24, fontWeight: 800 }}>
                 <span>{active.pct}%</span>
@@ -206,7 +207,7 @@ const MilestonesWidget = () => {
   const [color, setColor] = useState(null);
   const [textcolor, setTextcolor] = useState(null);
   const [bgcolor, setBgcolor] = useState(null);
-  const [width, setWidth] = useState(600);
+  // const [width, setWidth] = useState(600);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -214,7 +215,7 @@ const MilestonesWidget = () => {
     setColor(params.get('color') || null);
     setTextcolor(params.get('textcolor') || null);
     setBgcolor(params.get('bgcolor') || null);
-    setWidth(Number(params.get('width')) || 600);
+    // setWidth(Number(params.get('width')) || 600);
   }, []);
 
   const fetchData = useCallback(async () => {
@@ -271,17 +272,32 @@ const MilestonesWidget = () => {
 
   const displayList = milestones.slice(0, 4);
 
+  const Miles = theme === 'miles2' ? Miles2 : Miles1;
+
   return (
-    <>
-      <style>{`
-        html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
-      `}</style>
-      {theme === 'miles1'
-        ? <Miles1 displayList={displayList} totalDonation={totalDonation} color={color} bgcolor={bgcolor} textcolor={textcolor} width={width} />
-        : <Miles2 displayList={displayList} totalDonation={totalDonation} color={color} bgcolor={bgcolor} textcolor={textcolor} width={width} />
-      }
-    </>
+    <FitToScreen fill baseWidth={BASE_WIDTH} baseHeight={270}>
+      <Miles
+        fill
+        displayList={displayList}
+        totalDonation={totalDonation}
+        color={color}
+        bgcolor={bgcolor}
+        textcolor={textcolor}
+      />
+    </FitToScreen>
   );
+
+  // return (
+  //   <>
+  //     <style>{`
+  //       html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
+  //     `}</style>
+  //     {theme === 'miles1'
+  //       ? <Miles1 displayList={displayList} totalDonation={totalDonation} color={color} bgcolor={bgcolor} textcolor={textcolor} width={width} />
+  //       : <Miles2 displayList={displayList} totalDonation={totalDonation} color={color} bgcolor={bgcolor} textcolor={textcolor} width={width} />
+  //     }
+  //   </>
+  // );
 };
 
 export default MilestonesWidget;
