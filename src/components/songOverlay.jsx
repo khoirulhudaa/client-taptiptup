@@ -421,7 +421,7 @@ const SongOverlay = () => {
           display: 'flex',
           // height: 110, 
           flexDirection: 'column',
-          padding: `${isIdle ? '0px' : '12px'} 6px 0px 6px`,
+          padding: `${isIdle ? '0px' : '12px'} 6px 8px 6px`, // atas kanan bawah kiri
           borderRadius: 16,
           overflow: 'hidden',
           border: `1px solid ${accent}30`,

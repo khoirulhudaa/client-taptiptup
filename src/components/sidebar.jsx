@@ -762,14 +762,15 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         <div className={`flex items-center justify-between gap-3 mb-8 md:mb-9 mt-[0px] px-2 ${isCollapsed ? 'lg:justify-center lg:px-1' : 'md:px-[8.5px]'}`}>
           {isCollapsed ? (
             <a href="/" className="lg:w-full">
-              <div className="w-11 lg:w-full h-11 lg:h-12 overflow-hidden bg-blue-600 border border-slate-300/80 rounded-[16px] flex items-center justify-center">
-                <img src="/tttnews.png" alt="icon" className="w-[80%] lg:w-[40%]" />
+              <div className="w-11 lg:w-full h-11 lg:h-10 overflow-hidden !bg-transparent border border-slate-400/40 rounded-[12px] flex items-center justify-center">
+                {/* <img src="/tttnews.png" alt="icon" className="w-[70%] lg:w-[40%]" /> */}
+                <p>TTT</p>
               </div>
             </a>
           ) : (
             <a href="/">
               <div className="flex items-center gap-3">
-                <div className="mt-[-2px] w-10 h-10 bg-blue-600 border border-slate-300 rounded-[16px] flex items-center justify-center">
+                <div className="mt-[-2px] w-10 h-10 !bg-transparent border border-slate-300 rounded-[16px] flex items-center justify-center">
                   <img src="/tttnews.png" alt="icon" className="w-[88%]" />
                 </div>
                 <h1 className="text-lg font-black tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap">TAPTIPTUP</h1>

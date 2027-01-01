@@ -201,8 +201,9 @@ const ItemRow = ({ item, index, onChange, onRemove, minDonate }) => {
                 !item.gif ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
               }`}
             >
-              <span className="text-2xl">{item.emoji || '🎁'}</span>
-              <span className="text-[10px] font-bold text-slate-400">Emoji</span>
+              <span className="w-20 h-20 flex items-center justify-center text-[60px] leading-none">
+                {item.emoji || '🎁'}
+              </span>
             </button>
 
             {ITEM_GIFS.map((src, i) => (
@@ -212,12 +213,12 @@ const ItemRow = ({ item, index, onChange, onRemove, minDonate }) => {
                 onClick={() => onChange(index, 'gif', src)}
                 aria-label={`Pakai GIF ${i + 1}`}
                 aria-pressed={item.gif === src}
-                className={`aspect-square rounded-[16px] border-2 p-1 cursor-pointer active:scale-95 ${
+                className={`aspect-square rounded-[16px] border-2 p-1 flex items-center justify-center cursor-pointer active:scale-95 ${
                   item.gif === src ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
                 }`}
-              >
-                <img src={src} alt="" className="w-full h-full object-contain" />
-              </button>
+                >
+                  <img src={src} alt="" className="w-20 h-20 object-contain" />
+                </button>
             ))}
           </div>
         </div>
@@ -274,8 +275,10 @@ const ItemPreviewCard = ({ item }) => {
       <div className={`h-0.5 w-full bg-gradient-to-r ${tier.bg}`} />
       <div className="p-3 text-center space-y-1.5">
         {item.gif
-          ? <img src={item.gif} alt="" className="w-14 h-14 mx-auto object-contain" />
-          : <div className="text-3xl">{item.emoji || '❓'}</div>}
+          ? <img src={item.gif} alt="" className="w-10 h-10 mx-auto object-contain" />
+          : <div className="w-10 h-10 mx-auto flex items-center justify-center text-[40px] leading-none">
+              {item.emoji || '❓'}
+            </div>}
         <p className="font-black text-xs text-slate-800 dark:text-slate-100 leading-tight">{item.name || '—'}</p>
         {item.description && (
           <p className="text-[9px] text-slate-400 font-medium leading-tight">{item.description}</p>
@@ -344,12 +347,12 @@ const DonationItemsEditor = ({
   }, [items]);
 
   const handleChange = useCallback((index, key, value) => {
-    setLocalItems(prev => {
-      const next = [...prev];
-      next[index] = { ...next[index], [key]: value };
-      return next;
-    });
-  }, []);
+    const next = localItems.map((item, i) =>
+      i === index ? { ...item, [key]: value } : item
+    );
+    setLocalItems(next);
+    onChange(next); // memicu upd → markChange → auto save
+  }, [localItems, onChange]);
 
   const BlockModal = () => {
     if (!blockModal) return null;
