@@ -857,7 +857,8 @@ const OverlayAlert = () => {
       const qty = alert.donationItem.quantity || 1;
       return (
         <span style={style}>
-          {alert.donationItem.emoji || '🎁'} {alert.donationItem.name}{qty > 1 ? ` ×${qty}` : ''}
+          {alert.donationItem.gif ? '' : `${alert.donationItem.emoji || '🎁'} `}
+          {alert.donationItem.name}{qty > 1 ? ` ×${qty}` : ''}
         </span>
       );
     }
@@ -975,8 +976,12 @@ const OverlayAlert = () => {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
           <div style={{ width: '100%', height: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16, overflow: 'hidden' }}>
-            {customIcon?.startsWith('http') || customIcon?.startsWith('/') ? (
-              <img src={customIcon} alt="icon" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', marginLeft: -6 }} />
+            {alert.donationItem?.gif || customIcon?.startsWith('http') || customIcon?.startsWith('/') ? (
+              <img
+                src={alert.donationItem?.gif || customIcon}
+                alt=""
+                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', marginLeft: -6 }}
+              />
             ) : (
               <span style={{ fontSize: 72, lineHeight: 1 }}>{customIcon || '💜'}</span>
             )}
@@ -1117,7 +1122,16 @@ const OverlayAlert = () => {
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25, pointerEvents: 'none', zIndex: 0, borderRadius: 20 }}
               />
             )}
-            <div style={{ position: 'relative', zIndex: 1 }}>{renderInner()}</div>
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              {alert.donationItem?.gif && theme !== 'gifCard' && (
+                <img
+                  src={alert.donationItem.gif}
+                  alt={alert.donationItem.name}
+                  style={{ display: 'block', width: 140, height: 140, objectFit: 'contain', margin: '4px auto 10px' }}
+                />
+              )}
+              {renderInner()}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

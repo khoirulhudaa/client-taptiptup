@@ -21,7 +21,7 @@ export const OverlayPauseButton = ({ target }) => {
         type="button"
         onClick={() => mutation.mutate(!paused)}
         disabled={isLoading || mutation.isPending}
-        className={`cursor-pointer flex-shrink-0 px-5 py-4 rounded-none font-black text-sm text-white flex items-center justify-center gap-2 border border-slate-300 -translate-y-[3px] translate-x-[-3px] [box-shadow:4px_6px_0_#f1f5f9] dark:[box-shadow:4px_4px_0_#99a3b1] hover:translate-y-0 hover:translate-x-0 hover:[box-shadow:none] disabled:opacity-60 ${
+        className={`cursor-pointer rounded-[16px] flex-shrink-0 px-5 py-4 font-black text-sm text-white flex items-center justify-center gap-2 border border-slate-300 -translate-y-[3px] translate-x-[-3px] [box-shadow:4px_6px_0_#f1f5f9] dark:[box-shadow:4px_4px_0_#99a3b1] hover:translate-y-0 hover:translate-x-0 hover:[box-shadow:none] disabled:opacity-60 ${
         paused ? 'bg-green-600 hover:bg-green-700' : 'bg-amber-500 hover:bg-amber-600'
         }`}
     >

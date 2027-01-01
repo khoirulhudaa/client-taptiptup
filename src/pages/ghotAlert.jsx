@@ -13,6 +13,7 @@ import {
   User2,
   X,
 } from 'lucide-react';
+import { ITEM_GIFS } from '../constants/itemGifs';
 import { useEffect, useRef, useState } from 'react';
 import { VoiceRecorder } from '../components/voiceOver';
 
@@ -28,6 +29,11 @@ const formatRp = (n) => {
   if (!n) return '–';
   return `Rp ${Number(n).toLocaleString('id-ID')}`;
 };
+
+const ALERT_ITEMS = [
+  ...['🎁', '☕', '🌹', '💎'].map((emoji) => ({ emoji })),
+  ...ITEM_GIFS.map((gif) => ({ gif })),
+];
 
 const PRESET_AMOUNTS = [
   { label: '10K',  value: 10000   },
@@ -270,6 +276,8 @@ const GhostAlertPage = () => {
 
   // ✅ Tambah startTime untuk YouTube time picker
   const [startTime, setStartTime] = useState(0);
+  const [item, setItem] = useState(null);   // null = nominal biasa
+  const [itemName, setItemName] = useState('Hadiah');
 
   const [form, setForm] = useState({
     targetUserId: '',
@@ -334,6 +342,9 @@ const GhostAlertPage = () => {
           amount: Number(form.amount),
           message: form.message,
           mediaUrl: form.mediaUrl.trim() || null,
+          donationItem: item
+          ? { name: itemName.trim() || 'Hadiah', emoji: item.emoji || '🎁', gif: item.gif || null }
+          : null,
           mediaType: form.mediaUrl.trim() ? form.mediaType : null,
           startTime: isYouTubeUrl(form.mediaUrl) ? startTime : 0,  // ← Sudah dikirim
           voiceUrl: form.voiceUrl.trim() || null,
@@ -475,6 +486,33 @@ const GhostAlertPage = () => {
                 placeholder="Custom nominal..."
               />
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Item (opsional)</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => setItem(null)} aria-pressed={!item}
+                className={`h-14 w-14 border-2 text-[10px] font-black cursor-pointer text-slate-500 ${
+                  !item ? 'border-rose-600 bg-rose-500/20' : 'border-slate-200 dark:border-slate-700'
+                }`}>
+                Nominal
+              </button>
+              {ALERT_ITEMS.map((opt) => (
+                <button key={opt.gif || opt.emoji} type="button" onClick={() => setItem(opt)} aria-pressed={item === opt}
+                  className={`h-14 w-14 border-2 flex items-center justify-center cursor-pointer ${
+                    item === opt ? 'border-rose-600 bg-rose-500/20' : 'border-slate-200 dark:border-slate-700'
+                  }`}>
+                  {opt.gif
+                    ? <img src={opt.gif} alt="GIF item" className="w-full h-full object-contain p-1" />
+                    : <span className="text-2xl">{opt.emoji}</span>}
+                </button>
+              ))}
+            </div>
+            {item && (
+              <input value={itemName} onChange={(e) => setItemName(e.target.value)} maxLength={30}
+                placeholder="Nama item" aria-label="Nama item"
+                className="w-full p-3 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm text-slate-700 dark:text-slate-200" />
+            )}
           </div>
 
           {/* Message */}

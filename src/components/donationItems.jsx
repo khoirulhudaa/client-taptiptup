@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Flower, Plus, Save, Trash2 } from 'lucide-react';
+import { ITEM_GIFS } from '../constants/itemGifs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const EMOJI_PRESETS = [
@@ -62,7 +63,7 @@ const InputField = ({ label, className = '', inputClassName = '', ...props }) =>
 );
 
 // ── Single Item Row ────────────────────────────────────────────────────────────
-const ItemRow = ({ item, index, onChange, onRemove }) => {
+const ItemRow = ({ item, index, onChange, onRemove, minDonate }) => {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const pickerRef = useRef(null);
 
@@ -188,6 +189,39 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
           </button>
         </div>
 
+        {/* Pilihan GIF */}
+        <div className="space-y-2">
+          <p className="text-[11px] font-black text-slate-400">GIF item (opsional)</p>
+          <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
+            <button
+              type="button"
+              onClick={() => onChange(index, 'gif', null)}
+              aria-pressed={!item.gif}
+              className={`aspect-square rounded-[16px] border-2 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
+                !item.gif ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              <span className="text-2xl">{item.emoji || '🎁'}</span>
+              <span className="text-[10px] font-bold text-slate-400">Emoji</span>
+            </button>
+
+            {ITEM_GIFS.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => onChange(index, 'gif', src)}
+                aria-label={`Pakai GIF ${i + 1}`}
+                aria-pressed={item.gif === src}
+                className={`aspect-square rounded-[16px] border-2 p-1 cursor-pointer active:scale-95 ${
+                  item.gif === src ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                <img src={src} alt="" className="w-full h-full object-contain" />
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Row 2: Nominal + Maks Qty */}
         <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-3">
           <InputField
@@ -221,6 +255,12 @@ const ItemRow = ({ item, index, onChange, onRemove }) => {
             maxLength={60}
           />
         </div>
+
+        {Number(item.price || 0) < minDonate && (
+          <p className="text-xs font-bold text-red-500">
+            ⚠️ Harga minimal Rp {minDonate.toLocaleString('id-ID')} (sesuai minimal dukungan)
+          </p>
+        )}
       </div>
     </motion.div>
   );
@@ -233,7 +273,9 @@ const ItemPreviewCard = ({ item }) => {
     <div className="relative bg-white dark:bg-slate-800 rounded-[16px] border-2 border-slate-100 dark:border-slate-700">
       <div className={`h-0.5 w-full bg-gradient-to-r ${tier.bg}`} />
       <div className="p-3 text-center space-y-1.5">
-        <div className="text-3xl">{item.emoji || '❓'}</div>
+        {item.gif
+          ? <img src={item.gif} alt="" className="w-14 h-14 mx-auto object-contain" />
+          : <div className="text-3xl">{item.emoji || '❓'}</div>}
         <p className="font-black text-xs text-slate-800 dark:text-slate-100 leading-tight">{item.name || '—'}</p>
         {item.description && (
           <p className="text-[9px] text-slate-400 font-medium leading-tight">{item.description}</p>
@@ -287,6 +329,7 @@ const DonationItemsEditor = ({
     settings.donationItemsMode ||
     (settings.donationItemsEnabled ? 'both' : 'amount_only')
   );
+  const minDonate = Number(settings.minDonate) || 10000;
 
   useEffect(() => {
     if (settings.donationItemsMode) {
@@ -338,7 +381,7 @@ const DonationItemsEditor = ({
             onClick={() => setBlockModal(null)}
             className="cursor-pointer w-full py-3 bg-slate-900 dark:bg-slate-700 text-white font-black text-sm rounded-[16px] active:scale-[0.99] hover:brightness-90 transition-all"
           >
-            Oke, tambah item dulu
+            Oke, mengerti
           </button>
         </motion.div>
       </div>
@@ -355,7 +398,7 @@ const DonationItemsEditor = ({
     if (localItems.length >= 20) return;
     const next = [
       ...localItems,
-      { id: Date.now().toString(), emoji: '🎁', name: '', price: 10000, description: '', maxQty: 1000 },
+      { id: Date.now().toString(), emoji: '🎁', name: '', price: minDonate, description: '', maxQty: 1000 },
     ];
     setLocalItems(next);
     onChange(next);
@@ -368,6 +411,13 @@ const DonationItemsEditor = ({
         setBlockModal({
           title: 'Tambahkan item',
           body: 'Kamu harus mengisi minimal 1 item sebelum menyimpan mode ini',
+        });
+        return;
+      }
+      if (localItems.some(i => Number(i.price || 0) < minDonate)) {
+        setBlockModal({
+          title: 'Harga item terlalu rendah',
+          body: `Semua item minimal Rp ${minDonate.toLocaleString('id-ID')}.`,
         });
         return;
       }
@@ -501,6 +551,7 @@ const DonationItemsEditor = ({
               <div className='grid grid-cols-1 md:grid-cols-1 gap-3'>
                 {localItems.map((item, index) => (
                   <ItemRow
+                    minDonate={minDonate}
                     key={item.id || index}
                     item={item}
                     index={index}

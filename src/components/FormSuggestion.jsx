@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
  
 function Reveal({ children, delay = 0, className, style }) {
@@ -14,6 +14,57 @@ function Reveal({ children, delay = 0, className, style }) {
       {children}
     </motion.div>
   );
+}
+
+function ActiveDots() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas.getContext("2d");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let dots = [], w = 0, h = 0, raf = 0, last = 0;
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#fff";
+      for (const d of dots) {
+        const cloud = Math.sin(d.x * 0.012 + t * 0.0003) * Math.cos(d.y * 0.018 - t * 0.0002) + Math.sin((d.x + d.y) * 0.007 + t * 0.00015);
+        const blink = (Math.sin(t * d.speed + d.phase) + 1) / 2;
+        ctx.globalAlpha = Math.min(0.6, 0.04 + Math.max(0, cloud) * 0.13 * (0.4 + blink) + blink ** 12 * 0.35);
+        ctx.fillRect(d.x, d.y, 3, 3);
+      }
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      for (let y = 4; y < h; y += 11) {
+        for (let x = 4; x < w; x += 11) {
+          dots.push({ x, y, phase: Math.random() * 6.28, speed: 0.0008 + Math.random() * 0.0025 });
+        }
+      }
+      draw(last);
+    };
+
+    const loop = (t) => {
+      if (t - last > 50) { draw(t); last = t; }
+      raf = requestAnimationFrame(loop);
+    };
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    if (!still) raf = requestAnimationFrame(loop);
+
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, []);
+
+  return <canvas ref={ref} className="ttxf-dots" aria-hidden="true" />;
 }
 
 export default function SuggestionForm() {
@@ -108,6 +159,7 @@ export default function SuggestionForm() {
                   <i aria-hidden="true">{c.icon}</i>
                   <strong>{c.label}</strong>
                   <span>{c.hint}</span>
+                  {form.category === c.id && <ActiveDots />}
                 </button>
               ))}
             </div>
@@ -150,13 +202,13 @@ export default function SuggestionForm() {
 }
 
 const CSS = `
-.ttxf{display:flex;flex-direction:column;align-items:center;gap:56px;padding:90px 6vw;color:#fff;text-align:center;font-family:'Space Grotesk',sans-serif}
+.ttxf{display:flex;flex-direction:column;align-items:center;gap:56px;padding:2vw;color:#fff;text-align:center;font-family:'Space Grotesk',sans-serif}
 .ttxf>div{width:100%;max-width:100vw}
 .ttxf small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a1a1aa}
 .ttxf h2{font-size:clamp(34px,6vw,76px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:14px 0 0}
 .ttxf h3{font-size:clamp(22px,2.6vw,32px);font-weight:500;margin:0 0 10px}
 .ttxf p{color:#a1a1aa;line-height:1.7;margin:0}
-.ttxf-wrap{box-sizing:border-box;padding:8px;background:#27272a;border-radius:37px;text-align:left}
+.ttxf-wrap{box-sizing:border-box;padding:0px;border-radius:37px;text-align:left}
 .ttxf form{margin:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px}
 .ttxf-panel{min-width:0;box-sizing:border-box;background:#000;border-radius:30px;padding:clamp(14px,2vw,24px);}
 .ttxf-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -165,9 +217,11 @@ const CSS = `
 .ttxf-cats i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:auto;border-radius:50%;background:#ffffff12;color:#a5f3fc;font-style:normal;font-size:17px}
 .ttxf-cats strong{font-size:16px;font-weight:500}
 .ttxf-cats span{font-size:12px;line-height:1.5;color:#a1a1aa}
-.ttxf-cats button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#000}
-.ttxf-cats button[aria-pressed="true"] i{background:#000}
-.ttxf-cats button[aria-pressed="true"] span{color:#52525b}
+.ttxf .ttxf-cats button{position:relative;overflow:hidden;isolation:isolate}
+.ttxf .ttxf-cats button[aria-pressed="true"]{background:#db2777!important;border-color:#f472b6!important;color:#fff!important}
+.ttxf .ttxf-cats button[aria-pressed="true"] i{background:#fff;color:#db2777}
+.ttxf .ttxf-cats button[aria-pressed="true"] span{color:#fce7f3}
+.ttxf-dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .ttxf-fields{display:flex;flex-direction:column;gap:12px}
 .ttxf-field{display:flex;flex-direction:column;gap:8px;padding:16px 20px;background:#111113;border:1px solid transparent;border-radius:20px;transition:border-color .2s;cursor:text}
 .ttxf-field:focus-within{border-color:#a5f3fc}
@@ -190,4 +244,11 @@ const CSS = `
 @media(max-width:900px){.ttxf form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:768px){.ttxf{gap:40px;padding: 40px 6vw}.ttxf-cats button{min-height:122px;padding:14px}.ttxf-wrap{padding: 10px !important;}.ttxf-cats{grid-template-columns:repeat(1,minmax(0,1fr));gap: 14px;}.ttxf-fields{gap:12px;padding: 11px !important;}.ttxf-panel{padding: 12px 12px;}}
 @media(prefers-reduced-motion:reduce){.ttxf-cats button,.ttxf-btn,.ttxf-btn b{transition:none}}
+
+@media(max-width:768px){
+  .ttx .ttx-hang:has(>.ttxf){padding:0;background:transparent}
+  .ttx .ttx-hang>.ttxf{padding:0;background:transparent;border-radius:0;overflow:visible}
+}
+
+
 `;

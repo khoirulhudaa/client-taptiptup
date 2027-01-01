@@ -1622,8 +1622,10 @@ const DonationItemPicker = ({ items = [], selectedItem, onSelect, mode = 'both' 
                   ? 'bg-blue-50 dark:bg-blue-950/50'
                   : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/60'
               }`}>
-                <div className='w-10 h-10 mx-auto mt-1 rounded-md flex justify-center items-center bg-slate-500/20'>
-                  <div className="text-xl leading-none">{item.emoji}</div>
+                <div className="w-16 h-16 mx-auto mt-1 rounded-md flex justify-center items-center bg-slate-500/20">
+                  {item.gif
+                    ? <img src={item.gif} alt="" className="w-full h-full object-contain" />
+                    : <div className="text-2xl leading-none">{item.emoji}</div>}
                 </div>
                 
                 <p className={`font-medium text-[11px] leading-tight 'text-slate-700 dark:text-white`}>
@@ -1648,7 +1650,9 @@ const DonationItemPicker = ({ items = [], selectedItem, onSelect, mode = 'both' 
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center mt-2.5 gap-3 p-3 bg-slate-50 dark:bg-slate-800/10 border border-slate-200 dark:border-slate-500/50 rounded-xl"
         >
-          <span className="text-3xl flex-shrink-0">{selectedItem.emoji || '🎁'}</span>
+          {selectedItem.gif
+            ? <img src={selectedItem.gif} alt="" className="w-12 h-12 object-contain flex-shrink-0" />
+            : <span className="text-3xl flex-shrink-0">{selectedItem.emoji || '🎁'}</span>}
           
           <div className="flex-1 min-w-0 relative top-[-1.1px]">
             <p className="font-black text-sm text-blue-700 dark:text-white truncate">
@@ -1969,13 +1973,17 @@ const SupporterPage = () => {
   const handleSelectItem = (item) => {
     if (!item) {
       setSelectedDonationItem(null);
-      // jangan reset amount, biarkan user edit manual
       return;
     }
 
+    const os = streamer?.overlaySetting || streamer?.OverlaySetting || {};
+    const min = Number(os.minDonate) || 1000;
+    if (item.price < min) {
+      return alert(`Item ini di bawah minimal dukungan Rp ${min.toLocaleString('id-ID')}`);
+    }
+
     const qty = item.quantity || 1;
-    const newItem = { ...item, quantity: qty };
-    setSelectedDonationItem(newItem);
+    setSelectedDonationItem({ ...item, quantity: qty });
     setForm(prev => ({ ...prev, amount: item.price * qty }));
   };
 
@@ -2291,6 +2299,7 @@ const SupporterPage = () => {
         donationItem: selectedDonationItem ? { 
           name: selectedDonationItem.name, 
           emoji: selectedDonationItem.emoji, 
+          gif: selectedDonationItem.gif || null,
           price: selectedDonationItem.price,
           quantity: selectedDonationItem.quantity || 1 
         } : null,

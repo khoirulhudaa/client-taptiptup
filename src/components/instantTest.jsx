@@ -2,6 +2,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Loader2, Music, Pause, Play, Search, Send, Trash, Video, X, Zap } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ITEM_GIFS } from '../constants/itemGifs';
 import toast from 'react-hot-toast';
 import api from '../lib/axiosInstance';
 import SaveToast from './saveToast';
@@ -35,9 +36,10 @@ const BIG_BTN = `${SHADOW} w-full py-4 bg-slate-900/70 dark:bg-slate-700 hover:b
 const CARD = `md:bg-white/30 rounded-[16px] md:dark:bg-slate-900/60 p-4 md:p-6 shadow-xs
   border border-slate-100 dark:border-slate-800 space-y-4`;
 
+
 const Header = ({ icon, title, color = 'bg-blue-600' }) => (
   <div className="flex items-center gap-3">
-    <div className={`${color} p-3 text-white shadow-lg`}>{icon}</div>
+    <div className={`${color} p-3 text-white rounded-[16px] shadow-lg`}>{icon}</div>
     <h3 className="text-sm uppercase md:capitalize md:text-xl font-black text-slate-800 dark:text-slate-100">{title}</h3>
   </div>
 );
@@ -55,7 +57,7 @@ const SendButton = ({ sending, disabled, onClick, label, extra }) => (
 
 const LastSent = ({ time, label }) => time && (
   <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-    className="flex items-center gap-3 text-xs font-bold text-emerald-600 dark:text-white bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 border border-emerald-100 dark:border-emerald-900">
+    className="flex items-center gap-3 rounded-[16px] text-xs font-bold text-emerald-600 dark:text-white bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 border border-emerald-100 dark:border-emerald-900">
     <CheckCircle2 size={14} /> {label}: {time.toLocaleTimeString('id-ID')}
   </motion.div>
 );
@@ -76,10 +78,57 @@ const formatTime = (s) => {
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 };
 
+const TEST_GROUPS = [
+  { title: 'Nominal', items: [null] },
+  { title: 'Emoji', items: ['🎁', '☕', '🌹', '💎'].map((emoji) => ({ emoji })) },
+  { title: 'GIF', items: ITEM_GIFS.map((gif) => ({ gif })) },
+];
+
 // ─── Test Alert ───────────────────────────────────────────────────────────────
+// export const InstantTestAlert = ({ overlayToken, user, copyToClipboard }) => {
+//   const [sending, setSending] = useState(false);
+//   const [lastSent, setLastSent] = useState(null);
+//   const [showToast, toastNode] = useSaveToast();
+
+//   const sendTest = async () => {
+//     if (!overlayToken) return;
+//     setSending(true);
+//     try {
+//       await api.post('/api/test-alert/send', {
+//         targetUsername: user.username,
+//         donorName: 'Seseorang',
+//         amount: 50000,
+//         message: 'Ini test dukungan dari dashboard! 🎉',
+//         mediaUrl: null,
+//         mediaType: null,
+//         voiceUrl: null,
+//         donationItem: null,
+//       });
+//       setLastSent(new Date());
+//       showToast('Test Alert Terkirim!', 'Cek overlay alert di OBS kamu.');
+//     } catch (err) {
+//       toast.error(err.response?.data?.message || 'Gagal mengirim test alert');
+//     } finally {
+//       setSending(false);
+//     }
+//   };
+
+//   return (
+//     <div className={CARD}>
+//       <Header icon={<Zap size={20} />} title="Testing Alert" />
+//       <SendButton sending={sending} disabled={!overlayToken} onClick={sendTest} label="Kirim Test ke OBS Sekarang"
+//         extra={<OverlayPauseButton target="alert" />} />
+//       <LinkBox label="Link OBS Alert" url={user.overlayUrl} onCopy={() => copyToClipboard(user.overlayUrl, 'URL OBS Alert')} />
+//       <LastSent time={lastSent} label="Test terakhir dikirim" />
+//       {toastNode}
+//     </div>
+//   );
+// };
+
 export const InstantTestAlert = ({ overlayToken, user, copyToClipboard }) => {
   const [sending, setSending] = useState(false);
   const [lastSent, setLastSent] = useState(null);
+  const [item, setItem] = useState(null); // null = nominal biasa
   const [showToast, toastNode] = useSaveToast();
 
   const sendTest = async () => {
@@ -94,7 +143,9 @@ export const InstantTestAlert = ({ overlayToken, user, copyToClipboard }) => {
         mediaUrl: null,
         mediaType: null,
         voiceUrl: null,
-        donationItem: null,
+        donationItem: item
+          ? { name: 'Hadiah Test', emoji: item.emoji || '🎁', gif: item.gif || null, price: 50000, quantity: 1 }
+          : null,
       });
       setLastSent(new Date());
       showToast('Test Alert Terkirim!', 'Cek overlay alert di OBS kamu.');
@@ -105,11 +156,47 @@ export const InstantTestAlert = ({ overlayToken, user, copyToClipboard }) => {
     }
   };
 
+  const optionClass = (active) =>
+    `h-16 w-16 flex items-center justify-center rounded-[16px] border-2 cursor-pointer active:scale-95 ${
+      active ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
+    }`;
+
+  const renderOption = (opt, label) => (
+    <button key={opt.gif || opt.emoji} type="button" onClick={() => setItem(opt)}
+      aria-pressed={item === opt} aria-label={label} className={optionClass(item === opt)}>
+      {opt.gif
+        ? <img src={opt.gif} alt="" className="w-full h-full object-contain p-1" />
+        : <span className="text-2xl">{opt.emoji}</span>}
+    </button>
+  );
+
   return (
     <div className={CARD}>
       <Header icon={<Zap size={20} />} title="Testing Alert" />
+
+                 
+
       <SendButton sending={sending} disabled={!overlayToken} onClick={sendTest} label="Kirim Test ke OBS Sekarang"
         extra={<OverlayPauseButton target="alert" />} />
+      <div className="flex flex-wrap items-center gap-2 lg:gap-5">
+        {TEST_GROUPS.map((group, g) => (
+          <div key={group.title} className="contents lg:flex lg:items-center lg:gap-2">
+            {g > 0 && (
+              <span aria-hidden="true" className="hidden lg:block h-7 w-px mr-3 bg-slate-300 dark:bg-slate-700" />
+            )}
+            {group.items.map((opt, i) => (
+              <button key={opt?.gif || opt?.emoji || 'nominal'} type="button"
+                onClick={() => setItem(opt)} aria-pressed={item === opt}
+                aria-label={opt?.gif ? `GIF ${i + 1}` : opt ? `Emoji ${opt.emoji}` : 'Nominal'}
+                className={optionClass(item === opt)}>
+                {!opt && <span className="text-[10px] font-black">Nominal</span>}
+                {opt?.emoji && <span className="text-xl">{opt.emoji}</span>}
+                {opt?.gif && <img src={opt.gif} alt="" className="w-full h-full object-contain p-1" />}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
       <LinkBox label="Link OBS Alert" url={user.overlayUrl} onCopy={() => copyToClipboard(user.overlayUrl, 'URL OBS Alert')} />
       <LastSent time={lastSent} label="Test terakhir dikirim" />
       {toastNode}
@@ -294,7 +381,7 @@ export const InstantTestSong = () => {
       <div className="flex gap-3">
         <input value={query} onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && search()} placeholder="Judul lagu atau nama artis..."
-          className="flex-1 min-w-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-blue-400" />
+          className="flex-1 min-w-0 bg-slate-50 rounded-[16px] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold text-slate-800 dark:text-white outline-none focus:border-blue-400" />
         <button onClick={search} disabled={searching || !query.trim()} aria-label="Cari lagu"
           className={`${SHADOW} w-14 flex items-center justify-center bg-blue-600 text-white disabled:opacity-50`}>
           {searching ? <Loader2 size={18} className="animate-spin" /> : <Search size={18} />}

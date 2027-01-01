@@ -51,12 +51,6 @@ const CSS = `
 .ttx .ttx-wa-btn:active{scale:.98}
 .ttx-wa-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-.ttx-wa-btn::before,.ttx-wa-btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s}
-.ttx-wa-btn::before{background-image:radial-gradient(circle,#fff 1.3px,transparent 1.8px);background-size:22px 18px;background-position:3px 2px}
-.ttx-wa-btn::after{background-image:radial-gradient(circle,#fff 1.3px,transparent 1.8px);background-size:33px 22px;background-position:14px 9px}
-.ttx-wa-btn:hover::before{opacity:.5;animation:ttx-wa-blink .9s ease-in-out infinite alternate}
-.ttx-wa-btn:hover::after{opacity:.5;animation:ttx-wa-blink .9s ease-in-out -.9s infinite alternate}
-@keyframes ttx-wa-blink{from{opacity:.05}to{opacity:.7}}
 .ttx-wa-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .ttx-wa-list li{display:flex;flex-direction:column;justify-content:center;padding:24px 28px;background:#000;border-radius:30px}
 .ttx .ttx-wa-list h3{font-size:20px;margin:0 0 6px}

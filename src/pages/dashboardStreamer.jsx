@@ -61,6 +61,7 @@ import MaintenanceScreen from '../components/MaintenanceScreen';
 import { MediaShareControl } from '../components/mediaShareController';
 import OBSConnectPanel from '../components/obsInject';
 import OnboardingTour from '../components/onboardingTour';
+import PageHero from '../components/pageHero';
 import LoadingOverlay from '../components/overlayLoading';
 import SaveToast from '../components/saveToast';
 import Sidebar from '../components/sidebar';
@@ -3533,6 +3534,30 @@ const IconPresetPicker = ({ value, onChange }) => {
   );
 };
 
+// key = nama activeTab, value = [file gambar, teks alt]
+const PAGE_BANNERS = {
+  alertSettings:    ['01-alert',      'Pengaturan Alert'],
+  mediaSettings:    ['02-mediashare', 'Pengaturan Media Share'],
+  songSettings:     ['03-req-song',   'Pengaturan Request Lagu'],
+  qrConfig:         ['04-qr-code',    'QR Code'],
+  voiceSettings:    ['05-voice',      'Pengaturan Voice'],
+  store:            ['06-produk',     'Label Produk'],
+  poll:             ['07-polling',    'Polling'],
+  wheel:            ['08-wheel',      'Wheel'],
+  subathon:         ['09-subathon',   'Subathon'],
+  milestones:       ['10-target',     'Milestone'],
+  leaderboard:      ['11-peringkat',  'Leaderboard'],
+  inbox:            ['12-pesan',      'Pesan Masuk'],
+  wallet:           ['13-pencairan',  'Penarikan Dana'],
+  history:          ['14-riwayat',    'Riwayat Dukungan'],
+  ipBlacklist:      ['15-ip-blokir',  'IP Blacklist'],
+  feeConfig:        ['16-biaya',      'Biaya Layanan'],
+  donatePageConfig: ['17-donasi',     'Halaman Donasi'],
+  contact:          ['18-bantuan',    'Bantuan'],
+  community:        ['19-komunitas',  'Komunitas'],
+  profile:          ['20-profil',     'Profil Publik'],
+};
+
 export const DashboardStreamer = () => {
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
@@ -4469,6 +4494,15 @@ const handleChangePin = async () => {
           />
 
           <div className="relative md:mt-[-14px] px-0 md:px-5 lg:pt-11 pb-8 w-full">
+            {PAGE_BANNERS[activeTab] && (
+              <div key={activeTab} className="mb-5">
+                <PageHero
+                  image={`/banner2/${PAGE_BANNERS[activeTab][0]}.png`}
+                  alt={PAGE_BANNERS[activeTab][1]}
+                />
+              </div>
+            )}
+
             <AnimatePresence mode="wait">
 
               {activeTab === 'maintenance' && (
@@ -4500,7 +4534,9 @@ const handleChangePin = async () => {
                   key="marquee"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
+                  className="space-y-5"
                 >
+                  {/* <PageHero image="/banner4.png" alt="Pengaturan Marquee" /> */}
                   <MarqueeConfigPanel overlayToken={user.overlayToken} />
                 </motion.div>
               )}
@@ -5170,7 +5206,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ ALERT SETTINGS ══════════════════════ */}
               {activeTab === 'alertSettings' && (
                 <motion.div key="alertSettings" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 pb-0 w-full">
-
+                  {/* <PageHero image="/banner1c.png" alt="Pengaturan Alert" /> */}
                   {/* Instant Test */}
                   {profileLoading ? <InstantTestAlertSkeleton /> : <InstantTestAlert copyToClipboard={copyToClipboard} overlayToken={user.overlayToken} settings={settings} user={user} />}
 
@@ -5205,7 +5241,7 @@ const handleChangePin = async () => {
               {/* ══════════════════════ MEDIA SETTINGS ══════════════════════ */}
               {activeTab === 'mediaSettings' && (
                 <motion.div key="mediaSettings" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 pb-0 w-full">
-
+                  {/* <PageHero image="/banner2.png" alt="Pengaturan Media Share" /> */}
                   {/* Instant Test MediaShare */}
                   {profileLoading ? <InstantTestMediaShareSkeleton /> : <InstantTestMediaShare copyToClipboard={copyToClipboard} overlayToken={user.overlayToken} settings={settings} user={user}/>}
 
@@ -5234,6 +5270,7 @@ const handleChangePin = async () => {
 
               {activeTab === 'songSettings' && (
                 <motion.div key="songSettings" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 pb-0 w-full">
+                  {/* <PageHero image="/banner3.png" alt="Pengaturan Request Lagu" /> */}
                   <div className="rounded-[16px] shadow-xs space-y-3">
                     <InstantTestSong overlayToken={user.overlayToken} user={user} />
 

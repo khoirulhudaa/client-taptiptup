@@ -34,7 +34,7 @@ export default function InstagramSection() {
             </span>
             <div>
               <h3>taptiptup.official</h3>
-              <p>TAPTIPTUP 🇮🇩</p>
+              <p>TAPTIPTUP </p>
             </div>
           </div>
 

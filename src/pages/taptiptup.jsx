@@ -747,7 +747,18 @@ function Hero() {
       </div>
       <div className="ttx-shade" />
       <motion.div style={{ opacity }} className="ttx-hero-content">
-        <h1>TapTipTup</h1>
+        <h1 aria-label="TapTipTup">
+          <span aria-hidden="true">
+            TapT
+            <svg className="ttx-ubur" viewBox="0 6 100 102">
+              <path d="M6 58C6 25 25 6 50 6s44 19 44 52c0 8-7 10-14.5 5-8 7-14 7-14.5 0-7 8-23 8-30 0-.5 7-6.5 7-14.5 0C13 68 6 66 6 58Z" fill="currentColor" />
+              <path d="M22 70q-7 8.5 0 17t-2 17M41 71q7 8.5 0 17t2 16M59 71q-7 8.5 0 17t-2 16M78 70q7 8.5 0 17t2 17" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
+              <circle cx="37" cy="40" r="6" fill="#fff" />
+              <circle cx="63" cy="40" r="6" fill="#fff" />
+            </svg>
+            pTup
+          </span>
+        </h1>
         <p>Streamingnya jadi lebih cuan. Potongan hanya 3,5%.</p>
         <div className="ttx-actions">
           <Link to="/register" className="ttx-btn ttx-btn-solid">Mulai gratis</Link>
@@ -848,7 +859,7 @@ function TwinkleDots({ fade = false, shape, className = "", style }) {
   return <canvas ref={ref} className={`ttx-dots ${className}`} style={style} aria-hidden="true" />;
 }
 
-const TWINKLE_TARGET = "button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a,.ttx-wa-btn";
+const TWINKLE_TARGET = "button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a,.ttx-wa-btn,.ttx-ig-btn";
 
 function useButtonTwinkle(rootRef) {
   useEffect(() => {
@@ -913,9 +924,10 @@ function useButtonTwinkle(rootRef) {
     };
 
     const over = (e) => {
-        const btn = e.target.closest(TWINKLE_TARGET);
-        if (!btn || btn.closest(".ttx-actions")) return; // tombol hero tanpa twinkle
-        if (!btn.disabled && !active.has(btn)) start(btn);
+      const btn = e.target.closest(TWINKLE_TARGET);
+      if (!btn) return;
+      if (btn.matches('.ttxf-cats [aria-pressed="true"]')) return;
+      if (!btn.disabled && !active.has(btn)) start(btn);
     };
 
     root.addEventListener("pointerover", over);
@@ -1258,9 +1270,6 @@ html{scroll-behavior:smooth}
 .ttx .ttx-opt[aria-pressed="true"]{border-color:#a5f3fc!important;color:#a5f3fc!important}
 .ttx-twinkle{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease}
 .ttx-media .ttx-twinkle{z-index:1}
-.ttx .ttx-actions .ttx-btn:hover{background:#A5F3FC;color:#000;border-color:#A5F3FC}
-.ttx .ttx-actions .ttx-btn:not(.ttx-btn-solid):hover{background:#A5F3FC;color:#000;border-color:#A5F3FC}
-.ttx .ttx-actions .ttx-twinkle{display:none!important}
 
 @media(max-width:900px){
   .ttx .ttx-cards,
@@ -1361,6 +1370,35 @@ html{scroll-behavior:smooth}
 @media(max-width:768px){.ttx .ttx-section>.ttx-hang{margin-top:112px}}
 
 .ttx .ttx-has-dots:not(.ttx-section)>.ttx-hang{margin:0 6vw}
+.ttx .ttx-hero + .ttx-section{padding-top:var(--jarak)}
+
+/* ── Hover pink untuk semua tombol ── */
+.ttx :is(button,.ttx-btn,.ttx-cta-btn,.ttx-login,.ttx-foot-actions a,.ttx-wa-btn,.ttx-ig-btn):is(:hover,:active):not(:disabled){
+  background:#db2777!important;
+  border-color:#f472b6!important;
+  color:#fff!important;
+  filter:none!important;
+}
+/* tombol hero: supaya titik-titik tidak keluar dari tombol */
+.ttx .ttx-actions a{position:relative;overflow:hidden;isolation:isolate}
+
+/* isi kartu kategori dan panah tombol kirim saat hover */
+.ttx .ttxf-cats button:hover span{color:#fce7f3}
+.ttx .ttxf-cats button:hover i,
+.ttx .ttxf-btn:hover:not(:disabled) b{background:#fff;color:#db2777}
+
+/* titik-titik CSS untuk tombol Instagram dan hero */
+.ttx :is(.ttx-ig-btn,.ttx-actions a)::before,
+.ttx :is(.ttx-ig-btn,.ttx-actions a)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background-image:radial-gradient(circle,#fff 1.5px,transparent 2px)}
+.ttx :is(.ttx-ig-btn,.ttx-actions a)::before{background-size:22px 18px;background-position:3px 2px}
+.ttx :is(.ttx-ig-btn,.ttx-actions a)::after{background-size:33px 22px;background-position:14px 9px}
+.ttx :is(.ttx-ig-btn,.ttx-actions a):is(:hover,:active)::before{animation:ttx-dots-blink .9s ease-in-out infinite alternate}
+.ttx :is(.ttx-ig-btn,.ttx-actions a):is(:hover,:active)::after{animation:ttx-dots-blink .9s ease-in-out -.9s infinite alternate}
+@keyframes ttx-dots-blink{from{opacity:.15}to{opacity:.85}}
+.ttx :is(.ttx-ig-btn,.ttx-actions a) .ttx-twinkle{display:none}
+
+.ttx h1 em{font-style:normal;color:#db2777}
+.ttx-ubur{display:inline-block;width:.52em;height:.531em;margin:0 .03em;vertical-align:-.031em;color:#db2777}
 
 
 
