@@ -10877,7 +10877,7 @@ const handleChangePin = async () => {
                   key="settings"
                   className="grid grid-cols-1 gap-3 xl:grid-cols-12"
                 >
-               <section className={`space-y-5 ${showPreviewPanel ? 'xl:col-span-12' : 'xl:col-span-12'}`}>
+               <section className={`space-y-4 ${showPreviewPanel ? 'xl:col-span-12' : 'xl:col-span-12'}`}>
                     <DashboardHero onUseTheme={(theme) => upd('theme', theme)} />
                     {/* Konfigurasi Alert */}
                     <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-6 shadow-xs border border-slate-100 dark:border-slate-800">
@@ -10953,7 +10953,7 @@ const handleChangePin = async () => {
                                 <span className="text-xs tracking-widest">{slot}</span>
                               </div>
                               <div>
-                                <p className="text-sm md:text-md -mt-0.5">Overlay</p>
+                                <p className="text-sm md:text-md -mt-0.5">Overlay Taptiptup</p>
                               </div>
                             </div>
 

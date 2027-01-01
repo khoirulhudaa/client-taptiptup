@@ -114,53 +114,81 @@ export default function DashboardHero() {
 
   const go = (i) => setIndex((i + SLIDES.length) % SLIDES.length);
 
-  // ganti slide otomatis, berhenti saat disorot kursor
-  useEffect(() => {
-    if (paused || reduce) return;
-    const timer = setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), DURATION * 1000);
-    return () => clearTimeout(timer);
-  }, [index, paused, reduce]);
-
   return (
     <MotionConfig reducedMotion="user">
-      <section
-        aria-roledescription="carousel"
-        aria-label="Berita tema alert baru"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        className="relative isolate overflow-hidden rounded-[16px]"
-      >
-        {/* penentu tinggi: hero mengikuti rasio asli gambar */}
-        <img src={slide.image} alt="" aria-hidden="true" className="invisible block h-auto w-full" />
+      <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <section
+          aria-roledescription="carousel"
+          aria-label="Berita tema alert baru"
+          className="relative isolate overflow-hidden rounded-[16px]"
+        >
+          <style>{`@keyframes hero-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
 
-        <AnimatePresence initial={false}>
-          <motion.img
-            key={slide.theme}
-            src={slide.image}
-            alt={slide.title}
-            draggable={false}
-            className="absolute inset-0 h-full w-full"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.7 }}
+          {/* penentu tinggi: hero mengikuti rasio asli gambar */}
+          <img src={slide.image} alt="" aria-hidden="true" className="invisible block h-auto w-full" />
+
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={slide.theme}
+              src={slide.image}
+              alt={slide.title}
+              draggable={false}
+              className="absolute inset-0 h-full w-full"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.7 }}
+            />
+          </AnimatePresence>
+          <TwinkleDots shape={2} style={{ right: '-6%', top: '-25%', width: '55%', height: '150%' }} />
+          <TwinkleDots shape={7} style={{ left: '-12%', bottom: '-45%', width: '42%', height: '110%' }} />
+
+          {/* lapisan geser (swipe) */}
+          <motion.div
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0}
+            onDragEnd={(_, { offset }) => {
+              if (offset.x < -60) go(index + 1);
+              if (offset.x > 60) go(index - 1);
+            }}
+            className="absolute inset-0 cursor-grab active:cursor-grabbing"
           />
-        </AnimatePresence>
-        <TwinkleDots shape={2} style={{ right: '-6%', top: '-25%', width: '55%', height: '150%' }} />
-        <TwinkleDots shape={7} style={{ left: '-12%', bottom: '-45%', width: '42%', height: '110%' }} />
+        </section>
 
-        {/* lapisan geser (swipe) */}
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0}
-          onDragEnd={(_, { offset }) => {
-            if (offset.x < -60) go(index + 1);
-            if (offset.x > 60) go(index - 1);
-          }}
-          className="absolute inset-0 cursor-grab active:cursor-grabbing"
-        />
-      </section>
+        {/* dots pagination di bawah hero: bar aktif terisi lalu pindah slide */}
+        <div className="flex w-full items-center gap-2 md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] px-6 py-3 mt-4 shadow-xs border border-slate-100">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.theme}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Slide ${i + 1}: ${s.tag}`}
+              aria-current={i === index}
+              className="min-w-0 flex-1 cursor-pointer px-0 py-2"
+              style={{ background: 'transparent', border: 0 }}
+            >
+              <span
+                className={`block h-1.5 w-full overflow-hidden rounded-full transition-colors duration-500 ${i === index ? '' : 'bg-slate-300 dark:bg-white/25'}`}
+                style={{ background: i === index ? `${s.accent}55` : undefined }}
+              >
+                {i === index && (
+                  <span
+                    key={index}
+                    className="block h-full w-full origin-left rounded-full"
+                    onAnimationEnd={() => go(index + 1)}
+                    style={{
+                      background: s.accent,
+                      animation: reduce ? 'none' : `hero-progress ${DURATION}s linear forwards`,
+                      animationPlayState: paused ? 'paused' : 'running',
+                    }}
+                  />
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
     </MotionConfig>
   );
 }
