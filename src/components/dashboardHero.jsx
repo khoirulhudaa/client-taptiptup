@@ -7,31 +7,37 @@ const DURATION = 6; // detik per slide
 const SLIDES = [
   {
     theme: 'christmas',
-    image: '/hero/natal.svg',
+    image: '/banner2/23-natal.png',
     tag: 'Baru · Tema Natal',
-    title: 'Natal sudah datang di overlay kamu',
-    desc: 'Alert merah dengan salju turun, ranting cemara, bola hias, dan topi Santa.',
+    title: 'Meriahkan alert Natal',
+    desc: 'Salju, cemara, dan topi Santa.',
     accent: '#fca5a5',
+    pill: '#5E0A16', // latar judul & deskripsi
+    highlight: '#FFE3A3', // warna 2 kata terakhir judul
     word: 'NATAL',
     donor: { name: 'Budi', amount: 'Rp 50.000', message: 'Selamat Natal, semangat streamnya!' },
   },
   {
     theme: 'newYear',
-    image: '/hero/tahun-baru.svg',
+    image: '/banner2/24-tahun-baru.png',
     tag: 'Baru · Tema Tahun Baru',
-    title: 'Sambut tahun baru dengan kembang api',
-    desc: 'Kembang api, konfeti, dan bendera pesta meramaikan setiap dukungan masuk.',
-    accent: '#d8b4fe',
+    title: 'Sambut tahun baru',
+    desc: 'Kembang api dan konfeti meriah.',
+    accent: '#fdba74',
+    pill: '#5A2204', // latar judul & deskripsi
+    highlight: '#FFE08A', // warna 2 kata terakhir judul
     word: '2027',
     donor: { name: 'Reza', amount: 'Rp 150.000', message: 'Selamat tahun baru, makin sukses!' },
   },
   {
     theme: 'eid',
-    image: '/hero/idul-fitri.svg',
+    image: '/banner2/22-lebaran.png',
     tag: 'Baru · Tema Idul Fitri',
-    title: 'Hangatnya Idul Fitri di setiap alert',
-    desc: 'Ketupat berayun, lampu kerlap-kerlip, dan bulan sabit untuk momen Lebaran.',
-    accent: '#86efac',
+    title: 'Hangatnya Idul Fitri',
+    desc: 'Ketupat, lampu, dan bulan sabit.',
+    accent: '#93c5fd',
+    pill: '#0F1B52', // latar judul & deskripsi
+    highlight: '#B8F0FF', // warna 2 kata terakhir judul
     word: 'LEBARAN',
     donor: { name: 'Denis', amount: 'Rp 20.000', message: 'Mohon maaf lahir dan batin ya!' },
   },
@@ -46,6 +52,13 @@ const rise = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
   exit: { opacity: 0, y: -16, transition: { duration: 0.2 } },
 };
+// kotak latar judul: muncul dari kiri, lalu kata-katanya menyusul
+const pillIn = {
+  hidden: { opacity: 0, x: -18 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: EASE, staggerChildren: 0.06 } },
+  exit: { opacity: 0, transition: { duration: 0.2 } },
+};
+const PILL_SHADOW = '0 8px 20px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1)';
 const word = {
   hidden: { y: '115%', rotate: 6 },
   show: { y: '0%', rotate: 0, transition: { duration: 0.7, ease: EASE } },
@@ -153,7 +166,7 @@ export default function DashboardHero({ onUseTheme }) {
           <motion.div
             key={slide.theme}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-cover bg-right-bottom"
+            className="pointer-events-none absolute inset-0 bg-contain"
             style={{ backgroundImage: `url(${slide.image})` }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -161,11 +174,6 @@ export default function DashboardHero({ onUseTheme }) {
             transition={{ duration: 0.7 }}
           />
         </AnimatePresence>
-        {/* overlay gelap */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
-        {/* grain kasar */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: GRAIN, backgroundSize: '260px 260px', opacity: 0.62 }} />
-        {/* gumpalan titik abstrak */}
         <TwinkleDots shape={2} style={{ right: '-6%', top: '-25%', width: '55%', height: '150%' }} />
         <TwinkleDots shape={7} style={{ left: '-12%', bottom: '-45%', width: '42%', height: '110%' }} />
 
@@ -181,24 +189,24 @@ export default function DashboardHero({ onUseTheme }) {
           className="relative flex min-h-[210px] cursor-grab items-center px-5 py-8 active:cursor-grabbing sm:px-6 lg:px-6"
         >
           <div className="max-w-xl">
-            <AnimatePresence mode="wait">
+            {/* <AnimatePresence mode="wait">
               <motion.div key={slide.theme} variants={textWrap} initial="hidden" animate="show" exit="exit">
-                <motion.h2 aria-label={slide.title} variants={textWrap} className="uppercase text-xl font-black leading-[1.08] tracking-tight md:w-max md:text-3xl" style={{ color: '#fff' }}>
-                  {slide.title.split(' ').map((w, i) => (
+                <motion.h2 aria-label={slide.title} variants={pillIn} className="w-fit max-w-full rounded-[16px] px-4 py-2.5 uppercase text-xl font-black leading-[1.08] tracking-tight md:w-max md:max-w-none md:text-3xl" style={{ color: '#fff', background: slide.pill, boxShadow: PILL_SHADOW }}>
+                  {slide.title.split(' ').map((w, i, all) => (
                     <span key={i} aria-hidden="true" className="-my-1 mr-[0.24em] inline-block overflow-hidden py-1 align-bottom">
-                      <motion.span variants={word} className="inline-block origin-bottom-left">{w}</motion.span>
+                      <motion.span variants={word} className="inline-block origin-bottom-left" style={{ color: i >= all.length - 2 ? slide.highlight : undefined }}>{w}</motion.span>
                     </span>
                   ))}
                 </motion.h2>
-                <motion.p variants={rise} className="mt-3 text-sm font-medium leading-relaxed text-slate-300 md:w-max">
+                <motion.p variants={rise} className="mt-2 w-fit max-w-full rounded-[12px] px-4 py-2 text-sm font-medium leading-relaxed md:w-max md:max-w-none" style={{ color: '#fff', background: slide.pill, boxShadow: PILL_SHADOW }}>
                   {slide.desc}
                 </motion.p>
               </motion.div>
-            </AnimatePresence>
+            </AnimatePresence> */}
 
             {/* tombol dan pagination sebelahan */}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <button
+              {/* <button
                 type="button"
                 onClick={handleUseTheme}
                 className="group inline-flex cursor-pointer rounded-[12px] items-center gap-3 px-2 md:px-2.5 py-1.5 md:py-2 text-sm font-medium hover:brightness-75 active:scale-[0.98]"
@@ -208,10 +216,10 @@ export default function DashboardHero({ onUseTheme }) {
                 <span className="flex h-6 w-6 items-center justify-center" style={{ background: '#09090b', color: slide.accent }}>
                   <ArrowRight size={14} />
                 </span>
-              </button>
+              </button> */}
 
               <div className="flex items-center gap-2">
-                {SLIDES.map((s, i) => (
+                {/* {SLIDES.map((s, i) => (
                   <button
                     key={s.theme}
                     type="button"
@@ -239,7 +247,7 @@ export default function DashboardHero({ onUseTheme }) {
                       )}
                     </span>
                   </button>
-                ))}
+                ))} */}
               </div>
             </div>
           </div>
