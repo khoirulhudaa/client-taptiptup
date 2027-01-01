@@ -2,8 +2,8 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SuggestionForm from "../components/FormSuggestion";
-import WhatsAppChannel from "../components/WhatsAppChannel";
 import InstagramSection from "../components/InstagramSection";
+import WhatsAppChannel from "../components/WhatsAppChannel";
 
 // Cek berkala di situs resmi tiap platform sebelum dipublikasikan
 const FEES = [
@@ -973,7 +973,7 @@ export default function LandingModern() {
         <div className="ttx-beam" aria-hidden="true" />
       </section>
 
-      <section id="biaya" className="ttx-section ttx-has-dots">
+      {/* <section id="biaya" className="ttx-section ttx-has-dots">
         <Patches name="biaya" />
         <Reveal className="ttx-center">
           <small>Transparansi biaya</small>
@@ -994,7 +994,7 @@ export default function LandingModern() {
           Total TapTipTup lebih hemat daripada platform manapun saat ini. Ayo bergabung bersama Taptiptup, yeyy
         </p>
         <div className="ttx-beam" aria-hidden="true" />
-      </section>
+      </section> */}
 
       <section id="cara-dukung" className="ttx-section ttx-has-dots">
         <Patches name="dukung" />

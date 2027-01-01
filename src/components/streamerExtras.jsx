@@ -105,7 +105,7 @@ const PERIODS = [
 ];
 
 const BOX = 'bg-white dark:bg-slate-900 rounded-[16px] p-6 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5';
-const LABEL = 'text-[10px] font-black text-slate-400 uppercase tracking-widest';
+const LABEL = 'text-[10px] !mb-2 font-black text-slate-400 uppercase tracking-widest';
 const choice = (active) =>
   `cursor-pointer py-3 px-2 rounded-[16px] border-2 text-xs font-black text-slate-700 dark:text-slate-200 transition-all active:scale-[0.99] ${
     active ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40' : 'border-slate-300 dark:border-slate-700'
@@ -1176,13 +1176,8 @@ export const LeaderboardSettings = ({ overlayToken }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
           {Object.entries(LEADERBOARD_THEMES).map(([id, t]) => (
             <button key={id} type="button" onClick={() => upd('leaderboardTheme', id)} className="flex flex-col gap-2 rounded-[16px] text-left cursor-pointer min-w-0">
-              {/* <span className={LABEL}>{t.label}</span> */}
-                <div className={`relative flex-1 w-full flex justify-center rounded-[16px] items-stretch px-0 pt-4 pb-5 ${local.leaderboardTheme === id ? 'border-2 border-[#A5F3FC]' : 'border-2 border-slate-500 dark:border-slate-700'}`}>
-                {local.leaderboardTheme === id && (
-                  <span className="pointer-events-none absolute right-0 top-0 z-20 flex h-6 w-6 items-center justify-center bg-emerald-500 text-white shadow-md">
-                    <Check size={14} strokeWidth={3} />
-                  </span>
-                )}
+              {/* <div className={LABEL}>{t.label}</div> */}
+                <div className={`relative flex-1 w-full flex justify-center rounded-[16px] items-stretch px-0 pt-4 pb-8 ${local.leaderboardTheme === id ? 'border-2 bg-[#A5F3FC]' : 'border-2 border-slate-500 dark:border-slate-700'}`}>
                 <LeaderboardCard
                   theme={id}
                   title={local.leaderboardTitle}
@@ -1197,7 +1192,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
 
       <div className={BOX}>
         <label className="block space-y-2">
-          <span className={LABEL}>Judul</span>
+          <div className={LABEL}>Judul</div>
           <input
             value={local.leaderboardTitle}
             onChange={(e) => upd('leaderboardTitle', e.target.value)}
@@ -1207,7 +1202,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
         </label>
 
         <div className="space-y-2">
-          <span className={LABEL}>Periode</span>
+          <div className={LABEL}>Periode</div>
           <div className="grid grid-cols-2 gap-3">
             {PERIODS.map((p) => (
               <button key={p.id} type="button" onClick={() => upd('leaderboardPeriod', p.id)} className={choice(local.leaderboardPeriod === p.id)}>
@@ -1218,7 +1213,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
         </div>
 
         <label className="block space-y-2">
-          <span className={LABEL}>Jumlah donatur: Top {local.leaderboardLimit}</span>
+          <div className={LABEL}>Jumlah donatur: Top {local.leaderboardLimit}</div>
           <input
             type="range" min={3} max={20} value={local.leaderboardLimit}
             onChange={(e) => upd('leaderboardLimit', Number(e.target.value))}
@@ -1237,7 +1232,7 @@ export const LeaderboardSettings = ({ overlayToken }) => {
 
         {overlayToken && (
           <div className="space-y-2">
-            <span className={LABEL}>URL widget OBS</span>
+            <div className={LABEL}>URL widget OBS</div>
             <div className="flex gap-3">
               <input readOnly value={lbUrl} className="flex-1 bg-transparent font-mono text-xs text-blue-600 dark:text-blue-400 font-bold outline-none truncate" />
               <button type="button" onClick={copy} className={`cursor-pointer px-4 py-3 rounded-[16px] text-xs font-black text-white ${copied ? 'bg-green-500' : 'bg-blue-600'}`}>

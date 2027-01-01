@@ -6,7 +6,7 @@ const PageHero = ({ image, alt, title, subtitle }) => (
   <motion.div
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
-    className="relative w-full overflow-hidden rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xs"
+    className="relative w-full md:flex hidden overflow-hidden rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xs"
   >
     <img src={image} alt={alt} className="block w-full h-max object-contain object-center" />
     {title && (
