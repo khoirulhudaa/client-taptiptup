@@ -1,5 +1,4 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const DURATION = 6; // detik per slide
@@ -42,33 +41,6 @@ const SLIDES = [
     donor: { name: 'Denis', amount: 'Rp 20.000', message: 'Mohon maaf lahir dan batin ya!' },
   },
 ];
-
-const EASE = [0.16, 1, 0.3, 1];
-
-// teks masuk berurutan, keluar sekaligus
-const textWrap = { show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } };
-const rise = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-  exit: { opacity: 0, y: -16, transition: { duration: 0.2 } },
-};
-// kotak latar judul: muncul dari kiri, lalu kata-katanya menyusul
-const pillIn = {
-  hidden: { opacity: 0, x: -18 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: EASE, staggerChildren: 0.06 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
-};
-const PILL_SHADOW = '0 8px 20px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1)';
-const word = {
-  hidden: { y: '115%', rotate: 6 },
-  show: { y: '0%', rotate: 0, transition: { duration: 0.7, ease: EASE } },
-  exit: { y: '-115%', transition: { duration: 0.22 } },
-};
-
-// tekstur grain kasar: butiran gelap saja
-const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 0 0 0 -3"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`
-)}")`;
 
 // Gumpalan titik abstrak berkelap-kelip seperti di TapTipTup
 function TwinkleDots({ shape, style }) {
@@ -134,7 +106,7 @@ function TwinkleDots({ shape, style }) {
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute" style={style} />;
 }
 
-export default function DashboardHero({ onUseTheme }) {
+export default function DashboardHero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
@@ -142,10 +114,12 @@ export default function DashboardHero({ onUseTheme }) {
 
   const go = (i) => setIndex((i + SLIDES.length) % SLIDES.length);
 
-  const handleUseTheme = () => {
-    onUseTheme?.(slide.theme);
-    document.getElementById('tour-tema-visual')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  // ganti slide otomatis, berhenti saat disorot kursor
+  useEffect(() => {
+    if (paused || reduce) return;
+    const timer = setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), DURATION * 1000);
+    return () => clearTimeout(timer);
+  }, [index, paused, reduce]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -154,20 +128,18 @@ export default function DashboardHero({ onUseTheme }) {
         aria-label="Berita tema alert baru"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
         className="relative isolate overflow-hidden rounded-[16px]"
-        style={{ background: '#09090b', border: '1px solid #27272a', color: '#fff' }}
       >
-        <style>{`@keyframes hero-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
+        {/* penentu tinggi: hero mengikuti rasio asli gambar */}
+        <img src={slide.image} alt="" aria-hidden="true" className="invisible block h-auto w-full" />
 
-        {/* gambar tema sebagai latar penuh */}
         <AnimatePresence initial={false}>
-          <motion.div
+          <motion.img
             key={slide.theme}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-contain"
-            style={{ backgroundImage: `url(${slide.image})` }}
+            src={slide.image}
+            alt={slide.title}
+            draggable={false}
+            className="absolute inset-0 h-full w-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -177,82 +149,17 @@ export default function DashboardHero({ onUseTheme }) {
         <TwinkleDots shape={2} style={{ right: '-6%', top: '-25%', width: '55%', height: '150%' }} />
         <TwinkleDots shape={7} style={{ left: '-12%', bottom: '-45%', width: '42%', height: '110%' }} />
 
+        {/* lapisan geser (swipe) */}
         <motion.div
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.18}
-          dragTransition={{ bounceStiffness: 300, bounceDamping: 40 }}
+          dragElastic={0}
           onDragEnd={(_, { offset }) => {
             if (offset.x < -60) go(index + 1);
             if (offset.x > 60) go(index - 1);
           }}
-          className="relative flex min-h-[210px] cursor-grab items-center px-5 py-8 active:cursor-grabbing sm:px-6 lg:px-6"
-        >
-          <div className="max-w-xl">
-            {/* <AnimatePresence mode="wait">
-              <motion.div key={slide.theme} variants={textWrap} initial="hidden" animate="show" exit="exit">
-                <motion.h2 aria-label={slide.title} variants={pillIn} className="w-fit max-w-full rounded-[16px] px-4 py-2.5 uppercase text-xl font-black leading-[1.08] tracking-tight md:w-max md:max-w-none md:text-3xl" style={{ color: '#fff', background: slide.pill, boxShadow: PILL_SHADOW }}>
-                  {slide.title.split(' ').map((w, i, all) => (
-                    <span key={i} aria-hidden="true" className="-my-1 mr-[0.24em] inline-block overflow-hidden py-1 align-bottom">
-                      <motion.span variants={word} className="inline-block origin-bottom-left" style={{ color: i >= all.length - 2 ? slide.highlight : undefined }}>{w}</motion.span>
-                    </span>
-                  ))}
-                </motion.h2>
-                <motion.p variants={rise} className="mt-2 w-fit max-w-full rounded-[12px] px-4 py-2 text-sm font-medium leading-relaxed md:w-max md:max-w-none" style={{ color: '#fff', background: slide.pill, boxShadow: PILL_SHADOW }}>
-                  {slide.desc}
-                </motion.p>
-              </motion.div>
-            </AnimatePresence> */}
-
-            {/* tombol dan pagination sebelahan */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              {/* <button
-                type="button"
-                onClick={handleUseTheme}
-                className="group inline-flex cursor-pointer rounded-[12px] items-center gap-3 px-2 md:px-2.5 py-1.5 md:py-2 text-sm font-medium hover:brightness-75 active:scale-[0.98]"
-                style={{ background: slide.accent, color: '#09090b' }}
-              >
-                Pakai tema ini
-                <span className="flex h-6 w-6 items-center justify-center" style={{ background: '#09090b', color: slide.accent }}>
-                  <ArrowRight size={14} />
-                </span>
-              </button> */}
-
-              <div className="flex items-center gap-2">
-                {/* {SLIDES.map((s, i) => (
-                  <button
-                    key={s.theme}
-                    type="button"
-                    onClick={() => go(i)}
-                    aria-label={`Slide ${i + 1}: ${s.tag}`}
-                    aria-current={i === index}
-                    className="cursor-pointer py-2"
-                    style={{ background: 'transparent', border: 0 }}
-                  >
-                    <span
-                      className="block h-1.5 overflow-hidden rounded-full transition-all duration-500"
-                      style={{ width: i === index ? 48 : 12, background: i === index ? `${s.accent}55` : 'rgba(255,255,255,.18)' }}
-                    >
-                      {i === index && (
-                        <span
-                          key={index}
-                          className="block h-full w-full origin-left rounded-full"
-                          onAnimationEnd={() => go(index + 1)}
-                          style={{
-                            background: s.accent,
-                            animation: reduce ? 'none' : `hero-progress ${DURATION}s linear forwards`,
-                            animationPlayState: paused ? 'paused' : 'running',
-                          }}
-                        />
-                      )}
-                    </span>
-                  </button>
-                ))} */}
-              </div>
-            </div>
-          </div>
-
-        </motion.div>
+          className="absolute inset-0 cursor-grab active:cursor-grabbing"
+        />
       </section>
     </MotionConfig>
   );
