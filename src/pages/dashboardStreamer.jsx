@@ -4539,7 +4539,13 @@ const handleChangePin = async () => {
                   className="space-y-5"
                 >
                   {/* <PageHero image="/banner4.png" alt="Pengaturan Marquee" /> */}
-                  <MarqueeConfigPanel overlayToken={user.overlayToken} />
+                  {localSettings && (
+                    <MarqueeConfigPanel
+                      overlayToken={user.overlayToken}
+                      value={settings.marquee}
+                      onChange={(next) => upd('marquee', next)}
+                    />
+                  )}
                 </motion.div>
               )}
 

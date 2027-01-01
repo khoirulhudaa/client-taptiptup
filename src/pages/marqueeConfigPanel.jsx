@@ -37,28 +37,32 @@ const BG_PRESETS = [
   { label: 'Custom',     value: 'custom'      },
 ];
 
-const MarqueeConfigPanel = ({ overlayToken }) => {
+const DEFAULT_MARQUEE = {
+  mode:      'top',     // 'top' | 'recent'
+  limit:     10,
+  speed:     40,
+  color:     '#ffffff',
+  highlight: '#4da6ff',
+  fontSize:  16,
+  bg:        'transparent',
+  customBg:  '#1a1a2e',
+};
+
+const MarqueeConfigPanel = ({ overlayToken, value, onChange }) => {
   const BASE = window.location.origin;
 
-  const [cfg, setCfg] = useState({
-    mode:      'top',     // 'top' | 'recent'
-    limit:     10,
-    speed:     40,
-    color:     '#ffffff',
-    highlight: '#4da6ff',
-    fontSize:  16,
-    bg:        'transparent',
-    customBg:  '#1a1a2e',
-  });
+  // Nilai disimpan di parent (ikut auto save), bukan di state lokal
+  const cfg = { ...DEFAULT_MARQUEE, ...value };
   const [copied,     setCopied]     = useState(false);
-  const [showCustom, setShowCustom] = useState(false);
 
   const trackRef = useRef(null);
   const animRef  = useRef(null);
   const posRef   = useRef(0);
   const lastRef  = useRef(null);
 
-  const upd = useCallback((key, val) => setCfg(prev => ({ ...prev, [key]: val })), []);
+  const patch = (changes) => onChange({ ...cfg, ...changes });
+  const upd = (key, val) => patch({ [key]: val });
+  const showCustom = cfg.bg === 'custom';
 
   const effectiveBg = cfg.bg === 'custom' ? cfg.customBg : cfg.bg;
 
@@ -337,15 +341,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
           {BG_PRESETS.map(preset => (
             <button
               key={preset.value}
-              onClick={() => {
-                if (preset.value === 'custom') {
-                  setShowCustom(true);
-                  upd('bg', 'custom');
-                } else {
-                  setShowCustom(false);
-                  upd('bg', preset.value);
-                }
-              }}
+              onClick={() => upd('bg', preset.value)}
               className={`
                  text-slate-900 dark:text-white 
                 -translate-y-[3px] translate-x-[-3px]
@@ -374,7 +370,7 @@ const MarqueeConfigPanel = ({ overlayToken }) => {
             <input
               type="color"
               value={cfg.customBg}
-              onChange={e => { upd('customBg', e.target.value); upd('bg', 'custom'); }}
+              onChange={e => patch({ customBg: e.target.value, bg: 'custom' })}
               className="w-10 h-11.5 py-3 cursor-pointer rounded-[16px] border border-slate-300 dark:border-slate-600 p-0.5"
             />
             <span className="font-mono text-sm text-slate-500">{cfg.customBg}</span>

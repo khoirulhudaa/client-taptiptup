@@ -1,6 +1,5 @@
 import * as Ably from 'ably';
 import axios from 'axios';
-import { Target } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import FitToScreen from './FitToScreen';
@@ -8,12 +7,25 @@ import FitToScreen from './FitToScreen';
 const BASE_URL = 'https://server-taptiptup.web.id';
 const BASE_WIDTH = 600;
 
-const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, variant = 'miles1', fill = false }) => {
+const MilesMulti = ({
+  displayList,
+  color,
+  bgcolor,
+  textcolor,
+  width = 600,
+  variant = 'miles1',
+  fill = false,
+  fitScale = 1,
+}) => {
   const tc = textcolor ? `#${textcolor}` : '#ffffff';
   const bg = bgcolor ? `#${bgcolor}` : '#0f0f19';
   const bar = color ? `#${color}` : '#6366f1';
   const track = `${tc}33`;
   const rp = (n) => Number(n || 0).toLocaleString('id-ID');
+
+  // Hanya font & tinggi bar yang dikompensasi
+  const textBoost = 1 / Math.pow(Math.max(fitScale, 0.3), 1.15);
+  const fs = (size) => Math.round(size * textBoost);
 
   const items = displayList.slice(0, 4).map((m) => {
     const current = Number(m.currentAmount) || 0;
@@ -27,59 +39,184 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
   const active = items[activeIdx];
   const others = items.filter((_, i) => i !== activeIdx);
   if (!active) return null;
+
   const ellipsis = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
 
   const Bar = ({ pct, height }) => (
-    <div style={{ height, background: track, borderRadius: height / 4, overflow: 'hidden' }}>
-      <div style={{ height: '100%', width: `${pct}%`, background: bar, transition: 'width 1s ease' }} />
+    <div style={{ height, background: track, borderRadius: 30, overflow: 'hidden' }}>
+      <div style={{ height: '100%', width: `${pct}%`, background: bar, borderRadius: 30, transition: 'width 1s ease' }} />
     </div>
   );
 
   return (
     <div style={{ width: fill ? '100%' : width, fontFamily: "'Inter','Segoe UI',sans-serif" }}>
-      <div style={fill ? { width: '100%', height: '100%' } : { width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})` }}>
-        <div style={{ width: fill ? 'calc(100% - 8px)' : BASE_WIDTH - 8, height: fill ? 'calc(100% - 8px)' : undefined, display: 'flex', flexDirection: 'column', justifyContent: 'center', boxSizing: 'border-box', background: bg, color: tc, borderRadius: 12, padding: 20, border: '2px solid #000', boxShadow: '6px 6px 0 #000' }}>
-          <div style={{ fontSize: 26, fontWeight: 800, marginBottom: 14, textAlign: variant === 'miles2' ? 'center' : 'left', ...ellipsis }}>
+      <div
+        style={
+          fill
+            ? { width: '100%', height: '100%' }
+            : { width: BASE_WIDTH, transformOrigin: 'top left', transform: `scale(${width / BASE_WIDTH})` }
+        }
+      >
+        <div
+          style={{
+            width: fill ? 'calc(100% - 8px)' : BASE_WIDTH - 8,
+            height: fill ? 'calc(100% - 8px)' : undefined,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            boxSizing: 'border-box',
+            background: bg,
+            color: tc,
+            borderRadius: fs(24),
+            padding: fs(20),                  // tetap asli
+            border: '2px solid #000',
+            boxShadow: '6px 6px 0 #000',
+          }}
+        >
+          {/* Title */}
+          <div
+            style={{
+              fontSize: fs(26),
+              fontWeight: 800,
+              marginBottom: fs(22),           // tetap asli
+              textAlign: variant === 'miles2' ? 'center' : 'left',
+              ...ellipsis,
+            }}
+          >
             {active.title}
           </div>
+
           {variant === 'miles2' ? (
             <>
-              <div style={{ position: 'relative', height: 36, background: track, borderRadius: 8, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${active.pct}%`, background: active.reached ? '#10b981' : bar, transition: 'width 1s ease' }} />
-                <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 800 }}>
+              <div
+                style={{
+                  position: 'relative',
+                  height: fs(40),           // bar ikut membesar
+                  background: track,
+                  borderRadius: 10,
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${active.pct}%`,
+                    background: active.reached ? '#10b981' : bar,
+                    transition: 'width 1s ease',
+                  }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: fs(24),
+                    fontWeight: 800,
+                  }}
+                >
                   {active.reached ? 'Tercapai! ✓' : `${active.pct}%`}
                 </span>
               </div>
-              <div style={{ marginTop: 12, fontSize: 24, fontWeight: 800, textAlign: 'center' }}>
+              <div style={{ marginTop: fs(32), fontSize: fs(24), fontWeight: 800, textAlign: 'center' }}>
                 Rp {rp(active.current)} / {rp(active.targetAmount)}
               </div>
             </>
           ) : (
             <>
               {active.reached ? (
-                  <div style={{ height: 32, background: '#10b981', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
-                    Tercapai! ✓
-                  </div>
-                ) : (
-                  Bar({ pct: active.pct, height: 32 })
+                <div
+                  style={{
+                    height: fs(40),         // bar ikut membesar
+                    background: '#10b981',
+                    borderRadius: 10,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: fs(22),
+                    fontWeight: 800,
+                  }}
+                >
+                  Tercapai! ✓
+                </div>
+              ) : (
+                <Bar pct={active.pct} height={fs(32)} />
               )}
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 24, fontWeight: 800 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  marginTop: 16,
+                  fontSize: fs(24),
+                  fontWeight: 800,
+                }}
+              >
                 <span>{active.pct}%</span>
-                <span>Rp {rp(active.current)} / {rp(active.targetAmount)}</span>
+                <span>
+                  Rp {rp(active.current)} / {rp(active.targetAmount)}
+                </span>
               </div>
             </>
           )}
+
           {others.length > 0 && (
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${others.length}, minmax(0, 1fr))`, gap: 12, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.12)' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${others.length}, minmax(0, 1fr))`,
+                gap: 12,                    // tetap asli
+                marginTop: 16,              // tetap asli
+                paddingTop: 14,             // tetap asli
+                borderTop: '1px solid rgba(255,255,255,0.12)',
+              }}
+            >
               {others.map((m, i) => (
                 <div key={`${m._id || ''}-${i}`}>
-                  <div style={{ position: 'relative', height: 28, background: track, borderRadius: 7, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${m.pct}%`, background: bar, transition: 'width 1s ease' }} />
-                    <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: others.length > 2 ? 12 : 14, fontWeight: 800, whiteSpace: 'nowrap', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                  <div
+                    style={{
+                      position: 'relative',
+                      height: fs(52),       // bar ikut membesar
+                      background: track,
+                      borderRadius: 30,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${m.pct}%`,
+                        background: bar,
+                        transition: 'width 1s ease',
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: fs(others.length > 2 ? 12 : 14),
+                        fontWeight: 800,
+                        whiteSpace: 'nowrap',
+                        textShadow: '0 1px 3px rgba(0,0,0,0.8)',
+                      }}
+                    >
                       Rp {rp(m.current)} / {rp(m.targetAmount)}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 6, fontSize: 16, fontWeight: 700, opacity: 0.75 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                      marginTop: 6,
+                      fontSize: fs(16),
+                      fontWeight: 700,
+                      opacity: 0.75,
+                    }}
+                  >
                     <span style={ellipsis}>{m.title}</span>
                     <span>{m.reached ? '✓' : `${m.pct}%`}</span>
                   </div>
@@ -172,7 +309,7 @@ const MilesMulti = ({ displayList, color, bgcolor, textcolor, width = 600, varia
 //               <span style={{ fontSize: 22, fontWeight: 700, color: achieved ? '#10b981' : tc, textDecoration: achieved ? 'line-through' : 'none', display: 'block', marginBottom: 18 }}>
 //                 {achieved ? '✅ ' : ''}{m.title}
 //               </span>
-//               <div style={{ position: 'relative', height: 40, background: 'rgba(255,255,255,0.1)', borderRadius: 8, overflow: 'hidden', margin: '20px 0px' }}>
+//               <div style={{ position: 'relative', height: 40, background: 'rgba(255,255,255,0.1)', borderRadius: 30, overflow: 'hidden', margin: '20px 0px' }}>
 //                 <div style={{ height: '100%', width: `${pct}%`, background: getBarBg(achieved), borderRadius: 4, transition: 'width 1s ease' }} />
 //                 <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 800, color: achieved ? '#10b981' : tc, textShadow: '0 1px 3px rgba(0,0,0,0.8)', top: '-2px' }}>
 //                   {achieved ? 'Tercapai! ✓' : `${pct}%`}
