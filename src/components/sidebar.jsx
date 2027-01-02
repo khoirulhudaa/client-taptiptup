@@ -762,9 +762,9 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         <div className={`flex items-center justify-between gap-3 mb-8 md:mb-9 mt-[0px] px-2 ${isCollapsed ? 'lg:justify-center lg:px-1' : 'md:px-[8.5px]'}`}>
           {isCollapsed ? (
             <a href="/" className="lg:w-full">
-              <div className="w-11 lg:w-full h-11 lg:h-10 overflow-hidden !bg-transparent border border-slate-400/40 rounded-[12px] flex items-center justify-center">
-                {/* <img src="/tttnews.png" alt="icon" className="w-[70%] lg:w-[40%]" /> */}
-                <p>TTT</p>
+              <div className="w-11 lg:w-full h-11 lg:h-10 overflow-hidden !bg-white !border border-white rounded-[12px] flex items-center justify-center">
+                <img src="/ttt.gif" alt="icon" className="bg-cover w-[100%]" />
+                {/* <p>TTT</p> */}
               </div>
             </a>
           ) : (

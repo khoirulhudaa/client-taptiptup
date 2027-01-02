@@ -683,8 +683,8 @@ const CSS = `
 .ttxa-spin{animation:ttxa-spin 1s linear infinite}
 @keyframes ttxa-spin{to{transform:rotate(360deg)}}
 
-.ttxa-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:#000c;backdrop-filter:blur(10px)}
-.ttxa-modal{width:100%;max-width:max-content;background:#09090b;border:1px solid #3f3f46;padding:36px 38px;text-align:center}
+.ttxa-overlay{position:fixed;inset:0;border-radius: 16px;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:#000c;backdrop-filter:blur(10px)}
+.ttxa-modal{border-radius: 16px;width:100%;max-width:max-content;background:#09090b;border:1px solid #3f3f46;padding:36px 38px;text-align:center}
 .ttxa-modal > svg{display:block;margin:0 auto}
 .ttxa-modal h3{font-size:24px;font-weight:500;margin:16px 0 8px}
 .ttxa-modal p{font-size:14px;color:#a1a1aa;line-height:1.7;margin:0 0 24px}

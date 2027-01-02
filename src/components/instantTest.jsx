@@ -81,7 +81,7 @@ const formatTime = (s) => {
 const TEST_GROUPS = [
   { title: 'Nominal', items: [null] },
   { title: 'Emoji', items: ['🎁', '☕', '🌹', '💎'].map((emoji) => ({ emoji })) },
-  { title: 'GIF', items: ITEM_GIFS.map((gif) => ({ gif })) },
+  { title: 'GIF', items: ITEM_GIFS.slice(0, 13).map((gif) => ({ gif })) },
 ];
 
 // ─── Test Alert ───────────────────────────────────────────────────────────────
@@ -190,7 +190,7 @@ export const InstantTestAlert = ({ overlayToken, user, copyToClipboard }) => {
                 aria-label={opt?.gif ? `GIF ${i + 1}` : opt ? `Emoji ${opt.emoji}` : 'Nominal'}
                 className={optionClass(item === opt)}>
                 {!opt && <span className="text-[10px] font-black">Nominal</span>}
-                {opt?.emoji && <span className="text-xl">{opt.emoji}</span>}
+                {opt?.emoji && <span className="text-[38px] leading-none">{opt.emoji}</span>}
                 {opt?.gif && <img src={opt.gif} alt="" className="w-full h-full object-contain p-1" />}
               </button>
             ))}

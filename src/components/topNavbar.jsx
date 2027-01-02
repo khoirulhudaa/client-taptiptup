@@ -495,7 +495,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-4 md:p-6 z-[9999] shadow-2xl text-center"
+              className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-[18px] p-4 md:p-6 z-[9999] shadow-2xl text-center"
             >
               <div className="w-20 h-20 mx-auto mb-6 bg-red-100 dark:bg-red-950/40 text-red-600 rounded-[12px] flex items-center justify-center">
                 <AlertCircle size={40} />
@@ -517,7 +517,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] w-full py-3 md:py-3.5 bg-red-600 text-white rounded-2xl font-bold text-md shadow-xl shadow-red-200 dark:shadow-red-900/20 hover:bg-red-700 transition-all"
+                  cursor-pointer rounded-[16px] active:scale-[0.99] w-full py-3 md:py-3.5 bg-red-600 text-white font-bold text-md shadow-xl shadow-red-200 dark:shadow-red-900/20 hover:bg-red-700 transition-all"
                 >
                   Ya, Keluar
                 </button>
@@ -537,7 +537,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
                     active:translate-y-[2px] active:translate-x-[2px]
                     active:[box-shadow:none]
                     active:bg-slate-300 dark:active:bg-slate-800
-                  cursor-pointer active:scale-[0.99] w-full py-3 md:py-3.5 rounded-2xl font-bold text-md transition-all"
+                  cursor-pointer active:scale-[0.99] w-full py-3 md:py-3.5 rounded-[16px] font-bold text-md transition-all"
                 >
                   Batal
                 </button>

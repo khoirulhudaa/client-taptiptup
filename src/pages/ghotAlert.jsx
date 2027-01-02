@@ -8,10 +8,12 @@ import {
   HeadphonesIcon,
   Loader2,
   Radio,
+  Pencil,
+  Search,
   Send,
   ShieldAlert,
-  User2,
-  X,
+  Trash2,
+  Zap,
 } from 'lucide-react';
 import { ITEM_GIFS } from '../constants/itemGifs';
 import { useEffect, useRef, useState } from 'react';
@@ -26,7 +28,7 @@ const getTokenPayload = () => {
 };
 
 const formatRp = (n) => {
-  if (!n) return '–';
+  if (n === '' || n === null || n === undefined) return '–';
   return `Rp ${Number(n).toLocaleString('id-ID')}`;
 };
 
@@ -56,6 +58,15 @@ const MEDIA_TYPES = [
   { value: 'youtube', label: 'YouTube' },
 ];
 
+// ─── Template (disimpan di database) ─────────────────────────────────────────
+const TEMPLATE_URL = 'https://server-taptiptup.web.id/api/ghost-templates';
+const MAX_TEMPLATES = 5;
+const authConfig = () => ({
+  headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+});
+
+const itemKey = (item) => (item ? item.gif || item.emoji : null);
+
 // ─── YouTube Helpers ───────────────────────────────────────────────────────────
 const isYouTubeUrl = (url) => {
   if (!url) return false;
@@ -81,20 +92,14 @@ const getYouTubeEmbedUrl = (url, startSeconds = 0) => {
 
 // ─── YouTube Time Picker ───────────────────────────────────────────────────────
 const YouTubeTimePicker = ({ startTime, onChange }) => {
-  const [hours, setHours]     = useState(0);
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const total   = Math.floor(startTime || 0);
+  const hours   = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
 
-  useEffect(() => {
-    const total = Math.floor(startTime || 0);
-    setHours(Math.floor(total / 3600));
-    setMinutes(Math.floor((total % 3600) / 60));
-    setSeconds(total % 60);
-  }, [startTime]);
-
-  useEffect(() => {
-    onChange(hours * 3600 + minutes * 60 + seconds);
-  }, [hours, minutes, seconds]);
+  const setHours   = (h) => onChange(h * 3600 + minutes * 60 + seconds);
+  const setMinutes = (m) => onChange(hours * 3600 + m * 60 + seconds);
+  const setSeconds = (d) => onChange(hours * 3600 + minutes * 60 + d);
 
   return (
     <motion.div
@@ -155,67 +160,93 @@ const Toast = ({ message, type }) => (
   </motion.div>
 );
 
-// ─── Streamer Select Dropdown ─────────────────────────────────────────────────
+// ─── Streamer Autocomplete ────────────────────────────────────────────────────
 const StreamerSelect = ({ streamers, value, onChange, loading }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen]     = useState(false);
+  const [query, setQuery]   = useState('');
+  const [active, setActive] = useState(0);
   const ref = useRef(null);
+  const listRef = useRef(null);
+
+  const selected = streamers.find((s) => s._id === value);
+  const keyword = query.trim().toLowerCase().replace(/^@/, '');
+  const results = streamers.filter((s) =>
+    !keyword ||
+    s.username?.toLowerCase().includes(keyword) ||
+    s.email?.toLowerCase().includes(keyword)
+  );
+
+  const close = () => { setOpen(false); setQuery(''); setActive(0); };
+  const pick = (s) => { onChange(s._id); close(); };
 
   useEffect(() => {
-    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const selected = streamers.find((s) => s._id === value);
+  useEffect(() => {
+    listRef.current?.children[active]?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape' || e.key === 'Tab') return close();
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setOpen(true);
+      setActive((i) => Math.min(i + 1, Math.max(results.length - 1, 0)));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((i) => Math.max(i - 1, 0));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (open && results[active]) pick(results[active]);
+    }
+  };
 
   return (
     <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((p) => !p)}
-        className="cursor-pointer w-full flex items-center justify-between gap-3 px-4 py-4 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-700 focus:border-rose-400 dark:focus:border-rose-500 outline-none transition-all font-bold text-sm text-slate-700 dark:text-slate-200"
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          {selected ? (
-            <>
-              <div className="w-8 h-8 rounded-none bg-gradient-to-br from-rose-500 to-violet-600 flex items-center justify-center text-white text-xs font-black flex-shrink-0">
-                {selected.username?.charAt(0).toUpperCase()}
-              </div>
-              <span className="truncate">@{selected.username}</span>
-            </>
-          ) : (
-            <>
-              <User2 size={16} className="text-slate-400 dark:text-slate-500 flex-shrink-0" />
-              <span className="text-slate-400 dark:text-slate-500 font-medium">
-                {loading ? 'Memuat streamer...' : 'Pilih streamer target...'}
-              </span>
-            </>
-          )}
-        </div>
-        <ChevronDown size={16} className={`text-slate-400 dark:text-slate-500 flex-shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
+      <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+      <input
+        type="text"
+        role="combobox"
+        aria-expanded={open}
+        aria-label="Cari streamer"
+        autoComplete="off"
+        value={open ? query : selected ? `@${selected.username}` : ''}
+        placeholder={loading ? 'Memuat streamer...' : selected ? `@${selected.username}` : 'Ketik nama atau email streamer...'}
+        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
+        onKeyDown={handleKeyDown}
+        className="w-full py-4 pl-11 pr-10 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-700 focus:border-rose-400 dark:focus:border-rose-500 outline-none transition-all font-bold text-sm text-slate-700 dark:text-slate-200 placeholder:font-medium placeholder:text-slate-400"
+      />
+      <ChevronDown size={16} className={`absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`} />
 
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={listRef}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute z-50 top-full mt-2 left-0 right-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none shadow-2xl overflow-hidden max-h-60 overflow-y-auto"
+            className="absolute z-50 top-full mt-2 left-0 right-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none shadow-2xl max-h-60 overflow-y-auto"
           >
-            {streamers.length === 0 ? (
+            {results.length === 0 ? (
               <div className="px-4 py-6 text-center text-sm text-slate-400 dark:text-slate-500 font-medium">
                 Tidak ada streamer ditemukan
               </div>
             ) : (
-              streamers.map((s) => (
+              results.map((s, i) => (
                 <button
                   key={s._id}
                   type="button"
-                  onClick={() => { onChange(s._id); setOpen(false); }}
-                  className={`cursor-pointer w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors ${
-                    s._id === value ? 'bg-rose-50 dark:bg-rose-950/30' : ''
+                  tabIndex={-1}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => pick(s)}
+                  className={`cursor-pointer w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
+                    i === active ? 'bg-rose-50 dark:bg-rose-950/30' : ''
                   }`}
                 >
                   <div className="w-8 h-8 rounded-none bg-gradient-to-br from-rose-500 to-violet-600 flex items-center justify-center text-white text-xs font-black flex-shrink-0">
@@ -289,7 +320,13 @@ const GhostAlertPage = () => {
     voiceUrl:     '',
   });
 
+  const [templates, setTemplates]       = useState([]);
+  const [savingTemplate, setSavingTemplate] = useState(false);
+  const [templateName, setTemplateName] = useState('');
+  const [editingId, setEditingId]       = useState(null);
+
   const toastTimeout = useRef(null);
+  const sendingRef = useRef(false); // cegah klik ganda
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
@@ -314,6 +351,7 @@ const GhostAlertPage = () => {
     setLoadingStreamers(true);
     axios
       .get(`${'https://server-taptiptup.web.id'}/api/midtrans/admin/users`, {
+        params: { limit: 1000 },
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       })
       .then((res) => setStreamers(res.data?.users || res.data || []))
@@ -328,50 +366,133 @@ const GhostAlertPage = () => {
       .finally(() => setLoadingStreamers(false));
   }, [isSuperAdmin]);
 
-  const handleSend = async () => {
-    if (!form.targetUserId)                  return showToast('Pilih streamer target terlebih dahulu', 'error');
-    if (!form.amount || form.amount < 1000)  return showToast('Nominal minimal Rp 1.000', 'error');
+  const sendAlert = async (data) => {
+    if (sendingRef.current) return;
+    if (!data.targetUserId) return showToast('Pilih streamer target terlebih dahulu', 'error');
+    const amount = Number(data.amount || 0);
+    if (!Number.isFinite(amount) || amount < 0) return showToast('Nominal tidak valid', 'error');
 
+    const mediaUrl = (data.mediaUrl || '').trim();
+    const streamer = streamers.find((s) => s._id === data.targetUserId);
+    const username = streamer?.username || data.username || data.targetUserId;
+    const addLog = (status) => setLog((prev) => [{
+      streamer: username,
+      amount,
+      message:  data.message,
+      status,
+      time:     new Date().toLocaleTimeString('id-ID'),
+    }, ...prev.slice(0, 19)]);
+
+    sendingRef.current = true;
     setSending(true);
     try {
       await axios.post(
-      `${'https://server-taptiptup.web.id'}/api/midtrans/ghost-alert`,
+        `${'https://server-taptiptup.web.id'}/api/midtrans/ghost-alert`,
         {
-          targetUserId: form.targetUserId,
-          donorName: form.donorName || 'SuperAdmin',
-          amount: Number(form.amount),
-          message: form.message,
-          mediaUrl: form.mediaUrl.trim() || null,
-          donationItem: item
-          ? { name: itemName.trim() || 'Hadiah', emoji: item.emoji || '🎁', gif: item.gif || null }
-          : null,
-          mediaType: form.mediaUrl.trim() ? form.mediaType : null,
-          startTime: isYouTubeUrl(form.mediaUrl) ? startTime : 0,  // ← Sudah dikirim
-          voiceUrl: form.voiceUrl.trim() || null,
+          targetUserId: data.targetUserId,
+          donorName: data.donorName || 'SuperAdmin',
+          amount,
+          message: data.message,
+          mediaUrl: mediaUrl || null,
+          donationItem: data.item
+            ? { name: data.itemName?.trim() || 'Hadiah', emoji: data.item.emoji || '🎁', gif: data.item.gif || null }
+            : null,
+          mediaType: mediaUrl ? data.mediaType : null,
+          startTime: isYouTubeUrl(mediaUrl) ? data.startTime : 0,
+          voiceUrl: data.voiceUrl?.trim() || null,
         },
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
       );
-      const streamer = streamers.find((s) => s._id === form.targetUserId);
-      setLog((prev) => [{
-        streamer: streamer?.username || form.targetUserId,
-        amount:   form.amount,
-        message:  form.message,
-        status:   'ok',
-        time:     new Date().toLocaleTimeString('id-ID'),
-      }, ...prev.slice(0, 19)]);
-      showToast(`Alert berhasil dikirim ke @${streamer?.username}! 🚀`);
+      addLog('ok');
+      showToast(`Alert berhasil dikirim ke @${username}! 🚀`);
     } catch (err) {
-      const streamer = streamers.find((s) => s._id === form.targetUserId);
-      setLog((prev) => [{
-        streamer: streamer?.username || form.targetUserId,
-        amount:   form.amount,
-        message:  form.message,
-        status:   'error',
-        time:     new Date().toLocaleTimeString('id-ID'),
-      }, ...prev.slice(0, 19)]);
+      addLog('error');
       showToast(err?.response?.data?.message || 'Gagal mengirim alert', 'error');
     } finally {
+      sendingRef.current = false;
       setSending(false);
+    }
+  };
+
+  const handleSend = () => sendAlert({ ...form, item, itemName, startTime });
+
+  useEffect(() => {
+    if (!isSuperAdmin) return;
+    axios
+      .get(TEMPLATE_URL, authConfig())
+      .then((res) => setTemplates(res.data?.templates || []))
+      .catch(() => showToast('Gagal memuat template', 'error'));
+  }, [isSuperAdmin]);
+
+  // ── Template ──────────────────────────────────────────────────────────────
+  const resetTemplateForm = () => { setEditingId(null); setTemplateName(''); };
+
+  const saveTemplate = async () => {
+    if (savingTemplate) return;
+    if (!form.targetUserId) return showToast('Pilih streamer untuk template ini', 'error');
+    if (!editingId && templates.length >= MAX_TEMPLATES) {
+      return showToast(`Maksimal ${MAX_TEMPLATES} template`, 'error');
+    }
+    const body = {
+      name:         templateName.trim(),
+      targetUserId: form.targetUserId,
+      donorName:    form.donorName,
+      amount:       Number(form.amount || 0),
+      message:      form.message,
+      mediaUrl:     form.mediaUrl,
+      mediaType:    form.mediaType,
+      startTime,
+      itemKey:      itemKey(item),
+      itemName,
+    };
+
+    setSavingTemplate(true);
+    try {
+      const res = editingId
+        ? await axios.put(`${TEMPLATE_URL}/${editingId}`, body, authConfig())
+        : await axios.post(TEMPLATE_URL, body, authConfig());
+      const saved = res.data.template;
+      setTemplates((prev) =>
+        editingId ? prev.map((t) => (t.id === saved.id ? saved : t)) : [...prev, saved]
+      );
+      resetTemplateForm();
+      showToast('Template tersimpan');
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Gagal menyimpan template', 'error');
+    } finally {
+      setSavingTemplate(false);
+    }
+  };
+
+  const findItem = (key) => ALERT_ITEMS.find((opt) => itemKey(opt) === key) || null;
+
+  const sendTemplate = (t) => sendAlert({ ...t, item: findItem(t.itemKey), voiceUrl: '' });
+
+  const editTemplate = (t) => {
+    setForm((prev) => ({
+      ...prev,
+      targetUserId: t.targetUserId,
+      donorName:    t.donorName,
+      amount:       t.amount,
+      message:      t.message,
+      mediaUrl:     t.mediaUrl,
+      mediaType:    t.mediaType,
+    }));
+    setStartTime(t.startTime || 0);
+    setItem(findItem(t.itemKey));
+    setItemName(t.itemName);
+    setTemplateName(t.name);
+    setEditingId(t.id);
+  };
+
+  const deleteTemplate = async (t) => {
+    if (!window.confirm(`Hapus template "${t.name}"?`)) return;
+    try {
+      await axios.delete(`${TEMPLATE_URL}/${t.id}`, authConfig());
+      setTemplates((prev) => prev.filter((x) => x.id !== t.id));
+      if (editingId === t.id) resetTemplateForm();
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Gagal menghapus template', 'error');
     }
   };
 
@@ -417,6 +538,45 @@ const GhostAlertPage = () => {
                 </div>
             </div>
           </div>
+      </div>
+
+      {/* ── Kirim Instan ── */}
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 p-4 md:p-6">
+        <div className="flex items-center justify-between mb-3">
+          <p className="flex items-center gap-2 text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest">
+            <Zap size={14} className="text-rose-500" /> Kirim Instan
+          </p>
+          <span className="text-[10px] font-bold text-slate-400">{templates.length}/{MAX_TEMPLATES} template</span>
+        </div>
+        {templates.length === 0 ? (
+          <p className="text-xs text-slate-400 font-medium">
+            Belum ada template. Isi form di bawah, lalu klik "Simpan sebagai template".
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {templates.map((t) => (
+              <div key={t.id} className={`border-2 p-3 space-y-2 min-w-0 ${editingId === t.id ? 'border-rose-500' : 'border-slate-100 dark:border-slate-700'}`}>
+                <p className="text-sm font-black text-slate-800 dark:text-slate-100 truncate">{t.name}</p>
+                <p className="text-[10px] font-bold text-slate-400 truncate">@{t.username} · {formatRp(t.amount)}</p>
+                <p className="text-[10px] italic text-slate-400 truncate">{t.message || 'Tanpa pesan'}</p>
+                <div className="flex gap-1">
+                  <button type="button" onClick={() => sendTemplate(t)} disabled={sending}
+                    className="cursor-pointer flex-1 flex items-center justify-center gap-1.5 py-2 bg-rose-600 text-white text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed">
+                    <Send size={12} /> Kirim
+                  </button>
+                  <button type="button" onClick={() => editTemplate(t)} aria-label={`Edit template ${t.name}`}
+                    className="cursor-pointer px-2 border-2 border-slate-100 dark:border-slate-700 text-slate-400 hover:text-rose-500">
+                    <Pencil size={12} />
+                  </button>
+                  <button type="button" onClick={() => deleteTemplate(t)} aria-label={`Hapus template ${t.name}`}
+                    className="cursor-pointer px-2 border-2 border-slate-100 dark:border-slate-700 text-slate-400 hover:text-red-500">
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
@@ -480,8 +640,9 @@ const GhostAlertPage = () => {
               <span className="absolute left-4 top-1/2 -translate-y-1/2 font-black text-rose-600 dark:text-rose-400 text-sm pointer-events-none">Rp</span>
               <input
                 type="number"
-                value={form.amount || ''}
-                onChange={(e) => setForm({ ...form, amount: Number(e.target.value) })}
+                min="0"
+                value={form.amount}
+                onChange={(e) => setForm({ ...form, amount: e.target.value === '' ? '' : Number(e.target.value) })}
                 className="w-full p-4 pl-12 rounded-none font-black text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
                 placeholder="Custom nominal..."
               />
@@ -656,15 +817,39 @@ const GhostAlertPage = () => {
             // whileTap={{ scale: 0.97 }}
             type="button"
             onClick={handleSend}
-            disabled={sending || !form.targetUserId || !form.amount}
+            disabled={sending || !form.targetUserId}
             className="active:scale-[0.99] cursor-pointer w-full py-3 text-sm bg-gradient-to-r from-rose-600 to-violet-600 text-white rounded-none font-black text-base shadow-xl shadow-rose-200 dark:shadow-rose-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 transition-all"
           >
             {sending ? (
               <><Loader2 size={18} className="animate-spin" /> Mengirim Alert...</>
             ) : (
-              <><Send size={18} /> Kirim Ghost Alert {form.amount ? `(${formatRp(form.amount)})` : ''}</>
+              <><Send size={18} /> Kirim Ghost Alert ({formatRp(Number(form.amount || 0))})</>
             )}
           </motion.button>
+
+          {/* Simpan template */}
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              value={templateName}
+              onChange={(e) => setTemplateName(e.target.value)}
+              maxLength={30}
+              placeholder="Nama template (opsional)"
+              aria-label="Nama template"
+              className="flex-1 p-3 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm text-slate-700 dark:text-slate-200"
+            />
+            <button type="button" onClick={saveTemplate}
+              disabled={savingTemplate || (!editingId && templates.length >= MAX_TEMPLATES)}
+              className="cursor-pointer px-4 py-3 border-2 border-rose-600 text-rose-600 dark:text-rose-400 text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed">
+              {editingId ? 'Perbarui template' : templates.length >= MAX_TEMPLATES ? 'Template penuh (5/5)' : 'Simpan sebagai template'}
+            </button>
+            {editingId && (
+              <button type="button" onClick={resetTemplateForm}
+                className="cursor-pointer px-4 py-3 text-xs font-black text-slate-400">
+                Batal
+              </button>
+            )}
+          </div>
         </motion.div>
 
         {/* ── Right Panel: Info + Log ── */}

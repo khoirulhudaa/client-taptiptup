@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { BadgeDollarSignIcon, Users, Wallet } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import api from '../lib/axiosInstance';
+import SaveToast from '../components/saveToast';
 
 const fetchFeeConfig = async () => (await api.get('/api/overlay/settings')).data;
 const saveFeeConfig  = async (d) => (await api.put('/api/overlay/settings', d)).data;
@@ -97,7 +98,7 @@ const FeeSimulator = ({ feeBearer }) => {
         </div>
 
         <div className="flex justify-between text-red-300">
-          <spa className='font-medium'>Biaya admin 3.5%</spa>
+          <span className='font-medium'>Biaya admin 3.5%</span>
           <span className='font-medium'>- Rp {formatRupiah(percentFee)}</span>
         </div>
 
@@ -141,23 +142,26 @@ export const FeeConfigPage = () => {
   }, [profileData]);
 
   const saveMutation = useMutation({
-    mutationFn: (bearer) => {
-      const current = profileData?.settings || profileData?.overlaySetting || {};
-      const payload = { ...current, feeBearer: bearer };
-      console.log("💾 Mengirim ke backend:", payload);
-      return saveFeeConfig(payload);
-    },
-    onSuccess: (response) => {
-      console.log("✅ Berhasil disimpan dari server:", response);
+    // kirim field yang berubah saja, supaya setting lain tidak tertimpa data lama
+    mutationFn: (bearer) => saveFeeConfig({ feeBearer: bearer }),
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['profile'] });
       setSaved(true);
-      setTimeout(() => setSaved(false), 2500);
+      // setTimeout(() => setSaved(false), 2500);
     },
     onError: (err) => {
-      console.error("❌ Gagal menyimpan:", err.response?.data || err);
+      const s = profileData?.settings || profileData?.overlaySetting || {};
+      setFeeBearer(s.feeBearer || 'streamer'); // kembalikan ke nilai tersimpan
       alert(err.response?.data?.message || 'Gagal menyimpan konfigurasi');
     },
   });
+
+  const handleSelect = (id) => {
+    if (id === feeBearer || saveMutation.isPending) return;
+    setSaved(false);
+    setFeeBearer(id);
+    saveMutation.mutate(id);
+  };
 
   const OPTIONS = [
     {
@@ -213,7 +217,8 @@ export const FeeConfigPage = () => {
             {OPTIONS.map(opt => (
               <button
                 key={opt.id}
-                onClick={() => setFeeBearer(opt.id)}
+                onClick={() => handleSelect(opt.id)}
+                disabled={saveMutation.isPending}
                 className={`
                     text-slate-900 dark:text-white 
                       -translate-y-[3px] translate-x-[-3px]
@@ -277,24 +282,31 @@ export const FeeConfigPage = () => {
           onClick={() => saveMutation.mutate(feeBearer)}
           disabled={saveMutation.isPending}
           className="
-            text-slate-900 dark:text-white 
+            !text-slate-900 
           bg-slate-100 dark:bg-white/20
           -translate-y-[3px] translate-x-[-3px]
           [box-shadow:4px_6px_0_#f1f5f9]
           dark:[box-shadow:4px_4px_0_#99a3b1]
           hover:translate-y-0 hover:translate-x-0
-          hover:bg-slate-200 dark:hover:bg-slate-700
+          hover:brightness-80
           border border-slate-300
           hover:[box-shadow:0_0_0_#f1f5f9]
           dark:hover:[box-shadow:0_0_0_#94a3b8]
           active:translate-y-[2px] active:translate-x-[2px]
           active:[box-shadow:none]
           active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer active:scale-[0.98] hover:brightness-90 w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black md-text-md text-sm rounded-[16px] transition-all active:scale-[0.98] disabled:opacity-60"
+          cursor-pointer active:scale-[0.98] w-full py-4 bg-indigo-600 hover:bg-indigo-700 font-black md-text-md text-sm rounded-[16px] transition-all active:scale-[0.98] disabled:opacity-60"
         >
           {saveMutation.isPending ? 'Menyimpan...' : 'Simpan Konfigurasi Fee'}
         </button>
       </div>
+
+      <SaveToast
+        open={saved}
+        onClose={() => setSaved(false)}
+        title="Tersimpan!"
+        message="Pengaturan biaya layanan sudah disimpan."
+      />
 
     </motion.div>
   );

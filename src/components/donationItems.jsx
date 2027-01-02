@@ -190,20 +190,19 @@ const ItemRow = ({ item, index, onChange, onRemove, minDonate }) => {
         </div>
 
         {/* Pilihan GIF */}
-        <div className="space-y-2">
-          <p className="text-[11px] font-black text-slate-400">GIF item (opsional)</p>
-          <div className="grid grid-cols-4 md:grid-cols-7 gap-2">
+        <div className="flex w-full flex-nowrap items-center gap-2 overflow-x-auto pb-2">
+          {/* <p className="text-[11px] font-black text-slate-400">GIF item (opsional)</p> */}
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-2 mt-1">
             <button
               type="button"
               onClick={() => onChange(index, 'gif', null)}
+              aria-label="Pakai emoji"
               aria-pressed={!item.gif}
-              className={`aspect-square rounded-[16px] border-2 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
+              className={`w-16 h-16 shrink-0 rounded-[16px] border-2 flex items-center justify-center cursor-pointer active:scale-95 ${
                 !item.gif ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
               }`}
             >
-              <span className="w-20 h-20 flex items-center justify-center text-[60px] leading-none">
-                {item.emoji || '🎁'}
-              </span>
+              <span className="text-[36px] leading-none">{item.emoji || '🎁'}</span>
             </button>
 
             {ITEM_GIFS.map((src, i) => (
@@ -213,12 +212,12 @@ const ItemRow = ({ item, index, onChange, onRemove, minDonate }) => {
                 onClick={() => onChange(index, 'gif', src)}
                 aria-label={`Pakai GIF ${i + 1}`}
                 aria-pressed={item.gif === src}
-                className={`aspect-square rounded-[16px] border-2 p-1 flex items-center justify-center cursor-pointer active:scale-95 ${
+                className={`w-16 h-16 shrink-0 rounded-[16px] border-2 p-1 flex items-center justify-center cursor-pointer active:scale-95 ${
                   item.gif === src ? 'border-blue-500 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
                 }`}
-                >
-                  <img src={src} alt="" className="w-20 h-20 object-contain" />
-                </button>
+              >
+                <img src={src} alt="" loading="lazy" className="w-full h-full object-contain" />
+              </button>
             ))}
           </div>
         </div>

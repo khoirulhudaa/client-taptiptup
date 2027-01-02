@@ -6227,21 +6227,12 @@ const handleChangePin = async () => {
 
                   <button
                     onClick={handleClosePoster}
-                    className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white rounded-[16px] border border-slate-300 transition-all cursor-pointer active:scale-95"
+                    className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center bg-red-600 hover:bg-red-700 text-white rounded-[16px] border border-slate-300 transition-all cursor-pointer active:scale-95"
                     aria-label={posterIndex < LOGIN_POSTERS.length - 1 ? 'Poster berikutnya' : 'Tutup'}
                   >
                     ✕
                   </button>
 
-                  {/* Indikator 1/2 */}
-                  <div className="flex justify-center gap-2 pt-3">
-                    {LOGIN_POSTERS.map((src, i) => (
-                      <span
-                        key={src}
-                        className={`h-2 rounded-full transition-all ${i === posterIndex ? 'w-6 bg-white' : 'w-2 bg-white/30'}`}
-                      />
-                    ))}
-                  </div>
                 </motion.div>
               </AnimatePresence>
             </motion.div>

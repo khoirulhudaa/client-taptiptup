@@ -1,1 +1,1 @@
-export const ITEM_GIFS = [4, 11, 12, 5, 6, 7, 8, 9, 1, 14, 2, 13, 10].map((n) => `/item${n}.gif`);
+export const ITEM_GIFS = [4, 11, 12, 6, 8, 9, 1, 14, 2, 13, 10, 16, 17, 18, 19, 20, 21, 22].map((n) => `/item${n}.gif`);
