@@ -1,7 +1,9 @@
 import {
-  Disc3, Heart, History, Mic, Music, Plug, QrCode, ReceiptText, Shield,
-  ShoppingBag, Timer, TrendingUp, Trophy, Type, Video, Vote, Wallet, Zap, Megaphone
+  Bell, ChartBar, Disc3, Heart, History, Lightbulb, Mail, Megaphone, Mic, Music, Plug,
+  QrCode, ReceiptText, Shield, ShieldAlert, ShoppingBag, Terminal, Timer, TrendingUp,
+  Trophy, Type, Users, Video, Vote, Wallet, Zap
 } from 'lucide-react';
+import { getAdminMenu } from './adminMenuConfig';
 import { STREAMER_MENU } from './menuConfig';
 
 const TAB_ICONS = {
@@ -12,13 +14,18 @@ const TAB_ICONS = {
   donatePageConfig: Heart, store: ShoppingBag, feeConfig: ReceiptText,
   wallet: Wallet, history: History,
   integration: Plug, discordAnnouncement: Megaphone, ipBlacklist: Shield,
+  // admin
+  settings: ChartBar, admin: ShieldAlert, terminal: Terminal, report: ReceiptText,
+  streamerManager: Users, announcements: Megaphone, ghostAlert: Bell,
+  inbox: Mail, suggestions: Lightbulb,
 };
 
 // Garis pembatas antar menu. Inline supaya tidak diredupkan CSS tema.
 const LINE = '1px solid rgba(148, 163, 184, .2)';
 
-const SubTabs = ({ activeTab, setActiveTab }) => {
-  const menu = STREAMER_MENU.find((m) => m.tabs.some((t) => t.id === activeTab));
+const SubTabs = ({ activeTab, setActiveTab, isAdmin = false, isSuperAdmin = false }) => {
+  const source = isAdmin ? getAdminMenu(isSuperAdmin) : STREAMER_MENU;
+  const menu = source.find((m) => m.tabs.some((t) => t.id === activeTab));
 
   if (!menu || menu.tabs.length < 2) return null;
 

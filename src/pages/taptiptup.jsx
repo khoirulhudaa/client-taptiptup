@@ -97,9 +97,9 @@ function Footer() {
       </div>
 
       <div className="ttx-foot-bottom">
-        <span className="uppercase">© 2026 taptiptup.web.id</span>
+        <span className="uppercase">© 2027 taptiptup.web.id</span>
         -
-        <Link to="/privacy-policy" className="uppercase">@ 2026 kebijakan privasi</Link>
+        <Link to="/privacy-policy" className="uppercase">@ 2027 kebijakan privasi</Link>
       </div>
     </footer>
   );

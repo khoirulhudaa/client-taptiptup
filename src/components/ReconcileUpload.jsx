@@ -109,7 +109,7 @@ export default function ReconcileUpload() {
       )}
 
       <div className="mt-auto flex flex-wrap gap-3">
-        <label className={`${btn} bg-blue-600 hover:bg-blue-700 text-white focus-within:ring-2 focus-within:ring-blue-300 ${busy ? 'opacity-50 pointer-events-none' : ''}`}>
+        <label className={`${btn} bg-blue-600 rounded-[16px] hover:bg-blue-700 text-white focus-within:ring-2 focus-within:ring-blue-300 ${busy ? 'opacity-50 pointer-events-none' : ''}`}>
           <Upload size={16} /> {headers.length ? 'Ganti file' : 'Pilih file'}
           <input type="file" accept=".csv,.xlsx,.xls" disabled={busy} className="sr-only"
             onChange={(e) => { read(e.target.files[0]); e.target.value = ''; }} />

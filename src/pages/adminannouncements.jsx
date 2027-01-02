@@ -374,7 +374,7 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
                         type="button"
                         aria-pressed={active}
                         onClick={() => upd('userIds', active ? form.userIds.filter(id => id !== _id) : [...form.userIds, _id])}
-                        className={`px-3 py-2 rounded-[12px] border-2 text-xs font-black cursor-pointer ${
+                        className={`px-3 py-3 rounded-[12px] border-2 text-xs font-black cursor-pointer ${
                           active
                             ? 'border-blue-500 text-blue-600 dark:text-blue-400'
                             : 'border-slate-200 dark:border-slate-700 text-slate-400'
@@ -426,7 +426,7 @@ const AnnouncementForm = ({ initial, onClose, onSuccess }) => {
               type="datetime-local"
               value={form.expiresAt}
               onChange={e => upd('expiresAt', e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-[16px] text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
+              className="w-full px-3 py-3.5 bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-[16px] text-sm font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-blue-500 transition-all"
             />
             {form.expiresAt && (
               <button onClick={() => upd('expiresAt', '')} className="text-[10px] text-red-400 hover:text-red-600 mt-1 font-bold cursor-pointer">
@@ -635,25 +635,25 @@ export const AdminAnnouncementsPage = () => {
         {/* Type filter */}
         <div className="grid grid-cols-3 md:grid-cols-6 gap-2 mb-2">
           <button onClick={() => setTypeFilter('')}
-            className={`px-3 py-2 rounded-[16px] text-[11px] border transition-all cursor-pointer ${!typeFilter ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-white border-transparent' : 'bg-white dark:bg-slate-800 !text-white border-slate-200 dark:border-slate-700'}`}>
+            className={`px-3 py-3 rounded-[12px] text-[11px] border transition-all cursor-pointer ${!typeFilter ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-white border-transparent' : 'bg-white dark:bg-slate-800 !text-white border-slate-200 dark:border-slate-700'}`}>
             Semua Jenis
           </button>
           {Object.entries(TYPE_CONFIG).map(([key, cfg]) => (
             <button key={key} onClick={() => setTypeFilter(k => k === key ? '' : key)}
-              className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-[16px] text-[11px] font-black border transition-all cursor-pointer ${typeFilter === key ? cfg.badge + ' border-current' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+              className={`flex items-center justify-center gap-1.5 px-3 py-3 rounded-[12px] text-[11px] font-black border transition-all cursor-pointer ${typeFilter === key ? cfg.badge + ' border-current' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
               {cfg.icon} {cfg.label}
             </button>
           ))}
         </div>
         {/* Active filter */}
-        <div className='w-full grid gap-2 border-t border-slate-200/20 pt-2 md:border-t-none grid-cols-3'>
+        {/* <div className='w-full grid gap-2 border-t border-slate-200/20 pt-2 md:border-t-none grid-cols-3'>
           {[{ v: '', l: 'Semua Status' }, { v: 'true', l: '✅ Aktif' }, { v: 'false', l: '○ Non-aktif' }].map(f => (
             <button key={f.v} onClick={() => setActiveFilter(f.v)}
-            className={`px-3 py-2 rounded-[16px] text-[11px] font-black border transition-all cursor-pointer ${activeFilter === f.v ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-white border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
+            className={`px-3 py-3 rounded-[12px] text-[11px] font-black border transition-all cursor-pointer ${activeFilter === f.v ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-white border-transparent' : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'}`}>
               {f.l}
             </button>
           ))}
-        </div>
+        </div> */}
       </div>
 
       {/* List */}
@@ -661,7 +661,7 @@ export const AdminAnnouncementsPage = () => {
         {isLoading ? (
           <div className={`w-full grid grid-cols-1 md:grid-cols-2 gap-3 animate-pulse`}>
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[16px] overflow-hidden h-[200px]">
+              <div key={i} className="relative !bg-white/30 dark:!bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-[16px] overflow-hidden h-[200px]">
                 {/* top accent */}
                 <div className="h-[3px] bg-slate-200 dark:bg-slate-700" />
                 <div className="p-4 md:p-6 flex items-start gap-3">
@@ -706,7 +706,7 @@ export const AdminAnnouncementsPage = () => {
                 key={ann._id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04 } }}
-                className={`relative bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm h-[210px] md:h-[200px] dark:bg-slate-900 border rounded-[16px] overflow-hidden shadow-sm transition-all ${
+                className={`relative !bg-white/30 dark:!bg-slate-900/60 h-[210px] md:h-[200px] dark:bg-slate-900 border rounded-[16px] overflow-hidden shadow-sm transition-all ${
                   !ann.isActive || expired
                     ? 'border-slate-200 dark:border-slate-800 opacity-60'
                     : 'border-slate-200 dark:border-slate-800 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700'

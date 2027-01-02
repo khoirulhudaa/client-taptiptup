@@ -54,10 +54,10 @@ export default function ReportPage() {
     ['balances.csv', `saldo_${month}.csv`, 'Saldo kreator'],
     ['backup.json', `backup_${new Date().toISOString().slice(0, 10)}.json`, 'Backup semua data'],
   ];
-  const card = 'p-4 md:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800';
+  const card = 'rounded-[16px] p-4 md:p-5 !bg-white/30 dark:!bg-slate-900/60 border border-slate-200 dark:border-slate-800';
 
   return (
-    <div className="w-full space-y-4 p-4 md:p-6 text-slate-900 dark:text-slate-100">
+    <div className="w-full space-y-4 relative z-10 !bg-white/30 dark:!bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] p-8 text-center shadow-2xl text-slate-900 dark:text-slate-100">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-black">Laporan keuangan</h2>
@@ -66,7 +66,7 @@ export default function ReportPage() {
         <label className="flex items-center gap-3 text-sm font-bold">
           Bulan
           <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)}
-            className="px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+            className="px-3 py-2 bg-white rounded-[12px] dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
         </label>
       </header>
 
@@ -91,13 +91,13 @@ export default function ReportPage() {
           <div className="grid sm:grid-cols-2 gap-3">
             {files.map(([path, name, label]) => (
               <button key={path} disabled={!!busy} onClick={() => download(path, name)}
-                className="flex items-center justify-center gap-2 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-black cursor-pointer disabled:opacity-50">
+                className="flex items-center justify-center rounded-[16px] gap-2 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-black cursor-pointer disabled:opacity-50">
                 <Download size={16} /> {busy === path ? 'Mengunduh…' : label}
               </button>
             ))}
           </div>
           <button disabled={!data || !!busy} onClick={() => downloadWord(data, month).catch(() => toast.error('Gagal membuat Word'))}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black cursor-pointer disabled:opacity-50">
+            className="w-full flex items-center justify-center rounded-[16px] gap-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-black text-sm font-black cursor-pointer disabled:opacity-50">
             <Download size={16} /> Laporan Word
           </button>
         </section>

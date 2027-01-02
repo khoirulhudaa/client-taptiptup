@@ -520,7 +520,7 @@ const GhostAlertPage = () => {
         message={toast?.message}
       />
 
-      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 text-white relative overflow-hidden">
+      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
           <div className="relative flex items-start justify-between gap-4">
             <div>
@@ -539,7 +539,7 @@ const GhostAlertPage = () => {
       </div>
 
       {/* ── Kirim Instan ── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] border border-slate-100 dark:border-slate-800 p-4 md:p-6">
+      <div className="md:bg-white/30 md:dark:bg-slate-900/60 md:border dark:border-slate-800 rounded-[16px] p-4 px-0 md:p-6">
         <div className="flex items-center justify-between mb-3">
           <p className="flex items-center gap-2 text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest">
             <Zap size={14} className="text-blue-500 relative top-[-1px]" /> Kirim Instan 
@@ -585,7 +585,7 @@ const GhostAlertPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="lg:col-span-3 scroll-mt-24 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none p-4 md:p-6 space-y-6"
+          className="lg:col-span-3 scroll-mt-24 !bg-white/30 dark:!bg-slate-900/60 rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none p-4 md:p-6 space-y-6"
         >
           {/* Streamer Target */}
           <div>
@@ -886,7 +886,7 @@ const GhostAlertPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none overflow-hidden"
+            className="!bg-white/30 dark:!bg-slate-900/60 rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none overflow-hidden"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-50 dark:border-slate-800">
               <p className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest">Log Aktivitas</p>

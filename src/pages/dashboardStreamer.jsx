@@ -3559,6 +3559,19 @@ const PAGE_BANNERS = {
   marquee:          ['21-running-text', 'Running Text'],   
 };
 
+// Banner halaman admin, file ada di public/bannersuper
+const ADMIN_BANNERS = {
+  settings:        ['Pusat statistik',      'Pusat Statistik'],
+  ghostAlert:      ['Notif superadmin',     'Notif Superadmin'],
+  streamerManager: ['Kelola streamer',      'Kelola Streamer'],
+  terminal:        ['Riwayat pembayaran',   'Riwayat Pembayaran'],
+  maintenance:     ['Sesi perbaikan',       'Sesi Perbaikan'],
+  announcements:   ['Kelola pengumuman',    'Kelola Pengumuman'],
+  report:          ['Laporan keuangan',     'Laporan Keuangan'],
+  admin:           ['Permintaan penarikan', 'Permintaan Penarikan'],
+  suggestions:     ['Saran',                'Kotak Saran'],
+};
+
 export const DashboardStreamer = () => {
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
@@ -3914,6 +3927,16 @@ const handleChangePin = async () => {
   }, []);
 
   const isEffectiveAdmin = (isStreamerSuper && adminMode) || isSuperAdmin;
+
+  // Banner admin diutamakan. Halaman report juga bisa dibuka streamerSuper.
+  const adminBanner = (isEffectiveAdmin || (activeTab === 'report' && isStreamerSuper))
+    ? ADMIN_BANNERS[activeTab]
+    : null;
+  const pageBanner = adminBanner
+    ? { src: `/bannersuper/${encodeURIComponent(adminBanner[0])}.png`, alt: adminBanner[1] }
+    : PAGE_BANNERS[activeTab]
+      ? { src: `/banner2/${PAGE_BANNERS[activeTab][0]}.png`, alt: PAGE_BANNERS[activeTab][1] }
+      : null;
 
   useEffect(() => {
     if (isEffectiveAdmin) return; // Jika masih admin, biarkan user bebas pilih tab
@@ -4496,16 +4519,16 @@ const handleChangePin = async () => {
           />
 
           <div className="relative md:mt-[-14px] px-0 md:px-5 lg:pt-11 pb-8 w-full">
-            {!isEffectiveAdmin && <SubTabs activeTab={activeTab} setActiveTab={setActiveTab} />}
+            <SubTabs activeTab={activeTab} setActiveTab={setActiveTab} isAdmin={isEffectiveAdmin} isSuperAdmin={isSuperAdmin} />
 
-            {PAGE_BANNERS[activeTab] && (
+            {pageBanner && (
               <div key={activeTab} className="mb-5">
-                <PageHero
-                  image={`/banner2/${PAGE_BANNERS[activeTab][0]}.png`}
-                  alt={PAGE_BANNERS[activeTab][1]}
-                />
+                <PageHero image={pageBanner.src} alt={pageBanner.alt} />
               </div>
             )}
+
+            {/* Di luar AnimatePresence supaya langsung dilepas saat pindah tab */}
+            {activeTab === 'report' && (isSuperAdmin || isStreamerSuper) && <ReportPage />}
 
             <AnimatePresence mode="wait">
 
@@ -5217,7 +5240,6 @@ const handleChangePin = async () => {
                 </motion.div>
               )}
 
-              {activeTab === 'report' && (isSuperAdmin || isStreamerSuper) && <ReportPage />}
 
               {/* ══════════════════════ ALERT SETTINGS ══════════════════════ */}
               {activeTab === 'alertSettings' && (
