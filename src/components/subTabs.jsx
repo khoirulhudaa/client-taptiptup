@@ -1,6 +1,6 @@
 import {
   Disc3, Heart, History, Mic, Music, Plug, QrCode, ReceiptText, Shield,
-  ShoppingBag, Timer, TrendingUp, Trophy, Type, Video, Vote, Wallet, Zap,
+  ShoppingBag, Timer, TrendingUp, Trophy, Type, Video, Vote, Wallet, Zap, Megaphone
 } from 'lucide-react';
 import { STREAMER_MENU } from './menuConfig';
 
@@ -11,7 +11,7 @@ const TAB_ICONS = {
   poll: Vote, wheel: Disc3, subathon: Timer,
   donatePageConfig: Heart, store: ShoppingBag, feeConfig: ReceiptText,
   wallet: Wallet, history: History,
-  integration: Plug, ipBlacklist: Shield,
+  integration: Plug, discordAnnouncement: Megaphone, ipBlacklist: Shield,
 };
 
 // Garis pembatas antar menu. Inline supaya tidak diredupkan CSS tema.
@@ -25,7 +25,7 @@ const SubTabs = ({ activeTab, setActiveTab }) => {
   const count = menu.tabs.length;
 
   return (
-    <nav aria-label={menu.label} className="px-4 md:px-0 mb-5">
+    <nav aria-label={menu.label} className="isolate px-4 md:px-0 mb-5">
       <div
         className="flex w-full overflow-hidden rounded-[16px] border border-slate-300 dark:border-white/10 bg-slate-100 dark:bg-slate-900 shadow-sm"
       >

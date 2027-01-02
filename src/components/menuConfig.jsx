@@ -32,7 +32,8 @@ export const STREAMER_MENU = [
   ] },
   { label: 'Pesan', tabs: [{ id: 'inbox', label: 'Pesan' }] },
   { label: 'Lainnya', tabs: [
-    { id: 'integration', label: 'Discord' },
+    { id: 'integration', label: 'DC Donasi' },
+    { id: 'discordAnnouncement', label: 'DC Pengumuman' },
     { id: 'ipBlacklist', label: 'IP Blokir' },
   ] },
 ];

@@ -1,5 +1,6 @@
 import { useWindowSize } from '@react-hook/window-size';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import AnnouncementWebhook from '../components/AnnouncementWebhook';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -4212,6 +4213,7 @@ const handleChangePin = async () => {
     marquee: 'Marquee Donor',
     ipBlacklist:      'IP Blacklist',
     songSettings: 'Song Request',
+    discordAnnouncement: 'Discord Pengumuman',
     integration:   'Integrasi',
     mediaSettings: 'Media share',
     donatePageConfig: 'Halaman Dukungan',
@@ -4615,6 +4617,12 @@ const handleChangePin = async () => {
               {activeTab === 'inbox' && (
                 <motion.div key="inbox" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                   <InboxPage />
+                </motion.div>
+              )}
+
+              {activeTab === 'discordAnnouncement' && (
+                <motion.div key="discordAnnouncement" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                  <AnnouncementWebhook />
                 </motion.div>
               )}
               

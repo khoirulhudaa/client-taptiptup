@@ -4,6 +4,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
+import FormattedText from './FormattedText';
 import {
   AlertTriangle,
   Bell,
@@ -21,7 +22,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import api from '../lib/axiosInstance';
 import ShareActions from './ShareActions';
 
@@ -62,7 +63,6 @@ const markAllRead = () => api.post('/api/announcements/read-all').then(r => r.da
 export const InboxBell = ({ setActiveTab }) => {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
-  const [expandedId, setExpandedId] = useState(null);
 
   const { data: unreadData } = useQuery({
     queryKey: ['announcementsUnread'],
@@ -100,10 +100,16 @@ export const InboxBell = ({ setActiveTab }) => {
     if (!open) queryClient.invalidateQueries({ queryKey: ['announcements'] });
   };
 
-  const handleRead = (id) => {
-    setExpandedId(v => v === id ? null : id);
-    readMutation.mutate(id);
-  };
+  // Notif hanya menampilkan pengumuman paling baru
+  const latest = [...announcements].sort(
+    (x, y) => new Date(y.createdAt) - new Date(x.createdAt)
+  )[0];
+  const cfg = TYPE_CONFIG[latest?.type] || TYPE_CONFIG.info;
+
+  // Isinya langsung terlihat penuh, jadi otomatis ditandai sudah dibaca
+  useEffect(() => {
+    if (open && latest && !latest.isRead) readMutation.mutate(latest._id);
+  }, [open, latest?._id, latest?.isRead]);
 
   return (
     <div className="relative">
@@ -123,7 +129,7 @@ export const InboxBell = ({ setActiveTab }) => {
         active:translate-y-[2px] active:translate-x-[2px]
         active:[box-shadow:none]
         active:bg-slate-300 dark:active:bg-slate-800
-          cursor-pointer h-[38px] w-[38px] flex items-center justify-center rounded-[16px] border transition-all active:scale-[0.97] relative ${
+          cursor-pointer h-[38px] w-[38px] flex items-center justify-center rounded-[12px] border transition-all active:scale-[0.97] relative ${
           open
             ? 'bg-blue-600 border-blue-600 text-white'
             : 'bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-300 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -187,80 +193,46 @@ export const InboxBell = ({ setActiveTab }) => {
                     <Loader2 size={16} className="animate-spin" />
                     <span className="text-sm font-bold">Memuat...</span>
                   </div>
-                ) : announcements.length === 0 ? (
+                ) : !latest ? (
                   <div className="py-10 text-center text-slate-400">
                     <Bell size={24} className="mx-auto mb-2 opacity-30" />
                     <p className="text-sm font-bold">Tidak ada pengumuman</p>
                   </div>
                 ) : (
-                  announcements.map((ann) => {
-                    const cfg = TYPE_CONFIG[ann.type] || TYPE_CONFIG.info;
-                    const isExpanded = expandedId === ann._id;
-                    return (
-                      <div
-                        key={ann._id}
-                        className={`border-b border-slate-50 dark:border-slate-800 last:border-0 transition-all ${
-                          !ann.isRead ? 'bg-blue-50/40 dark:bg-blue-950/10' : ''
-                        }`}
-                      >
-                        <button
-                          onClick={() => handleRead(ann._id)}
-                          className="w-full text-left px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all cursor-pointer"
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className={`w-7 h-7 rounded-[16px] flex items-center justify-center flex-shrink-0 mt-0.5`}
-                              style={{ background: cfg.color + '20', color: cfg.color }}>
-                              {cfg.icon}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-start justify-between gap-3">
-                                <p className={`text-sm font-black ${ann.isRead ? 'text-slate-700 dark:text-slate-300' : 'text-slate-900 dark:text-slate-100'}`}>
-                                  {ann.title}
-                                </p>
-                                {!ann.isRead && (
-                                  <span className="w-2 h-2 bg-blue-500 rounded-[16px] flex-shrink-0 mt-1.5" />
-                                )}
-                              </div>
-                              <p className={`text-[11px] font-medium mt-0.5 ${isExpanded ? '' : 'line-clamp-2'} text-slate-500 dark:text-slate-400`}>
-                                {ann.description}
-                              </p>
-                              <div className="flex items-center justify-between mt-1.5">
-                                <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-[16px] border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
-                                  {cfg.label}
-                                </span>
-                                <span className="text-[10px] text-slate-400 font-medium">{fmtDate(ann.createdAt)}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </button>
-
-                        {/* Expanded content */}
-                        <AnimatePresence>
-                          {isExpanded && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              className="overflow-hidden"
-                            >
-                              <div className="px-4 pb-4 pt-3 space-y-3">
-                                {ann.imageUrl && (
-                                  <img src={ann.imageUrl} alt={ann.title}
-                                    className="w-full max-h-40 object-cover rounded-[16px] border border-slate-200 dark:border-slate-700" />
-                                )}
-                                {ann.expiresAt && (
-                                  <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium">
-                                    <Clock size={10} />
-                                    Berlaku hingga {new Date(ann.expiresAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}
-                                  </div>
-                                )}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
+                  <div className="px-4 py-4 space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-7 h-7 rounded-[16px] flex items-center justify-center flex-shrink-0 mt-0.5"
+                        style={{ background: cfg.color + '20', color: cfg.color }}>
+                        {cfg.icon}
                       </div>
-                    );
-                  })
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-black leading-snug break-words text-slate-900 dark:text-slate-100">{latest.title}</p>
+                        <FormattedText
+                          text={latest.description}
+                          className="text-[11px] font-medium mt-2.5 leading-relaxed text-slate-500 dark:text-slate-400"
+                        />
+                      </div>
+                    </div>
+
+                    {latest.imageUrl && (
+                      <img src={latest.imageUrl} alt={latest.title}
+                        className="block w-full h-auto rounded-[16px] border border-slate-200 dark:border-slate-700" />
+                    )}
+
+                    <div className="flex items-center justify-between gap-3">
+                      <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-[16px] border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
+                        {cfg.label}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-medium">{fmtDate(latest.createdAt)}</span>
+                    </div>
+
+                    {latest.expiresAt && (
+                      <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium">
+                        <Clock size={10} />
+                        Berlaku hingga {new Date(latest.expiresAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
 
@@ -459,9 +431,6 @@ export const InboxPage = () => {
                     : 'border-slate-100 dark:border-slate-800'
                 }`}
               >
-                {/* Top accent */}
-                {/* <div className="h-[3px]" style={{ background: cfg.color }} /> */}
-
                 <button
                   onClick={() => handleExpand(ann)}
                   className="w-full text-left p-4 md:p-5 cursor-pointer hover:bg-white/40 dark:hover:bg-slate-800/40 transition-all"
@@ -477,7 +446,7 @@ export const InboxPage = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-3 flex-wrap mb-1">
+                          <div className="flex items-center gap-3 flex-wrap mb-2">
                             <h3 className={`font-medium text-sm md:text-md ${ann.isRead ? 'text-slate-700 dark:text-slate-300' : 'text-slate-900 dark:text-slate-100'}`}>
                               {ann.title}
                             </h3>
@@ -485,20 +454,11 @@ export const InboxPage = () => {
                               <span className="w-2 h-2 bg-blue-500 rounded-[16px] flex-shrink-0" />
                             )}
                           </div>
-                          <p className={`text-xs md:text-sm font-medium ${isExpanded ? '' : 'line-clamp-1'} ${ann.isRead ? 'text-slate-400 dark:text-slate-500' : 'text-slate-600 dark:text-slate-400'}`}>
-                            {ann.description}
-                          </p>
+                          <FormattedText
+                            text={ann.description}
+                            className={`text-xs md:text-sm font-medium ${isExpanded ? '' : 'line-clamp-1'} ${ann.isRead ? 'text-slate-400 dark:text-slate-500' : 'text-slate-600 dark:text-slate-400'}`}
+                          />
                         </div>
-
-                        {/* <div className="flex-shrink-0 flex items-center gap-3">
-                          {ann.isRead ? (
-                            <Check size={14} className="text-slate-300 dark:text-slate-600" />
-                          ) : (
-                            <span className="px-2 py-1 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[9px] font-black rounded-[16px] border border-blue-200 dark:border-blue-900">
-                              BARU
-                            </span>
-                          )}
-                        </div> */}
                       </div>
 
                       {/* Meta row */}
@@ -532,18 +492,19 @@ export const InboxPage = () => {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 space-y-4 border-t border-slate-100 dark:border-slate-800 pt-4">
+                      <div className="px-5 pb-5 space-y-4 border-t border-slate-100 dark:border-slate-800 pt-4 h-max">
                         {ann.imageUrl && (
                           <img
                             src={ann.imageUrl}
                             alt={ann.title}
-                            className="w-full max-h-72 object-cover rounded-[16px] border border-slate-200 dark:border-slate-700"
+                            className="w-full h-auto object-cover rounded-[16px] border border-slate-200 dark:border-slate-700"
                           />
                         )}
                         <div className="prose prose-sm dark:prose-invert max-w-none">
-                          <p className="text-slate-600 dark:text-slate-400 font-medium whitespace-pre-wrap text-sm leading-relaxed">
-                            {ann.description}
-                          </p>
+                          <FormattedText
+                            text={ann.description}
+                            className="text-slate-600 dark:text-slate-400 font-medium whitespace-pre-wrap text-sm leading-relaxed"
+                          />
                         </div>
                         {ann.expiresAt && (
                           <div className="flex items-center gap-3 px-4 py-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-[16px]">

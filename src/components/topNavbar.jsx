@@ -181,7 +181,7 @@ export const TopNavbar = ({ user, onLogout, onProfile, activeTab, setActiveTab, 
           initial="hidden"
           animate="visible"
           id="tour-topnavbar-group" 
-          className="flex items-center gap-3.5 md:pr-[7px] md:justify-end 2xl:w-max w-full flex-shrink-0">
+          className="flex items-center gap-3 md:pr-[7px] md:justify-end 2xl:w-max w-full flex-shrink-0">
 
           {/* Sidebar toggle (Expanded/Condense) — referensi warna */}
           <motion.button

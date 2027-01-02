@@ -38,7 +38,7 @@ const copyText = async (value) => {
 };
 
 const btn = `
-  cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-none
+  cursor-pointer flex items-center rounded-[10px] gap-1.5 px-3 py-1.5
   text-[10px] font-black border border-slate-300 dark:border-slate-600
   bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300
   hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-[0.98]
