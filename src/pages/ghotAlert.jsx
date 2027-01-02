@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  AlertCircle,
   AlertOctagon,
   CheckCircle2,
   ChevronDown,
@@ -9,6 +8,7 @@ import {
   Loader2,
   Radio,
   Pencil,
+  Plus,
   Search,
   Send,
   ShieldAlert,
@@ -18,6 +18,7 @@ import {
 import { ITEM_GIFS } from '../constants/itemGifs';
 import { useEffect, useRef, useState } from 'react';
 import { VoiceRecorder } from '../components/voiceOver';
+import SaveToast from '../components/saveToast';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const getTokenPayload = () => {
@@ -105,7 +106,7 @@ const YouTubeTimePicker = ({ startTime, onChange }) => {
     <motion.div
       initial={{ opacity: 0, height: 0 }}
       animate={{ opacity: 1, height: 'auto' }}
-      className="mt-3 p-4 bg-gradient-to-r from-yellow-50/70 to-orange-50/70 dark:from-yellow-900/30 dark:to-orange-900/30 border border-yellow-200 dark:border-yellow-800 rounded-none space-y-3"
+      className="mt-3 p-4 bg-gradient-to-r from-yellow-50/70 to-orange-50/70 dark:from-yellow-900/30 dark:to-orange-900/30 border border-yellow-200 dark:border-yellow-800 rounded-[16px] space-y-3"
     >
       <p className="text-xs font-black text-yellow-700 dark:text-yellow-400 leading-none">
         Kustom Waktu Mulai Video
@@ -129,7 +130,7 @@ const YouTubeTimePicker = ({ startTime, onChange }) => {
               max={max}
               value={value}
               onChange={(e) => set(Math.max(0, Math.min(max, parseInt(e.target.value) || 0)))}
-              className="w-full p-2 text-center rounded-none bg-white dark:bg-slate-800 border border-yellow-200 dark:border-yellow-700 focus:border-yellow-400 font-mono text-sm font-bold text-slate-700 dark:text-white outline-none"
+              className="w-full p-2 text-center rounded-[16px] bg-white dark:bg-slate-800 border border-yellow-200 dark:border-yellow-700 focus:border-yellow-400 font-mono text-sm font-bold text-slate-700 dark:text-white outline-none"
             />
           </div>
         ))}
@@ -143,22 +144,6 @@ const YouTubeTimePicker = ({ startTime, onChange }) => {
     </motion.div>
   );
 };
-
-// ─── Toast ────────────────────────────────────────────────────────────────────
-const Toast = ({ message, type }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 16, scale: 0.96 }}
-    animate={{ opacity: 1, y: 0, scale: 1 }}
-    exit={{ opacity: 0, y: 8, scale: 0.96 }}
-    transition={{ duration: 0.25 }}
-    className={`flex items-center gap-3 px-5 py-4 rounded-none shadow-2xl font-bold text-sm ${
-      type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
-    }`}
-  >
-    {type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
-    {message}
-  </motion.div>
-);
 
 // ─── Streamer Autocomplete ────────────────────────────────────────────────────
 const StreamerSelect = ({ streamers, value, onChange, loading }) => {
@@ -219,7 +204,7 @@ const StreamerSelect = ({ streamers, value, onChange, loading }) => {
         onClick={() => setOpen(true)}
         onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
         onKeyDown={handleKeyDown}
-        className="w-full py-4 pl-11 pr-10 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-700 focus:border-rose-400 dark:focus:border-rose-500 outline-none transition-all font-bold text-sm text-slate-700 dark:text-slate-200 placeholder:font-medium placeholder:text-slate-400"
+        className="w-full py-4 pl-11 pr-10 rounded-[16px] bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-blue-700 focus:border-blue-400 dark:focus:border-blue-500 outline-none transition-all font-bold text-sm text-slate-700 dark:text-slate-200 placeholder:font-medium placeholder:text-slate-400"
       />
       <ChevronDown size={16} className={`absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`} />
 
@@ -231,7 +216,7 @@ const StreamerSelect = ({ streamers, value, onChange, loading }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute z-50 top-full mt-2 left-0 right-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-none shadow-2xl max-h-60 overflow-y-auto"
+            className="absolute z-50 top-full mt-2 left-0 right-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[16px] shadow-2xl max-h-60 overflow-y-auto"
           >
             {results.length === 0 ? (
               <div className="px-4 py-6 text-center text-sm text-slate-400 dark:text-slate-500 font-medium">
@@ -246,17 +231,17 @@ const StreamerSelect = ({ streamers, value, onChange, loading }) => {
                   onMouseEnter={() => setActive(i)}
                   onClick={() => pick(s)}
                   className={`cursor-pointer w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
-                    i === active ? 'bg-rose-50 dark:bg-rose-950/30' : ''
+                    i === active ? 'bg-blue-50 dark:bg-blue-950/30' : ''
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-none bg-gradient-to-br from-rose-500 to-violet-600 flex items-center justify-center text-white text-xs font-black flex-shrink-0">
+                  <div className="w-8 h-8 rounded-[16px] bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xs font-black flex-shrink-0">
                     {s.username?.charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
                     <p className="font-bold text-sm text-slate-800 dark:text-slate-100 truncate">@{s.username}</p>
                     {s.email && <p className="text-xs text-slate-400 dark:text-slate-500 truncate">{s.email}</p>}
                   </div>
-                  {s._id === value && <CheckCircle2 size={14} className="ml-auto flex-shrink-0 text-rose-500" />}
+                  {s._id === value && <CheckCircle2 size={14} className="ml-auto flex-shrink-0 text-blue-500" />}
                 </button>
               ))
             )}
@@ -284,7 +269,7 @@ const LogEntry = ({ entry }) => (
       )}
       <p className="text-[10px] text-slate-300 dark:text-slate-600 mt-0.5 font-mono">{entry.time}</p>
     </div>
-    <span className={`text-[10px] font-black px-2 py-0.5 rounded-none flex-shrink-0 ${
+    <span className={`text-[10px] font-black px-2 py-0.5 rounded-[16px] flex-shrink-0 ${
       entry.status === 'ok'
         ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
         : 'bg-red-50 dark:bg-red-950/40 text-red-500 dark:text-red-400'
@@ -325,14 +310,12 @@ const GhostAlertPage = () => {
   const [templateName, setTemplateName] = useState('');
   const [editingId, setEditingId]       = useState(null);
 
-  const toastTimeout = useRef(null);
   const sendingRef = useRef(false); // cegah klik ganda
+  const formRef = useRef(null);
 
-  const showToast = (message, type = 'success') => {
-    setToast({ message, type });
-    clearTimeout(toastTimeout.current);
-    toastTimeout.current = setTimeout(() => setToast(null), 3500);
-  };
+  const showToast = (message, type = 'success', title = type === 'error' ? 'Gagal' : 'Berhasil') =>
+    setToast({ id: Date.now(), open: true, type, title, message });
+  const closeToast = () => setToast((prev) => prev && { ...prev, open: false });
 
   // Reset startTime kalau mediaUrl berubah atau bukan YouTube
   useEffect(() => {
@@ -404,10 +387,10 @@ const GhostAlertPage = () => {
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
       );
       addLog('ok');
-      showToast(`Alert berhasil dikirim ke @${username}! 🚀`);
+      showToast(`Alert berhasil dikirim ke @${username}! 🚀`, 'success', 'Alert Terkirim');
     } catch (err) {
       addLog('error');
-      showToast(err?.response?.data?.message || 'Gagal mengirim alert', 'error');
+      showToast(err?.response?.data?.message || `Alert ke @${username} gagal dikirim`, 'error', 'Gagal Mengirim');
     } finally {
       sendingRef.current = false;
       setSending(false);
@@ -456,12 +439,23 @@ const GhostAlertPage = () => {
         editingId ? prev.map((t) => (t.id === saved.id ? saved : t)) : [...prev, saved]
       );
       resetTemplateForm();
-      showToast('Template tersimpan');
+      showToast(
+        `"${saved.name}" ${editingId ? 'sudah diperbarui' : 'masuk ke Kirim Instan'}`,
+        'success',
+        editingId ? 'Template Diperbarui' : 'Template Ditambahkan'
+      );
     } catch (err) {
       showToast(err?.response?.data?.message || 'Gagal menyimpan template', 'error');
     } finally {
       setSavingTemplate(false);
     }
+  };
+
+  // Klik kartu kosong: keluar dari mode edit, lalu turun ke form
+  const startNewTemplate = () => {
+    resetTemplateForm();
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Isi form, lalu klik "Simpan sebagai template"', 'success', 'Template Baru');
   };
 
   const findItem = (key) => ALERT_ITEMS.find((opt) => itemKey(opt) === key) || null;
@@ -491,6 +485,7 @@ const GhostAlertPage = () => {
       await axios.delete(`${TEMPLATE_URL}/${t.id}`, authConfig());
       setTemplates((prev) => prev.filter((x) => x.id !== t.id));
       if (editingId === t.id) resetTemplateForm();
+      showToast(`"${t.name}" sudah dihapus`, 'success', 'Template Dihapus');
     } catch (err) {
       showToast(err?.response?.data?.message || 'Gagal menghapus template', 'error');
     }
@@ -515,19 +510,22 @@ const GhostAlertPage = () => {
   return (
     <div className="max-w-8xl mx-auto px-0 md:px-0 py-0 space-y-6">
 
-      {/* Toast */}
-      <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
-        <AnimatePresence>
-          {toast && <Toast key={toast.message} message={toast.message} type={toast.type} />}
-        </AnimatePresence>
-      </div>
+      {/* Toast — key baru tiap notifikasi supaya hitung mundurnya mulai ulang */}
+      <SaveToast
+        key={toast?.id}
+        open={!!toast?.open}
+        onClose={closeToast}
+        type={toast?.type}
+        title={toast?.title}
+        message={toast?.message}
+      />
 
-      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-none p-4 md:p-6 text-white relative overflow-hidden">
+      <div className="mb-5 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-100 dark:border-slate-800 rounded-[16px] p-4 md:p-6 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)' }} />
           <div className="relative flex items-start justify-between gap-4">
             <div>
                 <div className="flex items-center gap-4">
-                <div className="bg-rose-600 p-3 rounded-none text-white shadow-lg">
+                <div className="bg-blue-600 p-3 rounded-[16px] text-white shadow-lg">
                     <AlertOctagon size={20} />
                 </div>
                 <div>
@@ -541,52 +539,53 @@ const GhostAlertPage = () => {
       </div>
 
       {/* ── Kirim Instan ── */}
-      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 p-4 md:p-6">
+      <div className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] border border-slate-100 dark:border-slate-800 p-4 md:p-6">
         <div className="flex items-center justify-between mb-3">
           <p className="flex items-center gap-2 text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest">
-            <Zap size={14} className="text-rose-500" /> Kirim Instan
+            <Zap size={14} className="text-blue-500 relative top-[-1px]" /> Kirim Instan 
           </p>
-          <span className="text-[10px] font-bold text-slate-400">{templates.length}/{MAX_TEMPLATES} template</span>
         </div>
-        {templates.length === 0 ? (
-          <p className="text-xs text-slate-400 font-medium">
-            Belum ada template. Isi form di bawah, lalu klik "Simpan sebagai template".
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {templates.map((t) => (
-              <div key={t.id} className={`border-2 p-3 space-y-2 min-w-0 ${editingId === t.id ? 'border-rose-500' : 'border-slate-100 dark:border-slate-700'}`}>
+              <div key={t.id} className={`border-2 rounded-[16px] p-3 space-y-2 min-w-0 ${editingId === t.id ? 'border-blue-500' : 'border-slate-100 dark:border-slate-700'}`}>
                 <p className="text-sm font-black text-slate-800 dark:text-slate-100 truncate">{t.name}</p>
                 <p className="text-[10px] font-bold text-slate-400 truncate">@{t.username} · {formatRp(t.amount)}</p>
                 <p className="text-[10px] italic text-slate-400 truncate">{t.message || 'Tanpa pesan'}</p>
                 <div className="flex gap-1">
                   <button type="button" onClick={() => sendTemplate(t)} disabled={sending}
-                    className="cursor-pointer flex-1 flex items-center justify-center gap-1.5 py-2 bg-rose-600 text-white text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="cursor-pointer rounded-[10px] flex-1 flex items-center justify-center gap-1.5 py-2 bg-blue-600 text-white text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed">
                     <Send size={12} /> Kirim
                   </button>
                   <button type="button" onClick={() => editTemplate(t)} aria-label={`Edit template ${t.name}`}
-                    className="cursor-pointer px-2 border-2 border-slate-100 dark:border-slate-700 text-slate-400 hover:text-rose-500">
+                    className="cursor-pointer rounded-[10px] px-2 border-2 border-slate-100 dark:border-slate-700 text-slate-400 hover:text-blue-500">
                     <Pencil size={12} />
                   </button>
                   <button type="button" onClick={() => deleteTemplate(t)} aria-label={`Hapus template ${t.name}`}
-                    className="cursor-pointer px-2 border-2 border-slate-100 dark:border-slate-700 text-slate-400 hover:text-red-500">
+                    className="cursor-pointer rounded-[10px] px-2 border-2 border-slate-100 dark:border-slate-700 text-slate-400 hover:text-red-500">
                     <Trash2 size={12} />
                   </button>
                 </div>
               </div>
             ))}
-          </div>
-        )}
+            {Array.from({ length: Math.max(0, MAX_TEMPLATES - templates.length) }, (_, i) => (
+              <button key={`kosong-${i}`} type="button" onClick={startNewTemplate}
+                className="cursor-pointer min-h-[108px] flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-[16px] border-slate-200 dark:border-slate-700 text-slate-400 hover:border-blue-400 hover:text-blue-500 transition-colors">
+                <Plus size={20} />
+                <span className="text-xs font-black">Tambah Template</span>
+              </button>
+            ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
 
         {/* ── Form Panel ── */}
         <motion.div
+          ref={formRef}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="lg:col-span-3 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none p-4 md:p-6 space-y-6"
+          className="lg:col-span-3 scroll-mt-24 bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none p-4 md:p-6 space-y-6"
         >
           {/* Streamer Target */}
           <div>
@@ -610,7 +609,7 @@ const GhostAlertPage = () => {
               type="text"
               value={form.donorName}
               onChange={(e) => setForm({ ...form, donorName: e.target.value })}
-              className="w-full p-3.5 px-4 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 focus:bg-white dark:focus:bg-slate-800 outline-none font-bold text-sm text-slate-700 dark:text-slate-200 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
+              className="w-full p-3.5 px-4 rounded-[16px] bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-blue-300 dark:focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 outline-none font-bold text-sm text-slate-700 dark:text-slate-200 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
               placeholder="Nama yang muncul di overlay..."
             />
           </div>
@@ -626,10 +625,10 @@ const GhostAlertPage = () => {
                   key={p.value}
                   type="button"
                   onClick={() => setForm({ ...form, amount: p.value })}
-                  className={`cursor-pointer active:scale-[0.96] py-2.5 rounded-none font-black text-sm transition-all border-2 ${
+                  className={`cursor-pointer active:scale-[0.96] py-2.5 rounded-[16px] font-black text-sm transition-all border-2 ${
                     form.amount === p.value
-                      ? 'bg-rose-600 border-rose-600 text-white'
-                      : 'bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-rose-200 dark:hover:border-rose-700 hover:text-rose-600 dark:hover:text-rose-400'
+                      ? 'bg-blue-600 border-blue-600 text-white'
+                      : 'bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-blue-200 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400'
                   }`}
                 >
                   {p.label}
@@ -637,13 +636,13 @@ const GhostAlertPage = () => {
               ))}
             </div>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 font-black text-rose-600 dark:text-rose-400 text-sm pointer-events-none">Rp</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 font-black text-blue-600 dark:text-blue-400 text-sm pointer-events-none">Rp</span>
               <input
                 type="number"
                 min="0"
                 value={form.amount}
                 onChange={(e) => setForm({ ...form, amount: e.target.value === '' ? '' : Number(e.target.value) })}
-                className="w-full p-4 pl-12 rounded-none font-black text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                className="w-full p-4 pl-12 rounded-[16px] font-black text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-blue-300 dark:focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600"
                 placeholder="Custom nominal..."
               />
             </div>
@@ -653,15 +652,15 @@ const GhostAlertPage = () => {
             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Item (opsional)</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setItem(null)} aria-pressed={!item}
-                className={`h-14 w-14 border-2 text-[10px] font-black cursor-pointer text-slate-500 ${
-                  !item ? 'border-rose-600 bg-rose-500/20' : 'border-slate-200 dark:border-slate-700'
+                className={`h-14 w-14 border-2 rounded-[12px] text-[10px] font-black cursor-pointer text-slate-500 ${
+                  !item ? 'border-blue-600 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
                 }`}>
                 Nominal
               </button>
               {ALERT_ITEMS.map((opt) => (
                 <button key={opt.gif || opt.emoji} type="button" onClick={() => setItem(opt)} aria-pressed={item === opt}
-                  className={`h-14 w-14 border-2 flex items-center justify-center cursor-pointer ${
-                    item === opt ? 'border-rose-600 bg-rose-500/20' : 'border-slate-200 dark:border-slate-700'
+                  className={`h-14 w-14 border-2 rounded-[12px] flex items-center justify-center cursor-pointer ${
+                    item === opt ? 'border-blue-600 bg-blue-500/20' : 'border-slate-200 dark:border-slate-700'
                   }`}>
                   {opt.gif
                     ? <img src={opt.gif} alt="GIF item" className="w-full h-full object-contain p-1" />
@@ -672,7 +671,7 @@ const GhostAlertPage = () => {
             {item && (
               <input value={itemName} onChange={(e) => setItemName(e.target.value)} maxLength={30}
                 placeholder="Nama item" aria-label="Nama item"
-                className="w-full p-3 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm text-slate-700 dark:text-slate-200" />
+                className="w-full p-3 rounded-[16px] mt-[1px] bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm text-slate-700 dark:text-slate-200" />
             )}
           </div>
 
@@ -687,7 +686,7 @@ const GhostAlertPage = () => {
                   key={msg}
                   type="button"
                   onClick={() => setForm({ ...form, message: msg })}
-                  className="cursor-pointer px-3 py-1 bg-slate-50 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-slate-100 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-700 rounded-none text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-all"
+                  className="cursor-pointer px-3 py-1 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/30 border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-blue-700 rounded-[16px] text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all"
                 >
                   {msg}
                 </button>
@@ -696,13 +695,13 @@ const GhostAlertPage = () => {
             <textarea
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full p-4 rounded-none bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 focus:bg-white dark:focus:bg-slate-800 outline-none min-h-[80px] font-medium text-sm text-slate-700 dark:text-slate-200 transition-all resize-none placeholder:text-slate-400 dark:placeholder:text-slate-600"
+              className="w-full p-4 rounded-[16px] bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-blue-300 dark:focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 outline-none min-h-[80px] font-medium text-sm text-slate-700 dark:text-slate-200 transition-all resize-none placeholder:text-slate-400 dark:placeholder:text-slate-600"
               placeholder="Isi pesan overlay (opsional)..."
             />
           </div>
 
           {/* ✅ Media Section — hanya Gambar/GIF dan YouTube */}
-          <div className="rounded-none border-2 border-dashed border-slate-200 dark:border-slate-700 p-5 space-y-4">
+          <div className="rounded-[16px] border-2 border-dashed border-slate-200 dark:border-slate-700 p-5 space-y-4">
             <div className="flex items-center gap-2">
               <span className="text-slate-400 dark:text-slate-500 text-sm">🖼️</span>
               <span className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
@@ -717,10 +716,10 @@ const GhostAlertPage = () => {
                   key={mt.value}
                   type="button"
                   onClick={() => setForm({ ...form, mediaType: mt.value })}
-                  className={`cursor-pointer py-3.5 rounded-none font-bold text-xs transition-all border-2 ${
+                  className={`cursor-pointer py-3.5 rounded-[16px] font-bold text-xs transition-all border-2 ${
                     form.mediaType === mt.value
-                      ? 'bg-rose-600 border-rose-600 text-white'
-                      : 'bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-rose-200 dark:hover:border-rose-700 hover:text-rose-600 dark:hover:text-rose-400'
+                      ? 'bg-blue-600 border-blue-600 text-white'
+                      : 'bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-blue-200 dark:hover:border-blue-700 hover:text-blue-600 dark:hover:text-blue-400'
                   }`}
                 >
                   {mt.value === 'image' ? '🖼️' : '📺'} {mt.label}
@@ -733,7 +732,7 @@ const GhostAlertPage = () => {
               type="url"
               value={form.mediaUrl}
               onChange={(e) => setForm({ ...form, mediaUrl: e.target.value })}
-              className="w-full p-3.5 rounded-none bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-rose-300 dark:focus:border-rose-600 outline-none font-mono text-xs text-slate-700 dark:text-slate-300 transition-all placeholder:font-sans placeholder:text-slate-400 dark:placeholder:text-slate-600"
+              className="w-full p-3.5 rounded-[16px] bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 focus:border-blue-300 dark:focus:border-blue-600 outline-none font-mono text-xs text-slate-700 dark:text-slate-300 transition-all placeholder:font-sans placeholder:text-slate-400 dark:placeholder:text-slate-600"
               placeholder={
                 form.mediaType === 'youtube'
                   ? 'https://youtu.be/xxxx atau https://youtube.com/watch?v=xxxx'
@@ -758,7 +757,7 @@ const GhostAlertPage = () => {
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="rounded-none overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900"
+                  className="rounded-[16px] overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900"
                   style={{ maxHeight: 180 }}
                 >
                   {isYouTube ? (
@@ -794,7 +793,7 @@ const GhostAlertPage = () => {
             </AnimatePresence>
 
             {/* ✅ Voice Note section - Pakai VoiceRecorder kayak SupporterPage */}
-            <div className="rounded-none border-2 border-dashed border-slate-200 dark:border-slate-700 p-5 space-y-3">
+            <div className="rounded-[16px] border-2 border-dashed border-slate-200 dark:border-slate-700 p-5 space-y-3">
               <div className="flex items-center gap-2">
                 <HeadphonesIcon size={14} className="text-slate-400 dark:text-slate-500" />
                 <span className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
@@ -818,7 +817,7 @@ const GhostAlertPage = () => {
             type="button"
             onClick={handleSend}
             disabled={sending || !form.targetUserId}
-            className="active:scale-[0.99] cursor-pointer w-full py-3 text-sm bg-gradient-to-r from-rose-600 to-violet-600 text-white rounded-none font-black text-base shadow-xl shadow-rose-200 dark:shadow-rose-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 transition-all"
+            className="active:scale-[0.99] cursor-pointer w-full py-4 text-sm bg-blue-600 text-white rounded-[16px] font-black hover:brightness-80 text-base shadow-xl shadow-blue-200 dark:shadow-blue-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 transition-all"
           >
             {sending ? (
               <><Loader2 size={18} className="animate-spin" /> Mengirim Alert...</>
@@ -836,16 +835,16 @@ const GhostAlertPage = () => {
               maxLength={30}
               placeholder="Nama template (opsional)"
               aria-label="Nama template"
-              className="flex-1 p-3 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm text-slate-700 dark:text-slate-200"
+              className="flex-1 p-4 rounded-[16px] bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm text-slate-700 dark:text-slate-200"
             />
             <button type="button" onClick={saveTemplate}
               disabled={savingTemplate || (!editingId && templates.length >= MAX_TEMPLATES)}
-              className="cursor-pointer px-4 py-3 border-2 border-rose-600 text-rose-600 dark:text-rose-400 text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed">
+              className="cursor-pointer rounded-[16px] px-4 py-3 border-2 border-blue-600 text-blue-600 dark:text-blue-400 text-xs font-black disabled:opacity-50 disabled:cursor-not-allowed">
               {editingId ? 'Perbarui template' : templates.length >= MAX_TEMPLATES ? 'Template penuh (5/5)' : 'Simpan sebagai template'}
             </button>
             {editingId && (
               <button type="button" onClick={resetTemplateForm}
-                className="cursor-pointer px-4 py-3 text-xs font-black text-slate-400">
+                className="cursor-pointer rounded-[16px] px-4 py-3 text-xs font-black text-slate-400">
                 Batal
               </button>
             )}
@@ -860,11 +859,11 @@ const GhostAlertPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="md:flex flex-col hidden bg-gradient-to-br from-rose-600 to-rose-700 rounded-none p-4 md:p-6 text-white shadow-xl shadow-rose-200 dark:shadow-rose-900/30"
+            className="md:flex flex-col hidden bg-gradient-to-br from-blue-600 to-blue-700 rounded-[16px] p-4 md:p-6 text-white shadow-xl shadow-blue-200 dark:shadow-blue-900/30"
           >
             <div className="flex items-center gap-2.5 mb-4">
-              <Radio size={16} className="text-rose-200" />
-              <p className="text-xs font-black uppercase tracking-widest text-rose-200">Cara Kerja</p>
+              <Radio size={16} className="text-blue-200" />
+              <p className="text-xs font-black uppercase tracking-widest text-blue-200">Cara Kerja</p>
             </div>
             <div className="space-y-3">
               {[
@@ -875,8 +874,8 @@ const GhostAlertPage = () => {
                 { step: '05', text: 'Alert langsung dikirim ke OBS via Socket.IO tanpa transaksi Midtrans' },
               ].map((item) => (
                 <div key={item.step} className="flex items-start gap-3">
-                  <span className="text-[10px] font-black text-rose-300 mt-0.5 flex-shrink-0 w-5">{item.step}</span>
-                  <p className="text-xs text-rose-100 font-medium leading-relaxed">{item.text}</p>
+                  <span className="text-[10px] font-black text-blue-300 mt-0.5 flex-shrink-0 w-5">{item.step}</span>
+                  <p className="text-xs text-blue-100 font-medium leading-relaxed">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -887,7 +886,7 @@ const GhostAlertPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-none border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none overflow-hidden"
+            className="bg-white/30 dark:bg-slate-900/60 backdrop-blur-sm rounded-[16px] border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/50 dark:shadow-none overflow-hidden"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-50 dark:border-slate-800">
               <p className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest">Log Aktivitas</p>
