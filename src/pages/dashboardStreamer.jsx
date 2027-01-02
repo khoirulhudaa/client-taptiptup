@@ -3557,6 +3557,8 @@ const PAGE_BANNERS = {
   community:        ['19-komunitas',  'Komunitas'],
   profile:          ['20-profil',     'Profil Publik'],
   marquee:          ['21-running-text', 'Running Text'],   
+  integration:         ['22-discord',            'Integrasi Discord'],
+  discordAnnouncement: ['23-discord-pengumuman', 'Pengumuman Discord'],
 };
 
 // Banner halaman admin, file ada di public/bannersuper
@@ -3570,6 +3572,8 @@ const ADMIN_BANNERS = {
   report:          ['Laporan keuangan',     'Laporan Keuangan'],
   admin:           ['Permintaan penarikan', 'Permintaan Penarikan'],
   suggestions:     ['Saran',                'Kotak Saran'],
+  integration:         ['22-discord',            'Integrasi Discord'],
+  discordAnnouncement: ['23-discord-pengumuman', 'Pengumuman Discord'],
 };
 
 export const DashboardStreamer = () => {

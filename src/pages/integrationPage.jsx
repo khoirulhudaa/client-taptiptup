@@ -1,10 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Plug, Save, Send, Trash2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Save, Send, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import api from '../lib/axiosInstance';
 import SaveToast from '../components/saveToast';
-import DiscordHero from '../components/discordHero';
+import api from '../lib/axiosInstance';
 
 const ENDPOINT = '/api/integrations/discord';
 const QUERY_KEY = ['discordIntegration'];
@@ -76,7 +75,6 @@ const IntegrationPage = () => {
   return (
     <div className="space-y-5">
       <div className="md:bg-white/30 md:dark:bg-slate-900/60 rounded-[16px] p-4 md:p-6 border border-slate-100 dark:border-slate-800 space-y-5">
-        <DiscordHero active={data.connected && data.enabled} />
 
       <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-[16px] border border-slate-200 dark:border-slate-700">
         <p className="text-xs font-black text-slate-700 dark:text-slate-200 mb-2">Cara mendapatkan URL webhook</p>
