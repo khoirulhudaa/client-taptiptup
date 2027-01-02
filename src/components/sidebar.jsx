@@ -210,7 +210,6 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
             <a href="/" className="lg:w-full">
               <div className="w-11 lg:w-full h-11 lg:h-10 overflow-hidden !bg-white !border border-white rounded-[12px] flex items-center justify-center">
                 <img src="/ttt.gif" alt="icon" className="bg-cover w-[100%]" />
-                {/* <p>TTT</p> */}
               </div>
             </a>
           ) : (
@@ -248,7 +247,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
         </div>
 
         {/* Navigation */}
-        <nav className={`${isCollapsed ? 'mt-[-14.5px] md:mt-[-33.5px] relative' : 'mt-0'} md:border-0 border-t border-slate-500/30 pt-5 md:flex-1 space-y-1 px-2`}>
+        <nav className={`${isCollapsed ? 'mt-[-14.5px] md:mt-[-57.5px] relative' : 'mt-0'} md:border-0 border-t border-slate-500/30 pt-5 md:flex-1 space-y-1 px-2`}>
           
           <motion.div
             variants={menuContainerVariants}
@@ -258,7 +257,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
           >
             <div>
               <div className={`relative text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-white mb-2 ${isCollapsed ? 'text-left leading-tight' : ''}`}>
-                {isAdminView ? 'Admin' : 'Menu'}
+                {/* {isAdminView ? 'Admin' : 'Menu'} */}
                 {!isCollapsed && <div className='top-1/2 absolute right-0 w-[66%] h-[1px] bg-white/10'></div>}
               </div>
 
@@ -278,7 +277,7 @@ const Sidebar = ({ activeTab, setActiveTab, isSidebarOpen, setIsSidebarOpen, isC
                     {item.tabIds.slice(1).map((tabId) => (
                       <span key={tabId} id={`tour-${tabId}`} className="absolute inset-0 pointer-events-none" />
                     ))}
-                    <span className="flex-shrink-0">{item.icon}</span>
+                    <span className="flex-shrink-0 mb-1">{item.icon}</span>
                     <span className={isCollapsed ? 'text-[12px] font-bold text-center leading-tight break-words w-full' : 'whitespace-nowrap overflow-hidden'}>
                       {item.label}
                     </span>

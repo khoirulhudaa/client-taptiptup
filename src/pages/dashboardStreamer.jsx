@@ -4814,7 +4814,7 @@ const handleChangePin = async () => {
                             { key: 'overlayEnabled', label: 'Overlay OBS',  desc: 'Alert tidak muncul di OBS' },
                             { key: 'showTimestamp',  label: 'Waktu Dukungan',  desc: 'Waktu kapan dukungan diterima' },
                             { key: 'antiLinkAlert',  label: 'Anti Link Alert',  desc: 'Link di pesan donasi alert dihapus' },
-                            { key: 'antiLinkMediaShare',  label: 'Anti Link Mediashare',  desc: 'Link di pesan Media Share dihapus (link media tetap boleh)' },
+                            { key: 'antiLinkMediaShare',  label: 'Anti Link Mediashare',  desc: 'Link di pesan Media Share dihapus' },
                           ].map(({ key, label, desc }) => (
                             <div key={key} className="w-full flex items-center justify-between p-3 md:p-4 bg-slate-50 dark:bg-slate-800 rounded-[16px]  border border-slate-100 dark:border-slate-700">
                               <div>

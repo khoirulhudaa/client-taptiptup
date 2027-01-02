@@ -20,9 +20,10 @@ const SEASONAL_TABS = { christmas: '🎄 Natal', newYear: '🎆 Tahun Baru', eid
 // penanda tema yang sedang dipakai: centang di pojok kanan atas
 const ActiveMark = () => (
   <>
-    <span className="pointer-events-none absolute right-0 bottom-0 z-20 flex h-6 w-6 items-center justify-center rounded-[16px] bg-emerald-500 text-white shadow-md">
-      <Check size={14} strokeWidth={3} />
-    </span>
+    <div className="pointer-events-none border !border-white/80 gap-x-2 p-2 absolute right-2.5 bottom-3 z-20 flex h-6 w-max items-center justify-center rounded-[16px] bg-emerald-600 text-white shadow-md">
+      <Check className="text-white bg-green-700 rounded-full p-[1px]" size={14} strokeWidth={3} />
+      <p className="text-xs font-medium">Dipakai</p>
+    </div>
   </>
 );
 
@@ -761,15 +762,15 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed w-[100%] right-0 inset-0 z-[999999999] bg-black flex flex-col">
           <div className="flex items-center justify-between py-3 md:py-4 bg-black/80 backdrop-blur-sm border-b border-white/10 flex-shrink-0">
             <div className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 bg-red-500 rounded-xl  animate-pulse" />
+              <span className="w-2.5 h-2.5 bg-red-500 rounded-[16px]  animate-pulse" />
               <span className="text-white font-black text-sm tracking-wide">LIVE PREVIEW</span>
-              <span className="px-2 py-0.5 bg-red-600 text-white text-[10px] font-black rounded-xl  tracking-widest">OBS SIMULATION</span>
+              <span className="px-2 py-0.5 bg-red-600 text-white text-[10px] font-black rounded-[16px]  tracking-widest">OBS SIMULATION</span>
             </div>
             <div className="flex items-center gap-3">
-              <button onClick={triggerDemo} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs transition-all">
-                <span className="w-1.5 h-1.5 bg-red-400 rounded-xl  animate-pulse" /> Simulasi Donasi
+              <button onClick={triggerDemo} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-[16px] font-black text-xs transition-all">
+                <span className="w-1.5 h-1.5 bg-red-400 rounded-[16px]  animate-pulse" /> Simulasi Donasi
               </button>
-              <button onClick={() => handleFullScreen()} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl  font-black text-xs transition-all border border-white/10">
+              <button onClick={() => handleFullScreen()} className="cursor-pointer active:scale-[0.99] flex items-center gap-3 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-[16px]  font-black text-xs transition-all border border-white/10">
                 ✕ Tutup
               </button>
             </div>
@@ -798,7 +799,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
       {/* Tab switcher */}
       <div className="flex gap-2.5">
         {/* Tab switcher */}
-        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-1.5 bg-slate-100 dark:bg-slate-800 p-2 border border-slate-500 rounded-xl">
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-1.5 rounded-[16px] bg-slate-100 dark:bg-slate-800 p-2 border border-slate-500 rounded-[16px]">
           {[{ id: 'alert', label: '⚡ Alert OBS' }, { id: 'media', label: '🎬 Media share' },
             ...Object.entries(SEASONAL_TABS).map(([id, label]) => ({ id, label }))].map(tab => (
            <button key={tab.id} onClick={() => {
@@ -809,7 +810,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 onPreviewModeChange?.(tab.id);
               }
             }}
-              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-[16px] border transition-all ${
+              className={`cursor-pointer flex-1 py-3 text-[13px] font-black rounded-[12px] border transition-all ${
                 tabInUse(tab.id)
                   ? `bg-[#A5F3FC] text-black ${previewMode === tab.id ? 'border-white shadow-md' : 'border-transparent opacity-70 hover:opacity-100'}`
                   : previewMode === tab.id
@@ -840,7 +841,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
                 className="flex flex-col gap-1.5 cursor-pointer text-left"
               >
                 <div
-                  className={`relative overflow-hidden flex-1 w-full rounded-xl min-h-[410px] shadow-xl transition-all border-2 ${isActive ? 'border-none' : 'border-none'}`}
+                  className={`relative overflow-hidden flex-1 w-full rounded-[16px] min-h-[410px] shadow-xl transition-all border-2`}
                   style={{
                     background: '#09090b',
                   }}
@@ -854,7 +855,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
         </div>
       )}
 
-<div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} pv-grid gap-2.5 mt-3`}>
+      <div className={`${SEASONAL_TABS[previewMode] ? 'hidden' : 'grid'} pv-grid gap-2.5 mt-3`}>
         {['modern', 'taptip', 'smooth', 'gifCard'].map((themeName) => {
           const isActive = (settings.theme || 'modern') === themeName;
           return (
@@ -865,7 +866,7 @@ export const YouTubeLivePreview2 = ({ settings, username, testFullScreen, onPrev
             className="flex flex-col gap-1.5 cursor-pointer text-left"
           >
             <div
-              className={`relative overflow-hidden rounded-[16px] w-full h-[340px] shadow-xl transition-all border-2 ${isActive ? 'border-emerald-500' : 'border-slate-600 hover:border-slate-400'}`}
+              className={`relative overflow-hidden rounded-[16px] w-full h-[340px] shadow-xl transition-all border-2 ${isActive ? 'border-slate-300 !p-4' : 'border-slate-600 hover:border-slate-400'}`}
               style={{ aspectRatio: '16/9', background: '#000' }}
             >
             <div
